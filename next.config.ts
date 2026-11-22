@@ -34,6 +34,24 @@ const nextConfig: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: "10mb" } },
   poweredByHeader: false,
   serverExternalPackages: ["@electric-sql/pglite", "pg", "nodemailer", "node-cron", "web-push", "exceljs", "unpdf"],
+  // Repo files read at runtime with fs (paths resolved from process.cwd()). Output file tracing cannot see them, so a
+  // serverless bundle (Vercel) would miss them without these includes. Keys are route paths (route groups omitted).
+  outputFileTracingIncludes: {
+    // Hebrew font for the merged-PDF cover page (src/server/pdf/merge.ts).
+    "/api/submissions/pdf": ["./src/server/pdf/fonts/**/*"],
+    // Admin sources page + its server actions: catalog import (catalog/data + manifest) and snapshot viewer (text only;
+    // catalog/sources/raw is ~45 MB and never read by the app).
+    "/admin/sources": [
+      "./catalog/data/**/*.json",
+      "./catalog/sources/manifest.json",
+      "./catalog/sources/changes.json",
+      "./catalog/sources/text/**/*",
+    ],
+  },
+  // PGlite is a dev/test-only fallback, loaded lazily at runtime (src/db/client.ts). Keep it out of every server trace.
+  outputFileTracingExcludes: {
+    "/*": ["./node_modules/@electric-sql/pglite/**/*", "./data/**/*", "./tools/**/*", "./catalog/sources/raw/**/*"],
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

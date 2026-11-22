@@ -2,6 +2,9 @@
   "name": "zchuyot-app",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/build-sw.mjs && next build",
@@ -29,6 +32,7 @@
     "@hookform/resolvers": "^7.0.7",
     "@pdf-lib/fontkit": "^1.1.1",
     "@serwist/next": "^9.5.15",
+    "@vercel/blob": "^2.9.0",
     "better-auth": "^1.7.25",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",

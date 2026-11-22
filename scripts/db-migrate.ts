@@ -1,6 +1,5 @@
 import path from "node:path";
 import { migrate as migratePg } from "drizzle-orm/node-postgres/migrator";
-import { migrate as migratePglite } from "drizzle-orm/pglite/migrator";
 import { createDb } from "../src/db/client";
 import { importLegacyAdminAudit } from "../src/server/admin/audit";
 
@@ -10,6 +9,8 @@ async function main() {
   if (handle.driver === "pg") {
     await migratePg(handle.db as never, { migrationsFolder });
   } else {
+    // Lazy: PGlite is only loaded for the local embedded database, never when DATABASE_URL is set.
+    const { migrate: migratePglite } = await import("drizzle-orm/pglite/migrator");
     await migratePglite(handle.db as never, { migrationsFolder });
   }
   const legacy = await importLegacyAdminAudit(handle.db);

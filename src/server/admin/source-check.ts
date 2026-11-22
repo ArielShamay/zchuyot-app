@@ -20,6 +20,9 @@ export function buildCheckArgs(list: string): string[] {
   return ["src/crawl.mjs", "--targeted-list", list, "--override-robots-for-list", "--check"];
 }
 
+/** Shown when the check is requested on a serverless deployment (Vercel). */
+export const SOURCE_CHECK_LOCAL_ONLY = "בדיקת המקורות זמינה רק בהרצה מקומית של המערכת.";
+
 export const toolsDir = () => process.env.ZCHUYOT_SCRAPE_DIR ?? path.join(process.cwd(), "tools", "scrape");
 const MAX_RUN_MS = 60 * 60 * 1000;
 
@@ -221,6 +224,8 @@ async function runSequence(initial: CheckStatus, opts: Required<Pick<RunnerOptio
  */
 export async function startSourceCheck(actor: PlatformActor, opts: RunnerOptions & { await?: boolean } = {}): Promise<CheckStatus> {
   assertEditor(actor);
+  // Serverless (Vercel): no child processes, no crawler files, no persistent disk for the status/lock/log files.
+  if (process.env.VERCEL) throw invalid(SOURCE_CHECK_LOCAL_ONLY);
   reapStale(readRaw());
   const tools = opts.toolsDir ?? toolsDir();
   const lists = opts.lists ?? CHECK_LISTS;

@@ -35,7 +35,7 @@ Rules: UI never imports `src/db` directly. Engines never import anything from `s
 | `src/server/dal` | Data access, every function takes a `TenantContext` |
 | `src/server/services` | Business services |
 | `src/server/email` | Mail sender abstraction (dev: console + `data/dev-mail.log`; prod: SMTP) |
-| `src/server/storage` | (later) encrypted file storage behind an interface (swap to S3) |
+| `src/server/storage` | AES-256-GCM encrypted file storage behind `StorageAdapter`: local disk or Vercel Blob (`getStorage()`, see docs/operations.md) |
 | `src/server/ocr` | (later) Anthropic-based extraction |
 | `src/lib/engines` | Pure domain logic |
 | `src/db/schema/*.ts` | One file per area + `index.ts` barrel. `drizzle/` holds generated SQL migrations |

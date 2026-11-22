@@ -1,10 +1,11 @@
 import path from "node:path";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import { drizzle as drizzlePg } from "drizzle-orm/node-postgres";
-import { drizzle as drizzlePglite } from "drizzle-orm/pglite";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
-import { Pool } from "pg";
-import { PGlite } from "@electric-sql/pglite";
+import type { drizzle as DrizzlePglite } from "drizzle-orm/pglite";
+import type { PGlite as PGliteClass } from "@electric-sql/pglite";
+import { Pool, type PoolConfig } from "pg";
 import * as schema from "./schema";
 
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
@@ -16,10 +17,34 @@ export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
  */
 export type DbHandle = { db: Db; close: () => Promise<void>; driver: "pg" | "pglite" };
 
+/**
+ * Pool settings. On Vercel (serverless) every function instance has its own pool, so keep it small and let idle
+ * connections go quickly; Neon's pooler (the "-pooler" host) multiplexes them. TLS comes from the URL
+ * (`?sslmode=require`, which Neon connection strings already contain).
+ */
+export function poolConfig(url: string, env: Record<string, string | undefined> = process.env): PoolConfig {
+  if (env.VERCEL) return { connectionString: url, max: 5, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 10_000 };
+  return { connectionString: url };
+}
+
+/**
+ * PGlite (dev/test only) is loaded lazily, at runtime, from the project's node_modules. The specifiers are not static
+ * imports, so neither the bundler nor output file tracing pulls PGlite (and its ~26 MB of wasm) into the server build
+ * or a Vercel function, and nothing PGlite-related is ever evaluated when DATABASE_URL is set.
+ */
+function loadPglite(): { PGlite: typeof PGliteClass; drizzle: typeof DrizzlePglite } {
+  const req = createRequire(path.join(/*turbopackIgnore: true*/ process.cwd(), "package.json"));
+  const pgliteId = ["@electric-sql", "pglite"].join("/");
+  const driverId = ["drizzle-orm", "pglite"].join("/");
+  const { PGlite } = req(/*turbopackIgnore: true*/ pgliteId) as { PGlite: typeof PGliteClass };
+  const { drizzle } = req(/*turbopackIgnore: true*/ driverId) as { drizzle: typeof DrizzlePglite };
+  return { PGlite, drizzle };
+}
+
 export function createDb(): DbHandle {
   const url = process.env.DATABASE_URL;
   if (url) {
-    const pool = new Pool({ connectionString: url });
+    const pool = new Pool(poolConfig(url));
     return {
       db: drizzlePg(pool, { schema }) as unknown as Db,
       close: () => pool.end(),
@@ -31,6 +56,7 @@ export function createDb(): DbHandle {
   }
   const dir = path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.PGLITE_DIR ?? "./data/pglite");
   fs.mkdirSync(dir, { recursive: true });
+  const { PGlite, drizzle: drizzlePglite } = loadPglite();
   const client = new PGlite(dir);
   return {
     db: drizzlePglite(client, { schema }) as unknown as Db,

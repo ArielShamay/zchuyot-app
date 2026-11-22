@@ -88,3 +88,58 @@ docker compose start app
 ## PDF מאוחד: גופן עברי ורישיון
 
 דף הסיכום בראש ה-PDF המאוחד (`/api/submissions/pdf`) מציג בעברית, מימין לשמאל: כותרת "סל הגשה — ספק — חודש", טבלת קבלות (תאריך, מספר קבלה, סכום, עמוד) וסה"כ. הגופן **Noto Sans Hebrew** (Regular + Bold, מ-`notofonts/notofonts.github.io`) תחת רישיון **SIL Open Font License 1.1**; הגופנים וקובץ הרישיון (`OFL.txt`) נמצאים ב-`src/server/pdf/fonts` ונכללים בתמונה דרך `COPY src`. אסור למכור את הגופן לבדו או למחוק את הרישיון. הספרות והלטינית משתמשות ב-Helvetica (בגופן העברי אין גליפים לטיניים). סידור ויזואלי של שורות מתבצע ב-`src/server/pdf/bidi.ts`.
+
+## פריסה ב-Vercel + Neon
+
+האפליקציה רצה ב-Vercel כפונקציות serverless (אזור `fra1`, Node 24) מול Postgres ב-Neon וקבצים ב-Vercel Blob. אין שם דיסק קבוע (רק `/tmp`, זמני) ואין תהליך שרץ ברקע.
+
+### משתני סביבה (Project Settings → Environment Variables)
+
+| משתנה | הערה |
+|---|---|
+| `DATABASE_URL` | מחרוזת החיבור **המאוגדת** (pooled, המארח מכיל `-pooler`) של Neon, עם `?sslmode=require`. מגיע אוטומטית מאינטגרציית Neon. |
+| `BETTER_AUTH_SECRET` | 32+ תווים. |
+| `BETTER_AUTH_URL` | כתובת ה-https הציבורית של הפריסה (למשל הדומיין של הפרודקשן). |
+| `FILE_ENCRYPTION_KEY` | 64 hex. אותו מפתח לכל הסביבות שחולקות את אותו Blob store; בלעדיו הקבצים אבודים. |
+| `BLOB_READ_WRITE_TOKEN` | נוסף אוטומטית כשמחברים Blob store (גישה `private`) לפרויקט. בוחר אוטומטית את אחסון ה-Blob. |
+| `CRON_SECRET` | 24+ תווים. Vercel שולח אותו ב-`Authorization: Bearer` לכל קריאת cron. |
+| `SMTP_*`, `VAPID_*`, `ANTHROPIC_API_KEY` | כמו בכל פרודקשן (ראו `.env.example`). |
+
+- `VERCEL` מוגדר אוטומטית על ידי Vercel: המתזמן הפנימי (node-cron) לא עולה, בדיקת המקורות מושבתת ויומן הדוא"ל של פיתוח נכתב לקונסול בלבד.
+- `STORAGE_DRIVER` לא נדרש ב-Vercel (הטוקן בוחר Blob). `STORAGE_DRIVER=local` נדחה ב-Vercel עם הודעת שגיאה ברורה, וכך גם פרודקשן בלי אחסון מוגדר: קבצים לעולם לא נכתבים בשקט לדיסק זמני.
+- אחסון: כל קובץ מוצפן (AES-256-GCM, `FILE_ENCRYPTION_KEY`) לפני ההעלאה ונשמר כ-`uploads/<xx>/<id>.enc` עם גישה פרטית. כתובות Blob לא נחשפות ללקוח; ההורדה עוברת תמיד דרך `/api/files/[id]` המאומת.
+- מסד: ב-Vercel כל מופע מחזיק pool קטן (`max: 5`, ניתוק חיבור סרק אחרי 10 שניות); ה-pooler של Neon מרכז אותם. PGlite לא נטען ולא נארז בפריסה.
+
+### מיגרציות וייבוא קטלוג (מהמחשב המקומי)
+
+ב-Vercel אין entrypoint שמריץ מיגרציות, לכן מריצים אותן מקומית מול Neon לפני פריסה שמשנה סכמה (מומלץ מחרוזת החיבור **הישירה**, בלי `-pooler`):
+
+```bash
+DATABASE_URL='postgres://...neon.tech/neondb?sslmode=require' npm run db:migrate
+DATABASE_URL='postgres://...neon.tech/neondb?sslmode=require' npm run catalog:import
+```
+
+ערך שמועבר בסביבה גובר על `.env.local`. אפשר גם לשים את `DATABASE_URL` ב-`.env.local` זמנית (ולהחזיר אחר כך, כי בלי PGlite שרת הפיתוח יעבוד מול Neon). לא מדפיסים ולא מתעדים את המחרוזת.
+
+ייבוא הקטלוג מתוך הממשק (`/admin/sources` → ייבוא) עובד גם ב-Vercel: `catalog/data` ו-`catalog/sources/manifest.json` (וגם `catalog/sources/text` לצפייה בתמונות המקור) נארזים לפונקציה דרך `outputFileTracingIncludes` ב-`next.config.ts`. עדכון הקטלוג עצמו נעשה ב-git ודורש פריסה מחדש.
+
+### Cron ב-Vercel (`vercel.json`)
+
+| נתיב | לוח זמנים (UTC) | מה רץ |
+|---|---|---|
+| `/api/cron/daily` | `0 5 * * *` (07:00/08:00 שעון ישראל) | משימות יומיות + שליחת התראות ממתינות |
+| `/api/cron/deliver` | `10 5 * * *` | שליחת התראות ממתינות |
+
+- Vercel קורא ב-GET עם `Authorization: Bearer $CRON_SECRET`; הנתיבים מקבלים GET ו-POST, ו-`x-cron-secret` ממשיך לעבוד. כל דבר אחר מקבל 401 (או 503 בלי `CRON_SECRET`).
+- **מגבלת Hobby**: כל cron לכל היותר פעם ביום, והשעה המדויקת לא מובטחת (בתוך אותה שעה). לכן התראות שנוצרות במהלך היום נשלחות רק בריצה היומית הבאה, ולא כל 15 דקות כמו ב-Docker. בתוכנית Pro אפשר לשנות את `/api/cron/deliver` ל-`*/15 * * * *`.
+- בדיקה ידנית: `curl -fsS https://YOUR_HOST/api/cron/deliver -H "Authorization: Bearer $CRON_SECRET"`. היסטוריה ולוגים: Project → Settings → Cron Jobs.
+
+### מה לא זמין ב-Vercel
+
+- **בדיקת שינויי מקורות** (`/admin/sources` → "בדיקת שינויים במקורות"): מפעילה את הסורק (`tools/scrape`) כתהליך בן ושומרת סטטוס ויומן בדיסק. ב-Vercel הכפתור מחזיר "בדיקת המקורות זמינה רק בהרצה מקומית של המערכת." מריצים אותה מקומית (או ב-Docker) מול אותו מסד, או ב-CLI כמתואר לעיל, ומייבאים את התוצאה.
+- **ייבוא חד-פעמי של `data/admin-audit.jsonl`** (חלק מ-`db:migrate`) רלוונטי רק להתקנות ישנות עם דיסק; יומן הביקורת עצמו נשמר במסד.
+- גיבוי: ב-Neon משתמשים ב-PITR/branches; קבצי Blob מגובים רק יחד עם `FILE_ENCRYPTION_KEY`.
+
+### Docker
+
+ללא שינוי: התמונה מגדירה `STORAGE_DRIVER=local` (נפח `/app/data`), ה-entrypoint מריץ מיגרציות וייבוא, והמתזמן הפנימי פועל כרגיל. הרצת פרודקשן מחוץ ל-Docker (למשל `npm start` על שרת) דורשת עכשיו `STORAGE_DRIVER=local` או `BLOB_READ_WRITE_TOKEN` במפורש.

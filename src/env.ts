@@ -21,6 +21,10 @@ const schema = z.object({
     .regex(/^[0-9a-fA-F]{64}$/, "FILE_ENCRYPTION_KEY must be 64 hex chars (32 bytes)")
     .optional()
     .or(z.literal("").transform(() => undefined)),
+  /** File storage backend. Unset: "blob" when BLOB_READ_WRITE_TOKEN is set, else "local" (dev/test only; production must choose). */
+  STORAGE_DRIVER: z.enum(["local", "blob"]).optional().or(z.literal("").transform(() => undefined)),
+  /** Vercel Blob read-write token (set automatically when a Blob store is connected to the Vercel project). */
+  BLOB_READ_WRITE_TOKEN: z.string().optional().or(z.literal("").transform(() => undefined)),
   ANTHROPIC_API_KEY: z.string().optional(),
   ANTHROPIC_MODEL: z.string().default("claude-haiku-5-5"),
   SMTP_HOST: z.string().optional(),

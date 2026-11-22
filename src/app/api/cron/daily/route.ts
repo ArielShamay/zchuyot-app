@@ -8,10 +8,11 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 /**
- * POST /api/cron/daily  (header `x-cron-secret: $CRON_SECRET` or `Authorization: Bearer $CRON_SECRET`)
- * Runs the daily jobs and then outbound delivery. For production schedulers (Vercel cron, k8s CronJob...).
+ * GET|POST /api/cron/daily  (`Authorization: Bearer $CRON_SECRET` or header `x-cron-secret: $CRON_SECRET`)
+ * Runs the daily jobs and then outbound delivery. GET is what Vercel Cron sends (see vercel.json); POST for other
+ * schedulers (k8s CronJob, curl...).
  */
-export async function POST(req: NextRequest) {
+async function handler(req: NextRequest) {
   const auth = checkCronAuth(req.headers);
   if (!auth.ok) return NextResponse.json({ error: auth.status === 503 ? "cron_disabled" : "unauthorized" }, { status: auth.status });
   const now = new Date();
@@ -19,3 +20,6 @@ export async function POST(req: NextRequest) {
   const delivery = await deliverAllPendingNotifications(now);
   return NextResponse.json({ ok: true, daily, delivery });
 }
+
+export const GET = handler;
+export const POST = handler;

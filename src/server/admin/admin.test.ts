@@ -1,14 +1,14 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import { schema } from "@/db";
 import { setupTestDb, type TestDb } from "@/test/db";
 import { appendAdminAudit, importLegacyAdminAudit, readAdminAudit } from "./audit";
 import { addRateVersion, closeRateVersion, listAdminEntitlements, markVerified, setEntitlementStatus, updateEntitlementContent } from "./catalog-admin";
 import { listReviewItems, resolveReview } from "./sources";
-import { buildCheckArgs, CHECK_LISTS, enqueueChangedPages, getSourceCheckStatus, startSourceCheck } from "./source-check";
+import { buildCheckArgs, CHECK_LISTS, enqueueChangedPages, getSourceCheckStatus, SOURCE_CHECK_LOCAL_ONLY, startSourceCheck } from "./source-check";
 
 let t: TestDb;
 let work: string;
@@ -214,6 +214,16 @@ describe("source check", () => {
 
   it("refuses to run when a list file is missing", async () => {
     await expect(startSourceCheck(editor, { toolsDir: path.join(work, "nowhere") })).rejects.toMatchObject({ code: "invalid" });
+  });
+
+  it("answers calmly on Vercel instead of spawning the crawler", async () => {
+    vi.stubEnv("VERCEL", "1");
+    try {
+      await expect(startSourceCheck(editor)).rejects.toMatchObject({ code: "invalid", messageHe: SOURCE_CHECK_LOCAL_ONLY });
+      expect(fs.existsSync(path.join(work, "data", "source-check.lock"))).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
 

@@ -17,4 +17,9 @@ describe("checkCronAuth", () => {
     expect(checkCronAuth(h({ "x-cron-secret": SECRET }), { CRON_SECRET: SECRET })).toEqual({ ok: true });
     expect(checkCronAuth(h({ authorization: `Bearer ${SECRET}` }), { CRON_SECRET: SECRET })).toEqual({ ok: true });
   });
+  it("accepts only the Bearer scheme in Authorization (Vercel Cron format)", () => {
+    expect(checkCronAuth(h({ authorization: SECRET }), { CRON_SECRET: SECRET })).toEqual({ ok: false, status: 401 });
+    expect(checkCronAuth(h({ authorization: `Basic ${SECRET}` }), { CRON_SECRET: SECRET })).toEqual({ ok: false, status: 401 });
+    expect(checkCronAuth(h({ authorization: `Bearer ${SECRET}x` }), { CRON_SECRET: SECRET })).toEqual({ ok: false, status: 401 });
+  });
 });

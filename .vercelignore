@@ -1,0 +1,13 @@
+# Used by `vercel deploy` from this folder (Git deployments follow .gitignore). Never upload local data or secrets.
+.env*
+!.env.example
+data
+coverage
+test-results
+playwright-report
+blob-report
+Claude outputs
+tsconfig.tsbuildinfo
+# Raw crawler snapshots (~45 MB) and the crawler's own dependencies are not needed at runtime.
+catalog/sources/raw
+tools/scrape/node_modules

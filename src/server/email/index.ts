@@ -5,7 +5,7 @@ export type MailMessage = { to: string; subject: string; text: string; html?: st
 
 /**
  * Email sender abstraction.
- * - dev/test: logs to the server console AND appends to ./data/dev-mail.log
+ * - dev/test: logs to the server console AND appends to ./data/dev-mail.log (console only on Vercel)
  * - production: SMTP via nodemailer (SMTP_* env vars)
  * Never await this inside auth callbacks (timing attacks) - use `void sendMail(...)`.
  */
@@ -24,6 +24,8 @@ export async function sendMail(msg: MailMessage): Promise<void> {
     "",
   ].join("\n");
   console.log(entry);
+  // Serverless (Vercel preview/dev envs): read-only, ephemeral filesystem, so the console is the only sink.
+  if (process.env.VERCEL) return;
   try {
     const file = path.resolve(process.cwd(), "data", "dev-mail.log");
     fs.mkdirSync(path.dirname(file), { recursive: true });
