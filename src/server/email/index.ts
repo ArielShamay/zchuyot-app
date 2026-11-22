@@ -9,10 +9,11 @@ export type MailMessage = { to: string; subject: string; text: string; html?: st
  * - production: SMTP via nodemailer (SMTP_* env vars)
  * Await it in handlers/cron (serverless freezes after the response). Auth callbacks use `sendAuthMail` (after-response, no timing/error oracle).
  */
-export async function sendMail(msg: MailMessage): Promise<void> {
+export type MailResult = { messageId?: string; accepted: unknown[]; rejected: unknown[] };
+
+export async function sendMail(msg: MailMessage): Promise<MailResult | void> {
   if (process.env.NODE_ENV === "production") {
-    await sendSmtp(msg);
-    return;
+    return sendSmtp(msg);
   }
   const entry = [
     "=".repeat(60),
@@ -35,7 +36,7 @@ export async function sendMail(msg: MailMessage): Promise<void> {
   }
 }
 
-async function sendSmtp(msg: MailMessage): Promise<void> {
+async function sendSmtp(msg: MailMessage): Promise<MailResult> {
   const host = process.env.SMTP_HOST;
   if (!host) throw new Error("SMTP_HOST is not configured");
   const nodemailer = await import("nodemailer");
@@ -51,11 +52,12 @@ async function sendSmtp(msg: MailMessage): Promise<void> {
       ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
       : undefined,
   });
-  await transport.sendMail({
+  const info = await transport.sendMail({
     from: process.env.SMTP_FROM ?? "זכויות <no-reply@zchuyot.local>",
     to: msg.to,
     subject: msg.subject,
     text: msg.text,
     html: msg.html,
   });
+  return info;
 }
