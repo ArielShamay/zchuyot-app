@@ -2,6 +2,7 @@
 
 import { createAuthClient } from "better-auth/react";
 import { adminClient, emailOTPClient } from "better-auth/client/plugins";
+import { PASSWORD_ERRORS } from "@/lib/password-policy";
 import { ac, platformRoles } from "@/lib/auth-access";
 
 export const authClient = createAuthClient({
@@ -13,7 +14,9 @@ const HE_ERRORS: Record<string, string> = {
   INVALID_PASSWORD: "הסיסמה לא תואמת. אפשר לנסות שוב.",
   USER_ALREADY_EXISTS: "כבר קיים חשבון עם המייל הזה. אפשר להתחבר.",
   USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "כבר קיים חשבון עם המייל הזה. אפשר להתחבר.",
-  PASSWORD_TOO_SHORT: "הסיסמה צריכה להיות באורך 10 תווים לפחות.",
+  PASSWORD_TOO_SHORT: PASSWORD_ERRORS.tooShort,
+  PASSWORD_MISSING_UPPERCASE: PASSWORD_ERRORS.missingUpper,
+  PASSWORD_MISSING_LOWERCASE: PASSWORD_ERRORS.missingLower,
   PASSWORD_TOO_LONG: "הסיסמה ארוכה מדי.",
   INVALID_EMAIL: "כתובת המייל לא נראית תקינה.",
   EMAIL_NOT_VERIFIED: "צריך לאמת את כתובת המייל. שלחנו לך קוד.",

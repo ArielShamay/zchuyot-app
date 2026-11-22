@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState, useTransition } from "react";
 import { FormField, notify, PageSection } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PASSWORD_HINT, validatePassword } from "@/lib/password-policy";
 import { authClient, heAuthError } from "@/lib/auth-client";
 import { DeleteWithConfirm } from "./delete-with-confirm";
 import { deleteAccountAction } from "@/server/actions/data";
@@ -28,7 +29,8 @@ function PasswordForm() {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(undefined);
-    if (next.length < 10) return setError("הסיסמה החדשה צריכה להיות באורך 10 תווים לפחות.");
+    const invalid = validatePassword(next);
+    if (invalid) return setError(invalid);
     start(async () => {
       const res = await authClient.changePassword({ currentPassword: current, newPassword: next, revokeOtherSessions: true });
       if (res.error) return setError(heAuthError(res.error));
@@ -43,7 +45,7 @@ function PasswordForm() {
       <FormField label="הסיסמה הנוכחית" required>
         {(p) => <Input {...p} type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} className="h-12" />}
       </FormField>
-      <FormField label="סיסמה חדשה" description="לפחות 10 תווים." error={error} required>
+      <FormField label="סיסמה חדשה" description={PASSWORD_HINT} error={error} required>
         {(p) => <Input {...p} type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} className="h-12" />}
       </FormField>
       <Button type="submit" size="lg" className="w-fit" disabled={pending || !current || !next}>

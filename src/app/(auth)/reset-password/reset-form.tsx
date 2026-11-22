@@ -11,9 +11,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/shared/field";
+import { PASSWORD_HINT, passwordSchema } from "@/lib/password-policy";
 import { authClient, heAuthError } from "@/lib/auth-client";
 
-const schema = z.object({ password: z.string().min(10, "הסיסמה צריכה להיות באורך 10 תווים לפחות") });
+const schema = z.object({ password: passwordSchema });
 
 export function ResetForm({ token }: { token: string }) {
   const router = useRouter();
@@ -54,7 +55,7 @@ export function ResetForm({ token }: { token: string }) {
     <Card className="[--card-spacing:--spacing(6)]">
       <CardHeader>
         <CardTitle role="heading" aria-level={1} className="text-2xl font-bold text-brand-ink">בחירת סיסמה חדשה</CardTitle>
-        <CardDescription className="text-base">לפחות 10 תווים.</CardDescription>
+        <CardDescription className="text-base">{PASSWORD_HINT}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         {error ? (

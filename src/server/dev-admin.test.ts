@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { validatePassword } from "@/lib/password-policy";
 import { devAdminAllowed, devAdminPassword } from "./dev-admin";
 
 afterEach(() => vi.unstubAllEnvs());
@@ -22,6 +23,10 @@ describe("devAdminAllowed", () => {
 });
 
 describe("devAdminPassword", () => {
+  it("satisfies the password policy", () => {
+    vi.stubEnv("BETTER_AUTH_SECRET", "a".repeat(40));
+    expect(validatePassword(devAdminPassword())).toBeNull();
+  });
   it("is derived from the secret and stable", () => {
     vi.stubEnv("BETTER_AUTH_SECRET", "a".repeat(40));
     const a = devAdminPassword();

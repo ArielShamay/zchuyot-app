@@ -5,6 +5,7 @@ import { admin, emailOTP } from "better-auth/plugins";
 import { asc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { platformRoles, ac } from "@/lib/auth-access";
+import { passwordPolicyHook } from "@/server/password-hook";
 import { sendMail } from "@/server/email";
 import { otpMail, resetPasswordMail } from "@/server/email/templates";
 
@@ -16,9 +17,10 @@ export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: [baseURL],
   database: drizzleAdapter(db, { provider: "pg", schema }),
+  hooks: { before: passwordPolicyHook },
   emailAndPassword: {
     enabled: true,
-    minPasswordLength: 10,
+    minPasswordLength: 6,
     maxPasswordLength: 128,
     // Verification is optional in dev, required in production.
     requireEmailVerification: isProd,

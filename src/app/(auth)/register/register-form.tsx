@@ -10,12 +10,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/shared/field";
+import { PASSWORD_HINT, passwordSchema } from "@/lib/password-policy";
 import { authClient, heAuthError } from "@/lib/auth-client";
 
 const schema = z.object({
   name: z.string().trim().min(2, "איך לקרוא לך? לפחות 2 אותיות"),
   email: z.string().trim().email("כתובת המייל לא נראית תקינה"),
-  password: z.string().min(10, "הסיסמה צריכה להיות באורך 10 תווים לפחות"),
+  password: passwordSchema,
 });
 
 export function RegisterForm({ next = "/" }: { next?: string }) {
@@ -71,7 +72,7 @@ export function RegisterForm({ next = "/" }: { next?: string }) {
               {...form.register("email")}
             />
           </Field>
-          <Field id="password" label="סיסמה" hint="לפחות 10 תווים." error={errors.password?.message}>
+          <Field id="password" label="סיסמה" hint={PASSWORD_HINT} error={errors.password?.message}>
             <Input
               id="password"
               type="password"
