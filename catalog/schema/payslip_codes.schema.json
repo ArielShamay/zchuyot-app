@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zchuyot-app.local/catalog/payslip_codes.schema.json",
+  "title": "Payslip codes (catalog/data/payslip_codes.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generated_at", "codes"],
+  "properties": {
+    "generated_at": { "type": "string", "format": "date-time" },
+    "codes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "label_he", "citation"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[0-9]{2,4}$", "description": "Payslip line code exactly as printed, e.g. '008'" },
+          "label_he": { "type": "string", "minLength": 1 },
+          "description_he": { "type": "string" },
+          "citation": { "$ref": "#/$defs/citation" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "quote_he", "fetched_at", "content_sha256"],
+      "properties": {
+        "id": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "quote_he": { "type": "string", "minLength": 3 },
+        "fetched_at": { "type": "string", "format": "date-time" },
+        "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

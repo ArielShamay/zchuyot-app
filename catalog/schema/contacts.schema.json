@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zchuyot-app.local/catalog/contacts.schema.json",
+  "title": "Official contacts (catalog/data/contacts.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generated_at", "contacts"],
+  "properties": {
+    "generated_at": { "type": "string", "format": "date-time" },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label_he", "kind", "value", "citation"],
+        "properties": {
+          "label_he": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["phone", "fax", "email", "url", "address"] },
+          "value": { "type": "string", "minLength": 1, "description": "For phone/fax/email the value must appear in the quote (ignoring spaces and hyphens)." },
+          "hours_he": { "type": "string" },
+          "district": { "type": "string" },
+          "citation": { "$ref": "#/$defs/citation" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "quote_he", "fetched_at", "content_sha256"],
+      "properties": {
+        "id": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "quote_he": { "type": "string", "minLength": 3 },
+        "fetched_at": { "type": "string", "format": "date-time" },
+        "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

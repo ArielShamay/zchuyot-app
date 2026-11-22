@@ -1,0 +1,713 @@
+{
+  "area": "family_events",
+  "generated_at": "2026-11-18T18:38:45.559Z",
+  "entitlements": [
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "area": "family_events",
+      "code": "family-bar-bat-mitzva-grant",
+      "name_he": "מענק בר מצווה / בת מצווה",
+      "payment_model": "event_grant",
+      "summary_he": "מענק חד פעמי של 3,000 ₪ לרגל הגעת הילד/ה לגיל מצוות (בן 13, בת 12), למקבלי תגמול אובדן כושר עבודה (נצרך) או תג\"מ; משולם אוטומטית.",
+      "eligibility_he": "מקבל תגמול אובדן כושר עבודה (נצרך) או תגמול מיוחד (תג\"מ) בחודש שבו מלאו לבן 13 או לבת 12 שנה. המענק משולם ללא קשר לשיוך הדתי.",
+      "eligibility_rules": {
+        "requires_benefit_types": [
+          "nitzrach",
+          "tagam"
+        ],
+        "child_age_min": 12,
+        "child_age_max": 13,
+        "notes": "בן - 13 שנה, בת - 12 שנה (גיל מצוות); הזכאות נבדקת בחודש האירוע."
+      },
+      "rates": [
+        {
+          "label_he": "מענק בר/בת מצווה - חד פעמי לכל ילד",
+          "amount": 3000,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c3"
+        }
+      ],
+      "required_documents_he": [
+        "צילום תעודת זהות עם תאריך הלידה של הבן/בת (רק אם המענק לא שולם אוטומטית)"
+      ],
+      "how_to_apply_he": "המענק משולם אוטומטית בחודש גיל המצוות. אם לא שולם - לפנות למחלקת הרווחה במחוז עם צילום תעודת זהות של הילד/ה.",
+      "submission_channel": "automatic",
+      "deadline_he": "אם לא שולם - לפנות תוך שנה (12 חודשים) ממועד הבר/בת מצווה.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/grants",
+          "quote_he": "מקבלי תגמול אובדן כושר עבודה זכאים למענק חד פעמי לרגל המאורע המשמח",
+          "fetched_at": "2026-11-18T14:25:36.192Z",
+          "content_sha256": "86cf894194283ef527208e6916e9f47dc2bbe22669b73064ba052029f9baea95"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/work-loss",
+          "quote_he": "מענק בר מצווה / בת מצווה",
+          "fetched_at": "2026-11-18T14:28:58.890Z",
+          "content_sha256": "91c545b70924dacf7d045c8b026e3ab4c4e869fe1f255572496e6a26c019a550"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/grants/bar-mizva",
+          "quote_he": "המענק בסך 3,000 ₪ משולם באופן אוטומטי בחודש בו הגיעו הבן או הבת לגיל מצוות.",
+          "fetched_at": "2026-11-18T18:28:39.361Z",
+          "content_sha256": "fdd4992b416c2809f1ce3664dfa40ef898d88d1f78f611ec77ed20189f4102b7"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/grants/bar-mizva",
+          "quote_he": "הגעה לגיל מצוות - מלאו לבנך 13 שנה או לבתך 12 שנה.",
+          "fetched_at": "2026-11-18T18:28:39.361Z",
+          "content_sha256": "fdd4992b416c2809f1ce3664dfa40ef898d88d1f78f611ec77ed20189f4102b7"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/family/grants/bar-mizva",
+          "quote_he": "בחודש בו הבן או הבת הגיעו לגיל מצוות יש לך זכאות לתגמול אובדן כושר עבודה (נצרך) או תגמול מיוחד (תג\"מ).",
+          "fetched_at": "2026-11-18T18:28:39.361Z",
+          "content_sha256": "fdd4992b416c2809f1ce3664dfa40ef898d88d1f78f611ec77ed20189f4102b7"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/family/grants/bar-mizva",
+          "quote_he": "אם לא שולם לך המענק, יש לפנות למחלקת הרווחה במחוז שלך תוך שנה (12 חודשים) ממועד בר או בת המצווה, ולצרף צילום תעודת זהות עם תאריך הלידה של הבן או הבת.",
+          "fetched_at": "2026-11-18T18:28:39.361Z",
+          "content_sha256": "fdd4992b416c2809f1ce3664dfa40ef898d88d1f78f611ec77ed20189f4102b7"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/family/grants/bar-mizva",
+          "quote_he": "ההטבה הזו ממומנת מכספי עזבונות שמעביר האפוטרופוס הכללי לאחר קבלת אישור הוועדה הציבורית לחלוקת עזבונות מדינה. ההטבה תתקיים כל עוד מועברים כספים לצורך זה.",
+          "fetched_at": "2026-11-18T18:28:39.361Z",
+          "content_sha256": "fdd4992b416c2809f1ce3664dfa40ef898d88d1f78f611ec77ed20189f4102b7"
+        }
+      ],
+      "notes_he": "ממומן מכספי עזבונות ויתקיים כל עוד מועברים כספים לצורך זה. הוראה 80.17 (2009) מציינת 3,000 ₪ (נכון ל-2003) - עקבית עם הדף.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      }
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "area": "family_events",
+      "code": "family-child-marriage-grant",
+      "name_he": "מענק לנישואי הילד",
+      "payment_model": "event_grant",
+      "summary_he": "מענק חד פעמי של 5,000 ₪ לרגל נישואי הילד למקבלי תגמול אובדן כושר עבודה (נצרך) או תגמול פרישה מוקדמת; הבקשה עד שנה מהנישואים.",
+      "eligibility_he": "מקבל תגמול אובדן כושר עבודה (נצרך) או תגמול מיוחד עבור פרישה מוקדמת בחודש האירוע; הילד קבע מועד נישואים; מענק חד פעמי - בקשה אחת בלבד לכל ילד.",
+      "eligibility_rules": {
+        "requires_benefit_types": [
+          "nitzrach"
+        ],
+        "notes": "הזכאות חלה גם על מקבלי תגמול פרישה מוקדמת (סוג תגמול שאינו מוגדר בסכמה)."
+      },
+      "rates": [
+        {
+          "label_he": "מענק לנישואי הילד - חד פעמי, פעם אחת לכל ילד",
+          "amount": 5000,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [
+        "תעודת נישואים, או אישור מהרבנות בו מצוין מועד הנישואים (טופס הרשמה לרבנות בלבד לא מספיק)"
+      ],
+      "how_to_apply_he": "שליחת אחד המסמכים למחלקת הרווחה במחוז (דרך האזור האישי).",
+      "submission_channel": "personal_area",
+      "deadline_he": "הבקשה מוגשת עד שנה לאחר מועד הנישואים.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/grants",
+          "quote_he": "מענק לרגל נישואי הילד המשולם למקבלים תגמול אובדן כושר עבודה (נצרך) או תגמול פרישה מוקדמת",
+          "fetched_at": "2026-11-18T14:25:36.192Z",
+          "content_sha256": "86cf894194283ef527208e6916e9f47dc2bbe22669b73064ba052029f9baea95"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/grants/child-marriage",
+          "quote_he": "בשעה טובה בנך או בתך מתחתנים, ולך מגיע מענק בסך 5,000 ₪ לחגיגת המאורע המשמח.",
+          "fetched_at": "2026-11-18T18:28:42.393Z",
+          "content_sha256": "f669f347a7ce3e462a87f937d00bc3452df73316667b4896bb8eef822cba6f9d"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/grants/child-marriage",
+          "quote_he": "את הבקשה למענק לנישואי הילד יש להגיש עד שנה לאחר מועד הנישואים.",
+          "fetched_at": "2026-11-18T18:28:42.393Z",
+          "content_sha256": "f669f347a7ce3e462a87f937d00bc3452df73316667b4896bb8eef822cba6f9d"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/grants/child-marriage",
+          "quote_he": "מענק חד פעמי – לא הגשת בקשה כזו בעבר עבור אותו ילד (ניתן להגיש בקשה אחת בלבד עבור כל ילד)",
+          "fetched_at": "2026-11-18T18:28:42.393Z",
+          "content_sha256": "f669f347a7ce3e462a87f937d00bc3452df73316667b4896bb8eef822cba6f9d"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/family/grants/child-marriage",
+          "quote_he": "אובדן כושר עבודה – בחודש האירוע יש לך זכאות לתגמול אובדן כושר עבודה (נצרך) או לתגמול מיוחד עבור פרישה מוקדמת",
+          "fetched_at": "2026-11-18T18:28:42.393Z",
+          "content_sha256": "f669f347a7ce3e462a87f937d00bc3452df73316667b4896bb8eef822cba6f9d"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/family/grants/child-marriage",
+          "quote_he": "כדי לקבל את המענק יש לשלוח את אחד מהמסמכים האלה למחלקת הרווחה במחוז שלך:",
+          "fetched_at": "2026-11-18T18:28:42.393Z",
+          "content_sha256": "f669f347a7ce3e462a87f937d00bc3452df73316667b4896bb8eef822cba6f9d"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/family/grants/child-marriage",
+          "quote_he": "אישור מהרבנות בו מצוין מועד הנישואים (טופס הרשמה לרבנות בלבד לא מספיק)",
+          "fetched_at": "2026-11-18T18:28:42.393Z",
+          "content_sha256": "f669f347a7ce3e462a87f937d00bc3452df73316667b4896bb8eef822cba6f9d"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/family/grants/child-marriage",
+          "quote_he": "לשליחת המסמכים באזור האישי",
+          "fetched_at": "2026-11-18T18:28:42.393Z",
+          "content_sha256": "f669f347a7ce3e462a87f937d00bc3452df73316667b4896bb8eef822cba6f9d"
+        }
+      ],
+      "notes_he": "ממומן מכספי עזבונות (תלוי בהעברת כספים). הוראה 80.17 מציינת 5,000 ₪ - עקבית עם הדף.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      }
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "area": "family_events",
+      "code": "family-veteran-marriage-grant",
+      "name_he": "מענק נישואים (לנכה)",
+      "payment_model": "event_grant",
+      "summary_he": "מענק חד פעמי לרגל נישואי הנכה (כולל ידועים בציבור); גובה המענק נקבע לפי אחוזי הנכות. ניתן לקבלו מחודשיים לפני האירוע ועד שנה אחריו. לנכים בדרגה מיוחדת 100%+ - מענק לסידור ראשון (70% בכניסה לדירת קבע, 30% עם הנישואים).",
+      "eligibility_he": "נכה צה\"ל עם 20% נכות ומעלה (10% ומעלה אם הוכר לפני 31.12.1995); הנישואים או הסכם החיים המשותפים (ידועים בציבור) נערכו לאחר תחילת הנכות שהוכרה, כלומר בעת הוועדה הרפואית הראשונה היה רווק/גרוש/אלמן. מענק חד פעמי. לנכות 100%+ קיים בנוסף מענק לסידור ראשון.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "notes": "הנישואים אחרי תחילת הנכות המוכרת; מענק חד פעמי; סידור ראשון לדרגת נכות מיוחדת 100%+ בלבד."
+      },
+      "rates": [
+        {
+          "label_he": "נכון למדד מרץ 2023 (נספח ב' להוראה 80.16; הסכום הנוכחי מתעדכן במדד פעמיים בשנה ואינו מפורסם בדף) - נכות 10%-19% (הטבה 211 רמה 1)",
+          "amount": 2300,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "disability_tier_2023_index",
+          "citation_id": "c12"
+        },
+        {
+          "label_he": "נכון למדד מרץ 2023 (נספח ב' להוראה 80.16; הסכום הנוכחי מתעדכן במדד פעמיים בשנה ואינו מפורסם בדף) - נכות 20%-49% (הטבה 211 רמה 2)",
+          "amount": 10334,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "disability_tier_2023_index",
+          "citation_id": "c13"
+        },
+        {
+          "label_he": "נכון למדד מרץ 2023 (נספח ב' להוראה 80.16; הסכום הנוכחי מתעדכן במדד פעמיים בשנה ואינו מפורסם בדף) - נכות 50%-69% (הטבה 211 רמה 3)",
+          "amount": 20667,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "disability_tier_2023_index",
+          "citation_id": "c14"
+        },
+        {
+          "label_he": "נכון למדד מרץ 2023 (נספח ב' להוראה 80.16; הסכום הנוכחי מתעדכן במדד פעמיים בשנה ואינו מפורסם בדף) - נכות 70%-99% (הטבה 211 רמה 4)",
+          "amount": 25837,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "disability_tier_2023_index",
+          "citation_id": "c15"
+        },
+        {
+          "label_he": "נכון למדד מרץ 2023 (נספח ב' להוראה 80.16; הסכום הנוכחי מתעדכן במדד פעמיים בשנה ואינו מפורסם בדף) - נכות 100% (הטבה 211 רמה 5)",
+          "amount": 31008,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "disability_tier_2023_index",
+          "citation_id": "c16"
+        },
+        {
+          "label_he": "נכון למדד מרץ 2023 (נספח ב' להוראה 80.16; הסכום הנוכחי מתעדכן במדד פעמיים בשנה ואינו מפורסם בדף) - נכות 100%+ (כל סוגי הפגיעה) - מענק סידור ראשון/נישואים (הטבה 263 רמה 1)",
+          "amount": 34901,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "disability_tier_2023_index",
+          "citation_id": "c17"
+        },
+        {
+          "label_he": "נכון למדד מרץ 2023 (נספח ב' להוראה 80.16; הסכום הנוכחי מתעדכן במדד פעמיים בשנה ואינו מפורסם בדף) - נכות 100%+ קוואדרופלג - מענק סידור ראשון/נישואים (הטבה 263 רמה 2)",
+          "amount": 43629,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "disability_tier_2023_index",
+          "citation_id": "c18"
+        },
+        {
+          "label_he": "מענק לסידור ראשון (נכות 100%+) - חלק ראשון בכניסה לדירת קבע",
+          "amount": 70,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "first_arrangement_share",
+          "citation_id": "c9"
+        },
+        {
+          "label_he": "מענק לסידור ראשון (נכות 100%+) - יתרה עם הנישואים בהמשך",
+          "amount": 30,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "first_arrangement_share",
+          "citation_id": "c10"
+        }
+      ],
+      "required_documents_he": [
+        "תעודת נישואים, או אישור על הרשמה לנישואין, או הסכם משפטי לחיים משותפים עם ידועה בציבור (די באחד מהם)",
+        "לקבלה לפני החתונה: תאריך האירוע ואישור על הרשמה לנישואים",
+        "לסידור ראשון (100%+): חוזה רכישת דירה הכולל מועד אכלוס, או חוזה שכירות חתום בדירת משרד הביטחון",
+        "עדכון מצב משפחתי באגף השיקום עד 12 חודשים מהנישואים (תעודת נישואים ותעודת זהות כולל ספח של בן/בת הזוג)"
+      ],
+      "how_to_apply_he": "פנייה למחלקת הרווחה במחוז השיקום המטפל (לא ישירות למטה) עם המסמכים; ניתן מחודשיים לפני האירוע. בתשלום לפני החתונה: שליחת תאריך האירוע ואישור על הרשמה לנישואים. לסידור ראשון: פנייה ייעודית עם חוזה הרכישה/השכירות.",
+      "submission_channel": "other",
+      "deadline_he": "מחודשיים לפני מועד האירוע ועד שנה (12 חודשים) לאחריו; עדכון מצב משפחתי עד 12 חודשים מהנישואים.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/grants",
+          "quote_he": "לרגל נישואיך, מגיע לך מענק שיסייע לך בתחילת הדרך החדשה. ניתן לקבל את המענק לפני מועד החתונה לצורך סיוע בהוצאות החתונה",
+          "fetched_at": "2026-11-18T14:25:36.192Z",
+          "content_sha256": "86cf894194283ef527208e6916e9f47dc2bbe22669b73064ba052029f9baea95"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/abroad",
+          "quote_he": "אירועים מיוחדים - מענק נישואים",
+          "fetched_at": "2026-11-18T14:29:16.660Z",
+          "content_sha256": "44cfa55abbafcd9b9e0063348e9983f90dbef25bd17fe7aad5e91e04e3f241b0"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/about/action/personal-information",
+          "quote_he": "נישואים – צירוף תעודת נישואים ותעודת זהות (כולל ספח) של בן או בת הזוג",
+          "fetched_at": "2026-11-18T14:30:10.344Z",
+          "content_sha256": "b0646da1c2435ea0f08b86403fe6fcc032fcac89f76909cabb271f1fe222393a"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/grants/marriage",
+          "quote_he": "אחוזי נכות – נקבעו לך 20% נכות ומעלה (או 10% נכות ומעלה אם הפגיעה הוכרה לפני 31.12.1995)",
+          "fetched_at": "2026-11-18T18:28:45.334Z",
+          "content_sha256": "03e5b41e97b3119c3316fd0cbb2acccffdd7c315b9542ea377add6e6d671e27f"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/family/grants/marriage",
+          "quote_he": "מועד הנישואים - הנישואים שלך או הסכם החיים המשותפים (לידועים בציבור) נערכו לאחר מועד תחילת הנכות שהוכרה במשרד הביטחון",
+          "fetched_at": "2026-11-18T18:28:45.334Z",
+          "content_sha256": "03e5b41e97b3119c3316fd0cbb2acccffdd7c315b9542ea377add6e6d671e27f"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/family/grants/marriage",
+          "quote_he": "ניתן לקבל את המענק החל מחודשיים לפני האירוע ועד שנה לאחר האירוע.",
+          "fetched_at": "2026-11-18T18:28:45.334Z",
+          "content_sha256": "03e5b41e97b3119c3316fd0cbb2acccffdd7c315b9542ea377add6e6d671e27f"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/family/grants/marriage",
+          "quote_he": "סכומי המענק מתעדכנים פעמיים בשנה בהתאם למדד המחירים לצרכן. במקרה של תשלום רטרואקטיבי, אנו נשלם בהתאם לסכום המענק שהיה במועד האירוע.",
+          "fetched_at": "2026-11-18T18:28:45.334Z",
+          "content_sha256": "03e5b41e97b3119c3316fd0cbb2acccffdd7c315b9542ea377add6e6d671e27f"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/family/grants/marriage",
+          "quote_he": "אם ברצונך לקבל את המענק לפני מועד החתונה, יש לשלוח למחלקת הרווחה במחוז שלך את הפרטים הבאים:",
+          "fetched_at": "2026-11-18T18:28:45.334Z",
+          "content_sha256": "03e5b41e97b3119c3316fd0cbb2acccffdd7c315b9542ea377add6e6d671e27f"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/family/grants/marriage",
+          "quote_he": "בעת הכניסה לדירת קבע ישולם לך 70% מסכום מענק הנישואים",
+          "fetched_at": "2026-11-18T18:28:45.334Z",
+          "content_sha256": "03e5b41e97b3119c3316fd0cbb2acccffdd7c315b9542ea377add6e6d671e27f"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/family/grants/marriage",
+          "quote_he": "במקרה של נישואים בהמשך, ישולמו לך 30% מסכום מענק הנישואים",
+          "fetched_at": "2026-11-18T18:28:45.334Z",
+          "content_sha256": "03e5b41e97b3119c3316fd0cbb2acccffdd7c315b9542ea377add6e6d671e27f"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/family/grants/marriage",
+          "quote_he": "כדי לקבל את המענק לסידור ראשון יש לשלוח למחלקת הרווחה במחוז שלך פנייה לקבלת מענק לסידור ראשון. לפנייה יש לצרף חוזה רכישת דירה שמצוין בו מועד האכלוס.",
+          "fetched_at": "2026-11-18T18:28:45.334Z",
+          "content_sha256": "03e5b41e97b3119c3316fd0cbb2acccffdd7c315b9542ea377add6e6d671e27f"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum-umb.mod.gov.il/media/de1kuddk/8016.pdf",
+          "quote_he": "2,300הטבה211-רמה1",
+          "fetched_at": "2026-11-18T18:31:12.742Z",
+          "content_sha256": "fede74d6c0377d5b4c58cdeafd42906563e0d59123949ceeca9a91e0449228c1"
+        },
+        {
+          "id": "c13",
+          "url": "https://shikum-umb.mod.gov.il/media/de1kuddk/8016.pdf",
+          "quote_he": "10,334הטבה211-רמה2",
+          "fetched_at": "2026-11-18T18:31:12.742Z",
+          "content_sha256": "fede74d6c0377d5b4c58cdeafd42906563e0d59123949ceeca9a91e0449228c1"
+        },
+        {
+          "id": "c14",
+          "url": "https://shikum-umb.mod.gov.il/media/de1kuddk/8016.pdf",
+          "quote_he": "20,667הטבה211-רמה3",
+          "fetched_at": "2026-11-18T18:31:12.742Z",
+          "content_sha256": "fede74d6c0377d5b4c58cdeafd42906563e0d59123949ceeca9a91e0449228c1"
+        },
+        {
+          "id": "c15",
+          "url": "https://shikum-umb.mod.gov.il/media/de1kuddk/8016.pdf",
+          "quote_he": "25,837הטבה211-רמה4",
+          "fetched_at": "2026-11-18T18:31:12.742Z",
+          "content_sha256": "fede74d6c0377d5b4c58cdeafd42906563e0d59123949ceeca9a91e0449228c1"
+        },
+        {
+          "id": "c16",
+          "url": "https://shikum-umb.mod.gov.il/media/de1kuddk/8016.pdf",
+          "quote_he": "31,008הטבה211-רמה5",
+          "fetched_at": "2026-11-18T18:31:12.742Z",
+          "content_sha256": "fede74d6c0377d5b4c58cdeafd42906563e0d59123949ceeca9a91e0449228c1"
+        },
+        {
+          "id": "c17",
+          "url": "https://shikum-umb.mod.gov.il/media/de1kuddk/8016.pdf",
+          "quote_he": "34,901הטבה263-רמה1*",
+          "fetched_at": "2026-11-18T18:31:12.742Z",
+          "content_sha256": "fede74d6c0377d5b4c58cdeafd42906563e0d59123949ceeca9a91e0449228c1"
+        },
+        {
+          "id": "c18",
+          "url": "https://shikum-umb.mod.gov.il/media/de1kuddk/8016.pdf",
+          "quote_he": "43,629הטבה263-רמה2*",
+          "fetched_at": "2026-11-18T18:31:12.742Z",
+          "content_sha256": "fede74d6c0377d5b4c58cdeafd42906563e0d59123949ceeca9a91e0449228c1"
+        }
+      ],
+      "notes_he": "הסכומים בש\"ח הם מנספח ב' להוראה 80.16 (30.5.2023, נכון למדד מרץ 2023; קוד הטבה 211 רמות 1-5, ו-263 רמות 1-2 ל-100%+) ועודכנו מאז במדד - הדף הנוכחי אינו מפרסם סכומים (\"נקבע בהתאם לאחוזי הנכות\"). יש להציג כסכומי בסיס בלבד. לפי ההוראה, הזכאות היא מיום הוועדה הרפואית הראשונה; תשלום 70% בכניסה לדירת קבע למי שלא קיבל מענק נישואין.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      }
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "area": "family_events",
+      "code": "family-single-mother-birth-grant",
+      "name_he": "מענק לידה לאם יחידנית (חד-הורית)",
+      "payment_model": "event_grant",
+      "summary_he": "מענק לידה מיוחד לאמהות יחידניות לרגל הלידה, כדי לסייע בהתארגנות בתקופת ההורות לאחר הלידה.",
+      "eligibility_he": "נקבעו לך 20% נכות ומעלה לצמיתות; בזמן הלידה המצב המשפחתי רווקה, גרושה או אלמנה. המענק משולם אחרי כל לידה, ובנוסף לדמי הלידה מביטוח לאומי.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "נכות לצמיתות; מצב משפחתי בעת הלידה - רווקה/גרושה/אלמנה; לכל לידה."
+      },
+      "rates": [
+        {
+          "label_he": "מענק לידה לאם יחידנית - לכל לידה",
+          "amount": 7255,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [
+        "צילום תעודת זהות שמעיד על היותך רווקה/אלמנה/גרושה (כולל ספח עם פרטי הילדים)",
+        "תעודת לידה - אם פרטי הילד שנולד עדיין לא מופיעים בתעודת הזהות"
+      ],
+      "how_to_apply_he": "שליחת המסמכים למחלקת הרווחה במחוז תוך שנה מיום הלידה.",
+      "submission_channel": "other",
+      "deadline_he": "הבקשה מוגשת בתוך שנה מיום הלידה.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/grants",
+          "quote_he": "לאמהות יחידניות (חד-הוריות) יש זכאות למענק לידה מיוחד מאגף השיקום לרגל הלידה",
+          "fetched_at": "2026-11-18T14:25:36.192Z",
+          "content_sha256": "86cf894194283ef527208e6916e9f47dc2bbe22669b73064ba052029f9baea95"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/grants/single-mother",
+          "quote_he": "סכום המענק הוא 7,255 ₪.",
+          "fetched_at": "2026-11-18T18:28:48.351Z",
+          "content_sha256": "585811ba97d7485eaa8ffeb29cd41dab8bfc051e92a3770f34e8f5557b4a215d"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/grants/single-mother",
+          "quote_he": "נקבעו לך 20% נכות ומעלה לצמיתות",
+          "fetched_at": "2026-11-18T18:28:48.351Z",
+          "content_sha256": "585811ba97d7485eaa8ffeb29cd41dab8bfc051e92a3770f34e8f5557b4a215d"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/grants/single-mother",
+          "quote_he": "בזמן הלידה המצב המשפחתי הוא רווקה, גרושה או אלמנה",
+          "fetched_at": "2026-11-18T18:28:48.351Z",
+          "content_sha256": "585811ba97d7485eaa8ffeb29cd41dab8bfc051e92a3770f34e8f5557b4a215d"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/family/grants/single-mother",
+          "quote_he": "את הבקשה לקבלת המענק יש להגיש בתוך שנה מיום הלידה.",
+          "fetched_at": "2026-11-18T18:28:48.351Z",
+          "content_sha256": "585811ba97d7485eaa8ffeb29cd41dab8bfc051e92a3770f34e8f5557b4a215d"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/family/grants/single-mother",
+          "quote_he": "המענק ישולם לך לאחר כל לידה בהתאם לתנאי הזכאות, ולא רק לאחר הלידה הראשונה שלך.",
+          "fetched_at": "2026-11-18T18:28:48.351Z",
+          "content_sha256": "585811ba97d7485eaa8ffeb29cd41dab8bfc051e92a3770f34e8f5557b4a215d"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/family/grants/single-mother",
+          "quote_he": "חשוב לדעת, ניתן לקבל את המענק בנוסף לתשלומי הלידה שמשולמים מביטוח לאומי.",
+          "fetched_at": "2026-11-18T18:28:48.351Z",
+          "content_sha256": "585811ba97d7485eaa8ffeb29cd41dab8bfc051e92a3770f34e8f5557b4a215d"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/family/grants/single-mother",
+          "quote_he": "צילום תעודת זהות שמעיד על היותך רווקה/אלמנה/גרושה (כולל ספח עם פרטי הילדים)",
+          "fetched_at": "2026-11-18T18:28:48.351Z",
+          "content_sha256": "585811ba97d7485eaa8ffeb29cd41dab8bfc051e92a3770f34e8f5557b4a215d"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/family/grants/single-mother",
+          "quote_he": "תעודת לידה - אם הפרטים של הילד שנולד עדיין לא מופיעים בתעודת הזהות",
+          "fetched_at": "2026-11-18T18:28:48.351Z",
+          "content_sha256": "585811ba97d7485eaa8ffeb29cd41dab8bfc051e92a3770f34e8f5557b4a215d"
+        }
+      ],
+      "notes_he": "הסכום 7,255 ₪ לפי הדף הנוכחי; בהוראה 80.31 (אגף שיקום, נספח א') מופיע סכום ישן יותר של 6,145 ₪ (מעודכן למדד דצמבר) - הדף גובר.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      }
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "area": "family_events",
+      "code": "family-hospitalization-lost-wages",
+      "name_he": "תשלום עבור אובדן שכר לבן משפחה בזמן אשפוז",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר אובדן שכר לבן משפחה אחד (במקרים חריגים שניים) עד שלושה חודשים; אפשר להמשיך 90 יום לאחר שחרור (לפחות 30 יום אשפוז רגיל, או 14 יום פסיכיאטרי / בית מאזן).",
+      "eligibility_he": "בני משפחה (הורים, בן/בת זוג, אחים עד גיל 18, וילדים) של נכה צה\"ל מוכר, או של מי שנפצע בשירות ונמצא בהליך הכרה, במקרה אשפוז בבית חולים / מחלקה פסיכיאטרית / בית מאזן למשך 24 שעות ומעלה.",
+      "eligibility_rules": {
+        "notes": "שכירים: בחודש הראשון 6,443 ש\"ח (שכר מינימום) או החזר לפי אובדן שכר בפועל; לאחריו לפי ימי אשפוז בפועל. עצמאים: בחודש הראשון 6,443 ש\"ח; אחריו 9,632 ש\"ח לפי ימי אשפוז או החזר לפי פגיעה בהכנסה."
+      },
+      "rates": [
+        {
+          "label_he": "שכירים - חודש ראשון (שכר מינימום, ללא תלות בימי האשפוז)",
+          "amount": 6443,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "שכיר",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "עצמאים - חודש ראשון (שכר מינימום)",
+          "amount": 6443,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "עצמאי",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "עצמאים - לאחר החודש הראשון, לפי ימי אשפוז",
+          "amount": 9632,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "עצמאי",
+          "citation_id": "c3"
+        }
+      ],
+      "required_documents_he": [
+        "שכירים: 3 תלושי שכר אחרונים ואישור מעסיק שלא עבדת בתקופה",
+        "עצמאים: אישור שהעיסוק עצמאי; או להחזר לפי פגיעה בהכנסה - השוואת שומת מס בין השנה הנוכחית לקודמת / דוח רווח והפסד ואישור רואה חשבון על הירידה בהכנסות"
+      ],
+      "how_to_apply_he": "הגשת הטפסים לאשת הקשר במחוז או שליחה דרך הקישור באזור האישי.",
+      "submission_channel": "personal_area",
+      "deadline_he": "לא צוין.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "תשלום של 6,443 ₪ (שכר מינימום), ללא תלות במספר ימי האשפוז",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "בחודש הראשון לאשפוז: תשלום של 6,443 ₪ (שכר מינימום), ללא תלות במספר ימי האשפוז.",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "תשלום של 9,632 ₪ בהתאם למספר ימי האשפוז והגשת אישור כי העיסוק עצמאי",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "התשלום ניתן לבן משפחה אחד (במקרים חריגים שני בני משפחה), עד שלושה חודשים.",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "לאחר החודש הראשון, ההחזר יתבצע לפי מספר ימי האשפוז בפועל. יש להגיש 3 תלושי שכר אחרונים, ואישור מהמעסיק כי לא עבדת בתקופה זו.",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        }
+      ],
+      "notes_he": "התשלומים משולמים לחשבון המאושפז/ת (אפשר לבקש העברה לחשבון בן משפחה דרך אשת הקשר). הגוף המשלם (צה\"ל או אגף השיקום) תלוי במסגרת השירות בעת הפציעה."
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "area": "family_events",
+      "code": "family-hospitalization-travel-board",
+      "name_he": "תשלום נסיעה וכלכלה לבני משפחה בזמן אשפוז",
+      "payment_model": "event_grant",
+      "summary_he": "תשלום קבוע לזמן האשפוז: 380 ש\"ח ליום אשפוז, או 11,570 ש\"ח לחודש אשפוז מלא.",
+      "eligibility_he": "בני משפחה (הורים, בן/בת זוג, אחים עד גיל 18, וילדים) של נכה צה\"ל מוכר, או של מי שנפצע בשירות ונמצא בהליך הכרה, במקרה אשפוז בבית חולים / מחלקה פסיכיאטרית / בית מאזן למשך 24 שעות ומעלה.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "תשלום נסיעה וכלכלה - ליום אשפוז",
+          "amount": 380,
+          "currency": "ILS",
+          "unit": "per_day",
+          "vat": "unknown",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "תשלום נסיעה וכלכלה - לחודש אשפוז מלא",
+          "amount": 11570,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "מול אשת הקשר במחוז; לא פורסמו מסמכים נדרשים.",
+      "submission_channel": "other",
+      "deadline_he": "לא צוין.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "סכום התשלום הוא 380 ₪ ליום אשפוז, או 11,570 ₪ לחודש אשפוז מלא.",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "לכן, משפחה תקבל תשלום קבוע לזמן האשפוז.",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        }
+      ],
+      "notes_he": "התשלום משולם לחשבון המאושפז/ת. לא צוין אם נדרשת בקשה או שהתשלום אוטומטי."
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "area": "family_events",
+      "code": "family-hospitalization-lodging",
+      "name_he": "לינה סמוך למקום האשפוז לבני משפחה",
+      "payment_model": "direct_provider",
+      "summary_he": "לינה במלון בהסדר עם האגף דרך אשת הקשר; לינה עצמאית - החזר קבלות עד 483 ש\"ח ללילה לאדם. רק באשפוז בבית חולים (לא בית מאזן / מחלקה פסיכיאטרית).",
+      "eligibility_he": "בני משפחה (הורים, בן/בת זוג, אחים עד גיל 18, וילדים) של נכה צה\"ל מוכר, או של מי שנפצע בשירות ונמצא בהליך הכרה, במקרה אשפוז בבית חולים / מחלקה פסיכיאטרית / בית מאזן למשך 24 שעות ומעלה. לינה - רק באשפוז בבית חולים.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "החזר מרבי ללינה עצמאית - ללילה לאדם",
+          "amount": 483,
+          "currency": "ILS",
+          "unit": "per_night",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "קבלות על הלינה (בלינה עצמאית שאינה בהסדר)"
+      ],
+      "how_to_apply_he": "הזמנת מלון בהסדר דרך אשת הקשר האישית במחוז; לינה עצמאית - שליחת קבלות בקישור שבדף.",
+      "submission_channel": "other",
+      "deadline_he": "לא צוין.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "ההחזר המקסימלי הוא 483 ₪ ללילה לאדם.",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "לינה סמוך למקום האשפוז ניתן רק במקרים של אשפוז בבית חולים ולא לאשפוזים בבית מאזן או במחלקה פסיכיאטרית.",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        }
+      ]
+    }
+  ]
+}

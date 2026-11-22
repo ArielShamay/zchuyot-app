@@ -1,0 +1,551 @@
+{
+  "area": "process",
+  "generated_at": "2026-11-18T18:00:00Z",
+  "entitlements": [
+    {
+      "code": "process-personal-area-login",
+      "name_he": "התחברות לאזור האישי",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "כניסה לאזור האישי של אגף השיקום (נדרשת לכל פעולה דיגיטלית) מתבצעת עם תעודת זהות וקוד חד-פעמי (4 ספרות, תקף 5 דקות) בהודעת SMS או במייל. כניסה בסיסמה קבועה בוטלה מ-17.4.24.",
+      "eligibility_he": "מי שהוכרו כנכי צה\"ל או הגישו בקשה להכרה.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "הזנת ת.ז. ובחירת \"התחברות עם קוד חד פעמי\"; בתקלה - מוקד *8150 או 03-7776777.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/action/personal-area",
+          "quote_he": "בכניסה לאזור האישי יש להזין את מספר תעודת הזהות שלך ולאחר מכן לבחור \"התחברות עם קוד חד פעמי\".",
+          "fetched_at": "2026-11-18T14:26:48.552Z",
+          "content_sha256": "5e70d088a59fc7c426fba5e41a938d213ebec302792c82fcae2661ccaf7a89f8"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/about/action/personal-area",
+          "quote_he": "החל מ-17.4.24 בוטלה האפשרות להיכנס עם סיסמה קבועה כפי שהיה עד כה.",
+          "fetched_at": "2026-11-18T14:26:48.552Z",
+          "content_sha256": "5e70d088a59fc7c426fba5e41a938d213ebec302792c82fcae2661ccaf7a89f8"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/about/action/personal-area",
+          "quote_he": "חשוב לדעת שהקוד זמני ותקף ל-5 דקות בלבד, לצורך שמירה על המידע שלך מאובטח.",
+          "fetched_at": "2026-11-18T14:26:48.552Z",
+          "content_sha256": "5e70d088a59fc7c426fba5e41a938d213ebec302792c82fcae2661ccaf7a89f8"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "process-send-request",
+      "name_he": "שליחת פנייה לאגף השיקום באתר",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "הגשת פנייה לאגף דרך האזור האישי (\"הגשת פנייה לאגף\"), לפי נושא או גורם מטפל, עם צירוף קבצים (עד 20MB; png, jpg, doc, docx, pdf, tif). פניות שהוגשו מופיעות ב\"ריכוז פניות\".",
+      "eligibility_he": "נכי ונכות צה\"ל וכוחות הביטחון המוכרים.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "כניסה לאזור האישי > הגשת פנייה לאגף > בחירת נושא/מחלקה > תיאור וצירוף קבצים > שליחה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/action/send-request",
+          "quote_he": "כדי להגיש פנייה לאגף, יש להיכנס לאזור האישי, דרך הכפתור שנמצא בצידו השמאלי-עליון של האתר.",
+          "fetched_at": "2026-11-18T14:26:52.024Z",
+          "content_sha256": "6ccdf0b2b55820da8c0abd90af032337542e28ff0bfc2752428bceb4c9cefbf0"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/about/action/send-request",
+          "quote_he": "ניתן להעלות קובץ בגודל של עד 20MB עם הסיומות הבאות: png, jpg, doc, docx, pdf, tif.",
+          "fetched_at": "2026-11-18T14:26:52.024Z",
+          "content_sha256": "6ccdf0b2b55820da8c0abd90af032337542e28ff0bfc2752428bceb4c9cefbf0"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/about/action/send-request",
+          "quote_he": "פניות שהגשת לאגף יופיעו באזור האישי תחת הכותרת \"ריכוז פניות\".",
+          "fetched_at": "2026-11-18T14:26:52.024Z",
+          "content_sha256": "6ccdf0b2b55820da8c0abd90af032337542e28ff0bfc2752428bceb4c9cefbf0"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "process-update-personal-details",
+      "name_he": "עדכון פרטים אישיים, מצב משפחתי וחשבון בנק",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "עדכון טלפון, מייל, כתובת, מצב משפחתי, בן/בת זוג וילדים, וכן פרטי חשבון בנק, דרך האזור האישי עם צירוף אסמכתאות. הבקשה נבדקת ומאושרת על ידי האגף. תשלומים לפי מצב משפחתי משולמים רק לאחר עדכון.",
+      "eligibility_he": "נכי צה\"ל.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [
+        "נישואים - תעודת נישואים ות.ז. כולל ספח של בן/בת הזוג",
+        "גירושים - תעודת גירושים",
+        "התאלמנות - תעודת פטירה",
+        "הוספת ילד - צילום ת.ז. כולל ספח",
+        "שינוי חשבון בנק - צילום צ'ק או אישור ניהול חשבון"
+      ],
+      "how_to_apply_he": "אזור אישי > הפרטים שלך > עדכון הפרטים שלך; צירוף קבצים; שליחת בקשה. עדכון בנק: פרטים אישיים > חשבון בנק > לעדכון חשבון בנק.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/action/personal-information",
+          "quote_he": "נישואים – צירוף תעודת נישואים ותעודת זהות (כולל ספח) של בן או בת הזוג",
+          "fetched_at": "2026-11-18T14:30:10.344Z",
+          "content_sha256": "b0646da1c2435ea0f08b86403fe6fcc032fcac89f76909cabb271f1fe222393a"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/about/action/personal-information",
+          "quote_he": "הפרטים האישיים החדשים שהזנת יועברו לבדיקה ואישור האגף.",
+          "fetched_at": "2026-11-18T14:30:10.344Z",
+          "content_sha256": "b0646da1c2435ea0f08b86403fe6fcc032fcac89f76909cabb271f1fe222393a"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "תשלומים שניתנים בהתאם למצב משפחתי (כמו תשלום לאלמנים ואלמנות, תשלום להורים יחידים ותשלום עבור היריון ולידה) משולמים רק אם עדכנת את פרטי המצב המשפחתי שלך באגף השיקום.",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "process-cannabis-reclaim-submission",
+      "name_he": "הגשת בקשה להחזר הוצאות קנאביס רפואי באזור האישי",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "הליך הגשה: העלאת חשבונית/קבלה (נסרקת אוטומטית), אימות פרטים, אימות טלפון והצהרה שלא התקבל החזר מגורם אחר. הבקשה מועברת לטיפול האגף והאישור מופיע ב\"פירוט תשלומים וניכויים\". הזכאות עצמה מפורטת בתחום הרפואי.",
+      "eligibility_he": "מי שאושר לו טיפול בקנאביס רפואי ורישיון ממשרד הבריאות.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [
+        "חשבונית/קבלה על רכישת התרופה והמשלוח",
+        "הצהרה שלא התקבל החזר מגורם אחר"
+      ],
+      "how_to_apply_he": "אזור אישי > תשלומים ותגמולים > החזר - קנאביס רפואי > העלאת חשבונית > שמירה והמשך > הצהרה > המשך ושליחה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/action/cannabis-reclaims",
+          "quote_he": "לאחר מכן, יש ללחוץ בתפריט הצד על \"תשלומים ותגמולים\", ואז לבחור \"החזר - קנאביס רפואי\".",
+          "fetched_at": "2026-11-18T14:26:54.523Z",
+          "content_sha256": "5c44627e4b32b0e55145b602664080973e490bb640618102cb7f617a2fe2c38f"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/about/action/cannabis-reclaims",
+          "quote_he": "כעת, יש לאשר את ההצהרה שעל פיה לא קיבלת החזר כספי על קנאביס רפואי מגורם אחר",
+          "fetched_at": "2026-11-18T14:26:54.523Z",
+          "content_sha256": "5c44627e4b32b0e55145b602664080973e490bb640618102cb7f617a2fe2c38f"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/about/action/cannabis-reclaims",
+          "quote_he": "אם הבקשה תאושר, העדכון יופיע באזור \"פירוט תשלומים וניכויים\" שבאזור האישי.",
+          "fetched_at": "2026-11-18T14:26:54.523Z",
+          "content_sha256": "5c44627e4b32b0e55145b602664080973e490bb640618102cb7f617a2fe2c38f"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "process-self-issue-commitment",
+      "name_he": "הפקת התחייבות (הפניה) עצמאית באזור האישי",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "התחייבות היא אישור לקבלת טיפול אצל ספק ללא תשלום ישיר. אפשר להפיק עצמאית לבדיקת רופא מומחה, טיפולים פרא-רפואיים, מרפאות ובדיקות דימות בבתי חולים. התחייבות אינה תור - יש לתאם תור קודם. רוב ההתחייבויות תקפות 3 חודשים.",
+      "eligibility_he": "מי שזכאי לטיפול רפואי מאגף השיקום, בפגיעות שהוכרו או בתהליך הכרה.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "אזור אישי > טיפול וציוד רפואי > הפקת התחייבות > בחירת שירות וספק > הפקת התחייבות > הורדה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/action/self-service-referrals",
+          "quote_he": "התחייבות, או הפניה, היא אישור שמאפשר לך לקבל טיפול או שירות רפואי אצל ספק, בלי לשלם עליו ישירות.",
+          "fetched_at": "2026-11-18T14:30:13.898Z",
+          "content_sha256": "0744016847866934e5717f4822853d38f9696657e45e0bda09968f82623ec6f8"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/about/action/self-service-referrals",
+          "quote_he": "ההתחייבות אינה תור. חשוב קודם לתאם את התור ישירות מול הספק, ורק לאחר מכן להפיק התחייבות.",
+          "fetched_at": "2026-11-18T14:30:13.898Z",
+          "content_sha256": "0744016847866934e5717f4822853d38f9696657e45e0bda09968f82623ec6f8"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/about/action/self-service-referrals",
+          "quote_he": "תוקף ההתחייבות משתנה בהתאם לתחום הטיפול. רוב ההתחייבויות הן ל-3 חודשים.",
+          "fetched_at": "2026-11-18T14:30:13.898Z",
+          "content_sha256": "0744016847866934e5717f4822853d38f9696657e45e0bda09968f82623ec6f8"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "process-rights-compass",
+      "name_he": "מצפן הזכויות - איתור זכויות בהתאמה אישית",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "מערכת באזור האישי שמאתרת זכויות שעשויות להתאים לפי הנתונים האישיים ומאפשרת פנייה לאגף לבדיקת זכאות. משמש גם להצגת רמת הזכאות האישית בדמי חימום/קירור וציוד ביתי.",
+      "eligibility_he": "נכי צה\"ל.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "כניסה לאזור האישי > מצפן הזכויות > \"פנייה לאגף\".",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/action/compass",
+          "quote_he": "מערכת באיזור האישי שמאתרת זכויות שעשויות להתאים לך בהתאם לנתונים האישיים שלך",
+          "fetched_at": "2026-11-18T14:30:22.769Z",
+          "content_sha256": "f6e76458f198d15470cfd250b696b4d250c04b8db5cab815d63a259c5949c2f4"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "process-read-payslip",
+      "name_he": "קריאת תלוש התגמולים - עמודות ומושגים",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "הסבר עמודות התלוש: קוד (מספר סידורי פנימי), נושא, רמה/משקולות, שוטף (סכום זכאות לחודש), הפרשים (זכאות או ניכוי מהתחשבנות חודשים קודמים), תקופה; ובסיכום: תשלומים, ניכויים והעברה לבנק. תגמולי האגף פטורים ממס הכנסה.",
+      "eligibility_he": "כל מקבל תגמול.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "תלושים זמינים באזור האישי.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "קוד – מספר סידורי פנימי של האגף",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "שוטף – סכום זכאות עבור כל חודש",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "הפרשים – סכום זכאות (+) או ניכויים (-) על בסיס התחשבנות מחודשים קודמים",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "העברה לבנק - הסכום שמועבר לחשבון הבנק שלך",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "נושא – שם התגמול, ההטבה או הניכוי",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "תגמולים מהאגף פטורים ממס הכנסה.",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        }
+      ],
+      "verified": false,
+      "notes_he": "מינוס תחת \"ניכויים והלוואות\" הוא תוספת. הסברי העמודות מוזנים כאן (סכימת payslip_codes תומכת בקודים בלבד)."
+    },
+    {
+      "code": "process-payment-update-timing",
+      "name_he": "מועדי עדכון ותשלום תגמולים",
+      "area": "process",
+      "payment_model": "automatic_grant",
+      "summary_he": "סכומי התגמולים מתעדכנים פעמיים בשנה (ינואר ויולי) לפי מדד המחירים; שינוי באחוזי נכות מתעדכן חודש לאחר ההחלטה (הפרשים רטרואקטיביים בעמודת הפרשים); תגמול ימי מחלה משולם בכל חודש במועד תשלום התגמולים; מענק 10%-19% משולם בסוף החודש שבו חלפו 45 יום מהוועדה. תאריך תשלום חודשי מדויק לא פורסם בדפים שנקלטו.",
+      "eligibility_he": "מקבלי תגמולים.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "לא נדרשת פעולה.",
+      "submission_channel": "automatic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "סכומי התגמולים מתעדכנים פעמיים בשנה (ינואר, יולי) בהתאם למדד המחירים לצרכן",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "התגמולים מתעדכנים חודש לאחר ההחלטה על שינוי באחוזי הנכות.",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/sick-leave",
+          "quote_he": "תגמול ימי המחלה משולם בכל חודש במועד תשלום התגמולים בהתאם למספר ימי המחלה שהיו לך באותו החודש.",
+          "fetched_at": "2026-11-18T14:26:15.383Z",
+          "content_sha256": "087025c363a4fa0daa0c0b7b370258527bd160595bc6d858d483dabd437097f0"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/maanak1019",
+          "quote_he": "המענק ישולם בסוף החודש שבו יחלפו 45 יום מקביעת אחוזי הנכות בוועדה, ואם לא הוגש ערעור על ההחלטה לוועדה עליונה.",
+          "fetched_at": "2026-11-18T14:28:55.715Z",
+          "content_sha256": "52892af875aae696f93397af51e4adbdae212dd33b5eab72dcdf32b8ceddfeef"
+        }
+      ],
+      "verified": false,
+      "notes_he": "עדכוני /updates לא נקלטו (חסומים ב-robots.txt). מועד התשלום החודשי לא פורסם."
+    },
+    {
+      "code": "process-garnishment-protection",
+      "name_he": "הגנה מפני עיקול תגמולים",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "לא ניתן להטיל עיקול על תגמולי נכי צה\"ל לפי חוק הנכים, גם לא תחת צו הוצאה לפועל; מותר לעקל רק לצורך תשלום מזונות.",
+      "eligibility_he": "מקבלי תגמולים לפי חוק הנכים.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "לא נדרשת פעולה.",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/receive",
+          "quote_he": "לא ניתן להטיל עיקול על תגמולים של נכי ונכות צה\"ל המשולמים לפי חוק הנכים, גם לא תחת צו הוצאה לפועל. מותר לעקל תגמולים רק לצורך תשלום מזונות",
+          "fetched_at": "2026-11-18T14:25:47.857Z",
+          "content_sha256": "82009412e92fa056f9a75350de7d12e859c14bc932ccf5cd43a21b4766ea1418"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "process-appeals",
+      "name_he": "ערעורים על החלטות (שכר לימוד, אובדן כושר עבודה, מענק 10%-19%)",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "דחיית מימון שכר לימוד - ערעור לוועדה המחוזית תוך 30 יום; סירוב לתגמול אובדן כושר עבודה - ערעור לבית משפט; מענק 10%-19% משולם רק לאחר החלטת הוועדה העליונה אם הוגש ערעור על קביעת הנכות.",
+      "eligibility_he": "לפי סוג ההחלטה.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "לפי הנחיות בהודעת הדחייה.",
+      "submission_channel": "other",
+      "deadline_he": "שכר לימוד - 30 יום מקבלת הודעת הדחייה.",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "אם הבקשה שלך תידחה, באפשרותך לערער על כך לוועדה המחוזית בתוך 30 יום מקבלת הודעת הדחייה.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/work-loss",
+          "quote_he": "במידה והוחלט שלא לאשר לך זכאות לתגמול אובדן כושר עבודה, באפשרותך להגיש ערעור על ההחלטה לבית משפט.",
+          "fetched_at": "2026-11-18T14:28:58.890Z",
+          "content_sha256": "91c545b70924dacf7d045c8b026e3ab4c4e869fe1f255572496e6a26c019a550"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/maanak1019",
+          "quote_he": "במקרה של ערעור, התשלום יתבצע רק לאחר החלטת הוועדה העליונה.",
+          "fetched_at": "2026-11-18T14:28:55.715Z",
+          "content_sha256": "52892af875aae696f93397af51e4adbdae212dd33b5eab72dcdf32b8ceddfeef"
+        }
+      ],
+      "verified": false,
+      "notes_he": "ערעור על החלטת רופא מחוזי מתואר בדפי הרפואה (לא נקלטו בפירוט)."
+    },
+    {
+      "code": "process-refund-file-upload",
+      "name_he": "דרישות כלליות להגשת בקשות והחזרים באזור האישי",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "קבצים מצורפים עד 20MB בסיומות png, jpg, doc, docx, pdf, tif; להחזרים נדרשת חשבונית/קבלה על שמך; בקשות להחזר מוגשות בתוך מגבלת זמן לפי סוג ההטבה (למשל 12 חודשים מימי מחלה). אין מסמך דרישות כללי נוסף בדפים שנקלטו.",
+      "eligibility_he": "נכי צה\"ל.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "העלאת קבצים בבקשה באזור האישי.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/action/send-request",
+          "quote_he": "ניתן להעלות קובץ בגודל של עד 20MB עם הסיומות הבאות: png, jpg, doc, docx, pdf, tif.",
+          "fetched_at": "2026-11-18T14:26:52.024Z",
+          "content_sha256": "6ccdf0b2b55820da8c0abd90af032337542e28ff0bfc2752428bceb4c9cefbf0"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/about/action/cannabis-reclaims",
+          "quote_he": "בשלב הראשון, יש לצרף קובץ חשבונית/קבלה על ידי גרירת הקובץ למסגרת או בלחיצה על כפתור \"העלאת חשבונית/קבלה\" ובחירת הקובץ הרלוונטי.",
+          "fetched_at": "2026-11-18T14:26:54.523Z",
+          "content_sha256": "5c44627e4b32b0e55145b602664080973e490bb640618102cb7f617a2fe2c38f"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/sick-leave",
+          "quote_he": "את הבקשה ניתן להגיש עד 12 חודשים מסיום ימי המחלה.",
+          "fetched_at": "2026-11-18T14:26:15.383Z",
+          "content_sha256": "087025c363a4fa0daa0c0b7b370258527bd160595bc6d858d483dabd437097f0"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "process-missing-payment-claim",
+      "name_he": "מה עושים כשמענק אוטומטי לא שולם",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "מענק הכנסה (מס) שלא שולם בינואר - שליחת אישור תשלום מס למחלקת הרווחה במחוז; מענק ביגוד או ציוד רפואי שלא שולם - פנייה למרפאה במחוז.",
+      "eligibility_he": "מי שזכאי למענק שלא שולם.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למחוז (מחלקת רווחה / מרפאה) דרך האזור האישי.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/income-tax",
+          "quote_he": "אם לא שולם לך המענק בחודש ינואר, באפשרותך לשלוח למחלקת הרווחה במחוז שלך אישור על תשלום מס",
+          "fetched_at": "2026-11-18T14:29:34.887Z",
+          "content_sha256": "8dadcc6a00619d75c100c946a16c77c1f88d4e83749c74eb38fc9021dc5c98c9"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/clothing",
+          "quote_he": "אם יש לך זכאות למענק והוא לא שולם לך, יש לפנות למרפאה במחוז שלך.",
+          "fetched_at": "2026-11-18T14:29:49.621Z",
+          "content_sha256": "af869ff51746d3b295f4858f8dd4733f75d85fc7de99b032433bb22e9c1168bd"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/medical-equipment",
+          "quote_he": "אם יש לך זכאות אך מסיבה כלשהי לא קיבלת את המענק, יש לפנות למרפאה במחוז שלך.",
+          "fetched_at": "2026-11-18T14:29:55.679Z",
+          "content_sha256": "a4a156958b17b68aaece04af9abc8655522d2e75bfce2fe523b9ace8ace2bcc8"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "process-first-payment-proration",
+      "name_he": "תשלום ראשון יחסי במענקים שנתיים",
+      "area": "process",
+      "payment_model": "automatic_grant",
+      "summary_he": "כשהזכאות למענק שנתי מתחילה במהלך השנה, התשלום הראשון יחסי: הבראה לפי חודשי הזכאות; ציוד ביתי עד סוף השנה; חימום - סכום מחולק ב-5 כפול החודשים שנותרו עד מרץ; קירור - עד ספטמבר.",
+      "eligibility_he": "זכאות שהחלה באמצע שנה.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "אוטומטי.",
+      "submission_channel": "automatic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/recovery",
+          "quote_he": "חישוב המענק שישולם לך בשנה הראשונה לזכאות יהיה באופן יחסי למספר חודשי הזכאות באותה שנה",
+          "fetched_at": "2026-11-18T14:29:25.294Z",
+          "content_sha256": "85381578fdc94e345bc5972492532e7d0a44e304201390803c2012ddab075c01"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/home-equipment",
+          "quote_he": "אם הזכאות שלך למענק החלה במהלך השנה, המענק הראשון ישולם לך באופן יחסי מתחילת הזכאות ועד סוף השנה הקלנדרית (חודש דצמבר).",
+          "fetched_at": "2026-11-18T14:29:37.443Z",
+          "content_sha256": "dd999ddc4db6f3cc86491ae42763bce7e708834d0ba2dfd5ad3f170ac02c36d8"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "סכום המענק בהתאם לרמת הזכאות שלך יחולק בחמש ויוכפל בהתאם לכמות החודשים שנותרו עד לחודש מרץ.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/cooling",
+          "quote_he": "סכום המענק בהתאם לרמת הזכאות שלך יחולק בחמש ויוכפל בהתאם לכמות החודשים שנותרו עד לספטמבר.",
+          "fetched_at": "2026-11-18T14:29:31.607Z",
+          "content_sha256": "8671cd80c2aaea63c42ee85577c7bab4f89c117013d4054ac4cfe0e99e034a67"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "process-medical-committee-request",
+      "name_he": "בקשת ועדה רפואית מוקדמת (פצועי מלחמת התקומה)",
+      "area": "process",
+      "payment_model": "claim_refund",
+      "summary_he": "פצוע בתהליך הכרה שברצונו להיבדק בוועדה רפואית מבלי להמתין לזימון יכול לפנות לאגף ולבקש ועדה; ייבדקו רק פגיעות שאושרו בהכרה עקרונית. מרכז \"בידיים טובות\" מסייע בהכנה לוועדה ללא עלות.",
+      "eligibility_he": "פצועי מלחמת התקומה (חרבות ברזל) בתהליך הכרה.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לאגף (בעמוד \"לפנייה לבקשת ועדה רפואית\").",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/updates/4023",
+          "quote_he": "אם ברצונך להיבדק על ידי ועדה רפואית כבר בשלב זה מבלי להמתין לזימון, ניתן לפנות אלינו ולבקש ועדה רפואית.",
+          "fetched_at": "2026-11-18T14:30:52.640Z",
+          "content_sha256": "0b4254697ad329904802bc6f95c50f1135137078466874ef3fa5397a7cf19e2b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/updates/4023",
+          "quote_he": "אם הוועדה הרפואית תקבע 19% נכות כוללת ומטה, יופסק הטיפול הרפואי והנפשי במימון אגף השיקום והוא ינתן באמצעות קופת החולים שלך",
+          "fetched_at": "2026-11-18T14:30:52.640Z",
+          "content_sha256": "0b4254697ad329904802bc6f95c50f1135137078466874ef3fa5397a7cf19e2b"
+        }
+      ],
+      "verified": false
+    }
+  ]
+}

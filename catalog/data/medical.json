@@ -1,0 +1,2602 @@
+{
+  "area": "medical",
+  "generated_at": "2026-11-18T18:42:05Z",
+  "entitlements": [
+    {
+      "code": "medical-treatment-eligibility",
+      "name_he": "זכאות לטיפול רפואי מאגף השיקום (כללי)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "טיפול רפואי באמצעות האגף עבור הפגיעה שהוכרה (או שהוגשה עליה בקשה). הרופא המחוזי קובע את היקף הטיפול, הציוד וההטבות הנלוות. אחוזי נכות נמוכים יותר - טיפול בקופת החולים.",
+      "eligibility_he": "נכות 20% ומעלה (10% אם הפגיעה הוכרה עד 31.12.1995). דרגת נכות מיוחדת 100%+ - גם על פגיעות שלא הוכרו (למעט קוסמטי). אישור מיוחד לרופא מחוזי למחלות מערכת העצבים/לב/כלי דם בתנאי גיל 40+ ו-50% נכות לפחות.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "notes": "דרגה מיוחדת 100%+: גם פגיעות שלא הוכרו; אישור מיוחד לגיל 40+ עם 50% נכות (מתוכם לפחות 30% בפגיעות מסוימות)."
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז; התחייבויות מופקות באזור האישי.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/entitlement",
+          "quote_he": "באפשרותך לקבל טיפול רפואי באמצעות אגף השיקום אם נקבעו לך 20% נכות ומעלה (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995).",
+          "fetched_at": "2026-11-18T14:26:09.594Z",
+          "content_sha256": "fbce136542349b4d46e69f9404a485aac14693c40884c38cf290a18ea9a40a4b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/entitlement",
+          "quote_he": "נקבעה לך דרגת נכות מיוחדת 100%+ – במקרה זה יינתן טיפול רפואי גם עבור פגיעות שלא הוכרו (למעט טיפול קוסמטי)",
+          "fetched_at": "2026-11-18T14:26:09.594Z",
+          "content_sha256": "fbce136542349b4d46e69f9404a485aac14693c40884c38cf290a18ea9a40a4b"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/entitlement",
+          "quote_he": "הרופא או הרופאה המחוזיים הם שקובעים את היקף הטיפול הרפואי, הציוד וההטבות הרפואיות הנלוות.",
+          "fetched_at": "2026-11-18T14:26:09.594Z",
+          "content_sha256": "fbce136542349b4d46e69f9404a485aac14693c40884c38cf290a18ea9a40a4b"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-treatment-in-recognition",
+      "name_he": "טיפול רפואי בתהליך ההכרה (אט\"ר)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "בזמן בדיקת הבקשה להכרה מכוסה הטיפול הרפואי בפגיעה שבגללה הוגשה הבקשה. בדחיית הבקשה הזכאות נמשכת חודש נוסף לאחר חודש הדחייה.",
+      "eligibility_he": "לאחר שחרור משירות חובה/מילואים - אישור עם הגשת הבקשה; בשירות קבע - רק אם השתחרר ולאחר שהוחלט שהנסיבות יטופלו במשרד הביטחון.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "אישור לטיפול רפואי (אט\"ר) מהאגף.",
+      "submission_channel": "district_clinic",
+      "deadline_he": "בדחיית הבקשה: חודש נוסף לאחר חודש הדחייה.",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/entitlement",
+          "quote_he": "לאחר שחרור משירות חובה או מילואים – באפשרותך לקבל אישור לטיפול רפואי עם הגשת הבקשה ועד לסיום הטיפול בה וקבלת החלטה",
+          "fetched_at": "2026-11-18T14:26:09.594Z",
+          "content_sha256": "fbce136542349b4d46e69f9404a485aac14693c40884c38cf290a18ea9a40a4b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/entitlement",
+          "quote_he": "במקרה של דחיית הבקשה, הזכאות לטיפול רפואי תימשך למשך חודש נוסף לאחר חודש דחיית הבקשה, כדי לאפשר לך להסדיר את המשך הטיפול הרפואי מול קופת החולים.",
+          "fetched_at": "2026-11-18T14:26:09.594Z",
+          "content_sha256": "fbce136542349b4d46e69f9404a485aac14693c40884c38cf290a18ea9a40a4b"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-specialist-doctor",
+      "name_he": "תור לרופא מומחה בהתחייבות (או פגישת וידאו דיגיטלית)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "התחייבות לרופא מומחה בהסדר או למרפאה ציבורית בבית חולים, עלות הביקור והבדיקה מכוסות; כולל תור דיגיטלי (וידאו) בתוך 5 ימי עבודה בתחומים נבחרים.",
+      "eligibility_he": "זכאות לטיפול רפואי, עבור פגיעה שהוכרה או שהוגשה עליה בקשה, באישור הרופא המחוזי.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "הפקת התחייבות עצמאית באזור האישי; אם אין אפשרות - פנייה למרפאה במחוז. תור דיגיטלי: פנייה למרפאה במחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/clinic/expert",
+          "quote_he": "לתשומת ליבך, עלות הביקור והבדיקה הרפואית מכוסים על ידי אגף השיקום, אין צורך לשלם לרופא.",
+          "fetched_at": "2026-11-18T14:26:06.391Z",
+          "content_sha256": "874e22a5e1c398d2e107f56da001f70e01244277c8ee82db8ca219c835e8dd0a"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/clinic/expert",
+          "quote_he": "באפשרותך לקבל התחייבות לפגישת וידאו אונליין עם רופא מומחה בתוך 5 ימי עבודה!",
+          "fetched_at": "2026-11-18T14:26:06.391Z",
+          "content_sha256": "874e22a5e1c398d2e107f56da001f70e01244277c8ee82db8ca219c835e8dd0a"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-specialist-private-refund",
+      "name_he": "החזר על ייעוץ רפואי פרטי אצל רופא מומחה",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר עד 900 ₪ לייעוץ פרטי, עד 3 פעמים בשנה בהתאם לנכות המוכרת; לאחר מכן לפי תעריף משרד הביטחון. אין החזר על חוות דעת לוועדה רפואית.",
+      "eligibility_he": "זכאות לטיפול רפואי; הייעוץ בגין פגיעה שהוכרה/בתהליך הכרה.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "החזר מרבי לייעוץ פרטי (עד 3 בשנה)",
+          "amount": 900,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית מס או קבלה מקורית (דיגיטלית - אפשר באזור האישי)",
+        "סיכום הביקור"
+      ],
+      "how_to_apply_he": "שליחת המסמכים למרפאה במחוז (או באזור האישי בחשבונית דיגיטלית).",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/clinic/expert",
+          "quote_he": "סכום ההחזר הוא עד 900 ₪ לייעוץ פרטי עד 3 פעמים בשנה, בהתאם לנכות המוכרת.",
+          "fetched_at": "2026-11-18T14:26:06.391Z",
+          "content_sha256": "874e22a5e1c398d2e107f56da001f70e01244277c8ee82db8ca219c835e8dd0a"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-imaging",
+      "name_he": "בדיקות דימות (אולטרסאונד, רנטגן, CT, MRI, PET CT, SPECT)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "התחייבות לבדיקה בהמלצת רופא מומחה ובאישור הרופא המחוזי; בדרך כלל בתוקף 3 חודשים.",
+      "eligibility_he": "זכאות לטיפול רפואי והבדיקה נדרשת לטיפול בפגיעה שהוכרה או שהוגשה עליה בקשה.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "תחילה התחייבות לרופא מומחה לקבלת המלצה, ואז הפקת התחייבות לבדיקה באזור האישי; לאחר מכן תיאום תור בבית החולים/המכון.",
+      "submission_channel": "personal_area",
+      "deadline_he": "ההתחייבות בדרך כלל בתוקף ל-3 חודשים; אם התור מאוחר יותר יש לפנות לתיקון.",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/dimut",
+          "quote_he": "התחייבות מונפקת בדרך כלל עם תוקף ל-3 חודשים.",
+          "fetched_at": "2026-11-18T14:27:18.523Z",
+          "content_sha256": "4f09c2d01621667f7b0e924af40fdb71b4e03ef1ea902f34ad7920af37a1779c"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-periodic-survey",
+      "name_he": "בדיקת סקר תקופתית",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "בדיקות רפואיות מקיפות: אחת לשנתיים (20-49% בפגיעת ראש, או 50% ומעלה), ואחת לשנה בדרגת נכות מיוחדת 100%+. במוסדות: רמב\"ם, תל השומר, איכילוב או מדיטון.",
+      "eligibility_he": "20%-49% בשל פגיעת ראש; 50% ומעלה בכל פגיעה; 100%+ - אחת לשנה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "20-49% רק בפגיעת ראש; 50%+ ללא קשר לסוג הפגיעה."
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז עם ציון מקום הבדיקה; תיאום המועד בעצמך; העברת התוצאות למרפאה.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/survey",
+          "quote_he": "20% עד 49% נכות בשל פגיעת ראש – בדיקת סקר אחת לשנתיים",
+          "fetched_at": "2026-11-18T14:27:21.656Z",
+          "content_sha256": "d8632f092224e1c576bad8b2c9235a24721a11505c0b628cb33c53b2d8e3fc3d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/treatment/survey",
+          "quote_he": "דרגת נכות מיוחדת 100%+ - בדיקת סקר אחת לשנה",
+          "fetched_at": "2026-11-18T14:27:21.656Z",
+          "content_sha256": "d8632f092224e1c576bad8b2c9235a24721a11505c0b628cb33c53b2d8e3fc3d"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-surgery",
+      "name_he": "ניתוח במימון האגף (בית חולים ציבורי או פרטי דרך הראל)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "מימון ניתוח לטיפול בפגיעה שהוכרה: בבית חולים ציבורי - התחייבות ותשלום ישיר; בפרטי - דרך חברת הראל. נדרש אישור מהמרפאה לפני הניתוח.",
+      "eligibility_he": "זכאות לטיפול רפואי והניתוח נדרש לפגיעה שהוכרה.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [
+        "סיכום רפואי",
+        "המלצות רפואיות מהמנתח",
+        "זימון לניתוח",
+        "בניתוח פרטי: הצעת מחיר לניתוח ולמנתח"
+      ],
+      "how_to_apply_he": "הגשה למרפאה במחוז.",
+      "submission_channel": "district_clinic",
+      "deadline_he": "להגיש לפחות שבועיים לפני מועד הניתוח.",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/private",
+          "quote_he": "את המסמכים יש להגיש לפחות שבועיים לפני מועד הניתוח.",
+          "fetched_at": "2026-11-18T14:27:24.758Z",
+          "content_sha256": "91be2f536984e00153df8fc41a42ea54348795f330b372d257ba9f92c9e6cc8d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/treatment/private",
+          "quote_he": "יש לפנות למרפאה במחוז לצורך קבלת אישור למימון לפני הניתוח.",
+          "fetched_at": "2026-11-18T14:27:24.758Z",
+          "content_sha256": "91be2f536984e00153df8fc41a42ea54348795f330b372d257ba9f92c9e6cc8d"
+        }
+      ],
+      "verified": false,
+      "notes_he": "מנתח שאינו בהסכם עם הראל: משלמים ומקבלים החזר לפי תעריף הראל המאושר (התעריף לא פורסם בדף)."
+    },
+    {
+      "code": "medical-surgery-copay-refund",
+      "name_he": "החזר השתתפות עצמית בניתוח (דרך הראל)",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "מי שעבר ניתוח דרך קופת חולים או ביטוח פרטי ושילם השתתפות עצמית יכול לקבל החזר מלא או חלקי מחברת הראל, אם הרופא המחוזי אישר.",
+      "eligibility_he": "הניתוח אושר על ידי הרופא המחוזי.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [
+        "קבלה מקורית על התשלום (דיגיטלית - אין צורך במקור)",
+        "סיכום רפואי"
+      ],
+      "how_to_apply_he": "הגשת בקשה למרפאה במחוז עם העתקים; אם אושר - שליחת מסמכים מקוריים לחברה המטפלת.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/private",
+          "quote_he": "אם הניתוח נערך דרך קופת חולים או דרך ביטוח בריאות פרטי, ושילמת השתתפות עצמית, אפשר לקבל החזר כספי מלא או חלקי מחברת הראל, בתנאי שהניתוח אושר על ידי הרופא המחוזי.",
+          "fetched_at": "2026-11-18T14:27:24.758Z",
+          "content_sha256": "91be2f536984e00153df8fc41a42ea54348795f330b372d257ba9f92c9e6cc8d"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-diabetes-care",
+      "name_he": "טיפול בסוכרת: ציוד קבוע, ציוד מתכלה, תרופות וטיפול וירטואלי",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "ציוד לסוכרת (משאבת אינסולין, גלוקומטר, מד סוכר רציף) בהמלצת אנדוקרינולוג, כולל ציוד מתכלה נלווה; טיפול וירטואלי בתל השומר.",
+      "eligibility_he": "סוכרת שהוכרה כחלק מהפגיעה.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [
+        "המלצת רופא מומחה אנדוקרינולוג",
+        "מסמכים רפואיים",
+        "מרשם לתרופות"
+      ],
+      "how_to_apply_he": "שליחת ההמלצה והמסמכים למרפאה במחוז; לאחר אישור - התחייבות לציוד.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/diabetes",
+          "quote_he": "ניתן לקבל טיפול רפואי במחלת הסוכרת אם המחלה הוכרה כחלק מהפגיעה שלך במשרד הביטחון.",
+          "fetched_at": "2026-11-18T14:27:27.564Z",
+          "content_sha256": "f0a6f6f8ec7959d3c4957f4c9d0c3cd6180c7ae24aaba910b73b3af0586b81b8"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/treatment/diabetes",
+          "quote_he": "כדי לקבל התחייבות (הפניה רפואית) לציוד לטיפול בסוכרת יש להגיש המלצה לטיפול מרופא מומחה בתחום האנדוקרינולוגיה.",
+          "fetched_at": "2026-11-18T14:27:27.564Z",
+          "content_sha256": "f0a6f6f8ec7959d3c4957f4c9d0c3cd6180c7ae24aaba910b73b3af0586b81b8"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-dental-care",
+      "name_he": "טיפולי שיניים במימון האגף",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "טיפולי שיניים (מונע ומשמר, פרוטטי, חניכיים, שתלים) במרפאות בהסדר, באישור מראש של המרפאה במחוז; הזכאות לפי סוג הפגיעה (שיניים/לסת, נפש, ראש, מחלה ממארת, 100%+).",
+      "eligibility_he": "אובדן שיניים/פגיעה בלסתות עם 20% ומעלה (10% אם הוכר עד 1995) או עד 9%; פגיעה נפשית/פוסט טראומה או פגיעת ראש - 20% ומעלה לצמיתות (או זמני ל-3 שנים לפחות); מחלה ממארת שפגעה בשיניים; דרגה מיוחדת 100%+.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "notes": "נפשי/פוסט טראומה/ראש: 20% לצמיתות (או זמני ל-3 שנים לפחות) גם ללא פגיעה בשיניים."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "תוכנית טיפול מהרופא + צילומי שיניים רלוונטיים",
+        "לשתלים בטיפול פסיכיאטרי: אישור הפסיכיאטר שאין מניעה"
+      ],
+      "how_to_apply_he": "פנייה למרפאה במחוז ואישור הטיפול הספציפי לפני ביצועו; קבלת התחייבות באזור האישי לבדיקה ותוכנית טיפול במרפאה בהסדר.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/dental-care",
+          "quote_he": "אם יש לך צורך בטיפולי שיניים, יש לפנות למרפאה במחוז ולקבל אישור לטיפול הספציפי שנדרש לפני ביצוע הטיפול.",
+          "fetched_at": "2026-11-18T14:26:03.521Z",
+          "content_sha256": "d4905f5c0ed5e6826601b4d05250cc5c17eeba3f38945352681d72bc977dc584"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/treatment/dental-care",
+          "quote_he": "מי שמתמודדים עם פגיעה נפשית או פוסט טראומה זכאים לטיפולי שיניים במימון אגף השיקום גם אם לא הוכרה פגיעה בשיניים או בלסת. הטיפול ניתן למי שנקבעו 20% נכות ומעלה לצמיתות.",
+          "fetched_at": "2026-11-18T14:26:03.521Z",
+          "content_sha256": "d4905f5c0ed5e6826601b4d05250cc5c17eeba3f38945352681d72bc977dc584"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-dental-refund-non-contracted",
+      "name_he": "החזר טיפולי שיניים אצל רופא שלא בהסדר",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר עד הסכום המקסימלי לפי מחירון משרד הביטחון (הפרש על חשבון הזכאי), לאחר אישור זכאות בכתב והצעת מחיר מפורטת.",
+      "eligibility_he": "זכאות לטיפולי שיניים מאושרת בכתב.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "תקרה לפי מחירון משרד הביטחון (המחירון לא נשמר כטקסט)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "אישור זכאות בכתב מהמרפאה",
+        "הצעת מחיר מפורטת לכל טיפול",
+        "חשבוניות מס וקבלות לכל שן בנפרד",
+        "צילומי שיניים לפני ואחרי"
+      ],
+      "how_to_apply_he": "אישור זכאות מהמרפאה במחוז, הצעת מחיר, ולאחר הטיפול הגשת חשבוניות.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/dental-care",
+          "quote_he": "החזר ההוצאות שניתן עבור טיפולי שיניים הוא עד לסכום המקסימלי לפי מחירון משרד הביטחון",
+          "fetched_at": "2026-11-18T14:26:03.521Z",
+          "content_sha256": "d4905f5c0ed5e6826601b4d05250cc5c17eeba3f38945352681d72bc977dc584"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-dental-living-allowance-fund",
+      "name_he": "סיוע לטיפולי שיניים מקרן עיזבונות למקבלי תגמול מחייה",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "מי שאין לו זכאות לטיפולי שיניים אך הכנסתו היחידה מתגמול מחייה קבוע (נצרך/פרישה מוקדמת) יכול לקבל סיוע מקרן עיזבונות, אחת ל-4 שנים, באישור מראש בלבד. הסכום תלוי במקורות הקרן.",
+      "eligibility_he": "הכנסה יחידה מתגמול אובדן כושר עבודה (נצרך) או תגמול פרישה מוקדמת.",
+      "eligibility_rules": {
+        "requires_benefit_types": [
+          "nitzrach"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "סכום הסיוע נקבע לפי מקורות הקרן - לא פורסם",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "קבלה וחשבונית מס מקורית עם פירוט הטיפול"
+      ],
+      "how_to_apply_he": "פנייה למרפאה במחוז ואישור מראש (לא בדיעבד).",
+      "submission_channel": "district_clinic",
+      "deadline_he": "אחת ל-4 שנים.",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/dental-care",
+          "quote_he": "הסיוע בדרך זו יכול להינתן אחת ל-4 שנים, והתשלום יבוצע לאחר הגשת קבלה וחשבונית מס מקורית בה מפורט הטיפול שעבורו ניתן התשלום.",
+          "fetched_at": "2026-11-18T14:26:03.521Z",
+          "content_sha256": "d4905f5c0ed5e6826601b4d05250cc5c17eeba3f38945352681d72bc977dc584"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-pedicure",
+      "name_he": "פדיקור רפואי (כירופודיאטרי) - החזר חודשי",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר עד 127 ₪ לטיפול פדיקור רפואי פעם בחודש, אצל מטפל לבחירתך, בכפוף לאישור זכאות מהמרפאה במחוז.",
+      "eligibility_he": "זכאות לטיפול רפואי והוכרה בעיה: סוכרת, בעיה בכיפוף רגל, מגבלת עמוד שדרה שאינה מאפשרת להתכופף, פגיעה מורכבת בכף הרגל, או פגיעה בשתי הידיים.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "החזר מרבי לפדיקור רפואי (פעם בחודש)",
+          "amount": 127,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "קבלה על שמך ופירוט הטיפול"
+      ],
+      "how_to_apply_he": "אישור זכאות מהמרפאה במחוז; לאחר הטיפול - פנייה לבקשת החזר באתר עם קבלה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/pedicure",
+          "quote_he": "ניתן לקבל החזר כספי בסך מקסימלי של 127 ₪ לטיפול פדיקור רפואי פעם אחת בחודש.",
+          "fetched_at": "2026-11-18T14:26:36.411Z",
+          "content_sha256": "3f90dfd22cc3f4f83621c58a483c5bc099d20ed64b96a78964993e966dff78ed"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-head-injury-clinics",
+      "name_he": "מרפאות שיקומיות לזעזוע מוח וחבלה מוחית קלה (איכילוב, פוריה)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "אשפוז יום שיקומי בצוות רב-מקצועי (רופא שיקום, ריפוי בעיסוק, פיזיותרפיה, פסיכולוגיה, אחות כאב). עדיפות לשלושת החודשים הראשונים לאחר הפציעה.",
+      "eligibility_he": "מוכר כנכה לאחר זעזוע מוח/חבלה מוחית קלה ויש תסמינים שמגבילים תפקוד.",
+      "eligibility_rules": {
+        "injury_types": [
+          "head"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז; הבקשה עוברת לרופא המחוזי ואם אושרה - הפניה לחבילת הטיפול.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/head-clinics",
+          "quote_he": "ניתן לקבל טיפול בשתי מרפאות ייעודיות לשיקום לאחר זעזוע מוח או חבלה מוחית קלה, במסגרת אשפוז יום שיקומי:",
+          "fetched_at": "2026-11-18T14:27:30.695Z",
+          "content_sha256": "bfbc8cbaa56f35ecc527082aa6564cd5be677b403c08ac16b9823146ad1aa52a"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-speech-therapy",
+      "name_he": "קלינאות תקשורת",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "התחייבות ראשונה ל-8 טיפולים בתוך חודש וחצי; טיפול ראשון בתוך שבוע; כל טיפול לפחות 30 דקות; המשך מחייב התחייבות נוספת של הרופא המחוזי.",
+      "eligibility_he": "זכאות לטיפול רפואי; הטיפול נחוץ לפגיעה שהוכרה/בתהליך הכרה בהמלצת רופא מומחה ובאישור הרופא המחוזי.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "התחייבות לרופא מומחה לקבלת המלצה, ואז התחייבות לטיפול (באזור האישי או במרפאה במחוז).",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/speech-therapy",
+          "quote_he": "ההתחייבות הראשונה תהיה לשמונה טיפולים, שצריכים להתבצע בתוך חודש וחצי ממועד הטיפול הראשון",
+          "fetched_at": "2026-11-18T14:27:39.424Z",
+          "content_sha256": "b6eb1f8c2f905af745948957403e67f80bd4df574a3847c4d94df14622f18aad"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-physiotherapy",
+      "name_he": "פיזיותרפיה",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "התחייבות ראשונה ל-8 טיפולים (בתוך חודש וחצי; תוקף לשנה); טיפול של 30 דקות לפחות (45 בכיסא גלגלים); בדרגה מיוחדת 100%+ משותקים - במסגרת 6 טיפולים פיזיקליים בשבוע.",
+      "eligibility_he": "זכאות לטיפול רפואי; הטיפול נחוץ לפגיעה שהוכרה/בתהליך הכרה בהמלצת רופא מומחה ובאישור הרופא המחוזי.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "התחייבות לרופא מומחה, ואז התחייבות לטיפול באזור האישי; המשך מעבר ל-8 טיפולים - התחייבות נוספת.",
+      "submission_channel": "personal_area",
+      "deadline_he": "תוקף ההתחייבות הוא שנה.",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/physiotherapy",
+          "quote_he": "ההתחייבות הראשונה תהיה לשמונה טיפולים, שצריכים להתבצע בתוך חודש וחצי ממועד הטיפול הראשון",
+          "fetched_at": "2026-11-18T14:27:42.544Z",
+          "content_sha256": "d5f4949935b77bdbc7beb4c46f6448f3d45d8e23319a8d93e3f9cd65f9969f50"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/physiotherapy",
+          "quote_he": "טיפול בודד יימשך 30 דקות לפחות, ובמקרה של נכה בכיסא גלגלים 45 דקות לפחות",
+          "fetched_at": "2026-11-18T14:27:42.544Z",
+          "content_sha256": "d5f4949935b77bdbc7beb4c46f6448f3d45d8e23319a8d93e3f9cd65f9969f50"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-hydrotherapy",
+      "name_he": "הידרותרפיה",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "טיפול בבריכה ייעודית מחוממת ונגישה; התחייבות ראשונה ל-8 טיפולים ותוקף לשנה; בדרגה מיוחדת 100%+ משותקים - במסגרת 6 טיפולים פיזיקליים בשבוע.",
+      "eligibility_he": "זכאות לטיפול רפואי; הטיפול נחוץ לפגיעה שהוכרה/בתהליך הכרה בהמלצת רופא מומחה ובאישור הרופא המחוזי.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "התחייבות לרופא מומחה, ואז התחייבות לטיפול באזור האישי.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/hydrotherapy",
+          "quote_he": "ההתחייבות הראשונה תהיה לשמונה טיפולים, שצריכים להתבצע בתוך חודש וחצי ממועד הטיפול הראשון",
+          "fetched_at": "2026-11-18T14:27:45.568Z",
+          "content_sha256": "7d1b334fcd1ecc34ced464052766523420c1435ceb8e061d1c58f6ef20a33b72"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-swimming-refund",
+      "name_he": "טיפול באמצעות שחייה - החזר על מנוי/כרטיסי בריכה (פגיעת גב)",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר עד 1,800 ₪ בשנה על מנוי שנתי/חודשי או כרטיסי כניסה לבריכה (לא חדר כושר); אישור הרופא תקף לשנה.",
+      "eligibility_he": "אחוזי נכות בשל פגיעת גב; המלצה לשחייה טיפולית מרופא מומחה (אורתופדיה/נוירולוגיה/שיקום); אישור הרופא המחוזי.",
+      "eligibility_rules": {
+        "injury_types": [
+          "back"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "החזר מרבי לשנה",
+          "amount": 1800,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "המלצה לשחייה טיפולית מרופא מומחה",
+        "חשבונית מס/קבלה על שמך המציינת מנוי לבריכה"
+      ],
+      "how_to_apply_he": "שליחת ההמלצה למרפאה במחוז; לאחר אישור - הגשת בקשה להחזר הוצאות עם חשבונית.",
+      "submission_channel": "personal_area",
+      "deadline_he": "אישור הרופא לשנה; לחדש מדי שנה.",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/swimming",
+          "quote_he": "סכום ההחזר הוא עד 1,800 ₪ בשנה.",
+          "fetched_at": "2026-11-18T14:26:31.710Z",
+          "content_sha256": "856aeeb6a341a16cb6a527294a27d166373ead56c5acafe3c69ff1d7561e575e"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-abroad-treatment",
+      "name_he": "החזר טיפול רפואי בחו\"ל",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר על תרופות, בדיקות, טיפול רפואי וציוד שנדרשו לפגיעה שהוכרה, בתנאי שקיבלת אישור עקרוני מראש (פרט למקרים מצילי חיים/דחופים). תרופות/בדיקות/טיפול - החזר מלא לפי שער בנק ישראל; פיזיקלי וציוד - לפי תעריפי האגף.",
+      "eligibility_he": "זכאות לטיפול רפואי מהאגף; טיפול בפגיעה שהוכרה.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [
+        "סיכום רפואי מקומי עדכני",
+        "חשבונית/קבלה עם פירוט מלא",
+        "הוכחת תשלום על שמך (צ'ק או פירוט אשראי)"
+      ],
+      "how_to_apply_he": "פנייה למרפאה במחוז עם סיכום הביקור לקבלת אישור עקרוני לפני הטיפול; לאחר מכן הגשת מסמכים באזור האישי. טלפון 073-3876551 / 073-3876552.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/abroad",
+          "quote_he": "כדי לקבל החזר הוצאות עבור הטיפול הרפואי בחו\"ל, יש לקבל מראש אישור מאגף השיקום לטיפול הרפואי.",
+          "fetched_at": "2026-11-18T14:27:12.523Z",
+          "content_sha256": "c22d071b30fa2c9640cc2d1da633e5efb5a013a9aa87bb2df49a221e21784116"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/abroad",
+          "quote_he": "תרופות, בדיקות וטיפול רפואי - החזר מלא בהתאם לסכום שהוצאת, לפי שער מטבע ליום התשלום של בנק ישראל",
+          "fetched_at": "2026-11-18T14:27:12.523Z",
+          "content_sha256": "c22d071b30fa2c9640cc2d1da633e5efb5a013a9aa87bb2df49a221e21784116"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-glasses",
+      "name_he": "משקפי ראייה",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "שני זוגות משקפיים: עדשות ממומנות במלואן (לפי עדשות ההסדר) ומסגרת עד 350 ₪. החלפה אחת לשנתיים (או זוג אחד בשנה), ובשינוי בראייה - החלפת עדשות בלבד.",
+      "eligibility_he": "נכות 20% ומעלה (10% אם הוכר עד 1995) והוכרה פגיעה בראייה המצריכה משקפיים.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "vision"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "מימון מסגרת (הפרש על חשבון הזכאי)",
+          "amount": 350,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז לקבלת הפניה להצעת מפרט; בדיקה בחנות אופטיקה בהסדר; שליחת תוצאות לקבלת הפניה כספית.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/glasses",
+          "quote_he": "מסגרת – מימון של עד 350 ₪ למסגרת. אם בחרת במסגרת יקרה יותר, ההפרש ישולם על ידך",
+          "fetched_at": "2026-11-18T14:26:33.715Z",
+          "content_sha256": "f01a2fb429b56c1be4c20cd4b4af55605213025faf0824d38b6c57d0d8c11461"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-contact-lenses-refund",
+      "name_he": "עדשות מגע - החזר",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "עדשות מגע (חודשיות או שנתיות) במקום זוג משקפיים אחד; החזר עד 1,400 ₪ בשנה.",
+      "eligibility_he": "כמו משקפי ראייה (20% ומעלה, פגיעה בראייה).",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "vision"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "עדשות מגע שנתיות - החזר מרבי",
+          "amount": 1400,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "שנתיות",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "עדשות מגע חודשיות - החזר מרבי",
+          "amount": 1400,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "חודשיות",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית מס או קבלה מפורטת עם פרטים אישיים"
+      ],
+      "how_to_apply_he": "שליחה למרפאה במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/glasses",
+          "quote_he": "עדשות מגע שנתיות – עד 1,400 ₪ בשנה",
+          "fetched_at": "2026-11-18T14:26:33.715Z",
+          "content_sha256": "f01a2fb429b56c1be4c20cd4b4af55605213025faf0824d38b6c57d0d8c11461"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment/glasses",
+          "quote_he": "עדשות מגע חודשיות – עד 1,400 ₪ בשנה",
+          "fetched_at": "2026-11-18T14:26:33.715Z",
+          "content_sha256": "f01a2fb429b56c1be4c20cd4b4af55605213025faf0824d38b6c57d0d8c11461"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-sunglasses-refund",
+      "name_he": "משקפי שמש לא אופטיים - החזר",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר עד 300 ₪ למי שנקבע לו אחד הסעיפים: עקירת עין (53), עכירות בקרנית (61 ב), פזילה (57 ב), הרחבת אישון (63), דלקת ענבייה (65). אין זכאות אם מומנו משקפי ראייה עם עדשות מתכהות/שמש אופטיים.",
+      "eligibility_he": "סעיפי פגיעה: 53, 61(ב), 57(ב), 63, 65.",
+      "eligibility_rules": {
+        "injury_types": [
+          "vision"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "החזר מרבי",
+          "amount": 300,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית או קבלה עם פרטים אישיים"
+      ],
+      "how_to_apply_he": "שליחה למרפאה במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/glasses",
+          "quote_he": "באפשרותך לקבל החזר בסך מקסימלי של 300 ₪ עבור רכישת משקפי שמש בהתאם לחשבונית או קבלה הכוללת את הפרטים האישיים שלך.",
+          "fetched_at": "2026-11-18T14:26:33.715Z",
+          "content_sha256": "f01a2fb429b56c1be4c20cd4b4af55605213025faf0824d38b6c57d0d8c11461"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-eye-prosthesis",
+      "name_he": "תותבת עין (פלסטיק או זכוכית)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "תותבת עין מותאמת אישית: פלסטיק (חברת ורדיזר, החלפה כל 5 שנים) או זכוכית (דרך מדיטון, עד 2 תותבות בשנה לכל עין).",
+      "eligibility_he": "זכאות לטיפול רפואי ואחוזי נכות בשל אובדן העין.",
+      "eligibility_rules": {
+        "injury_types": [
+          "vision"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז לבדיקת זכאות; הפניה לספק.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/eye-prostheses",
+          "quote_he": "ניתן לקבל עין תותבת מותאמת אישית אם יש לך זכאות לטיפול רפואי מאגף השיקום ונקבעו לך אחוזי נכות בשל אובדן העין.",
+          "fetched_at": "2026-11-18T14:28:09.666Z",
+          "content_sha256": "6247e923fd1bebe72eb2456265e3eb777b918745513bedda01f66895856df9db"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment/eye-prostheses",
+          "quote_he": "ניתן להחליף תותבת עין מפלסטיק כל 5 שנים.",
+          "fetched_at": "2026-11-18T14:28:09.666Z",
+          "content_sha256": "6247e923fd1bebe72eb2456265e3eb777b918745513bedda01f66895856df9db"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-blindness-equipment",
+      "name_he": "ציוד לאנשים עם עיוורון (מימון מלא)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "מימון מלא לציוד עזר (מקלות נחייה, כתיבה ברייל, שעונים מדברים, רשמקול ועוד) בהפניה למרכז לעיוור.",
+      "eligibility_he": "נקבעו 100% ומעלה על פגיעה בראייה (סימול פגיעה 94).",
+      "eligibility_rules": {
+        "min_disability_percent": 100,
+        "injury_types": [
+          "vision"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז (גם דרך האזור האישי) עם פירוט הציוד; לאחר אישור - הפניה למרכז לעיוור.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/blindness",
+          "quote_he": "באפשרותך לקבל ציוד מותאם לעיוורון אם נקבעו לך 100% ומעלה על פגיעה בראייה (סימול פגיעה 94 בפרוטוקול הוועדה הרפואית).",
+          "fetched_at": "2026-11-18T14:28:12.816Z",
+          "content_sha256": "f23baaef9194c8366d1e97e6c64de18f313299f8af664abbdb41ab7b53e76e0e"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-blindness-purchase-refund",
+      "name_he": "החזר על רכישה עצמאית של ציוד ומשחקים (עיוורון)",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר על פריטים נוספים שאינם ברשימה: עד 600 ₪ בשנה למי שהוכר לראשונה בשל עיוורון, ועד 300 ₪ בשנה לנכות ותיקה.",
+      "eligibility_he": "עיוורון (100%+); הוכר לראשונה - 600 ₪; נכות ותיקה - 300 ₪.",
+      "eligibility_rules": {
+        "min_disability_percent": 100,
+        "injury_types": [
+          "vision"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "מוכר לראשונה בשל עיוורון",
+          "amount": 600,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "הכרה ראשונה",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "נכות ותיקה בשל עיוורון",
+          "amount": 300,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "נכות ותיקה",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [
+        "קבלות/חשבוניות מס מהספק"
+      ],
+      "how_to_apply_he": "שליחה למרפאה במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/blindness",
+          "quote_he": "אם הוכרת לראשונה בשל עיוורון - ניתן לקבל החזר של עד 600 ₪ בשנה לאחר הצגת קבלות/חשבוניות מס מהספק",
+          "fetched_at": "2026-11-18T14:28:12.816Z",
+          "content_sha256": "f23baaef9194c8366d1e97e6c64de18f313299f8af664abbdb41ab7b53e76e0e"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment/blindness",
+          "quote_he": "אם יש לך נכות ותיקה בשל עיוורון - ניתן לקבל החזר של עד 300 ₪ בשנה לאחר הצגת קבלות/חשבוניות מס מהספק",
+          "fetched_at": "2026-11-18T14:28:12.816Z",
+          "content_sha256": "f23baaef9194c8366d1e97e6c64de18f313299f8af664abbdb41ab7b53e76e0e"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-hearing-aids",
+      "name_he": "מכשירי שמיעה ושיקום שמיעתי",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "אבחון בבתי חולים בהסכם, התאמה במכון שמיעה בהסדר, תקופת ניסיון 3 חודשים, אחריות 4 שנים והחלפה כל 4 שנים; סוללות (20 חבילות בשנה), פילטרים וקופסת ייבוש.",
+      "eligibility_he": "ירידה בשמיעה בעקבות הפגיעה שהוכרה (טנטון/חבלה אקוסטית ללא ירידה בשמיעה - אינם מזכים).",
+      "eligibility_rules": {
+        "injury_types": [
+          "hearing"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז (ללא מסמכים) להתחלת תהליך; אחרי האבחון והתאמה - טופס ההמלצה למרפאה לקבלת התחייבות לספק.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/hearing-aid",
+          "quote_he": "ניתן להחליף מכשיר שמיעה בכל 4 שנים, בתקופה זו יש אחריות של הספק למכשיר שלך.",
+          "fetched_at": "2026-11-18T14:28:15.851Z",
+          "content_sha256": "404a7cfcb27cef202db4c65526e377d0bb579fd856227ddeb3992352a9b0aa22"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment/hearing-aid",
+          "quote_he": "סוללות – אם מדובר במכשיר שאינו נטען, יש לך זכאות ל-20 חבילות של סוללות (6 סוללות בכל חבילה) בשנה",
+          "fetched_at": "2026-11-18T14:28:15.851Z",
+          "content_sha256": "404a7cfcb27cef202db4c65526e377d0bb579fd856227ddeb3992352a9b0aa22"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-hearing-assist-equipment",
+      "name_he": "ציוד עזר יומיומי ללקויות שמיעה",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "מערכות התראה (פעמון מהבהב, שעון רוטט) וציוד תקשורת (דיבורית, טלפון מוגבר, מערכת FM ועוד) מהספק \"מהלב\"; אחריות 7 שנים.",
+      "eligibility_he": "נכות 20% ומעלה (10% אם הוכר עד 1995) ואחוזי נכות בשל פגיעה בשמיעה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "hearing"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "אבחון להתאמה אצל \"מהלב\" (info@mehalev.com, 03-7180300), והעברת ההמלצה למרפאה במחוז לאישור והפקת הפניה.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/hearing-equipment",
+          "quote_he": "כל פריט ציוד מגיע עם אחריות של הספק ל-7 שנים, ולא ניתן לקבל את אותו פריט פעם נוספת בתקופה זו.",
+          "fetched_at": "2026-11-18T14:28:21.762Z",
+          "content_sha256": "75ee660b2e733febdb161021120f85754b3c762bd4e47dd656821efd32b5a253"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-orthopedic-shoes",
+      "name_he": "נעליים אורתופדיות, נעלי סוכרת ומדרסים",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "נעליים אורתופדיות (30% נכות לפחות בפגיעה אורתופדית ברגליים, או 100%+ בפגיעות מסוימות), נעלי סוכרת (65% ומעלה בסוכרת עם סיבוכים), מדרסים בהמלצת אורתופד. תיקון פעמיים בשנה; החלפה לפי סוג.",
+      "eligibility_he": "לפי סוג: אורתופדיות - 30% בפגיעה ברגליים או 100%+; סוכרת - 65%; מדרסים - פגיעה בקרסול/כף רגל/ברכיים.",
+      "eligibility_rules": {
+        "min_disability_percent": 30,
+        "injury_types": [
+          "limbs"
+        ],
+        "notes": "נעלי סוכרת: 65% בשל סוכרת. אחוזי נכות זמניים - הזכאות נבחנת מדי שנה."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "המלצת אורתופד (נעליים אורתופדיות/מדרסים)",
+        "המלצת אנדוקרינולוג (נעלי סוכרת)"
+      ],
+      "how_to_apply_he": "שליחת ההמלצה למרפאה במחוז; פגישה עם צוות רב-מקצועי; הפניה לספק.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/shoes",
+          "quote_he": "נקבעו לך 30% נכות לפחות בעקבות פגיעה אורתופדית ברגליים",
+          "fetched_at": "2026-11-18T14:28:00.933Z",
+          "content_sha256": "e59522364a1618db25afb7ed270f6c91ce67c6728bb7731a890a8e6a792230ac"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment/shoes",
+          "quote_he": "באפשרותך לקבל נעלי סוכרת אם נקבעו לך 65% נכות ומעלה בשל סוכרת וסיבוכים בכף הרגל.",
+          "fetched_at": "2026-11-18T14:28:00.933Z",
+          "content_sha256": "e59522364a1618db25afb7ed270f6c91ce67c6728bb7731a890a8e6a792230ac"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-shoes-cash-grant",
+      "name_he": "מענק כספי במקום נעליים אורתופדיות",
+      "area": "medical",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק שנתי (יוני) במקום נעליים אורתופדיות (לא לנעלי סוכרת): 1,260 ₪ עם רכב רפואי, 1,888 ₪ בלי רכב רפואי; המענק משולם החל מהשנה שאחרי הבקשה.",
+      "eligibility_he": "זכאות לנעליים אורתופדיות; בקשה למרפאה במחוז להמרה.",
+      "eligibility_rules": {
+        "min_disability_percent": 30,
+        "injury_types": [
+          "limbs"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "עם רכב רפואי",
+          "amount": 1260,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "עם רכב רפואי",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "בלי רכב רפואי",
+          "amount": 1888,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "בלי רכב רפואי",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז להמרת הזכאות למענק.",
+      "submission_channel": "district_clinic",
+      "pays_in_month": 6,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/shoes",
+          "quote_he": "אם יש ברשותך רכב רפואי - סכום המענק הוא 1,260 ₪",
+          "fetched_at": "2026-11-18T14:28:00.933Z",
+          "content_sha256": "e59522364a1618db25afb7ed270f6c91ce67c6728bb7731a890a8e6a792230ac"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment/shoes",
+          "quote_he": "אם אין ברשותך רכב רפואי - סכום המענק הוא 1,888 ₪",
+          "fetched_at": "2026-11-18T14:28:00.933Z",
+          "content_sha256": "e59522364a1618db25afb7ed270f6c91ce67c6728bb7731a890a8e6a792230ac"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-shoes-grant-100plus",
+      "name_he": "מענק נעליים לדרגת נכות מיוחדת 100%+",
+      "area": "medical",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק 943 ₪ המשולם אוטומטית מדי שנה בשל פגיעות מסוימות (פרפלגיה, קוודרופלגיה, המיפלגיה, טרשת נפוצה, מחלת שרירים, עיוורון, עמוד שדרה, מחלת פרקים) גם ללא פנייה; אי אפשר גם מענק וגם נעליים.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ בשל אחת הפגיעות המנויות.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true
+      },
+      "rates": [
+        {
+          "label_he": "מענק שנתי",
+          "amount": 943,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית.",
+      "submission_channel": "automatic",
+      "pays_in_month": 6,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/shoes",
+          "quote_he": "משולם לך מענק בסכום 943 ₪.",
+          "fetched_at": "2026-11-18T14:28:00.933Z",
+          "content_sha256": "e59522364a1618db25afb7ed270f6c91ce67c6728bb7731a890a8e6a792230ac"
+        }
+      ],
+      "verified": false,
+      "notes_he": "חודש התשלום (יוני) מצוין בדף רק למענק הכספי במקום נעליים; לא צוין במפורש עבור מענק 100%+ - לאמת."
+    },
+    {
+      "code": "medical-wheelchairs",
+      "name_he": "כיסאות גלגלים, קלנועיות וציוד נלווה",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "כיסא קל משקל/ממונע/רחצה/עמידה, קלנועית (גיל 55+ עם 50% בקטיעת רגל/המיפלגיה/חולשה ברגליים), כרית ישיבה ועוד. רכישה עצמאית: החזר לפי העלות או המחירון - הנמוך.",
+      "eligibility_he": "לפי מצב רפואי ותפקודי כפי שנקבע על ידי הרופא המחוזי.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [
+        "מסמכים רפואיים עדכניים",
+        "הצעת מחיר (לרכישה עצמאית)",
+        "קבלה"
+      ],
+      "how_to_apply_he": "פנייה למרפאה במחוז עם מסמכים רפואיים עדכניים; התאמה ואז הפניה לספק.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/wheelchairs",
+          "quote_he": "הזכאות לכיסא גלגלים נקבעת בהתאם למצבך הרפואי והתפקודי על ידי הרופא או הרופאה המחוזיים.",
+          "fetched_at": "2026-11-18T14:27:48.465Z",
+          "content_sha256": "e15b0ecd07798502975a1b880be67da2cd732c6ef5017f5964bafe769af31b1c"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment/wheelchairs",
+          "quote_he": "עבור הרכישה ישולם לך החזר לפי עלות הכיסא או מחירון המשרד לכיסא מהסוג שרכשת (הנמוך מביניהם).",
+          "fetched_at": "2026-11-18T14:27:48.465Z",
+          "content_sha256": "e15b0ecd07798502975a1b880be67da2cd732c6ef5017f5964bafe769af31b1c"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-lift-crane",
+      "name_he": "מנוף הרמה (מנוף סיעודי)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "מימון מנוף הרמה בהתקנה בבית באישור הרופא המחוזי (אוטומטי בקוודרופלגיה/פגיעת ראש קשה). החלפה כל 8 שנים, ערסל כל שנתיים.",
+      "eligibility_he": "לפי מצב רפואי ובאישור הרופא המחוזי; קוודרופלגיה או פגיעת ראש קשה - אישור אוטומטי.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז; בדיקה והתאמה בבית; הפניה לספק.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/medical-crane",
+          "quote_he": "את המנוף ניתן להחליף פעם בשמונה שנים בהתאם לצורך ולמצב התפקודי ואת הערסל פעם בשנתיים.",
+          "fetched_at": "2026-11-18T14:27:52.018Z",
+          "content_sha256": "dd4586e7c093bb6e562a5b80590e016054f6504b5da702cc6b71227246495800"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-standing-aids",
+      "name_he": "מתקני העמדה",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "מתקן העמדה למרותקים לכיסא גלגלים/מיטה, בהמלצת רופא או פיזיותרפיסט והתאמה של מרפא בעיסוק.",
+      "eligibility_he": "מרותקים לכיסא גלגלים או למיטה שאינם יכולים להיעמד לאורך זמן.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז; בדיקת התאמה בנוכחות מלווה; הפניה לספק.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/raising-aids",
+          "quote_he": "מתקן העמדה ניתן רק בהמלצת רופא או פיזיותרפיסט ובהתאמה של מרפא בעיסוק מטעם אגף השיקום.",
+          "fetched_at": "2026-11-18T14:27:54.600Z",
+          "content_sha256": "b8eab16ef445720278fac102638cdb6998f0ea1c3931881fc13c04b98794c169"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-prostheses",
+      "name_he": "תותבות יד ורגל",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "שתי תותבות לכל איבר שנקטע (רגל: רגילה ולרחצה; יד: פונקציונלית ואסתטית) דרך \"מכון לקטוע\". החלפה מלאה כל 3 שנים, רכיב ממוחשב כ-6 שנים.",
+      "eligibility_he": "קטיעת גפה בעקבות הפגיעה שהוכרה.",
+      "eligibility_rules": {
+        "injury_types": [
+          "limbs"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "הפניה ל\"מכון לקטוע\" כ-4-6 שבועות מהקטיעה לפי החלטת המנתח; בית מלאכה לפי בחירה.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/prostheses",
+          "quote_he": "החלפת תותבת מלאה מתבצעת בכל 3 שנים",
+          "fetched_at": "2026-11-18T14:27:57.732Z",
+          "content_sha256": "cb034cd43343e45df3d35b2a0fd812cab3833eaf4169f6c6be4aa96055a553b8"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-orthopedic-devices-clothing-grant",
+      "name_he": "מענק ביגוד למשתמשי מכשירים אורתופדיים/תותבות",
+      "area": "medical",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק ביגוד משולם אוטומטית בכל שנה בחודש יוני למי שמשתמש בתותבות או במכשירים אורתופדיים הרשומים בדף (סדים, חגורות גב, מייצבי ברך וכו').",
+      "eligibility_he": "שימוש במכשיר אורתופדי או תותבת מהרשימה.",
+      "eligibility_rules": {
+        "injury_types": [
+          "limbs",
+          "back"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "סכום מענק הביגוד לא מופיע בדף זה",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית.",
+      "submission_channel": "automatic",
+      "pays_in_month": 6,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/clothes-devices",
+          "quote_he": "מענק הביגוד משולם באופן אוטומטי בכל שנה בחודש יוני.",
+          "fetched_at": "2026-11-18T14:28:03.584Z",
+          "content_sha256": "6a44f5c4d03de806f4e5725b574966f26e5230469cd87b4620cc848f7d51f2d2"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-beds-mattresses",
+      "name_he": "מיטות ומזרנים (חשמלית, סיעודית, SK/SKR)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "מיטה חשמלית זוגית (100%+ בקטיעת/פגיעת שתי רגליים או שיתוק), מיטה סיעודית (50% בפגיעת ראש/עמוד שדרה), מזרני SK/SKR חד-פעמיים. החלפת מיטה אחת ל-11 שנים. רכישה עצמאית - החזר לפי תעריף עד תקרות.",
+      "eligibility_he": "לפי סוג המיטה ופגיעה; מזרן SK 20-49% פגיעת גב, SKR 50%+.",
+      "eligibility_rules": {
+        "injury_types": [
+          "back",
+          "head",
+          "limbs"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "תקרת החזר - מיטה חשמלית (כולל מע\"מ)",
+          "amount": 21650,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "included",
+          "subcategory": "מיטה חשמלית",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "תקרת החזר - מיטה סיעודית ומזרן (לפני מע\"מ)",
+          "amount": 7000,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "excluded",
+          "subcategory": "מיטה סיעודית ומזרן",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "מזרן SK",
+          "amount": 345,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "SK",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "מזרן SKR",
+          "amount": 454,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "SKR",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [
+        "המלצה רפואית למיטה סיעודית",
+        "חשבונית מס/קבלה על שמך (רכישה עצמאית)"
+      ],
+      "how_to_apply_he": "פנייה למרפאה במחוז לבדיקת זכאות; בחירת דגם מהקטלוג; הפניה.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/bed",
+          "quote_he": "מיטה חשמלית - 21,650 ₪ (כולל מע\"מ)",
+          "fetched_at": "2026-11-18T14:28:06.574Z",
+          "content_sha256": "49eade6cbae3738f8360ddeac0e825898e3df8a828abff66343d983c4512e956"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment/bed",
+          "quote_he": "מיטה סיעודית ומזרן - 7,000 ₪ (לפני מע\"מ)",
+          "fetched_at": "2026-11-18T14:28:06.574Z",
+          "content_sha256": "49eade6cbae3738f8360ddeac0e825898e3df8a828abff66343d983c4512e956"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/equipment/bed",
+          "quote_he": "מזרן SK - הסכום הוא 345 ₪",
+          "fetched_at": "2026-11-18T14:28:06.574Z",
+          "content_sha256": "49eade6cbae3738f8360ddeac0e825898e3df8a828abff66343d983c4512e956"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/equipment/bed",
+          "quote_he": "מזרן SKR - הסכום הוא 454 ₪",
+          "fetched_at": "2026-11-18T14:28:06.574Z",
+          "content_sha256": "49eade6cbae3738f8360ddeac0e825898e3df8a828abff66343d983c4512e956"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-annual-equipment-grant-paralysis-blindness",
+      "name_he": "מענק ציוד רפואי ביתי (ראשוני ושנתי) - שיתוק ועיוורון",
+      "area": "medical",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק ראשוני חד-פעמי (שיתוק 42,992 ₪, עיוורון 38,438 ₪) ומענק שנתי בתלוש יולי (שיתוק 4,083 ₪, עיוורון 3,986 ₪) לרכישת מכשירי חשמל לבית; מחליף החזרים על מוצרי חשמל, מזגנים וחימום.",
+      "eligibility_he": "שיתוק (פראפלגיה/קוואדרופלגיה) 100% ומעלה, או עיוורון בדרגת נכות מיוחדת 100%+.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true,
+        "injury_types": [
+          "limbs",
+          "vision"
+        ],
+        "notes": "שיתוק: 100% ומעלה; עיוורון: דרגה מיוחדת 100%+."
+      },
+      "rates": [
+        {
+          "label_he": "מענק ראשוני - שיתוק",
+          "amount": 42992,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "שיתוק",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "מענק ראשוני - עיוורון",
+          "amount": 38438,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "עיוורון",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "מענק שנתי - שיתוק",
+          "amount": 4083,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "שיתוק",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "מענק שנתי - עיוורון",
+          "amount": 3986,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "עיוורון",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית; אם לא התקבל - פנייה למרפאה במחוז.",
+      "submission_channel": "automatic",
+      "pays_in_month": 7,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/medical-equipment",
+          "quote_he": "שיתוק – ישולם מענק ראשוני בסך 42,992 ₪",
+          "fetched_at": "2026-11-18T14:29:55.679Z",
+          "content_sha256": "a4a156958b17b68aaece04af9abc8655522d2e75bfce2fe523b9ace8ace2bcc8"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/medical-equipment",
+          "quote_he": "עיוורון – ישולם מענק ראשוני בסך 38,438 ₪",
+          "fetched_at": "2026-11-18T14:29:55.679Z",
+          "content_sha256": "a4a156958b17b68aaece04af9abc8655522d2e75bfce2fe523b9ace8ace2bcc8"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/medical-equipment",
+          "quote_he": "שיתוק – ישולם מענק ראשוני בסך 4,083 ₪",
+          "fetched_at": "2026-11-18T14:29:55.679Z",
+          "content_sha256": "a4a156958b17b68aaece04af9abc8655522d2e75bfce2fe523b9ace8ace2bcc8"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/medical-equipment",
+          "quote_he": "עיוורון – ישולם מענק ראשוני בסך 3,986 ₪",
+          "fetched_at": "2026-11-18T14:29:55.679Z",
+          "content_sha256": "a4a156958b17b68aaece04af9abc8655522d2e75bfce2fe523b9ace8ace2bcc8"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הדף מציין \"מענק ראשוני\" גם בכותרת המענק השנתי (ככל הנראה טעות ניסוח באתר)."
+    },
+    {
+      "code": "medical-sick-leave-compensation",
+      "name_he": "תגמול ימי מחלה (תט\"ר)",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "תגמול לתקופת חופשת מחלה זמנית עקב טיפולים (כולל הבראה/חמי מרפא), בדיקות, החלמה, ניתוח או אשפוז הקשורים לנכות. לשכירים לפי ממוצע שלושה חודשי שכר; למי שאינו עובד - השלמה לתגמול הבסיסי; תקרה 51,910 ₪ לחודש.",
+      "eligibility_he": "נכות 20% ומעלה (10% אם הוכר עד 1995) או בקשה בבדיקה באישור קצין תגמולים; צורך רפואי זמני; לא משולם נצרך/תג\"מ/פרישה מוקדמת; מי שלא עובד - עד גיל פרישה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10
+      },
+      "rates": [
+        {
+          "label_he": "תגמול מינימלי (עם התגמול הבסיסי) - בלי ילדים/מעל 21",
+          "amount": 7567.16,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "ללא ילדים עד 21",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "תגמול מינימלי (עם התגמול הבסיסי) - ללא ילדים, ליום",
+          "amount": 244.1,
+          "currency": "ILS",
+          "unit": "per_day",
+          "vat": "unknown",
+          "subcategory": "ללא ילדים עד 21",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "תגמול מינימלי (עם התגמול הבסיסי) - עם ילדים עד 21",
+          "amount": 9812.25,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "עם ילדים עד 21",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "תגמול מינימלי - עם ילדים, ליום",
+          "amount": 316.5,
+          "currency": "ILS",
+          "unit": "per_day",
+          "vat": "unknown",
+          "subcategory": "עם ילדים עד 21",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "תקרת תגמול (תקרת ביטוח לאומי)",
+          "amount": 51910,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "תקרה",
+          "citation_id": "c3"
+        }
+      ],
+      "required_documents_he": [
+        "המלצת רופא מומחה מטפל (הסבר, משך, קשר לנכות)",
+        "שלושת תלושי השכר האחרונים ואישור מעסיק על היעדרות (שכירים)",
+        "לעצמאים: שומות מס או דוחות רו\"ח"
+      ],
+      "how_to_apply_he": "שלב 1: אישור רופא מחוזי (לא נדרש להבראה/חמי מרפא); שלב 2: טופס בקשה לתגמול ימי מחלה.",
+      "submission_channel": "district_clinic",
+      "deadline_he": "עד 12 חודשים מסיום ימי המחלה.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/sick-leave",
+          "quote_he": "אם אין לך ילדים או שהם מעל גיל 21: סכום תגמול ימי המחלה ביחד עם התגמול הבסיסי הוא 7,567.16 ₪ לחודש או 244.1 ₪ ליום.",
+          "fetched_at": "2026-11-18T14:26:15.383Z",
+          "content_sha256": "087025c363a4fa0daa0c0b7b370258527bd160595bc6d858d483dabd437097f0"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/sick-leave",
+          "quote_he": "אם יש לך ילדים עד גיל 21 (כולל): סכום תגמול ימי המחלה ביחד עם התגמול הבסיסי הוא 9,812.25 ₪ לחודש או 316.5 ₪ ליום.",
+          "fetched_at": "2026-11-18T14:26:15.383Z",
+          "content_sha256": "087025c363a4fa0daa0c0b7b370258527bd160595bc6d858d483dabd437097f0"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/sick-leave",
+          "quote_he": "סכום התגמול המקסימלי הוא 51,910 ₪ לחודש (תקרת הביטוח הלאומי), כולל התגמול הבסיסי ששולם עבור אותה תקופה.",
+          "fetched_at": "2026-11-18T14:26:15.383Z",
+          "content_sha256": "087025c363a4fa0daa0c0b7b370258527bd160595bc6d858d483dabd437097f0"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/sick-leave",
+          "quote_he": "תקופת הבקשה: לא עברו 12 חודשים מסיום ימי המחלה.",
+          "fetched_at": "2026-11-18T14:26:15.383Z",
+          "content_sha256": "087025c363a4fa0daa0c0b7b370258527bd160595bc6d858d483dabd437097f0"
+        }
+      ],
+      "verified": false,
+      "notes_he": "זהו תגמול הכנסה ולא החזר הוצאות; מסווג claim_refund כי נדרשת הגשת בקשה והתשלום חודשי בתגמולים."
+    },
+    {
+      "code": "medical-recuperation-travel-refund",
+      "name_he": "החזר נסיעה להבראה או חמי מרפא (אוטומטי)",
+      "area": "medical",
+      "payment_model": "automatic_grant",
+      "summary_he": "החזר נסיעה מהבית למלון וחזרה עד 150 ק\"מ לכל כיוון, פעם אחת על כל שהייה של 5 לילות לפחות; משולם אוטומטית בתלוש הראשון כ-90 יום לאחר סיום השהייה. טיפול ללא לינה - החזר יומי.",
+      "eligibility_he": "זכאות לטיפול בחמי מרפא או להבראה בבית מלון.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "אוטומטי לאחר דיווח בית המלון; יש לעדכן כתובת מגורים באזור האישי.",
+      "submission_channel": "automatic",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/expenses",
+          "quote_he": "מרחק הנסיעה המקסימלי שניתן לקבל עבורו החזר הוא 150 ק\"מ לכל כיוון.",
+          "fetched_at": "2026-11-18T14:26:39.402Z",
+          "content_sha256": "b8f5b679969a264738cb2483d6b52c5b39b65eda96768a83f7602e6aeb4c08d5"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/expenses",
+          "quote_he": "ברוב המקרים ההחזר ישולם בתלוש התגמולים הראשון שיופק כ-90 ימים לאחר סיום השהייה במלון.",
+          "fetched_at": "2026-11-18T14:26:39.402Z",
+          "content_sha256": "b8f5b679969a264738cb2483d6b52c5b39b65eda96768a83f7602e6aeb4c08d5"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/asthma",
+          "quote_he": "החזר הוצאות נסיעה – יש לך זכאות לקבלת החזר הוצאות עבור הנסיעה לבית המלון. התשלום מבוצע אוטומטית תוך 3 חודשים ללא צורך בהגשת מסמכים",
+          "fetched_at": "2026-11-18T18:30:00.936Z",
+          "content_sha256": "3ffb1fb01b03978f3c6deb6c5d6256d8beeca1828227f6ef3963067bfa9c61ee"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-recuperation-after-hospitalization",
+      "name_he": "הבראה לאחר אשפוז (בית מלון)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "הבראה בבית מלון בחודשיים הראשונים לאחר שחרור מאשפוז, מבית מאזן או מבית בטוח; הזכאות ומספר הימים נקבעים על ידי הרופא המחוזי.",
+      "eligibility_he": "שני תנאים: (1) האשפוז בעקבות מצב רפואי הקשור בנכות המוכרת; (2) אשפוז של 5 ימים לפחות בשל מצב פיזי או נפשי, או ניתוח שדורש 3 ימי אשפוז לפחות. אין הבראה לאחר אשפוז בחדר מיון, אשפוז יום או אשפוז לצורך בדיקות והערכה. מספר ימי ההבראה נקבע על ידי הרופא המחוזי לפי משך האשפוז והמצב. בפגיעה נפשית אפשר לקבל ימי הבראה גם ללא אשפוז (ראו mental-recuperation-hotel).",
+      "eligibility_rules": {
+        "notes": "אשפוז 5 ימים לפחות או ניתוח עם 3 ימי אשפוז לפחות, הקשור לנכות המוכרת."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "טופס שחרור מבית החולים",
+        "מסמך \"סיכום מחלה\""
+      ],
+      "how_to_apply_he": "שליחת טופס השחרור וסיכום המחלה למרפאה במחוז; הזמנת המלון דרך חברות התיירות של האגף (לפי בחירה בכל מלון בהסדר). מחלת לב איסכמית - אפשר לבקש מימוש במתקני הבראה עם פיקוח רפואי. מלווה - בקשה למרפאה עם סיכום רפואי. תט\"ר על ימי הטיפול - בקשה עם אישור שהייה מהמלון; החזר נסיעה אוטומטי תוך 3 חודשים.",
+      "submission_channel": "district_clinic",
+      "deadline_he": "למימוש בחודשיים מסיום האשפוז (פצועי מלחמת התקומה - עד חצי שנה מסיום האשפוז שלאחר הפציעה); אין צבירה.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 2
+      },
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/hospitalization",
+          "quote_he": "הבראה בבית מלון למימוש בחודשיים הראשונים שלאחר השחרור מאשפוז, מבית מאזן או מבית בטוח כדי לסייע בתהליך ההחלמה והחזרה לשגרה שלך.",
+          "fetched_at": "2026-11-18T14:27:09.617Z",
+          "content_sha256": "236db005d4a688ea8d76ca768ce9989d16056bfe50117205468fbb7f00400f8d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/hospitalization",
+          "quote_he": "אושפזת ל-5 ימים לפחות בשל מצב פיזי או נפשי, או עברת ניתוח שדורש 3 ימי אשפוז לפחות",
+          "fetched_at": "2026-11-18T18:30:04.077Z",
+          "content_sha256": "56d35bba17343b136704b08b3f0280ae8238f2f37f1482b08c431eeef699e2b9"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/hospitalization",
+          "quote_he": "האשפוז היה בעקבות מצב רפואי שקשור בנכות המוכרת",
+          "fetched_at": "2026-11-18T18:30:04.077Z",
+          "content_sha256": "56d35bba17343b136704b08b3f0280ae8238f2f37f1482b08c431eeef699e2b9"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/hospitalization",
+          "quote_he": "את ימי ההבראה ניתן לממש בתוך חודשיים מסיום האשפוז, לא ניתן לצבור אותם למימוש עתידי. עם זאת, פצועי מלחמת התקומה יכולים לממש את ימי ההבראה עד חצי שנה מסיום האשפוז שלאחר הפציעה.",
+          "fetched_at": "2026-11-18T18:30:04.077Z",
+          "content_sha256": "56d35bba17343b136704b08b3f0280ae8238f2f37f1482b08c431eeef699e2b9"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/hospitalization",
+          "quote_he": "לא ניתן לקבל הבראה לאחר אשפוז במקרים האלה: אושפזת בחדר מיון, שהית באשפוז יום או אושפזת לצורך בדיקות והערכה.",
+          "fetched_at": "2026-11-18T18:30:04.077Z",
+          "content_sha256": "56d35bba17343b136704b08b3f0280ae8238f2f37f1482b08c431eeef699e2b9"
+        }
+      ],
+      "verified": false,
+      "notes_he": "טבלת מספר ימי ההבראה לפי משך האשפוז מוצגת בעמוד באופן דינמי (בחירת משך אשפוז) ואינה בטקסט השמור, לכן אין מספרי ימים."
+    },
+    {
+      "code": "medical-family-hospitalization-rights",
+      "name_he": "זכויות למשפחה בזמן אשפוז (אובדן שכר, נסיעה וכלכלה, לינה)",
+      "area": "medical",
+      "payment_model": "event_grant",
+      "summary_he": "לבני משפחה של מאושפז מעל 24 שעות: תשלום אובדן שכר עד 3 חודשים, תשלום נסיעה וכלכלה 380 ₪ ליום (11,570 ₪ לחודש מלא), והחזר לינה עד 483 ₪ ללילה לאדם.",
+      "eligibility_he": "בני משפחה (הורים, בן/בת זוג, אחים עד 18, ילדים) של נכה מוכר או פצוע בתהליך הכרה, באשפוז 24 שעות ומעלה בבית חולים/מחלקה פסיכיאטרית/בית מאזן.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "תשלום נסיעה וכלכלה ליום אשפוז",
+          "amount": 380,
+          "currency": "ILS",
+          "unit": "per_day",
+          "vat": "unknown",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "תשלום נסיעה וכלכלה לחודש אשפוז מלא",
+          "amount": 11570,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "אובדן שכר - שכיר/עצמאי בחודש הראשון (שכר מינימום)",
+          "amount": 6443,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "אובדן שכר - עצמאי אחרי החודש הראשון",
+          "amount": 9632,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "עצמאי",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "לינה שלא בהסדר - החזר מרבי ללילה לאדם",
+          "amount": 483,
+          "currency": "ILS",
+          "unit": "per_night",
+          "vat": "unknown",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [
+        "3 תלושי שכר אחרונים ואישור מעסיק על אי-עבודה (שכירים)",
+        "קבלות לינה"
+      ],
+      "how_to_apply_he": "הגשה לאשת הקשר במחוז או באזור האישי.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "סכום התשלום הוא 380 ₪ ליום אשפוז, או 11,570 ₪ לחודש אשפוז מלא.",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "תשלום של 6,443 ₪ (שכר מינימום), ללא תלות במספר ימי האשפוז",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "תשלום של 9,632 ₪ בהתאם למספר ימי האשפוז והגשת אישור כי העיסוק עצמאי (בנוסף ישולם הפרש עבור החודש הראשון)",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/support/family-rights",
+          "quote_he": "ההחזר המקסימלי הוא 483 ₪ ללילה לאדם.",
+          "fetched_at": "2026-11-18T14:26:24.342Z",
+          "content_sha256": "8dc801d505ac2e83b2585faa82c85b9ebafdb3d9a009ae2b3bb143c47ed0e204"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הדף אינו מגדיר מועד/הגבלה נוספת; התשלום משולם לחשבון המאושפז."
+    },
+    {
+      "code": "medical-medicine-funding",
+      "name_he": "מימון תרופות (דרך סופר-פארם)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "האגף מממן את הטיפול התרופתי בפגיעה אם יש זכאות לטיפול רפואי; תרופות מאושרות מוזמנות באזור האישי (סופר-פארם); תרופות לסוכרת - לאחר שליחת מרשם למרפאה.",
+      "eligibility_he": "כל התנאים: (1) זכאות לטיפול רפואי מאגף השיקום (בזמן תהליך ההכרה או לאחר ההכרה); (2) הטיפול עבור הפגיעה/המחלה שהוכרה או שהוגשה עבורה בקשה להכרה; (3) בהמלצת רופא ובאישור הרופא המחוזי. בדרגת נכות מיוחדת 100%+ - טיפול תרופתי לכל בעיה רפואית גם אם אינה קשורה לנכות, כולל תרופות שנובעות מנטילת תרופות אחרות. האגף אינו כפוף לסל הבריאות ויכול לממן כל טיפול תרופתי נחוץ שאושר.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": false,
+        "notes": "בדרגת נכות מיוחדת 100%+ הזכאות לתרופות רחבה יותר (כל בעיה רפואית)."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "המלצה לטיפול תרופתי / מרשם מהרופא המטפל",
+        "טופס 29ג (ייבוא תרופה, טיפול מחוץ להתוויה או מינון חריג) - מהרופא המטפל",
+        "ויטמינים: המלצת הרופא המטפל למרפאה במחוז",
+        "נסיעה ארוכה לחו\"ל: בקשה למרשם מוגדל עד 3 חודשים"
+      ],
+      "how_to_apply_he": "שליחת המלצת הרופא המטפל למרפאה במחוז; הרופא המחוזי בודק ואם מאושר - מזמינים את התרופה באזור האישי. המרשמים מונפקים על ידי המרפאה והתרופות מסופקות על ידי סופר פארם. מרשם מוגדל לנסיעה לחו\"ל: עד 3 חודשים; מעבר לכך - דרך הקונסוליה. תשלום על טיפול/תרופות בחו\"ל - החזר מול קבלה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/medicine",
+          "quote_he": "אגף השיקום מספק את התרופות לנכי צה\"ל באמצעות חברת סופר פארם. ניתן להזמין תרופות שאושרו דרך האיזור האישי",
+          "fetched_at": "2026-11-18T14:25:29.903Z",
+          "content_sha256": "08964998331322462c6c57f3953e1fa520e025840aff92f285d41af91db75bf8"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/medicine/mimun-medicine",
+          "quote_he": "הטיפול ניתן בהתאם להמלצת רופא ובאישור הרופא או הרופאה המחוזיים",
+          "fetched_at": "2026-11-18T18:29:42.370Z",
+          "content_sha256": "197a2a61f1a890e2d261fe921accf6c0b8a9910ef11c5d6d0cc2afe410f7e975"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/medicine/mimun-medicine",
+          "quote_he": "חשוב לדעת, תוקפו של טופס 29ג הוא למשך חצי שנה, גם אם המרשם הוא בעל תוקף ארוך יותר.",
+          "fetched_at": "2026-11-18T18:29:42.370Z",
+          "content_sha256": "197a2a61f1a890e2d261fe921accf6c0b8a9910ef11c5d6d0cc2afe410f7e975"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/medicine/mimun-medicine",
+          "quote_he": "אגף השיקום אינו כפוף לסל הבריאות ויכול לממן עבורך כל טיפול תרופתי שנחוץ עבור הטיפול בפגיעה שלך.",
+          "fetched_at": "2026-11-18T18:29:42.370Z",
+          "content_sha256": "197a2a61f1a890e2d261fe921accf6c0b8a9910ef11c5d6d0cc2afe410f7e975"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/medical/medicine/mimun-medicine",
+          "quote_he": "אם יש לך נסיעה לחו\"ל למשך תקופה של עד 3 חודשים, ניתן לפנות למרפאה במחוז שלך לקבלת מרשם ל-3 חודשים לכל היותר.",
+          "fetched_at": "2026-11-18T18:29:42.370Z",
+          "content_sha256": "197a2a61f1a890e2d261fe921accf6c0b8a9910ef11c5d6d0cc2afe410f7e975"
+        }
+      ],
+      "verified": false,
+      "deadline_he": "תוקפו של טופס 29ג הוא חצי שנה, גם אם המרשם בעל תוקף ארוך יותר; לאחר שישה חודשים על הרופא להגיש את הטופס מחדש.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 6
+      },
+      "notes_he": "ויטמינים נחשבים בדרך כלל תוספי מזון; ניתנים רק כחלק מטיפול בבעיה רפואית מתועדת ובאישור הרופא המחוזי (חוזר 9). הזמנת תרופות - דרך סופר פארם. ציוד מתכלה - ראו medical-consumables-and-clothing-refund. קנאביס - ראו medical-cannabis-license-and-purchase."
+    },
+    {
+      "code": "medical-cannabis-license-and-purchase",
+      "name_he": "קנאביס רפואי: התחייבות לרופא להוצאת רישיון והחזר רכישה",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "התחייבות לרופא מורשה להנפקת רישיון קנאביס רפואי בעקבות הפגיעה, ומימון מלא של הקנאביס וציוד נלווה (דרך כרטיס נטען החל מ-1.1.26 או החזר), כולל מכשיר אידוי אחת לשלוש שנים.",
+      "eligibility_he": "אושר טיפול בקנאביס רפואי בעקבות הפגיעה שהוכרה: זכאות למימון מלא של הקנאביס והמוצרים הנלווים בהתאם למינון שברישיון. מימוש הזכאות רק עם רישיון בתוקף לשלושה חודשים ומעלה, מעודכן באגף. מרשם לקנאביס מקופת החולים משמש תחליף לרישיון. ההמלצה לרישיון - מרופא מומחה מטפל (בפוסט-טראומה/פגיעה נפשית - מפסיכיאטר).",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "מכשיר אידוי (Vaporizer) - עד, אחת לשלוש שנים",
+          "amount": 1999,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "excluded",
+          "subcategory": "מכשיר אידוי",
+          "citation_id": "c10"
+        },
+        {
+          "label_he": "החזר על הנפקת רישיון קנאביס בפרטי - עד (ללא מע\"מ)",
+          "amount": 343,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "excluded",
+          "subcategory": "הנפקת רישיון - ללא מע\"מ",
+          "citation_id": "c11"
+        },
+        {
+          "label_he": "החזר על הנפקת רישיון קנאביס בפרטי - עד (כולל מע\"מ)",
+          "amount": 401,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "included",
+          "subcategory": "הנפקת רישיון - כולל מע\"מ",
+          "citation_id": "c11"
+        },
+        {
+          "label_he": "קנאביס וציוד נלווה מתכלה - מימון מלא לפי המינון ברישיון (אין סכום קבוע)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "קנאביס",
+          "citation_id": "c12"
+        }
+      ],
+      "required_documents_he": [
+        "המלצה מרופא מומחה מטפל, כולל סיכום עדכני והבהרה שאין התוויית נגד",
+        "סיכום מידע רפואי מרופא משפחה כולל תמצית אבחנות",
+        "דוח ניפוק תרופות מקופת החולים",
+        "התחייבות ממרפאת המחוז לייעוץ רופא קנאביס (מהאזור האישי)",
+        "אישור נכות מפורט (כולל סעיפי הפגיעה)",
+        "דוח ניפוק תרופות ממשרד הביטחון",
+        "להחזר על הנפקת רישיון בפרטי: סיכום רפואי וחשבונית מס/קבלה",
+        "להצטרפות לכרטיס נטען או החזר ראשון: רישיון בתוקף והמלצה רפואית על הצורך בטיפול",
+        "להחזר מכשיר אידוי: קבלה דרך האזור האישי"
+      ],
+      "how_to_apply_he": "רישיון: המלצת רופא מומחה -> התחייבות (הפניה רפואית) ממרפאת המחוז לרופא מורשה (או רופא פרטי עם החזר) -> רישיון ממשרד הבריאות -> שליחת הרישיון למרפאה דרך האזור האישי; חידוש בכל שנה (כדאי להתחיל 3 חודשים לפני הפקיעה). רכישה: מ-1.1.26 ברישיון חדש/מחודש - רק בכרטיס נטען (בקשה למרפאה דרך האזור האישי, אישור ב-SMS, הזמנת כרטיס חינם באפליקציית Cal4Gov); הכרטיס נטען אוטומטית מדי חודש וחובה להעלות קבלה לאפליקציה אחרת התקציב לא יחודש; יתרה מתאפסת בסוף חודש. תקלות: מוקד ויזה כאל 03-5724223 (א-ה 8:00-16:00). מכשיר אידוי: רוכשים בעצמך ושולחים קבלה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/medicine",
+          "quote_he": "אם יש לך צורך בטיפול בקנאביס בעקבות הפגיעה, אפשר לקבל מאגף השיקום התחייבות לרופא לצורך הוצאת רישיון לקנאביס רפואי.",
+          "fetched_at": "2026-11-18T14:25:29.903Z",
+          "content_sha256": "08964998331322462c6c57f3953e1fa520e025840aff92f285d41af91db75bf8"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/medicine",
+          "quote_he": "פירוט הזכאות להחזר הוצאות מלא עבור רכישת קנאביס רפואי וציוד נלווה",
+          "fetched_at": "2026-11-18T14:25:29.903Z",
+          "content_sha256": "08964998331322462c6c57f3953e1fa520e025840aff92f285d41af91db75bf8"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/medicine/cannabis-buy",
+          "quote_he": "אפשר לממש את הזכאות רק אם יש לך רישיון בתוקף לטיפול בקנאביס רפואי לשלושה חודשים ומעלה, ואם הוא מעודכן באגף השיקום.",
+          "fetched_at": "2026-11-18T18:29:36.563Z",
+          "content_sha256": "0344a51a7aa78509080c20ee7426acf100b633ab548abc9b9a8797f180ba6c1b"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/medicine/cannabis-buy",
+          "quote_he": "הכרטיס ייטען בכל חודש בסכום שמגיע לך לפי הרישיון",
+          "fetched_at": "2026-11-18T18:29:36.563Z",
+          "content_sha256": "0344a51a7aa78509080c20ee7426acf100b633ab548abc9b9a8797f180ba6c1b"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/medical/medicine/cannabis-buy",
+          "quote_he": "חשוב: אם בחרת במסלול הכרטיס הנטען, לא יינתן החזר על רכישת קנאביס בדרך אחרת",
+          "fetched_at": "2026-11-18T18:29:36.563Z",
+          "content_sha256": "0344a51a7aa78509080c20ee7426acf100b633ab548abc9b9a8797f180ba6c1b"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/medical/medicine/cannabis-buy",
+          "quote_he": "אסור להשתמש בכרטיס נטען לצורך רכישת מכשיר אידוי (Vaporizer).",
+          "fetched_at": "2026-11-18T18:29:36.563Z",
+          "content_sha256": "0344a51a7aa78509080c20ee7426acf100b633ab548abc9b9a8797f180ba6c1b"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/medical/medicine/cannabis-license",
+          "quote_he": "אם יש לך מרשם לקנאביס רפואי מקופת החולים, הוא משמש תחליף לרישיון.",
+          "fetched_at": "2026-11-18T18:29:40.339Z",
+          "content_sha256": "f39ea5023b7579972025653a57eb47f5cdd88a7d8410994c281cae86aeea7769"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/medical/medicine/cannabis-license",
+          "quote_he": "כדי לחדש את הרישיון בזמן, כדאי להתחיל את התהליך שלושה חודשים לפני שפג התוקף של הרישיון הנוכחי.",
+          "fetched_at": "2026-11-18T18:29:40.339Z",
+          "content_sha256": "f39ea5023b7579972025653a57eb47f5cdd88a7d8410994c281cae86aeea7769"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/medical/medicine/cannabis-buy",
+          "quote_he": "מוקד ויזה כאל בטלפון 03-5724223, בימים ראשון עד חמישי, בשעות 8:00 עד 16:00.",
+          "fetched_at": "2026-11-18T18:29:36.563Z",
+          "content_sha256": "0344a51a7aa78509080c20ee7426acf100b633ab548abc9b9a8797f180ba6c1b"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/medical/medicine/cannabis-buy",
+          "quote_he": "מכשיר אידוי (Vaporizer), עד 1,999 ₪ + מע\"מ, אחת לשלוש שנים",
+          "fetched_at": "2026-11-18T18:29:36.563Z",
+          "content_sha256": "0344a51a7aa78509080c20ee7426acf100b633ab548abc9b9a8797f180ba6c1b"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/medical/medicine/cannabis-license",
+          "quote_he": "ניתן לקבל מאגף השיקום החזר הוצאות עבור הנפקת הרישיון עד לסכום של 343 ₪ (ללא מע\"מ) או 401 ₪ (כולל מע\"מ) בהתאם לקבלה",
+          "fetched_at": "2026-11-18T18:29:40.339Z",
+          "content_sha256": "f39ea5023b7579972025653a57eb47f5cdd88a7d8410994c281cae86aeea7769"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/medical/medicine/cannabis-buy",
+          "quote_he": "יש לך זכאות למימון מלא של הקנאביס והמוצרים הנלווים לו, בהתאם למינון שאושר לך ברישיון.",
+          "fetched_at": "2026-11-18T18:29:36.563Z",
+          "content_sha256": "0344a51a7aa78509080c20ee7426acf100b633ab548abc9b9a8797f180ba6c1b"
+        }
+      ],
+      "verified": false,
+      "deadline_he": "חידוש רישיון: מומלץ להתחיל שלושה חודשים לפני פקיעת הרישיון הנוכחי.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 3
+      },
+      "notes_he": "רופאים בהסדר עם האגף להנפקת רישיון (ללא עלות): פרופ' אברהם ויינברום, ד\"ר מלכה לזר, ד\"ר אנה בלזר, ד\"ר נתן כספי (שלוחת נתניה), ד\"ר אזקיל אלכסיס פלכטר, נור מד בע\"מ. משאף סייקי (Syke) - התחייבות מהמרפאה, ללא החזרים. רכישה בחו\"ל: רישיון ישראלי תקף בישראל בלבד; אם הטיפול מאושר במדינת היעד - החזר מלא לפי חשבוניות (בדיקת רופא ורכישה). ראו גם process-cannabis-reclaim-submission. מ-1.1.26 שינוי ברכישה - כרטיס נטען."
+    },
+    {
+      "code": "medical-hippotherapy",
+      "name_he": "היפותרפיה - רכיבה טיפולית על סוסים",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "התחייבות לטיפולי היפותרפיה בחוות רכיבה מותאמת, לנכי שיתוק או פגיעת ראש לפי אחוזי הנכות שנקבעו.",
+      "eligibility_he": "כל התנאים: (1) אחוזי נכות בשל שיתוק - 80% ומעלה, או פגיעת ראש - 60% ומעלה בשל פגיעה מוחית; (2) המלצת רופא שיקומי לטיפולי היפותרפיה. בדרגת נכות מיוחדת 100%+ הטיפולים נספרים בסל הטיפולים הפיזיקליים (עד 6 טיפולים בשבוע מכל הסוגים יחד).",
+      "eligibility_rules": {
+        "injury_types": [
+          "head",
+          "limbs"
+        ],
+        "min_disability_percent": 60,
+        "notes": "שיתוק - 80% ומעלה; פגיעת ראש (פגיעה מוחית) - 60% ומעלה."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "המלצה מרופא שיקום לטיפולי היפותרפיה"
+      ],
+      "how_to_apply_he": "פנייה למרפאה במחוז עם המלצת רופא שיקום. לאחר בדיקה מונפקת התחייבות לחווה מוכרת לבדיקת התאמה ולטיפולים; ההתחייבות תקפה עד שנה, והארכה - פנייה חוזרת למרפאה לבדיקת זכאות. בדיקת ההתאמה והטיפולים במועדון רכיבה טיפולית מוכר, מוסמך ונגיש.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness",
+          "quote_he": "נכי צה\"ל עם שיתוק או פגיעת ראש יכולים לקבל התחייבות לטיפולי היפותרפיה בהתאם לאחוזי הנכות שנקבעו.",
+          "fetched_at": "2026-11-18T14:25:26.831Z",
+          "content_sha256": "ad999585023d059fa9238a46926c239c569b4af6adf3f2c7e4b0db4d6323f53c"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/hippotherapy",
+          "quote_he": "שיתוק - 80% נכות ומעלה בשל שיתוק",
+          "fetched_at": "2026-11-18T18:29:51.534Z",
+          "content_sha256": "834b09d72a92ebf4b9db385075661e275e8f4d3c80fa91c7f3ccbb29e20ca978"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/hippotherapy",
+          "quote_he": "פגיעת ראש - 60% ומעלה בשל פגיעה מוחית",
+          "fetched_at": "2026-11-18T18:29:51.534Z",
+          "content_sha256": "834b09d72a92ebf4b9db385075661e275e8f4d3c80fa91c7f3ccbb29e20ca978"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/hippotherapy",
+          "quote_he": "תוקף ההתחייבות יהיה לתקופה של עד שנה אחת.",
+          "fetched_at": "2026-11-18T18:29:51.534Z",
+          "content_sha256": "834b09d72a92ebf4b9db385075661e275e8f4d3c80fa91c7f3ccbb29e20ca978"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/hippotherapy",
+          "quote_he": "בסך הכול ניתן לקבל עד 6 טיפולים פיזיקליים בשבוע מכל הסוגים יחד.",
+          "fetched_at": "2026-11-18T18:29:51.534Z",
+          "content_sha256": "834b09d72a92ebf4b9db385075661e275e8f4d3c80fa91c7f3ccbb29e20ca978"
+        }
+      ],
+      "verified": false,
+      "deadline_he": "תוקף ההתחייבות עד שנה אחת.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "notes_he": "אין מחיר מפורסם (התחייבות לחווה). הוראה 50.21 (2010) הישנה לא שימשה."
+    },
+    {
+      "code": "medical-occupational-therapy-chiropractic",
+      "name_he": "ריפוי בעיסוק וכירופרקטיקה (טיפולים פרא-רפואיים)",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "ריפוי בעיסוק וכירופרקטיקה ניתנים כחלק מהזכאות לטיפולים פרא-רפואיים בהתחייבות (הפניה רפואית) של הרופא המחוזי. ההתחייבות הראשונה: 8 טיפולים.",
+      "eligibility_he": "(1) זכאות לטיפול רפואי מאגף השיקום; (2) הטיפול נחוץ עבור פגיעה שהוכרה (או שהוגשה בקשה להכרה) בהמלצת רופא מומחה ובאישור הרופא המחוזי. משותקים/מרותקים לכיסא גלגלים בדרגת נכות מיוחדת 100%+: הטיפולים במסגרת 6 טיפולים פיזיקאליים בשבוע. ההחלטה על התחייבות היא של הרופא המחוזי.",
+      "eligibility_rules": {
+        "notes": "חל על כל מי שזכאי לטיפול רפואי; אין סף אחוזי נכות בעמוד. משותקים/כיסא גלגלים 100%+ - 6 טיפולים פיזיקאליים בשבוע."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "המלצת רופא מומחה (מצורפת לפנייה למרפאה אם אין אפשרות להפיק התחייבות באזור האישי)",
+        "התחייבות (הפניה רפואית) לרופא מומחה לקבלת המלצה, ולאחר מכן התחייבות לטיפול הרצוי"
+      ],
+      "how_to_apply_he": "מפיקים באזור האישי התחייבות (הפניה רפואית) לרופא מומחה; לאחר קבלת המלצה מפיקים התחייבות לטיפול הרצוי (ריפוי בעיסוק / כירופרקטיקה). אם אי אפשר להפיק באזור האישי - פנייה למרפאה במחוז. ההתחייבות לטיפול קרוב ככל האפשר למגורים וכוללת אבחון, תוכנית טיפולים, ביצוע והערכה. ההתחייבות הראשונה: 8 טיפולים בתוך חודש וחצי מהטיפול הראשון; הטיפול הראשון בתוך שבוע מקבלת ההתחייבות. כל טיפול 30 דקות לפחות (ריפוי בעיסוק למשותקים בכיסא גלגלים - 45 דקות); טיפול אחד ביום לכל היותר. המשך מעבר ל-8 טיפולים - התחייבות נוספת של הרופא המחוזי לפי תוכנית הטיפול.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness",
+          "quote_he": "ריפוי בעיסוק הוא טיפול פרא-רפואי שמסייע בתהליך השיקום, בדרך לחזרה לתפקוד מיטבי בעיסוקים המשמעותיים שלך בבית, בעבודה ובקהילה.",
+          "fetched_at": "2026-11-18T14:25:26.831Z",
+          "content_sha256": "ad999585023d059fa9238a46926c239c569b4af6adf3f2c7e4b0db4d6323f53c"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/occupational-therapy",
+          "quote_he": "ההתחייבות הראשונה תהיה לשמונה טיפולים, שצריכים להתבצע בתוך חודש וחצי ממועד הטיפול הראשון",
+          "fetched_at": "2026-11-18T18:29:54.686Z",
+          "content_sha256": "47909725175a9a066ccd7e2f5085b95b059a9929c7b0dc2231a6329b86bf6eef"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/occupational-therapy",
+          "quote_he": "במקרה של משותקים או מרותקים לכיסא גלגלים בדרגת נכות מיוחדת 100%+, הזכאות לטיפולי ריפוי בעיסוק היא במסגרת הזכאות ל-6 טיפולים פיזיקאליים בשבוע.",
+          "fetched_at": "2026-11-18T18:29:54.686Z",
+          "content_sha256": "47909725175a9a066ccd7e2f5085b95b059a9929c7b0dc2231a6329b86bf6eef"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/occupational-therapy",
+          "quote_he": "טיפול בודד יימשך 30 דקות לפחות, ובמקרה של מטופל או מטופלת המתמודדים עם שיתוק ומרותקים לכיסא גלגלים - 45 דקות לפחות",
+          "fetched_at": "2026-11-18T18:29:54.686Z",
+          "content_sha256": "47909725175a9a066ccd7e2f5085b95b059a9929c7b0dc2231a6329b86bf6eef"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/chiropractic",
+          "quote_he": "הטיפול נחוץ עבור פגיעה שהוכרה או שהוגשה עבורה בקשה להכרה בהתאם להמלצת רופא מומחה ובאישור הרופא המחוזי שלך",
+          "fetched_at": "2026-11-18T18:29:45.630Z",
+          "content_sha256": "f58c329ef806a05f95f79c9c0f08cb91b0cb1fa900d2b6d56aad0e60dc2cfa0a"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/chiropractic",
+          "quote_he": "הטיפול הראשון צריך להתקיים בתוך שבוע לכל היותר מקבלת ההתחייבות. תוקף ההתחייבות יהיה לשלושה חודשים",
+          "fetched_at": "2026-11-18T18:29:45.630Z",
+          "content_sha256": "f58c329ef806a05f95f79c9c0f08cb91b0cb1fa900d2b6d56aad0e60dc2cfa0a"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/chiropractic",
+          "quote_he": "במקרה של משותקים או מרותקים לכיסא גלגלים בדרגת נכות מיוחדת 100%+, הזכאות לטיפולי כירופרקטיקה היא במסגרת הזכאות ל-6 טיפולים פיזיקאליים בשבוע.",
+          "fetched_at": "2026-11-18T18:29:45.630Z",
+          "content_sha256": "f58c329ef806a05f95f79c9c0f08cb91b0cb1fa900d2b6d56aad0e60dc2cfa0a"
+        }
+      ],
+      "verified": false,
+      "deadline_he": "כירופרקטיקה: תוקף ההתחייבות שלושה חודשים; 8 הטיפולים הראשונים בתוך חודש וחצי מהטיפול הראשון.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 3
+      },
+      "notes_he": "אין מחיר מפורסם (התחייבות לספק). הכירופרקטים עם תעודת עיסוק ממשרד הבריאות; מרפאים בעיסוק בעלי תואר ראשון ורישיון משרד הבריאות. מועד התוקף של 3 חודשים מצוין לכירופרקטיקה בלבד."
+    },
+    {
+      "code": "medical-fitness-devices",
+      "name_he": "מכשירי תנועה וכושר",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "זכאות לרכישת מכשירי כושר לשימור יכולת התנועה בהתאם לפגיעה (שיתוק, כוויות, פגיעות אורתופדיות, עיוורון); פרטים לא נשמרו.",
+      "eligibility_he": "לפי הפגיעה: שיתוק, כוויות, פגיעות אורתופדיות, ועיוורון. מסלול הליכה (הליכון חשמלי) ואופני טנדם/כושר: דרגת נכות מיוחדת 100%+ בשל עיוורון. מעמל אקטיבי-פסיבי (APT): פגיעות קשות בגפיים (שיתוק, פגיעות אורתופדיות, כוויות) - לאחר אישור ובדיקת התאמה.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": false,
+        "injury_types": [
+          "limbs",
+          "vision"
+        ],
+        "notes": "הליכון ואופני טנדם/כושר: עיוורון 100%+. APT: פגיעות קשות בגפיים."
+      },
+      "rates": [
+        {
+          "label_he": "מסלול הליכה (הליכון חשמלי) - החזר חד-פעמי, עד (כולל מע\"מ)",
+          "amount": 5000,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "included",
+          "subcategory": "מסלול הליכה",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "אופני טנדם / אופני כושר - החזר חד-פעמי, עד (כולל מע\"מ)",
+          "amount": 13500,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "included",
+          "subcategory": "אופני טנדם/כושר",
+          "citation_id": "c6"
+        }
+      ],
+      "required_documents_he": [
+        "קבלה על רכישת המכשיר (הליכון/אופניים)"
+      ],
+      "how_to_apply_he": "פנייה למרפאה במחוז לבירור זכאות. הליכון ואופניים: רוכשים בעצמך ושולחים קבלה למרפאה (החזר חד-פעמי). מעמל APT: אם הבקשה מאושרת - הפניה למומחה לבדיקת התאמה ואז התחייבות לקבלת המכשיר מהספק; החלפה לפי צורך ולא פחות מ-10 שנים.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness",
+          "quote_he": "זכאות לרכישת מכשירי כושר לשימור יכולת התנועה בהתאם לפגיעה.",
+          "fetched_at": "2026-11-18T14:25:26.831Z",
+          "content_sha256": "ad999585023d059fa9238a46926c239c569b4af6adf3f2c7e4b0db4d6323f53c"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/exercise-machines",
+          "quote_he": "הזכאות ניתנת למי שנקבעה דרגת נכות מיוחדת 100%+ בשל עיוורון.",
+          "fetched_at": "2026-11-18T18:29:48.491Z",
+          "content_sha256": "92667cc01e627e7acdd796841140c9a6a15b98b036435dd75a1c53b4750bb4ed"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/exercise-machines",
+          "quote_he": "החלפת המכשיר תבוצע בהתאם לצורך וכעבור לא פחות מ-10 שנים.",
+          "fetched_at": "2026-11-18T18:29:48.491Z",
+          "content_sha256": "92667cc01e627e7acdd796841140c9a6a15b98b036435dd75a1c53b4750bb4ed"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/exercise-machines",
+          "quote_he": "הסיוע ברכישת כל מכשיר כושר ניתן באופן שונה בהתאם למכשיר: החזר כספי לאחר הרכישה או הנפקת התחייבות (הפניה רפואית) לספק.",
+          "fetched_at": "2026-11-18T18:29:48.491Z",
+          "content_sha256": "92667cc01e627e7acdd796841140c9a6a15b98b036435dd75a1c53b4750bb4ed"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/exercise-machines",
+          "quote_he": "סכום ההחזר על רכישת המסלול הוא עד 5,000 ₪ (כולל מע\"מ).",
+          "fetched_at": "2026-11-18T18:29:48.491Z",
+          "content_sha256": "92667cc01e627e7acdd796841140c9a6a15b98b036435dd75a1c53b4750bb4ed"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/medical/physical-fitness/exercise-machines",
+          "quote_he": "סכום ההחזר על רכישת אחד מסוגי האופניים האלו הוא עד 13,500 ₪ (כולל מע\"מ).",
+          "fetched_at": "2026-11-18T18:29:48.491Z",
+          "content_sha256": "92667cc01e627e7acdd796841140c9a6a15b98b036435dd75a1c53b4750bb4ed"
+        }
+      ],
+      "verified": false,
+      "notes_he": "שני הסכומים הם החזר חד-פעמי; לא צוין מחזוריות להחלפת הליכון/אופניים. מדיניות אחריות ותיקונים - לפי הספק. מעמל APT - ללא סכום (התחייבות לספק). הוראות 53.09 ו-51.04 מוזכרות כמסמכים רלוונטיים."
+    },
+    {
+      "code": "medical-nursing-and-home-care",
+      "name_he": "אשפוז במוסד סיעודי, אשפוז יום, אשפוז ביתי ומלווה",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "מימון מלא או חלקי של אשפוז במוסד סיעודי; אשפוז יום ואשפוז ביתי כחלופה; מלווה לסיוע בתפקוד יומיומי לכמה שעות ביום או לכל היממה (לפי תיאור בעמוד הנושא).",
+      "eligibility_he": "לפי מצב תפקודי רפואי; תנאים מלאים לא בתמונות המקור.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/hospitalization",
+          "quote_he": "אם המצב התפקודי שלך מחייב מעבר למוסד סיעודי לצורך עזרה בפעולות היום-יום, באפשרותך לקבל מימון מלא או חלקי של עלות האשפוז",
+          "fetched_at": "2026-11-18T14:27:09.617Z",
+          "content_sha256": "236db005d4a688ea8d76ca768ce9989d16056bfe50117205468fbb7f00400f8d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/hospitalization",
+          "quote_he": "אם יש לך קושי לבצע פעולות בסיסיות בגלל מצב פיזי או נפשי, אפשר לקבל מלווה שיסייע לך למספר שעות ביום או לכל היממה.",
+          "fetched_at": "2026-11-18T14:27:09.617Z",
+          "content_sha256": "236db005d4a688ea8d76ca768ce9989d16056bfe50117205468fbb7f00400f8d"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-guide-dog",
+      "name_he": "כלב נחייה לאנשים עם עיוורון",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "זכאות לכלב נחייה ולכיסוי הוצאות הטיפול בו (לפי תיאור בעמוד הנושא).",
+      "eligibility_he": "עיוורון; פרטים לא נשמרו.",
+      "eligibility_rules": {
+        "injury_types": [
+          "vision"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/hospitalization",
+          "quote_he": "מי שמתמודדים עם עיוורון יכולים להיות זכאים לכלב נחייה ולכיסוי הוצאות הטיפול בו",
+          "fetched_at": "2026-11-18T14:27:09.617Z",
+          "content_sha256": "236db005d4a688ea8d76ca768ce9989d16056bfe50117205468fbb7f00400f8d"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-distress-services",
+      "name_he": "לחצני מצוקה וקרדיו-ביפר לחולי לב",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "לחצני מצוקה המחוברים למוקד חירום מאויש, ושירות קרדיו-ביפר לניטור פעילות לבבית (לפי תיאור בעמוד הנושא).",
+      "eligibility_he": "פרטים לא נשמרו.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למרפאה במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment",
+          "quote_he": "הלחצנים מחוברים למוקד חירום מאויש, מאפשרים להזעיק עזרה מיידית במצבי חירום ויכולים להציל חיים",
+          "fetched_at": "2026-11-18T14:25:20.764Z",
+          "content_sha256": "b1b54dbf7a7352b76c3680893b0e368dcdaf5503f19427d111c6752fba6304b0"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment",
+          "quote_he": "שירות לניטור הפעילות הלבבית באמצעות מכשיר המזהה מצבים מסכני חיים.",
+          "fetched_at": "2026-11-18T14:25:20.764Z",
+          "content_sha256": "b1b54dbf7a7352b76c3680893b0e368dcdaf5503f19427d111c6752fba6304b0"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "medical-consumables-and-clothing-refund",
+      "name_he": "ציוד רפואי מתכלה והחזר על פריטי לבוש",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "ציוד רפואי מתכלה (חבישה, מזרקים ומחטים, ציוד לטיפול בצרכים ועוד) שאושר ניתן להזמנה לבית באזור האישי, ונשלח באמצעות סופר פארם. החזר על פריטי לבוש מפורט ברשומה medical-clothing-items-refund.",
+      "eligibility_he": "צורך בציוד מתכלה כחלק מהטיפול הרפואי בפגיעה, בהמלצה/מסמכים רפואיים שאושרו במרפאת המחוז.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [
+        "מסמכים רפואיים עם המלצה לטיפול או שמעידים על הצורך בציוד עבור הטיפול בפגיעה"
+      ],
+      "how_to_apply_he": "בפעם הראשונה: שליחת מסמכים רפואיים למרפאה במחוז. לאחר אישור, רשימת הפריטים והכמות מופיעה במערכת להזמנת ציוד מתכלה באזור האישי; משם מזמינים (גם כמות מוגדלת עד חצי שנה, בקשה מיוחדת לאחות, מעקב משלוח). אפשר להזמין גם במוקד האגף *8150. המשלוח עד הבית בלבד באמצעות סופר פארם (לא ניתן לאסוף מהסניפים).",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment",
+          "quote_he": "ציוד שדורש תחלופה בתדירות גבוהה בעקבות בלאי או שימוש חד-פעמי. ניתן להזמין ציוד שאושר לך באזור האישי ישירות לביתך",
+          "fetched_at": "2026-11-18T14:25:20.764Z",
+          "content_sha256": "b1b54dbf7a7352b76c3680893b0e368dcdaf5503f19427d111c6752fba6304b0"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment",
+          "quote_he": "ההחזר משולם בהתאם לקבלה על רכישת הפריט",
+          "fetched_at": "2026-11-18T14:25:20.764Z",
+          "content_sha256": "b1b54dbf7a7352b76c3680893b0e368dcdaf5503f19427d111c6752fba6304b0"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/equipment/consumable",
+          "quote_he": "אם יש לך צורך בציוד מתכלה כחלק מהטיפול הרפואי בך, יש לשלוח למרפאה במחוז שלך מסמכים רפואיים עם המלצה לטיפול או שמעידים על הצורך בציוד עבור הטיפול בפגיעה שלך.",
+          "fetched_at": "2026-11-18T18:29:33.462Z",
+          "content_sha256": "a0a53f8f243acf64fa556fc4f528a25561d0f6811088cbf49a598ef021424e9b"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/equipment/consumable",
+          "quote_he": "להזמין כמות מוגדלת לתקופה ממושכת (עד חצי שנה)",
+          "fetched_at": "2026-11-18T18:29:33.462Z",
+          "content_sha256": "a0a53f8f243acf64fa556fc4f528a25561d0f6811088cbf49a598ef021424e9b"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/medical/equipment/consumable",
+          "quote_he": "בשונה מהזמנת תרופות, ציוד מתכלה ניתן לקבל במשלוח עד הבית בלבד. לא ניתן לאסוף את ההזמנה מסניפי הרשת.",
+          "fetched_at": "2026-11-18T18:29:33.462Z",
+          "content_sha256": "a0a53f8f243acf64fa556fc4f528a25561d0f6811088cbf49a598ef021424e9b"
+        }
+      ],
+      "verified": false,
+      "notes_he": "ההחזר על פריטי לבוש (גופיות, תחתונים, כפפות) הועבר לרשומה נפרדת medical-clothing-items-refund. אין מחיר לציוד המתכלה (אספקה ישירה)."
+    },
+    {
+      "code": "medical-clothing-items-refund",
+      "name_he": "החזר כספי על פריטי לבוש (גופיות, הלבשה תחתונה, כפפות)",
+      "area": "medical",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר על רכישת פריטי לבוש בהתאם לפגיעה: גופיות ארוכות, תחתונים ארוכים, כפפות עור או פרווה. ההחזר משולם בהתאם לקבלה על רכישת הפריט.",
+      "eligibility_he": "גופיות: 20% נכות ומעלה בשל פגיעת גב (גופיות ארוכות). הלבשה תחתונה: 20% נכות ומעלה בשל צלקות (תחתונים ארוכים). כפפות עור/פרווה: 20% נכות לפחות על פגיעה בידיים, בשל פגיעה ישירה בכף היד, הפרעות במחזור הדם שמשפיעות על התחושה, או הפרעה במערכת העצבים ההיקפית שגורמת לתחושת קור. נעליים ומדרסים - ציוד רפואי (ראו medical-orthopedic-shoes). מומלץ לפנות למרפאה במחוז לפני הרכישה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "injury_types": [
+          "back",
+          "limbs"
+        ],
+        "notes": "גופיות - פגיעת גב; תחתונים - צלקות; כפפות - פגיעה בידיים."
+      },
+      "rates": [
+        {
+          "label_he": "גופיות - החזר לכל פריט (עד 3 פריטים, אחת לשנתיים)",
+          "amount": 50,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "גופיות - לפריט",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "גופיות - סה\"כ אחת לשנתיים (3 פריטים)",
+          "amount": 150,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "גופיות - סה\"כ",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "תחתונים ארוכים - החזר לכל פריט (עד 3 פריטים, אחת לשנתיים)",
+          "amount": 50,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "הלבשה תחתונה - לפריט",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "תחתונים ארוכים - סה\"כ אחת לשנתיים (3 פריטים)",
+          "amount": 150,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "הלבשה תחתונה - סה\"כ",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "כפפות עור או פרווה - עד, פעם בשנתיים",
+          "amount": 250,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "כפפות",
+          "citation_id": "c6"
+        }
+      ],
+      "required_documents_he": [
+        "קבלה על רכישת הפריט"
+      ],
+      "how_to_apply_he": "שליחת הקבלה על הרכישה למרפאה במחוז (דרך האזור האישי). לאחר ההחזר הראשון אפשר לעקוב באזור האישי (\"ציוד ארוך טווח\") מתי אפשר לממש שוב.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/equipment/clothing-payment",
+          "quote_he": "ההחזר משולם בהתאם לקבלה על רכישת הפריט",
+          "fetched_at": "2026-11-18T18:29:30.717Z",
+          "content_sha256": "3baeeff5a70146ba859e6b3d96c085dfa962c1f23089c09a234cee7913bda980"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/equipment/clothing-payment",
+          "quote_he": "לקבלת ההחזר יש לשלוח את הקבלה על הרכישה למרפאה במחוז בקישור הזה",
+          "fetched_at": "2026-11-18T18:29:30.717Z",
+          "content_sha256": "3baeeff5a70146ba859e6b3d96c085dfa962c1f23089c09a234cee7913bda980"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/equipment/clothing-payment",
+          "quote_he": "ניתן לקבל החזר כספי על רכישת גופיות ארוכות אם נקבעו לך 20% נכות ומעלה בשל פגיעת גב.",
+          "fetched_at": "2026-11-18T18:29:30.717Z",
+          "content_sha256": "3baeeff5a70146ba859e6b3d96c085dfa962c1f23089c09a234cee7913bda980"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/equipment/clothing-payment",
+          "quote_he": "סכום ההחזר הוא עד 50 ₪ לכל פריט, וניתן לקבל החזר על שלושה פריטים, פעם בשנתיים. כלומר, אחת לשנתיים ניתן לקבל בסך הכול החזר של 150 ₪",
+          "fetched_at": "2026-11-18T18:29:30.717Z",
+          "content_sha256": "3baeeff5a70146ba859e6b3d96c085dfa962c1f23089c09a234cee7913bda980"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/medical/equipment/clothing-payment",
+          "quote_he": "סכום ההחזר הוא עד 50 ₪ לכל פריט, וניתן לקבל החזר על שלושה פריטים, פעם בשנתיים. כלומר, אחת לשנתיים ניתן לקבל החזר של 150 ₪",
+          "fetched_at": "2026-11-18T18:29:30.717Z",
+          "content_sha256": "3baeeff5a70146ba859e6b3d96c085dfa962c1f23089c09a234cee7913bda980"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/medical/equipment/clothing-payment",
+          "quote_he": "סכום ההחזר שניתן לקבל הוא עד 250 ₪, פעם בשנתיים.",
+          "fetched_at": "2026-11-18T18:29:30.717Z",
+          "content_sha256": "3baeeff5a70146ba859e6b3d96c085dfa962c1f23089c09a234cee7913bda980"
+        }
+      ],
+      "verified": false,
+      "notes_he": "מחזוריות: אחת לשנתיים לכל סוג פריט. מע\"מ לא צוין. חוזר רפואי 15 (כפפות, 2023) מוזכר בעמוד כמסמך רלוונטי ולא שימש לפירוט."
+    },
+    {
+      "code": "medical-asthma-recuperation",
+      "name_he": "הבראה לחולי אסטמה (קצרת) - בית מלון",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "תקופת הבראה שנתית בבית מלון בערד, ים המלח, ירושלים או צפת למי שיש לו אסטמה על רקע אלרגי: 28 ימי טיפול בשנת זכאות, שהייה מינימלית של 14 ימים ברצף.",
+      "eligibility_he": "20% נכות ומעלה בעקבות אסטמה על רקע אלרגי. מחלות ריאות אחרות (COPD, RPD) אינן מזכות. את הבקשה הראשונה מגישים למרפאה במחוז עם מכתב מרופא מומחה במרפאת ריאות המאשר את הרקע האלרגי.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "injury_types": [
+          "other"
+        ],
+        "notes": "אסטמה על רקע אלרגי בלבד."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "מכתב מרופא מומחה במרפאת ריאות המאשר את הרקע האלרגי למחלה (בקשה ראשונה)"
+      ],
+      "how_to_apply_he": "בקשה ראשונה למרפאה במחוז; אם אושרה - הימים מתחדשים אוטומטית מדי שנה ללא בקשה נוספת. הזמנת המלון דרך חברות התיירות (ערד, ים המלח, ירושלים, צפת). ימי הטיפול: 28 בשנה; פיצול לשתי תקופות של 14 ימים, או שהייה אחת של עד 28 ימים (אם פחות - יש לוותר מראש על הנותרים). אין צבירה לשנה הבאה. מלווה - בקשה למרפאה עם סיכום רפואי. תט\"ר על ימי הטיפול - בקשה עם אישור שהייה מהמלון. החזר נסיעה אוטומטי תוך 3 חודשים ללא מסמכים.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/asthma",
+          "quote_he": "יש לך זכאות לתקופת הבראה אם נקבעו לך 20% נכות ומעלה בעקבות אסטמה על רקע אלרגי.",
+          "fetched_at": "2026-11-18T18:30:00.936Z",
+          "content_sha256": "3ffb1fb01b03978f3c6deb6c5d6256d8beeca1828227f6ef3963067bfa9c61ee"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/asthma",
+          "quote_he": "ניתן לקבל 28 ימי טיפול למימוש בשנת הזכאות. משך תקופת הטיפול המינימלי הוא 14 ימים ברצף, לא ניתן לנסוע לטיפול לתקופה קצרה יותר.",
+          "fetched_at": "2026-11-18T18:30:00.936Z",
+          "content_sha256": "3ffb1fb01b03978f3c6deb6c5d6256d8beeca1828227f6ef3963067bfa9c61ee"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/asthma",
+          "quote_he": "אם הבקשה תאושר, ימי ההבראה שלך יתחדשו באופן אוטומטי מדי שנה ללא צורך בהגשת בקשה נוספת.",
+          "fetched_at": "2026-11-18T18:30:00.936Z",
+          "content_sha256": "3ffb1fb01b03978f3c6deb6c5d6256d8beeca1828227f6ef3963067bfa9c61ee"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/asthma",
+          "quote_he": "את הבקשה הראשונה יש להגיש למרפאה במחוז שלך בצירוף מכתב מרופא מומחה במרפאת ריאות שמאשר את הרקע האלרגי למחלה.",
+          "fetched_at": "2026-11-18T18:30:00.936Z",
+          "content_sha256": "3ffb1fb01b03978f3c6deb6c5d6256d8beeca1828227f6ef3963067bfa9c61ee"
+        }
+      ],
+      "verified": false,
+      "deadline_he": "ימי הטיפול (28) נוצלים בשנת הזכאות; אין צבירה; אם התקופה התחילה בסוף שנה והמשיכה לשנה הבאה - הכל נחשב לשנה שבה התחילה.",
+      "notes_he": "נוסף כרשומה חדשה מעמוד \"הבראה לחולי אסטמה\". הוראה 50.08 (2008) לא שימשה."
+    },
+    {
+      "code": "medical-psoriasis-dead-sea",
+      "name_he": "טיפול בים המלח לחולי פסוריאזיס",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "תקופת הבראה שנתית בבית מלון בים המלח לחולי פסוריאזיס: 28 ימי טיפול בשנת זכאות, שהייה מינימלית של 14 ימים ברצף.",
+      "eligibility_he": "אחוזי נכות שנקבעו בעקבות מחלת הפסוריאזיס.",
+      "eligibility_rules": {
+        "injury_types": [
+          "other"
+        ],
+        "notes": "מחלת הפסוריאזיס; סף אחוזי נכות לא צוין."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "המלצה מרופא מומחה (אם אין מרשם מאושר להזמנת תכשירים)"
+      ],
+      "how_to_apply_he": "פנייה למרפאה במחוז; אם אושרה - הימים מתחדשים אוטומטית מדי שנה. הזמנת ימי טיפול בבתי מלון בים המלח דרך חברות התיירות. תרופות ומשחות לשהייה - להזמין לפחות 10 ימים לפני הנסיעה. מלווה - בקשה למרפאה עם סיכום רפואי. תט\"ר על ימי הטיפול - בקשה עם אישור שהייה מהמלון. החזר נסיעה אוטומטי תוך 3 חודשים ללא מסמכים.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/psoriasis",
+          "quote_he": "באפשרותך לקבל ימי הבראה לחולי פסוריאזיס אם נקבעו לך אחוזי נכות בעקבות מחלת הפסוריאזיס.",
+          "fetched_at": "2026-11-18T18:30:09.632Z",
+          "content_sha256": "dcbcb274ae05c9b5829e14a9d74784c297f0c34f6d5d3ed7431de189dcfd6b70"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/psoriasis",
+          "quote_he": "ניתן לקבל 28 ימי טיפול למימוש בשנת הזכאות. משך תקופת הטיפול המינימלי הוא 14 ימים ברצף, לא ניתן לנסוע לטיפול לתקופה קצרה יותר.",
+          "fetched_at": "2026-11-18T18:30:09.632Z",
+          "content_sha256": "dcbcb274ae05c9b5829e14a9d74784c297f0c34f6d5d3ed7431de189dcfd6b70"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/psoriasis",
+          "quote_he": "אם הבקשה תאושר, ימי ההבראה שלך יתחדשו באופן אוטומטי מדי שנה ללא צורך בהגשת בקשה נוספת.",
+          "fetched_at": "2026-11-18T18:30:09.632Z",
+          "content_sha256": "dcbcb274ae05c9b5829e14a9d74784c297f0c34f6d5d3ed7431de189dcfd6b70"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/psoriasis",
+          "quote_he": "את התרופות או תכשירים שנחוצים לך עבור השהייה בים המלח יש להזמין לפחות 10 ימים לפני הנסיעה.",
+          "fetched_at": "2026-11-18T18:30:09.632Z",
+          "content_sha256": "dcbcb274ae05c9b5829e14a9d74784c297f0c34f6d5d3ed7431de189dcfd6b70"
+        }
+      ],
+      "verified": false,
+      "deadline_he": "28 ימי טיפול בשנת זכאות; אין צבירה; פיצול לשתי תקופות של 14 ימים או שהייה אחת עד 28 ימים.",
+      "notes_he": "נוסף כרשומה חדשה מעמוד \"טיפול בים המלח לחולי פסוריאזיס\". הוראה 50.05 (2013) לא שימשה."
+    },
+    {
+      "code": "medical-hot-springs-companion-hosting",
+      "name_he": "מימון אירוח מלווה בחמי מרפא",
+      "area": "medical",
+      "payment_model": "direct_provider",
+      "summary_he": "אגף השיקום מממן אירוח מלווה (לבחירתך) בבית המלון בתקופת טיפול בחמי מרפא, בחדר שלך ובאותה רמת אירוח, במקרים מוגדרים. המימון אינו כולל שכר למלווה.",
+      "eligibility_he": "גיל 65 ומעלה; או גיל 50 ומעלה עם קטיעת גפה, המיפלגיה בנכות 50%+ במערכת הלוקומוטורית, או נכות מצטברת 50%+ בפגימות במערכת הלוקומוטורית; או נכות מיוחדת 100%+ בעקבות שיתוק, קטיעת שתי גפיים או עיוורון; או צורך במלווה בשל מצב בריאותי אחר (בקשה מנומקת למרפאה). זכאות ל-24 שעות ומעלה של מלווה לתפקוד יומיומי - אפשר להגיע עם שני מלווים (שני חדרים, תוספת 8 שעות ליווי ביום - 32 שעות, כל מלווה יכול לדווח 16 שעות במקום 12).",
+      "eligibility_rules": {
+        "notes": "גיל 65+; או 50+ עם נכויות לוקומוטוריות/קטיעה; או 100%+ בשיתוק, קטיעת שתי גפיים או עיוורון; או מצב בריאותי. הכל לחמי מרפא בלבד."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "סיכום רפואי עדכני (בבקשה מיוחדת למלווה בשל מצב בריאותי)"
+      ],
+      "how_to_apply_he": "הזכאות לפי הקריטריונים מעודכנת אצל סוכנויות התיירות אוטומטית והאפשרות להזמנה מופיעה באתרי ההזמנות. בקשה מיוחדת בשל מצב בריאותי - למרפאה במחוז עם מסמכים רפואיים; הסוכנויות מעודכנות כ-24 שעות לאחר אישור. אם אין זכאות - אפשר להגיע עם מלווה ולשלם בעצמך.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/accompanied",
+          "quote_he": "המלווה יכול להיות כל אדם לבחירתך. אגף השיקום יממן את אירוח המלווה בבית המלון במקרים האלה:",
+          "fetched_at": "2026-11-18T18:29:57.605Z",
+          "content_sha256": "97bcfcd27ff2c9170f6759186c27ca2defae2bafc22089989b925aeace9796fd"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/accompanied",
+          "quote_he": "מלאו לך 65 שנה",
+          "fetched_at": "2026-11-18T18:29:57.605Z",
+          "content_sha256": "97bcfcd27ff2c9170f6759186c27ca2defae2bafc22089989b925aeace9796fd"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/accompanied",
+          "quote_he": "אירוח המלווה יהיה בחדר שלך ובאותה רמת אירוח. כמו כן, המימון לא כולל שכר עבור המלווה.",
+          "fetched_at": "2026-11-18T18:29:57.605Z",
+          "content_sha256": "97bcfcd27ff2c9170f6759186c27ca2defae2bafc22089989b925aeace9796fd"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/accompanied",
+          "quote_he": "בנוגע לשעות הליווי, תוענק לך תוספת של 8 שעות ליווי ביום (סך הכול 32 שעות יומיות) לתקופת השהייה בחמי מרפא, כך שכל מלווה יוכל לדווח 16 שעות ביום (במקום 12 שעות).",
+          "fetched_at": "2026-11-18T18:29:57.605Z",
+          "content_sha256": "97bcfcd27ff2c9170f6759186c27ca2defae2bafc22089989b925aeace9796fd"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/accompanied",
+          "quote_he": "אם הגשת בקשה מיוחדת למלווה בשל מצב בריאותי, אנו נעדכן את סוכנויות התיירות באופן אוטומטי כ-24 שעות לאחר אישור הבקשה.",
+          "fetched_at": "2026-11-18T18:29:57.605Z",
+          "content_sha256": "97bcfcd27ff2c9170f6759186c27ca2defae2bafc22089989b925aeace9796fd"
+        }
+      ],
+      "verified": false,
+      "notes_he": "נוסף כרשומה חדשה מעמוד \"הגעה עם מלווה לחמי מרפא\". בהבראה (לא חמי מרפא) עם צורך במלווה - בקשה למרפאה עם סיכום רפואי."
+    }
+  ]
+}

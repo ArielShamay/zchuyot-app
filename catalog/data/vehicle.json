@@ -1,0 +1,1512 @@
+{
+  "area": "vehicle",
+  "generated_at": "2026-11-18T18:39:30Z",
+  "entitlements": [
+    {
+      "code": "vehicle-medical-eligibility-levels",
+      "name_he": "זכאות לרכב רפואי (רמות זכאות)",
+      "area": "vehicle",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "הזכאות לרכב רפואי נקבעת לפי אחוזי הנכות וסוג הפגיעה, ב-6 רמות זכאות; בכל רמה משתנה סכום הזכאות לרכישת רכב.",
+      "eligibility_he": "הזכאות נקבעת לפי אחוזי הנכות וסוג הפגיעה ב-6 רמות. אם מתקיימים הקריטריונים של כמה רמות - מקבלים את הגבוהה. רמה 1: למשל 50% נכות ומעלה (כללי) או 30% ומעלה בגלל פגיעה ברגליים, לצמיתות או לתקופה זמנית של 30 חודשים לפחות; רמה 2: פגיעה בגפיים עליונות או נכות זמנית בגפיים תחתונות; רמה 3: למשל פגיעת ראש או כוויות 80%+, קטיעת יד, 100% עמוד שדרה; רמה 4: עיוורון 100%+ עם כלב נחייה; רמה 5: קטיעת רגל 80%+ / 100% גפיים, או עיוורון 100%+ ללא כלב נחייה; רמה 6: דרגת נכות מיוחדת 100%+ (רכב בבעלות מדינה). נכות זמנית: אפשר לממש רק אם נותרו 6 חודשים או יותר עד תום התקופה. זכאות מוגדלת (185,033 ₪) לרמה 1 או 2 עם 4 ילדים ומעלה, או בהוכרה בשל פוסט טראומה עם 3 ילדים וכלב שירות ממשרד הביטחון.",
+      "eligibility_rules": {
+        "min_disability_percent": 30,
+        "notes": "הסף תלוי בסוג הפגיעה: 50% כללי, 30% ומעלה בפגיעה ברגליים (רמה 1, לצמיתות או 30 חודשים לפחות), 35% בנכות זמנית של 12 חודשים; רמות גבוהות יותר לפי סוג הפגיעה (ראו eligibility_he)."
+      },
+      "rates": [
+        {
+          "label_he": "סכום זכאות לרכישת רכב - רמה 1",
+          "amount": 156169,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "רמה 1",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "סכום זכאות לרכישת רכב - רמה 2",
+          "amount": 174144,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "רמה 2",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "סכום זכאות לרכישת רכב - רמה 3",
+          "amount": 303346,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "רמה 3",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "סכום זכאות לרכישת רכב - רמה 4",
+          "amount": 374128,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "רמה 4",
+          "citation_id": "c9"
+        },
+        {
+          "label_he": "סכום זכאות לרכישת רכב - רמה 5",
+          "amount": 337052,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "רמה 5",
+          "citation_id": "c10"
+        },
+        {
+          "label_he": "סכום זכאות לרכישת רכב - רמה 6",
+          "amount": 404461,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "רמה 6",
+          "citation_id": "c11"
+        },
+        {
+          "label_he": "זכאות מוגדלת למשפחה מרובת ילדים (רמה 1 או 2)",
+          "amount": 185033,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "משפחה מרובת ילדים",
+          "citation_id": "c12"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "בקשה לרכב רפואי ראשון מוגשת לאגף השיקום (ראו vehicle-medical-first-purchase). סכום הזכאות הוא בסיס לחישוב הסיוע בפועל ברכישה ובהחלפה.",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "הזכאות לרכב רפואי נקבעת בהתאם לאחוזי הנכות שלך וסוג הפגיעה. יש 6 רמות זכאות שונות ובכל רמה משתנה סכום הזכאות לרכישת רכב",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation",
+          "quote_he": "מידע על מענקים והלוואות לרכישת רכב אישי שיסייע לך בהתניידות בחיי היום יום, והתאמת הרכב למצב הרפואי",
+          "fetched_at": "2026-11-18T14:24:56.692Z",
+          "content_sha256": "a8bbc922ce6f85babbae5b39e1d6a53e2655888f2b76540d170bd3a729430bee"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "הזכאות לרכב רפואי נקבעת בהתאם לאחוזי הנכות שלך וסוג הפגיעה. יש 6 רמות זכאות שונות ובכל רמה משתנה סכום הזכאות לרכישת רכב",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "אם מתקיימים עבורך הקריטריונים של מספר רמות זכאות, באפשרותך לקבל את רמת הזכאות הגבוהה מביניהן.",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "אם נקבעה לך נכות זמנית, באפשרותך לממש את הזכאות לרכב רפואי רק אם נותרו 6 חודשים או יותר עד לתום התקופה הזמנית.",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "סכום הזכאות ברמה 1: 156,169 ₪",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "סכום הזכאות ברמה 2: 174,144 ₪",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "סכום הזכאות ברמה 3: 303,346 ₪",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "סכום הזכאות ברמה 4: 374,128 ₪",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "סכום הזכאות ברמה 5: 337,052 ₪",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "סכום הזכאות ברמה 6: 404,461 ₪",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "סכום המימון המוגדל לרכישת הרכב הוא 185,033 ₪ (במקום רמת הזכאות המקורית שלך).",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        }
+      ],
+      "verified": false,
+      "notes_he": "סכומי הזכאות מעמוד \"תנאי הזכאות לרכב רפואי (כולל סכומים)\" (נכנסו לתוקף ב-1.6.23 במסגרת רפורמת \"נפש אחת\"; בוטל קריטריון נפח המנוע). שימו לב: מספור רמות הזכאות לרכישה שונה ממספור רמות דמי האחזקה (ראו vehicle-maintenance-mobility-allowance). הוראה 56.02 משנת 2003 נשמרה אך לא שימשה למספרים."
+    },
+    {
+      "code": "vehicle-medical-first-purchase",
+      "name_he": "רכישת רכב רפואי בפעם הראשונה",
+      "area": "vehicle",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "מימון (מענק והלוואה) לרכישת רכב רפואי בפעם הראשונה מאגף השיקום, בהתאם לרמת הזכאות.",
+      "eligibility_he": "זכאות לרכב רפואי לפי רמת הזכאות (ראו vehicle-medical-eligibility-levels). אם מחיר הרכב נמוך מסכום הזכאות - מימון של 100% מעלות הרכב; אם גבוה - מימון בגובה סכום הזכאות והיתרה על המבקש. אפשר לרכוש כל רכב חדש מהיבואן בלבד; החישוב כולל אביזרים מחבילת האבזור הבסיסית בלבד.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "מענק לרכישה ראשונה - שיעור מהסכום המקסימלי לפי רמת הזכאות (משולם ישירות ליבואן)",
+          "amount": 85,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "מענק",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "הלוואה (בנק אוצר החייל, אופציונלית) - שיעור מהסכום המקסימלי",
+          "amount": 15,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "הלוואה",
+          "citation_id": "c9"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה לרכב רפואי (למימוש רכב רפואי ראשון)",
+        "רישיון נהיגה בתוקף (אם יש)",
+        "טופס היתרים - אם יש הגבלות נהיגה מיוחדות שלא מופיעות ברישיון",
+        "תוצאות בדיקת כשירות נהיגה במרב\"ד (אם עברת לאחר הפציעה)",
+        "אישור על פסילת, התליית או הפקדת רישיון (למי שרישיונו נפסל או הותלה)",
+        "נהג מלווה: טופס הצהרה לנהג מלווה וצילום רישיון הנהיגה שלו",
+        "לאחר הזמנת הרכב: אישור הזמנה חתום על ידך ועל ידי היבואן, טופס התחייבות לרישום הגבלת מכס וחתום, הודעת רישום משכון ברשם המשכונות",
+        "לסיום התהליך: רישיון רכב וחשבונית רכישה"
+      ],
+      "how_to_apply_he": "6 שלבים: (1) הגשת בקשה לאגף השיקום - בדיקת זכאות ורמה; (2) בדיקה במרב\"ד (משרד הבריאות) ושליחת התוצאות למחלקת הרווחה במחוז - המכון לא שולח אותן לאגף; (3) הזמנת רכב חדש מהיבואן והעברת טפסי שעבוד/הגבלת מכס; המענק משולם ישירות ליבואן, ובמקביל מאושרת ההלוואה בבנק אוצר החייל; (4) קבלת הרכב והתקנת אביזרים מיוחדים אצל ספק עם הפניה; (5) סיום התהליך - הגשת רישיון רכב וחשבונית בתוך 30 יום; (6) הפעלת ביטוח - מגיע מענק השתתפות בביטוח חובה וצד ג'. ביטול או שינוי בהזמנה לאחר העברת המסמכים מחייבים התחלה מחדש של אישור הרכב.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "מדריך זה מפרט באופן מלא את תהליך רכישת הרכב בפעם הראשונה וקבלת המימון לרכישה מאגף השיקום",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/loans",
+          "quote_he": "הלוואות רכב - רכישת רכב רפואי ראשון או החלפתו, רכישת רכב שיקומי או החלפתו",
+          "fetched_at": "2026-11-18T14:29:10.410Z",
+          "content_sha256": "074d6ecea5686707d4483070e72747a1dec5cadf22881d391da62b3fd1c3b04b"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/about/harvot-barzel/car-renting",
+          "quote_he": "רכב רפואי מאגף השיקום ניתן לקבל רק לאחר שנקבעו אחוזי נכות בוועדה רפואית.",
+          "fetched_at": "2026-11-18T14:30:37.925Z",
+          "content_sha256": "a17ee2c85eafe536a18abee6526051aa732d4ecb2df389e255d02048a923746c"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/first",
+          "quote_he": "לאחר קבלת הרכב יש להגיש למחלקת הרווחה במחוז שלך בתוך 30 יום את המסמכים האלה לצורך סיום התהליך:",
+          "fetched_at": "2026-11-18T18:30:36.626Z",
+          "content_sha256": "6a11dcabfbdaae7a0047a172fe43191fba9cc556926ab4ee469a0e6704b7d417"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/first",
+          "quote_he": "אם מחיר הרכב נמוך מסכום הזכאות – יוענק לך מימון בשווי 100% מעלות הרכב",
+          "fetched_at": "2026-11-18T18:30:36.626Z",
+          "content_sha256": "6a11dcabfbdaae7a0047a172fe43191fba9cc556926ab4ee469a0e6704b7d417"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/first",
+          "quote_he": "לאחר שנקבל את החשבונית תבוצע בקרה לווידוא כי סכום המענק וההלוואה שניתנו לך זהים לסכום הרכישה בפועל.",
+          "fetched_at": "2026-11-18T18:30:36.626Z",
+          "content_sha256": "6a11dcabfbdaae7a0047a172fe43191fba9cc556926ab4ee469a0e6704b7d417"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/first",
+          "quote_he": "לצורך מימוש הזכאות לרכב רפואי בפעם הראשונה, יש למלא את טופס הבקשה לרכב רפואי ולצרף את המסמכים האלה:",
+          "fetched_at": "2026-11-18T18:30:36.626Z",
+          "content_sha256": "6a11dcabfbdaae7a0047a172fe43191fba9cc556926ab4ee469a0e6704b7d417"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/first",
+          "quote_he": "מענק בשיעור 85% מהסכום המקסימלי בהתאם לרמת הזכאות שלך. את המענק אנו משלמים ישירות ליבואן",
+          "fetched_at": "2026-11-18T18:30:36.626Z",
+          "content_sha256": "6a11dcabfbdaae7a0047a172fe43191fba9cc556926ab4ee469a0e6704b7d417"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/first",
+          "quote_he": "הלוואה בשיעור 15% מהסכום המקסימלי בהתאם לרמת הזכאות שלך. ההלוואה ניתנת באמצעות בנק אוצר החייל, ובאפשרותך לבחור אם לממש את ההלוואה או לא",
+          "fetched_at": "2026-11-18T18:30:36.626Z",
+          "content_sha256": "6a11dcabfbdaae7a0047a172fe43191fba9cc556926ab4ee469a0e6704b7d417"
+        }
+      ],
+      "verified": false,
+      "deadline_he": "יש להגיש למחלקת הרווחה במחוז, בתוך 30 יום מקבלת הרכב, את רישיון הרכב והחשבונית (לצורך סיום התהליך).",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 1
+      },
+      "notes_he": "סכום המימון המקסימלי לפי רמה: ראו vehicle-medical-eligibility-levels (לדוגמה בעמוד: זכאות 100 אלף ₪ = 85 אלף מענק + 15 אלף הלוואה). אם הסיוע גבוה מסכום הרכישה בפועל, היתרה מקוזזת בהדרגה מהתגמול החודשי. אביזרים מיוחדים לנהיגה לפי הגבלות הרישיון ממומנים במלואם (ראו vehicle-accessories-adaptations). ההמלצה: להתחיל בתהליך גם לפני בחירת הרכב. המועד של 30 יום מקודד כחודש אחד (הסכמה אינה תומכת בימים)."
+    },
+    {
+      "code": "vehicle-medical-replacement",
+      "name_he": "החלפת רכב רפואי",
+      "area": "vehicle",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "ניתן להחליף רכב רפואי לאחר 3.5 שנות שימוש; יש זכאות למענק שיסייע ברכישת הרכב החדש.",
+      "eligibility_he": "זכאות לרכב רפואי וחלוף 3.5 שנות שימוש ברכב (לפי תאריך הרישום ברישיון הרכב). בנכות זמנית - רק אם לאחר 3.5 שנות השימוש נותרו 6 חודשים או יותר עד פקיעת האישור. החלפה מוקדמת: גניבה, תאונה עם אובדן מוחלט (Total Loss), או החמרה משמעותית במצב הרפואי (בכפוף לבדיקת ועדה מקצועית).",
+      "eligibility_rules": {
+        "notes": "החלפה אחת ל-3.5 שנות שימוש; החלפה מוקדמת בגניבה, אובדן מוחלט או החמרה רפואית."
+      },
+      "rates": [
+        {
+          "label_he": "מענק להחלפת רכב (נקבע לפי רמת הזכאות, שווי הרכב הנוכחי ושווי הרכב החדש - אין סכום קבוע)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c6"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה להחלפת רכב",
+        "רישיון הרכב הנוכחי",
+        "רישיון נהיגה בתוקף",
+        "מלווה שנוהג ברכב: רישיון נהיגה בתוקף של המלווה וחתימתו על טופס הבקשה",
+        "גניבה: אישור משטרת ישראל ואישור חברת הביטוח על סכום הפיצוי",
+        "תאונה (Total Loss): אישור חברת הביטוח שהרכב באובדן מוחלט והביטוח מכסה את מלוא ערכו",
+        "החמרה רפואית: מסמכים על השינוי במצב הרפואי (אם לא הוגשו בעבר)",
+        "לאחר הזמנה: טופס התחייבות היבואן לרישום שעבוד לטובת משרד הביטחון ואישור הזמנת הרכב",
+        "לסיום: צילום רישיון הרכב וחשבונית מס"
+      ],
+      "how_to_apply_he": "מילוי טופס בקשה להחלפת רכב וצירוף המסמכים; האגף מעדכן בסכום המענק. לאחר הזמנת הרכב שולחים למחלקת הרווחה את מסמכי ההזמנה; אישור הסיוע והעברת המענק ליבואן אורכים כ-28 ימי עבודה מקבלת כל המסמכים. אפשר לקבל חישוב משוער במחלקת הרווחה במחוז. מומלץ להחליף מספר רכב בתג החניה באתר משרד התחבורה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "ניתן להחליף רכב רפואי לאחר 3.5 שנות שימוש ברכב. לצורך ההחלפה יש לך זכאות לקבל מענק שיסייע עם רכישת הרכב החדש",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/replace",
+          "quote_he": "ניתן להחליף את הרכב הרפואי לאחר 3.5 שנות שימוש, בהתאם לתאריך הרישום שמופיע ברישיון הרכב.",
+          "fetched_at": "2026-11-18T18:30:42.904Z",
+          "content_sha256": "cc754ba3b3da6075c6df367f49796e9d21e4b720853c78f85afc06cc40f107e6"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/replace",
+          "quote_he": "תהליך אישור הסיוע והעברת המענק ליבואן הרכב אורך כ-28 ימי עבודה מיום קבלת כל המסמכים הנדרשים.",
+          "fetched_at": "2026-11-18T18:30:42.904Z",
+          "content_sha256": "cc754ba3b3da6075c6df367f49796e9d21e4b720853c78f85afc06cc40f107e6"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/replace",
+          "quote_he": "סכום ההלוואה יהיה לפי ירידת הערך כפי שייקבע על ידי שמאי רכב. וההלוואה תינתן בהתאם לכללים לקבלת הלוואת מאגף השיקום.",
+          "fetched_at": "2026-11-18T18:30:42.904Z",
+          "content_sha256": "cc754ba3b3da6075c6df367f49796e9d21e4b720853c78f85afc06cc40f107e6"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/replace",
+          "quote_he": "החישוב הסופי יתבצע רק במועד התשלום ליבואן ובהתאם למחירון הרכב בעת התשלום.",
+          "fetched_at": "2026-11-18T18:30:42.904Z",
+          "content_sha256": "cc754ba3b3da6075c6df367f49796e9d21e4b720853c78f85afc06cc40f107e6"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/replace",
+          "quote_he": "סכום המענק נקבע בהתאם לרמת הזכאות שלך, לשווי הרכב הנוכחי שלך ולשווי הרכב שיירכש בפועל.",
+          "fetched_at": "2026-11-18T18:30:42.904Z",
+          "content_sha256": "cc754ba3b3da6075c6df367f49796e9d21e4b720853c78f85afc06cc40f107e6"
+        }
+      ],
+      "verified": false,
+      "notes_he": "אין סכום קבוע: מענק = הגבוה מבין (רמת הזכאות פחות שווי הרכב הנוכחי) / (רמת הזכאות פחות שווי הרכב היציג המשומש לפי מחירון משהב\"ט) כשהרכב החדש יקר מרמת הזכאות; כשהוא זול יותר - לפי מחיר הרכב החדש. הלוואת גישור על ירידת ערך (שאינה מתאונה עם פיצוי ביטוחי) לפי שמאי רכב. הוראת שעה 56.05 הישנה (2023) קבעה 4 שנים - העמוד הנוכחי קובע 3.5 שנים."
+    },
+    {
+      "code": "vehicle-state-owned-car",
+      "name_he": "רכב רפואי בבעלות המדינה",
+      "area": "vehicle",
+      "payment_model": "direct_provider",
+      "summary_he": "רכב שנרכש, מתוחזק ומבוטח במלואו על ידי המדינה, כולל טיפול בתקלות, רכב חלופי, אגרות וביטוח.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ בשל קטיעה או פגיעה בשתי הרגליים, פאראפלגיה, טריפלגיה, קוואדרופלגיה, קטיעה או פגיעה בשתי הידיים; או דרגת נכות מיוחדת 100%+ בשל עיוורון (זכאות לרכב ברמה 4 עם כלב נחייה, או ברמה 5 ללא כלב נחייה).",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true,
+        "notes": "אנשים עם עיוורון 100%+ יכולים לבחור בין רכב מדינה לרכב רפואי עצמאי."
+      },
+      "rates": [
+        {
+          "label_he": "דמי ניידות למי שזכאי לרכב מדינה",
+          "amount": 5113,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "בסיס",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "דמי אחזקת רכב - ריבוי נסיעות (מעל 500 ק\"מ בחודש לעבודה/ספורט)",
+          "amount": 6277,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "ריבוי נסיעות",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "דמי אחזקת רכב - עיוורון (דרגת נכות מיוחדת 100%+ שבחר רכב מדינה)",
+          "amount": 2839,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "עיוורון",
+          "citation_id": "c5"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "ריבוי נסיעות: יש לשלוח אחת לשנה אישור ממקום העבודה או ממרכז הספורט למחלקת הרווחה במחוז. שירות לרכב (תקלות, רכב חלופי, טסט, ביטוחים) ניתן על ידי אלדן: מרכז השירות \"בדרך שלך\" (אבא הילל סילבר 5, לוד), טלפון *3878 (24/7), shikum_magar@eldan.co.il.",
+      "submission_channel": "provider",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "רכב בבעלות מדינה הינו רכב שנרכש, מתוחזק ומבוטח במלואו על ידי המדינה - כולל טיפול בתקלות, רכב חלופי, טיפול באגרות, ביטוח וכדומה.",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/state",
+          "quote_he": "קטיעה או פגיעה בשתי הרגליים, פאראפלגיה, טריפלגיה, קוואדרופלגיה, קטיעה או פגיעה בשתי הידיים",
+          "fetched_at": "2026-11-18T18:30:45.630Z",
+          "content_sha256": "8d0b549808841ce8cfd6831cb684194837afb0a0cee2f79cb38eb2f70c064c2e"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/state",
+          "quote_he": "אם יש לך זכאות לרכב מדינה, ישולמו לך דמי ניידות בסך 5,113 ₪ .",
+          "fetched_at": "2026-11-18T18:30:45.630Z",
+          "content_sha256": "8d0b549808841ce8cfd6831cb684194837afb0a0cee2f79cb38eb2f70c064c2e"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/state",
+          "quote_he": "ישולמו לך דמי אחזקת רכב בסך 6,277 ₪ , במקרה של נסיעה מעל 500 ק\"מ בחודש לצורכי עבודה או פעילות ספורטיבית.",
+          "fetched_at": "2026-11-18T18:30:45.630Z",
+          "content_sha256": "8d0b549808841ce8cfd6831cb684194837afb0a0cee2f79cb38eb2f70c064c2e"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/state",
+          "quote_he": "ישולמו לך דמי אחזקת רכב בסך 2,839 ₪ אם נקבעה לך דרגת נכות מיוחדת 100%+ בשל עיוורון ובחרת להשתמש ברכב בבעלות מדינה.",
+          "fetched_at": "2026-11-18T18:30:45.630Z",
+          "content_sha256": "8d0b549808841ce8cfd6831cb684194837afb0a0cee2f79cb38eb2f70c064c2e"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הרכב נרכש, מתוחזק ומבוטח במלואו על ידי המדינה (לכן אין מענק ביטוח רכב). שעות מרכז השירות: א-ה 8:00-17:00, ו' וערבי חג 8:00-12:00. הסכומים מעמוד הרכב בבעלות מדינה/דמי אחזקה."
+    },
+    {
+      "code": "vehicle-medical-abroad-residents",
+      "name_he": "רכישת רכב רפואי למתגוררים בחו\"ל",
+      "area": "vehicle",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "סיוע ברכישת רכב רפואי למי שמתגוררים בחו\"ל, בסכומי סיוע לפי מדינת המגורים.",
+      "eligibility_he": "מתגוררים בחו\"ל עם זכאות לרכב רפואי.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "סיוע לפי מדינת מגורים",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "ראו עמוד ייעודי באתר האגף.",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "הסבר על השלבים לרכישת רכב רפואי למי שמתגוררים בחו\"ל וסכומי הסיוע לפי מדינת המגורים.",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכומים לפי מדינה לא מופיעים בצילומים השמורים."
+    },
+    {
+      "code": "vehicle-exceptions-committee",
+      "name_he": "ועדת חריגים לרכב רפואי (צר\"מ רכב)",
+      "area": "vehicle",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "ועדת החריגים בוחנת מתן סיוע מוגדל לרכישת רכב רפואי מעבר לרמת הזכאות.",
+      "eligibility_he": "מי שזכאי לרכב רפואי ומבקש סיוע מעבר לרמת הזכאות.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "סיוע מוגדל מעבר לרמת הזכאות",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למחוז דרך האזור האישי.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "ועדת החריגים לרכב רפואי בוחנת את האפשרות להעניק סיוע מוגדל לרכישת רכב רפואי מעבר לרמת הזכאות שלך.",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/terms",
+          "quote_he": "כמו כן, בהתאם לתיקון החקיקה בתחום הרכב, אנו פועלים להקמת ועדת חריגים לבחינת הסיוע למשפחות עם 6 ילדים ומעלה או כלב שירות ממשרד הביטחון.",
+          "fetched_at": "2026-11-18T18:30:48.689Z",
+          "content_sha256": "9d1bb10bd253279cc32a83f03ad4bb48927ac09474eddff1a7c380bd691d4af8"
+        }
+      ],
+      "verified": false,
+      "notes_he": "לפי עמוד תנאי הזכאות, האגף פועל להקמת ועדת חריגים למשפחות עם 6 ילדים ומעלה או כלב שירות ממשרד הביטחון. סכום הסיוע המוגדל אינו מפורסם. (לפי עמוד ביטוח רכב - למי שהותאמה לו רמה בוועדת חריגים ביטוח נקבע לפי החלטת הוועדה - ראו vehicle-insurance-grant.)"
+    },
+    {
+      "code": "vehicle-escort-driver",
+      "name_he": "מינוי נהג מלווה לרכב רפואי",
+      "area": "vehicle",
+      "payment_model": "direct_provider",
+      "summary_he": "מי שאינו רשאי לנהוג (בהחלטת מרב\"ד או מבחירה אישית) יכול למנות נהג מלווה שינהג עבורו ברכב הרפואי.",
+      "eligibility_he": "מי שאינו רשאי לנהוג (בהחלטת מרב\"ד) או שבחר שלא לנהוג. נהג מלווה: רישיון נהיגה בתוקף, גיל 18 ומעלה, זמינות גבוהה שמתאימה לצרכי הניידות (בדרך כלל בן משפחה). תפקיד הנהג המלווה בהתנדבות - ללא הטבות כלכליות או אחרות; הרכב רשום על שם נכה צה\"ל.",
+      "eligibility_rules": {
+        "notes": "לא ניתן לרכוש רכב רפואי במימון האגף ללא רישיון נהיגה של מי שינהג ברכב."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "בקשה לרכב רפואי למי שאינו כשיר לנהיגה (טופס הצהרה)",
+        "צילום רישיון נהיגה בתוקף של הנהג המלווה"
+      ],
+      "how_to_apply_he": "שליחת הטופס וצילום הרישיון למחלקת הרווחה במחוז (גם דרך האזור האישי). החלפת נהג מלווה: אותו תהליך, בכל עת ומכל סיבה. אפשר לקבל מימון ללימודי נהיגה לבן/בת משפחה שישמשו נהג מלווה (האישור לרכב יתעכב עד הוצאת הרישיון).",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "אם אינך רשאי לנהוג בעצמך – בשל החלטת המכון הרפואי לבטיחות בדרכים (מרב\"ד) או מבחירה אישית – תוכל למנות נהג מלווה שינהג עבורך ברכב הרפואי",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/accompany-driver",
+          "quote_he": "לצורך אישור נהג מלווה יש לשלוח אלינו את המסמכים האלה:",
+          "fetched_at": "2026-11-18T18:30:30.599Z",
+          "content_sha256": "e793c499ffd8e7ab67f5d0ca2380f7dc730688a6375465444b4922046f6dd16b"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/accompany-driver",
+          "quote_he": "תפקיד הנהג המלווה מבוצע בהתנדבות, ולא ניתן לקבל כל הטבות נלוות, כלכליות או אחרות, עבור הנהג המלווה.",
+          "fetched_at": "2026-11-18T18:30:30.599Z",
+          "content_sha256": "e793c499ffd8e7ab67f5d0ca2380f7dc730688a6375465444b4922046f6dd16b"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/accompany-driver",
+          "quote_he": "גיל 18 ומעלה",
+          "fetched_at": "2026-11-18T18:30:30.599Z",
+          "content_sha256": "e793c499ffd8e7ab67f5d0ca2380f7dc730688a6375465444b4922046f6dd16b"
+        }
+      ],
+      "verified": false,
+      "notes_he": "אין תשלום עבור נהג מלווה (הוסרה שורת התעריף הריקה). בדרגת נכות מיוחדת 100%+ אפשר לממן לימודי נהיגה גם לך וגם לבן/בת משפחה מקרבה ראשונה (ראו vehicle-driving-lessons)."
+    },
+    {
+      "code": "vehicle-maintenance-mobility-allowance",
+      "name_he": "דמי אחזקת רכב וניידות",
+      "area": "vehicle",
+      "payment_model": "automatic_grant",
+      "summary_he": "תשלום חודשי לכיסוי הוצאות הרכב למי שיש זכאות לרכב רפואי; משולם אוטומטית יחד עם התגמול החודשי.",
+      "eligibility_he": "זכאות לרכב רפואי. לפני מימוש הזכאות - משולם סכום בסיס; לאחר רכישת רכב רפואי - לפי רמה (1-6) הנקבעת לפי אחוזי הנכות וסוג הפגיעה (למשל רמה 1: נכות כללית 50%+; רמה 2: פוסט טראומה עם זכאות לרכב ברמות 1-2; רמה 6: דרגת נכות מיוחדת 100%+ בשל עיוורון).",
+      "eligibility_rules": {
+        "min_disability_percent": 30,
+        "notes": "מתאים לאחוזי נכות 30% עד 100%+; הרמה נקבעת לפי סוג הפגיעה."
+      },
+      "rates": [
+        {
+          "label_he": "דמי אחזקת רכב וניידות - לפני מימוש הזכאות לרכב רפואי",
+          "amount": 2738,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "טרם מימוש",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "דמי אחזקת רכב וניידות - רמה 1",
+          "amount": 1557,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רמה 1",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "דמי אחזקת רכב וניידות - רמה 2",
+          "amount": 1706,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רמה 2",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "דמי אחזקת רכב וניידות - רמה 3",
+          "amount": 2045,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רמה 3",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "דמי אחזקת רכב וניידות - רמה 4",
+          "amount": 3080,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רמה 4",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "דמי אחזקת רכב וניידות - רמה 5",
+          "amount": 3316,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רמה 5",
+          "citation_id": "c9"
+        },
+        {
+          "label_he": "דמי אחזקת רכב וניידות - רמה 6 (עיוורון)",
+          "amount": 3595,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רמה 6",
+          "citation_id": "c10"
+        },
+        {
+          "label_he": "דמי ניידות - רכב בבעלות מדינה",
+          "amount": 5113,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רכב מדינה",
+          "citation_id": "c11"
+        },
+        {
+          "label_he": "דמי אחזקת רכב - ריבוי נסיעות (רכב מדינה)",
+          "amount": 6277,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רכב מדינה - ריבוי נסיעות",
+          "citation_id": "c12"
+        },
+        {
+          "label_he": "דמי אחזקת רכב - עיוורון (רכב מדינה)",
+          "amount": 2839,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רכב מדינה - עיוורון",
+          "citation_id": "c13"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית בכל חודש עם התגמול החודשי; אין צורך בבקשה. הסכום הבסיסי מתחיל אוטומטית עם קביעת אחוזי נכות המזכים ברכב רפואי (מיום תחילת הנכות לפי הוועדה הרפואית; בהחלטת ועדה עליונה - מ-1 בינואר של שנת הוועדה). דמי אחזקה לפי רמות 1-6 משולמים רק לאחר שליחת חשבונית רכישה ורישיון הרכב החדש, מיום עליית הרכב לכביש.",
+      "submission_channel": "automatic",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "דמי אחזקת רכב וניידות הם תשלום חודשי המשולם לכיסוי הוצאות הרכב למי שיש זכאות לרכב רפואי. הם משולמים באופן אוטומטי ביחד עם התגמול החודשי",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "דמי אחזקת הרכב משולמים באופן אוטומטי בכל חודש ביחד עם התגמול החודשי שלך.",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "אם הייתה הפחתה באחוזי הנכות שלך, אך עדיין יש לך זכאות לרכב רפואי, השינוי בסכום דמי האחזקה יתרחש רק לאחר שעברו 3 וחצי שנים מתאריך רישום הרכב ברישיון הרכב שברשותך.",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "אם לא מימשת את הזכאות לרכב רפואי, ישולמו לך דמי אחזקת רכב בסך 2,738 ₪",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "סכום התשלום החודשי ברמה 1 הוא 1,557 ₪",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "סכום התשלום החודשי ברמה 2 הוא 1,706 ₪",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "סכום התשלום החודשי ברמה 3 הוא 2,045 ₪",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "סכום התשלום החודשי ברמה 4 הוא 3,080 ₪",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "סכום התשלום החודשי ברמה 5 הוא 3,316 ₪",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "סכום התשלום החודשי ברמה 6 הוא 3,595 ₪",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "אם יש לך זכאות לרכב מדינה, ישולמו לך דמי ניידות בסך 5,113 ₪ .",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "ישולמו לך דמי אחזקת רכב בסך 6,277 ₪ , במקרה של נסיעה מעל 500 ק\"מ בחודש לצורכי עבודה או פעילות ספורטיבית.",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        },
+        {
+          "id": "c13",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/mobility",
+          "quote_he": "ישולמו לך דמי אחזקת רכב בסך 2,839 ₪ אם נקבעה לך דרגת נכות מיוחדת 100%+ בשל עיוורון ובחרת להשתמש ברכב בבעלות מדינה.",
+          "fetched_at": "2026-11-18T18:30:39.646Z",
+          "content_sha256": "f376f6fdff44b95e7ff62baed110b4ccc358a8cf584c0ae7a67ed2973c0650cf"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הרמות כאן (דמי אחזקה) שונות ממספור רמות הזכאות לרכישה. ריבוי נסיעות: יש לשלוח אחת לשנה אישור ממקום העבודה/מרכז הספורט. ירידה באחוזי הנכות: השינוי בדמי האחזקה רק 3.5 שנים מרישום הרכב; אם האחוזים החדשים אינם מזכים ברכב - התשלום נפסק (ברגליים/לב 25%+ - אחרי 3.5 שנים). הוראת שעה 56.05 הישנה מצמידה את דמי הניידות למדד הדלקים - הסכומים בעמוד הנוכחי עדיפים. קצבת ניידות מביטוח לאומי מנוגדת לדמי נסיעה (ראו vehicle-fare-allowance)."
+    },
+    {
+      "code": "vehicle-insurance-grant",
+      "name_he": "מענק לביטוח רכב רפואי",
+      "area": "vehicle",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק כספי שנתי להשתתפות במימון ביטוח הרכב (חובה ומקיף מלא), המשולם בחודש דצמבר.",
+      "eligibility_he": "בעלי רכב רפואי (מבוטח בביטוח חובה ומקיף מלא). אין מענק למי שיש לו רכב מדינה (רמה 6) - האגף מבטח את הרכב בעצמו. נהג צעיר/חדש לפי חברת הביטוח - מענק גבוה יותר.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "מענק שנתי לביטוח רכב רפואי (נקבע לפי רמת הזכאות; הטבלה בעמוד אינה כתובה בטקסט)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "ועדת חריגים, רמה 1 - שיעור מהמחיר לביטוח מקיף",
+          "amount": 50,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "ועדת חריגים - רמה 1 - מקיף",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "ועדת חריגים, רמה 1 - שיעור מהמחיר לביטוח חובה",
+          "amount": 75,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "ועדת חריגים - רמה 1 - חובה",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "ועדת חריגים, רמה 2/2א/3 - שיעור מהמחיר לביטוח מקיף",
+          "amount": 75,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "ועדת חריגים - רמה 2/2א/3 - מקיף",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "ועדת חריגים, רמה 2/2א/3 - שיעור מהמחיר לביטוח חובה",
+          "amount": 100,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "ועדת חריגים - רמה 2/2א/3 - חובה",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "ועדת חריגים, רמה 4/5 - שיעור מהמחיר לביטוח מקיף וחובה",
+          "amount": 100,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "ועדת חריגים - רמה 4/5",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "רכב רפואי המשמש כמונית/רכב מסחרי - שיעור מהמחיר לביטוח חובה",
+          "amount": 100,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "מונית/מסחרי - חובה",
+          "citation_id": "c9"
+        },
+        {
+          "label_he": "רכב רפואי המשמש כמונית/רכב מסחרי - שיעור מהמחיר לביטוח מקיף",
+          "amount": 75,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "מונית/מסחרי - מקיף",
+          "citation_id": "c9"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית פעם בשנה עם תגמול חודש דצמבר, עבור ביטוח השנה הבאה (ינואר-דצמבר). הפרשי הצמדה למדד ישולמו בפברואר. בשנה הראשונה - מענק חלקי לפי החודשים שנותרו מתאריך רישום הרכב ועד דצמבר (הסכום השנתי/12 כפול מספר החודשים). בהחלפת רכב עם שינוי רמה - ההפרש מקוזז או משולם בתגמול החודשי.",
+      "submission_channel": "automatic",
+      "pays_in_month": 12,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "אחת לשנה בחודש דצמבר, ישולם לך מענק כספי להשתתפות במימון ביטוח הרכב.",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/car-insurance",
+          "quote_he": "מענק עבור ביטוח רכב רפואי משולם פעם בשנה באופן אוטומטי, יחד עם תגמול חודש דצמבר. המענק מיועד לביטוח של השנה הבאה, שמתחילה בינואר.",
+          "fetched_at": "2026-11-18T18:30:33.626Z",
+          "content_sha256": "d93259fa74f2153be72e3e6280aef74a1555663df2b0fab83860de01515fb29f"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/car-insurance",
+          "quote_he": "אם יהיו הפרשים בתשלום הביטוח בהתאם להצמדה למדד, הם ישולמו בחודש פברואר.",
+          "fetched_at": "2026-11-18T18:30:33.626Z",
+          "content_sha256": "d93259fa74f2153be72e3e6280aef74a1555663df2b0fab83860de01515fb29f"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/car-insurance",
+          "quote_he": "אם יש לך רכב מדינה (רכב רפואי ברמה 6), לא ישולם המענק לביטוח הרכב.",
+          "fetched_at": "2026-11-18T18:30:33.626Z",
+          "content_sha256": "d93259fa74f2153be72e3e6280aef74a1555663df2b0fab83860de01515fb29f"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/car-insurance",
+          "quote_he": "סכום המענק לביטוח רכב רפואי נקבע בהתאם לרמת הזכאות שלך לרכב רפואי.",
+          "fetched_at": "2026-11-18T18:30:33.626Z",
+          "content_sha256": "d93259fa74f2153be72e3e6280aef74a1555663df2b0fab83860de01515fb29f"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/car-insurance",
+          "quote_he": "זכאות לרכב רפואי ברמה 1 – 50% מהמחיר לביטוח מקיף ו-75% מהמחיר לביטוח חובה",
+          "fetched_at": "2026-11-18T18:30:33.626Z",
+          "content_sha256": "d93259fa74f2153be72e3e6280aef74a1555663df2b0fab83860de01515fb29f"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/car-insurance",
+          "quote_he": "זכאות לרכב רפואי ברמה 2, 2א או 3 – 75% מהמחיר לביטוח מקיף ו-100% מהמחיר לביטוח חובה",
+          "fetched_at": "2026-11-18T18:30:33.626Z",
+          "content_sha256": "d93259fa74f2153be72e3e6280aef74a1555663df2b0fab83860de01515fb29f"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/car-insurance",
+          "quote_he": "זכאות לרכב רפואי ברמה 4 או 5 – 100% מהמחיר לביטוח מקיף ומהמחיר לביטוח חובה",
+          "fetched_at": "2026-11-18T18:30:33.626Z",
+          "content_sha256": "d93259fa74f2153be72e3e6280aef74a1555663df2b0fab83860de01515fb29f"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/car-insurance",
+          "quote_he": "הזכאות כוללת החזר של 100% מהמחיר לביטוח חובה ו-75% מהמחיר לביטוח מקיף.",
+          "fetched_at": "2026-11-18T18:30:33.626Z",
+          "content_sha256": "d93259fa74f2153be72e3e6280aef74a1555663df2b0fab83860de01515fb29f"
+        }
+      ],
+      "verified": false,
+      "notes_he": "סכום המענק לפי רמת הזכאות מחושב לפי מדד ביטוח הרכב שמתעדכן ב-1 בינואר; טבלת הסכומים מופיעה בעמוד כתמונה ולכן אינה בטקסט השמור (null). האחוזים בוועדת חריגים הם מתוך מחיר ביטוח לעובדי מדינה (החשב הכללי). סכום המענק למונית/מסחרי ינוכה מסכום המענק לפי זכאות לרכב רפואי. רמות מונית/מסחרי: שלוש רמות, מסלול \"לכל רכב\" ומסלול מרצדס - הסכומים בתמונה."
+    },
+    {
+      "code": "vehicle-tracking-system-ituran",
+      "name_he": "מערכת איתור ברכב רפואי (איתוראן)",
+      "area": "vehicle",
+      "payment_model": "direct_provider",
+      "summary_he": "התקנת מערכת איתור ברכב רפואי מתבצעת רק באמצעות התחייבות מאגף השיקום ובהעברה ישירה לאיתוראן, בהתאם לרמת הזכאות.",
+      "eligibility_he": "בעלי רכב רפואי, לפי רמת הזכאות.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "התקנת מערכת איתור",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "קבלת התחייבות מאגף השיקום לפני ההתקנה.",
+      "submission_channel": "provider",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "התקנה לרכב רפואי מתבצעת רק באמצעות התחייבות מאגף השיקום ובהעברה ישירה לאיתוראן, בהתאם לרמת הזכאות",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "vehicle-accessories-adaptations",
+      "name_he": "אביזרי עזר והתאמות לרכב רפואי",
+      "area": "vehicle",
+      "payment_model": "direct_provider",
+      "summary_he": "אביזרי עזר והתאמות לרכב רפואי כדי לאפשר שימוש נוח, נגיש ובטוח ברכב.",
+      "eligibility_he": "בעלי זכאות לרכב רפואי. אביזרי נהיגה ובטיחות - בהמלצת מרב\"ד (נרשמים ברישיון הנהיגה); אביזרי ניידות ונגישות (מעלית, מדרגות, מתקנים לכיסא גלגלים) - בהמלצת יועץ להתאמת רכב. גם למי שאין לו זכאות לרכב רפואי: אם מרב\"ד קבע שנדרש אביזר בטיחות בגלל נכותו המוכרת - התקנה בהתאם לחוק.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "אביזרי עזר והתאמות",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "לאחר אישור המלצות מרב\"ד/היועץ, האגף מעביר הזמנה לספק; הספק יצור קשר בתוך 48 שעות; יש להעביר לסוכנות הרכב את פרטי הספק, וההתקנה מתבצעת באתר המסירה של היבואן; הסוכנות תזמין לאיסוף הרכב. פירוק אביזרים (למשל לפני מכירה) - דרך עובדת הרווחה במחוז, והאגף מממן אצל ספק בהסכם. פנייה דרך האזור האישי.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle",
+          "quote_he": "אביזרי עזר לרכב רפואי נועדו לאפשר לאנשים עם מוגבלויות להשתמש ברכב בנוחות ובנגישות מקסימלית ולנהוג בו בצורה בטוחה.",
+          "fetched_at": "2026-11-18T14:25:53.934Z",
+          "content_sha256": "365dc1c41cd1ac48b09d5ae210ac178a95863898eefd232a25e877ccce003f24"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/accessories",
+          "quote_he": "הספק שקיבל את ההזמנה מחויב ליצור איתך קשר בתוך 48 שעות, ולעדכן כי האחריות לביצוע ההתקנה היא עליו.",
+          "fetched_at": "2026-11-18T18:30:27.557Z",
+          "content_sha256": "bedb325d1c3ad8f1c78d9ae39bf802b1117f00f87a705e8d35c9fa4b76e9dc9f"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/medical-vehicle/accessories",
+          "quote_he": "האגף יממן את ביצוע הפירוק אצל ספק שנמצא בהסכם עם משרד הביטחון.",
+          "fetched_at": "2026-11-18T18:30:27.557Z",
+          "content_sha256": "bedb325d1c3ad8f1c78d9ae39bf802b1117f00f87a705e8d35c9fa4b76e9dc9f"
+        }
+      ],
+      "verified": false,
+      "notes_he": "אין סכום מפורסם בעמוד; בעמוד רכישה ראשונה נאמר שאביזרים מיוחדים לנהיגה לפי הגבלות הרישיון ממומנים במלואם, ושהחזר לספק אחר הוא לפי מחירון משרד הביטחון לאביזרי עזר לרכב. פירוק מנגנון הצלבת מאיצים חייב להתבצע אצל הספק שהתקין."
+    },
+    {
+      "code": "vehicle-driving-lessons",
+      "name_he": "מימון לימודי נהיגה",
+      "area": "vehicle",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר הוצאות על עד 60 שיעורי נהיגה ו-2 מבחני נהיגה (טסט) למי שזכאי לרכב רפואי ואין לו רישיון נהיגה.",
+      "eligibility_he": "זכאות לרכב רפואי וללא רישיון נהיגה (גם אם היה בעבר רישיון, ועכשיו צריך ללמוד לנהוג עם אביזרים מיוחדים).",
+      "eligibility_rules": {
+        "min_disability_percent": 30
+      },
+      "rates": [
+        {
+          "label_he": "שיעור נהיגה (מקסימום, ללא מע\"מ)",
+          "amount": 220,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "excluded",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "אגרת מבחן נהיגה",
+          "amount": 144,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "מבחן נהיגה",
+          "amount": 229,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c3"
+        }
+      ],
+      "required_documents_he": [
+        "קבלה המעידה על תשלום עבור השיעורים",
+        "כרטיס תלמיד מבית הספר לנהיגה (להגיש רק בפעם הראשונה)"
+      ],
+      "how_to_apply_he": "הגשת המסמכים למחלקת הרווחה במחוז. ההחזר משולם ביחד עם התגמול החודשי. לשיעורים נוספים (עד 40 שיעורים ו-3 מבחנים) ניתן לפנות לרווחה במחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/driving-lessons",
+          "quote_he": "מימון שיעורי נהיגה - עד 220 ₪ ללא מע\"מ לשיעור נהיגה",
+          "fetched_at": "2026-11-18T14:26:42.321Z",
+          "content_sha256": "ba802013cbd9e68e84fa18455a6a6e4a6d7d14fa5ebf7c24db4b96994918bde4"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/driving-lessons",
+          "quote_he": "אגרת מבחן נהיגה – 144 ₪",
+          "fetched_at": "2026-11-18T14:26:42.321Z",
+          "content_sha256": "ba802013cbd9e68e84fa18455a6a6e4a6d7d14fa5ebf7c24db4b96994918bde4"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/driving-lessons",
+          "quote_he": "מבחן נהיגה – 229 ₪",
+          "fetched_at": "2026-11-18T14:26:42.321Z",
+          "content_sha256": "ba802013cbd9e68e84fa18455a6a6e4a6d7d14fa5ebf7c24db4b96994918bde4"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/transportation/driving-lessons",
+          "quote_he": "ניתן לקבל מימון של עד 60 שיעורי נהיגה ו-2 מבחני נהיגה (טסט) של משרד התחבורה.",
+          "fetched_at": "2026-11-18T14:26:42.321Z",
+          "content_sha256": "ba802013cbd9e68e84fa18455a6a6e4a6d7d14fa5ebf7c24db4b96994918bde4"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/transportation/driving-lessons",
+          "quote_he": "הזכאות למימון לימודי נהיגה היא בהתאם לשני התנאים האלה:",
+          "fetched_at": "2026-11-18T14:26:42.321Z",
+          "content_sha256": "ba802013cbd9e68e84fa18455a6a6e4a6d7d14fa5ebf7c24db4b96994918bde4"
+        }
+      ],
+      "verified": false,
+      "notes_he": "סכום השיעור לא כולל מע\"מ לפי הכתוב באתר. הדף מציין טווח אחוזי נכות 30% עד 100%+."
+    },
+    {
+      "code": "vehicle-driving-theory-head-injury",
+      "name_he": "מימון שיעורי תיאוריה (פגיעת ראש)",
+      "area": "vehicle",
+      "payment_model": "claim_refund",
+      "summary_he": "מי שהוכר בשל פגיעת ראש יכול לקבל מימון לחמישה שיעורי לימוד תיאוריה.",
+      "eligibility_he": "הוכרת כנכה צה\"ל בשל פגיעת ראש וזכאות לרכב רפואי.",
+      "eligibility_rules": {
+        "injury_types": [
+          "head"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "שיעורי תיאוריה (עד 5)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "הגשה למחלקת הרווחה במחוז יחד עם קבלות.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/driving-lessons",
+          "quote_he": "אם הוכרת כנכה צה\"ל בשל פגיעת ראש, באפשרותך לקבל מימון לחמישה שיעורי לימוד תיאוריה.",
+          "fetched_at": "2026-11-18T14:26:42.321Z",
+          "content_sha256": "ba802013cbd9e68e84fa18455a6a6e4a6d7d14fa5ebf7c24db4b96994918bde4"
+        }
+      ],
+      "verified": false,
+      "notes_he": "סכום לשיעור תיאוריה לא מופיע בצילום."
+    },
+    {
+      "code": "vehicle-driving-lessons-family-member",
+      "name_he": "מימון לימודי נהיגה לבן/בת משפחה",
+      "area": "vehicle",
+      "payment_model": "claim_refund",
+      "summary_he": "מימון 60 שיעורי נהיגה ושני מבחני נהיגה לבן או בת משפחה שישמשו כנהג, למי שאינו יכול או אינו מעוניין לנהוג.",
+      "eligibility_he": "אין יכולת לנהוג עצמאית או שאין רצון ברישיון. לבעלי דרגת נכות מיוחדת 100%+ גם המימון האישי וגם לבן/בת משפחה מקרבה ראשונה.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": false
+      },
+      "rates": [
+        {
+          "label_he": "שיעורי נהיגה לבן/בת משפחה",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "הגשה למחלקת הרווחה במחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/driving-lessons",
+          "quote_he": "המימון ניתן למשך 60 שיעורי נהיגה ושני מבחני נהיגה (טסט) של משרד התחבורה.",
+          "fetched_at": "2026-11-18T14:26:42.321Z",
+          "content_sha256": "ba802013cbd9e68e84fa18455a6a6e4a6d7d14fa5ebf7c24db4b96994918bde4"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/driving-lessons",
+          "quote_he": "אם אין לך יכולת לנהוג באופן עצמאי או אינך מעוניין בקבלת רישיון נהיגה, ניתן לקבל מימון ללימודי נהיגה עבור בן או בת משפחה שישמשו כנהג עבורך.",
+          "fetched_at": "2026-11-18T14:26:42.321Z",
+          "content_sha256": "ba802013cbd9e68e84fa18455a6a6e4a6d7d14fa5ebf7c24db4b96994918bde4"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "vehicle-fare-allowance",
+      "name_he": "דמי נסיעה קבועים (ללא זכאות לרכב רפואי)",
+      "area": "vehicle",
+      "payment_model": "automatic_grant",
+      "summary_he": "תשלום חודשי אוטומטי לסיוע בהוצאות התניידות למי שאין לו זכאות לרכב רפואי ואינו מקבל קצבת ניידות מביטוח לאומי.",
+      "eligibility_he": "אין זכאות לרכב רפואי; לא משולמת קצבת ניידות מביטוח לאומי; אחוזי נכות: רגליים 19%-29% (או 30%+ זמני), גב/עמוד שדרה 19%-39%, פגיעות אחרות 40%-49% (או 50%+ זמני).",
+      "eligibility_rules": {
+        "min_disability_percent": 19,
+        "injury_types": [
+          "limbs",
+          "back",
+          "other"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "דמי נסיעה רמה 1",
+          "amount": 289,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רמה 1",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "דמי נסיעה רמה 2",
+          "amount": 403,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רמה 2",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "דמי נסיעה רמה 3",
+          "amount": 339,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "רמה 3",
+          "citation_id": "c3"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם בכל חודש אוטומטית; אין צורך בבקשה. תשלום רטרואקטיבי מתחילת הנכות שנקבעה.",
+      "submission_channel": "automatic",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/fare",
+          "quote_he": "רמה 1 - 289 ₪ בחודש, אם נקבעו לך 19% עד 30% נכות בשל פגיעת רגליים, גב, עמוד שדרה או לב.",
+          "fetched_at": "2026-11-18T14:26:45.332Z",
+          "content_sha256": "1b6af23a1bb1e07dd21ca0ac1fbc082ac7de3e6aaf95a640f69719ca99676089"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/fare",
+          "quote_he": "רמה 2 - 403 ₪ בחודש, אם נקבעו לך 31% עד 39% נכות בשל פגיעת רגליים, גב, עמוד שדרה או לב.",
+          "fetched_at": "2026-11-18T14:26:45.332Z",
+          "content_sha256": "1b6af23a1bb1e07dd21ca0ac1fbc082ac7de3e6aaf95a640f69719ca99676089"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/fare",
+          "quote_he": "רמה 3 - 339 ₪ בחודש, אם נקבעו לך 40% נכות ומעלה לתקופה זמנית או לצמיתות ואין לך זכאות לרכב רפואי.",
+          "fetched_at": "2026-11-18T14:26:45.332Z",
+          "content_sha256": "1b6af23a1bb1e07dd21ca0ac1fbc082ac7de3e6aaf95a640f69719ca99676089"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/transportation/fare",
+          "quote_he": "דמי הנסיעה משולמים בכל חודש באופן אוטומטי בהתאם לאחוזי הנכות שלך. אין צורך להגיש בקשה לקבלת התשלום.",
+          "fetched_at": "2026-11-18T14:26:45.332Z",
+          "content_sha256": "1b6af23a1bb1e07dd21ca0ac1fbc082ac7de3e6aaf95a640f69719ca99676089"
+        }
+      ],
+      "verified": false,
+      "notes_he": "מקור משלים: הוראה 80.19. מחלת לב: הרמה נקבעת לפי אחוזי הנכות הכוללת על מחלת הלב. קוד תלוש לא צוין בעמוד."
+    },
+    {
+      "code": "vehicle-public-transport-discount",
+      "name_he": "הנחה בתחבורה ציבורית (50%)",
+      "area": "vehicle",
+      "payment_model": "passive_discount",
+      "summary_he": "הנחה של 50% ממחיר הנסיעה בתחבורה ציבורית (בערך צבור בכרטיס רב-קו או באפליקציה; לא על מנויים).",
+      "eligibility_he": "נקבעו 10% נכות ומעלה; בנכות זמנית - כל עוד האחוזים בתוקף. יש להציג תעודת נכה צה\"ל בעת טעינת הפרופיל המזכה.",
+      "eligibility_rules": {
+        "min_disability_percent": 10
+      },
+      "rates": [
+        {
+          "label_he": "שיעור ההנחה",
+          "amount": 50,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "תעודת נכה צה\"ל וכוחות הביטחון"
+      ],
+      "how_to_apply_he": "טעינת פרופיל מזכה בהנחה בכרטיס רב-קו מזוהה או באפליקציית תשלום בתחבורה ציבורית.",
+      "submission_channel": "app",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/discount",
+          "quote_he": "לנכי צה\"ל וכוחות הביטחון יש זכאות להנחה של 50% ממחיר הנסיעה בתחבורה ציבורית.",
+          "fetched_at": "2026-11-18T14:28:22.443Z",
+          "content_sha256": "84ecb6c60bb24fdff219fd3a9a48c6e0e2ca54e1281c3f7190541092f1b2310c"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/discount",
+          "quote_he": "ההנחה בתחבורה ציבורית ניתנת למי שנקבעו 10% נכות ומעלה.",
+          "fetched_at": "2026-11-18T14:28:22.443Z",
+          "content_sha256": "84ecb6c60bb24fdff219fd3a9a48c6e0e2ca54e1281c3f7190541092f1b2310c"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/discount",
+          "quote_he": "ההנחה ניתנת על נסיעה בודדת באמצעות \"ערך צבור\" (טעינה של סכום כסף לכרטיס הרב קו או תשלום חודשי מרוכז באפליקציה), ולא על מנויים יומיים או חודשיים.",
+          "fetched_at": "2026-11-18T14:28:22.443Z",
+          "content_sha256": "84ecb6c60bb24fdff219fd3a9a48c6e0e2ca54e1281c3f7190541092f1b2310c"
+        }
+      ],
+      "verified": false,
+      "notes_he": "ההנחה לא חלה על מנויים יומיים או חודשיים. באוגוסט 2022 עודכן שיעור ההנחה מ-33% ל-50%."
+    },
+    {
+      "code": "vehicle-parking-badge",
+      "name_he": "תג חניה לנכי צה\"ל",
+      "area": "vehicle",
+      "payment_model": "passive_discount",
+      "summary_he": "אישור לתג חניה לנכים: אגף השיקום מעביר ביוזמתו את אישור הזכאות למשרד התחבורה, המנפיק את התג ושולח אותו אליך.",
+      "eligibility_he": "נקבעו 30% ומעלה בשל פגיעה ברגליים, או עיוורון.",
+      "eligibility_rules": {
+        "min_disability_percent": 30,
+        "injury_types": [
+          "limbs",
+          "vision"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "תג חניה (ללא תשלום מצוין)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "אין צורך בהגשה; האגף מעביר את האישור למשרד התחבורה. לעדכון פרטי רכב - טופס דיגיטלי של משרד התחבורה.",
+      "submission_channel": "automatic",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/parking-badge",
+          "quote_he": "אגף השיקום מעביר באופן יזום את אישור הזכאות שלך למשרד התחבורה, שאחראי על הנפקת תגי החניה. לאחר קבלת האישור התג יישלח אליך ממשרד התחבורה.",
+          "fetched_at": "2026-11-18T14:28:25.267Z",
+          "content_sha256": "c5597724d61036b12dcced8b4517bebde689dabd91345b69aa479e225795e8a4"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/parking-badge",
+          "quote_he": "ניתן לקבל אישור לתג חניה באמצעות אגף השיקום אם נקבעו לך אחוזי נכות עבור אחת מהפגיעות האלה:",
+          "fetched_at": "2026-11-18T14:28:25.267Z",
+          "content_sha256": "c5597724d61036b12dcced8b4517bebde689dabd91345b69aa479e225795e8a4"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "vehicle-temporary-parking-badge-iron-swords",
+      "name_he": "תג חניה זמני לפצועי מלחמת התקומה (חרבות ברזל)",
+      "area": "vehicle",
+      "payment_model": "passive_discount",
+      "summary_he": "פצועים בתהליך הכרה עם מגבלת ניידות יכולים לקבל סיוע בהנפקת תג חניה זמני (תו נכה).",
+      "eligibility_he": "מגבלת ניידות בעקבות הפציעה לפי אחד מקריטריוני משרד התחבורה: פגיעה בגפיים תחתונות/מערכת לוקומוטורית, מערכת כלי הדם או הנשימה, עיוורון, או פגיעת ראש - שגרמו לירידה משמעותית בכושר הניידות.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "תג חניה זמני",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לאשת הקשר או פנייה באתר בבקשה לסיוע בהנפקת תג.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/harvot-barzel/car-renting",
+          "quote_he": "אם יש לך מגבלה בניידות בעקבות הפציעה, באפשרותך לקבל תג חניה זמני.",
+          "fetched_at": "2026-11-18T14:30:37.925Z",
+          "content_sha256": "a17ee2c85eafe536a18abee6526051aa732d4ecb2df389e255d02048a923746c"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/about/harvot-barzel/car-renting",
+          "quote_he": "פגיעה בגפיים תחתונות או במערכת הלוקומוטורית שגרמה לירידה משמעותית בכושר הניידות",
+          "fetched_at": "2026-11-18T14:30:37.925Z",
+          "content_sha256": "a17ee2c85eafe536a18abee6526051aa732d4ecb2df389e255d02048a923746c"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "vehicle-taxi-commitment",
+      "name_he": "התחייבות לנסיעה במונית",
+      "area": "vehicle",
+      "payment_model": "direct_provider",
+      "summary_he": "התחייבות לנסיעה במונית (ספקים שבהסכם עם האגף) לצרכי רפואה, לימודים או עבודה/הכשרה במסגרת השיקום, למי שאינו יכול לנסוע בתחבורה ציבורית או לנהוג.",
+      "eligibility_he": "נקבעו 20% נכות לפחות (10% אם ההכרה עד 31.12.1995) או בתהליך הכרה לצורך טיפול רפואי; אין רכב רפואי ואין דמי ניידות (למעט מקרים חריגים: מצב רפואי שאינו מאפשר שימוש ברכב, פגיעת ראש/נפש ללא מלווה בתשלום, רכב גנוב או מושבת).",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10
+      },
+      "rates": [
+        {
+          "label_he": "התחייבות למונית",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "הטיפול או הבדיקה הרפואית שעבורם נדרשת הנסיעה",
+        "פרטי הנסיעה: מוצא, יעד וכמות נסיעות",
+        "המלצת הרופא המטפל על המגבלות הרפואיות (לא נדרש למי שיש זכאות לרכב רפואי)"
+      ],
+      "how_to_apply_he": "נסיעה לרפואה: פנייה למרפאה במחוז. נסיעה ללימודים/עבודה: פנייה לעובדת השיקום/הסוציאלית במחוז. יש לקבל אישור לפני הנסיעה.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/transportation/taxi",
+          "quote_he": "אפשר לקבל התחייבות לנסיעה במונית למקומות שנחוצים בשביל תהליך השיקום שלך.",
+          "fetched_at": "2026-11-18T14:28:28.273Z",
+          "content_sha256": "ac8871caa6622f28025c2519d24eb8f2ed859b2ce31952199dac03743acb11d4"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/transportation/taxi",
+          "quote_he": "האישור לנסיעה ניתן כהתחייבות לשירות, ולכן יש לקבל אישור לנסיעה מראש, לפני הנסיעה, ולא לבקשו רטרואקטיבית כהחזר.",
+          "fetched_at": "2026-11-18T14:28:28.273Z",
+          "content_sha256": "ac8871caa6622f28025c2519d24eb8f2ed859b2ce31952199dac03743acb11d4"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/transportation/taxi",
+          "quote_he": "נקבעו לך 20% נכות לפחות (או 10% ומעלה אם ההכרה הייתה עד 31.12.1995)",
+          "fetched_at": "2026-11-18T14:28:28.273Z",
+          "content_sha256": "ac8871caa6622f28025c2519d24eb8f2ed859b2ce31952199dac03743acb11d4"
+        }
+      ],
+      "verified": false,
+      "notes_he": "מקורות משלימים: הוראות 54.01, 74.01, 84.23 (נשמרו; לא נעשה בהן שימוש בציטוטים)."
+    },
+    {
+      "code": "vehicle-car-rental-iron-swords",
+      "name_he": "השכרת רכב ודמי ניידות זמניים (חרבות ברזל)",
+      "area": "vehicle",
+      "payment_model": "claim_refund",
+      "summary_he": "עד שייקבעו אחוזי נכות בוועדה רפואית: החזר עד 6,000 ₪ בחודש עבור השכרת רכב, ובנוסף הטבת דמי ניידות של 1,557 ₪ בחודש.",
+      "eligibility_he": "פצועי מלחמת התקומה שרופא האגף העריך כי אחוזי הנכות שלהם יהיו 60% ומעלה, או 35% ומעלה בפגיעה ברגליים.",
+      "eligibility_rules": {
+        "min_disability_percent": 35,
+        "injury_types": [
+          "limbs",
+          "other"
+        ],
+        "notes": "60% ומעלה בכל פגיעה, או 35% ומעלה בפגיעת רגליים (הערכת רופא האגף, לפני ועדה רפואית)."
+      },
+      "rates": [
+        {
+          "label_he": "החזר השכרת רכב (עד)",
+          "amount": 6000,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "הטבת דמי ניידות",
+          "amount": 1557,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למחוז שלך באגף השיקום (פנייה באתר). עם אישור השכרת רכב אין אפשרות לקבל הפניות לנסיעה במוניות.",
+      "submission_channel": "personal_area",
+      "deadline_he": "לתקופה של מספר חודשים עד לקיום ועדה רפואית; אחריה חצי שנה אם נקבע רכב רפואי, או עד סוף החודש שלאחר הוועדה אם לא.",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/harvot-barzel/car-renting",
+          "quote_he": "סכום ההחזר הוא עד 6,000 ₪ בחודש עבור השכרת רכב, ובנוסף תשולם הטבת דמי ניידות בסך 1,557 ₪ בחודש.",
+          "fetched_at": "2026-11-18T14:30:37.925Z",
+          "content_sha256": "a17ee2c85eafe536a18abee6526051aa732d4ecb2df389e255d02048a923746c"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/about/harvot-barzel/car-renting",
+          "quote_he": "אם יש לך צורך ברכב עד שתתקיים לך ועדה רפואית, באפשרותך לבדוק את הזכאות למימון השכרת רכב ודמי ניידות.",
+          "fetched_at": "2026-11-18T14:30:37.925Z",
+          "content_sha256": "a17ee2c85eafe536a18abee6526051aa732d4ecb2df389e255d02048a923746c"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הדף מתייחס למצב לפני ההכרה בנכות; לא הוגדר deadline_rule כי המשך המימון תלוי במועד הוועדה."
+    }
+  ]
+}

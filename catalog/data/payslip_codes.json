@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-11-18T18:00:00Z",
+  "codes": [
+    {
+      "code": "001",
+      "label_he": "תגמולים | תגמול בסיסי",
+      "description_he": "סכום אחיד שנקבע על בסיס אחוזי הנכות ורמת הזכאות",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+        "quote_he": "תגמולים | תגמול בסיסי (קוד 001) – סכום אחיד שנקבע על בסיס אחוזי הנכות שלך ועל רמת הזכאות שנקבעה עבורך",
+        "fetched_at": "2026-11-18T14:26:12.431Z",
+        "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+      }
+    },
+    {
+      "code": "015",
+      "label_he": "תשלום צרכים מיוחדים | עזרת הזולת",
+      "description_he": "לפי אחוזי נכות, מצב משפחתי, מין וסוג נכות; חישוב לפי משקולות",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+        "quote_he": "תשלום צרכים מיוחדים | עזרת הזולת (קוד 015)",
+        "fetched_at": "2026-11-18T14:26:12.431Z",
+        "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+      }
+    },
+    {
+      "code": "008",
+      "label_he": "אחזקה וניידות",
+      "description_he": "החזר הוצאות נסיעה ואחזקת רכב; בעמודת רמה/משק' מופיעה הרמה",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+        "quote_he": "אחזקה וניידות (קוד 008) או רכב מדינה (007) - החזר עבור הוצאות נסיעה ואחזקת רכב",
+        "fetched_at": "2026-11-18T14:26:12.431Z",
+        "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+      }
+    },
+    {
+      "code": "007",
+      "label_he": "רכב מדינה",
+      "description_he": "החזר הוצאות נסיעה ואחזקת רכב",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+        "quote_he": "אחזקה וניידות (קוד 008) או רכב מדינה (007) - החזר עבור הוצאות נסיעה ואחזקת רכב",
+        "fetched_at": "2026-11-18T14:26:12.431Z",
+        "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+      }
+    },
+    {
+      "code": "009",
+      "label_he": "דמי נסיעות",
+      "description_he": "החזר עבור הוצאות נסיעה",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+        "quote_he": "דמי נסיעות (009) – החזר עבור הוצאות נסיעה",
+        "fetched_at": "2026-11-18T14:26:12.431Z",
+        "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+      }
+    },
+    {
+      "code": "444",
+      "label_he": "מענק לציוד ביתי",
+      "description_he": "תשלום קבוע שנתי",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+        "quote_he": "מענק לציוד ביתי (קוד 444)",
+        "fetched_at": "2026-11-18T14:26:12.431Z",
+        "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+      }
+    },
+    {
+      "code": "251",
+      "label_he": "תוספת גיל \"תגמול נוסף לנכה המתבגר\"",
+      "description_he": "הקודים מצוינים כטווח 251-253",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+        "quote_he": "תוספת גיל \"תגמול נוסף לנכה המתבגר\" (קוד 251-253)",
+        "fetched_at": "2026-11-18T14:26:12.431Z",
+        "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+      }
+    },
+    {
+      "code": "253",
+      "label_he": "תוספת גיל \"תגמול נוסף לנכה המתבגר\"",
+      "description_he": "הקודים מצוינים כטווח 251-253 (252 בתווך, לא מופיע ככתוב)",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+        "quote_he": "תוספת גיל \"תגמול נוסף לנכה המתבגר\" (קוד 251-253)",
+        "fetched_at": "2026-11-18T14:26:12.431Z",
+        "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+      }
+    }
+  ]
+}

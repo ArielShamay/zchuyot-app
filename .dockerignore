@@ -1,0 +1,25 @@
+node_modules
+tools/scrape/node_modules
+.next
+out
+build
+coverage
+test-results
+playwright-report
+data
+.env*
+!.env.example
+.git
+.gitignore
+.vscode
+.idea
+*.log
+tsconfig.tsbuildinfo
+.DS_Store
+# Raw crawler snapshots are large and not needed at runtime; extracted text + data are kept.
+catalog/sources/raw
+e2e
+docs
+README.md
+Dockerfile
+docker-compose.yml

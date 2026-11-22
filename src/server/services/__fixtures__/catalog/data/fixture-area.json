@@ -1,0 +1,45 @@
+{
+  "area": "mental",
+  "generated_at": "2026-11-18T10:00:00Z",
+  "entitlements": [
+    {
+      "code": "fixture-therapy",
+      "name_he": "טיפול לדוגמה (פיקסצ'ר)",
+      "area": "mental",
+      "payment_model": "claim_refund",
+      "summary_he": "תיאור לדוגמה",
+      "eligibility_he": "תנאי לדוגמה",
+      "eligibility_rules": { "min_disability_percent": 20, "injury_types": ["mental"] },
+      "rates": [
+        { "label_he": "מפגש", "amount": 123.45, "currency": "ILS", "unit": "per_session", "vat": "excluded", "subcategory": "פסיכולוג", "citation_id": "c1" },
+        { "label_he": "תקרה שנתית", "amount": null, "currency": "ILS", "unit": "per_year", "vat": "unknown", "citation_id": "c1" },
+        { "label_he": "אחוז", "amount": 75, "currency": "ILS", "unit": "percent", "vat": "included", "citation_id": "c1" }
+      ],
+      "required_documents_he": ["קבלה"],
+      "how_to_apply_he": "באזור האישי",
+      "submission_channel": "personal_area",
+      "deadline_rule": { "type": "months_after_event", "value": 12 },
+      "prior_approval_required": null,
+      "citations": [ { "id": "c1", "url": "https://shikum.mod.gov.il/fixture", "quote_he": "ציטוט לדוגמה 123.45", "fetched_at": "2026-11-18T09:00:00Z", "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" } ],
+      "verified": false
+    },
+    {
+      "code": "fixture-grant",
+      "name_he": "מענק לדוגמה",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק",
+      "eligibility_he": "",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "",
+      "submission_channel": "automatic",
+      "pays_in_month": 6,
+      "payslip_code": "777",
+      "prior_approval_required": false,
+      "citations": [ { "id": "c1", "url": "https://shikum.mod.gov.il/fixture", "quote_he": "ציטוט שני לדוגמה", "fetched_at": "2026-11-18T09:00:00Z", "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" } ],
+      "verified": false
+    }
+  ]
+}

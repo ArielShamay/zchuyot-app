@@ -1,0 +1,1762 @@
+{
+  "area": "housing",
+  "generated_at": "2026-11-18T18:44:39Z",
+  "entitlements": [
+    {
+      "code": "housing-rent-participation",
+      "name_he": "השתתפות בשכר דירה",
+      "area": "housing",
+      "payment_model": "claim_refund",
+      "summary_he": "סיוע חודשי בשכר הדירה לתקופה זמנית (עד 6 שנים), בהתאם לאחוזי הנכות, סוג הפגיעה והמצב האישי; משולם בתגמול החודשי.",
+      "eligibility_he": "נקבעו 50% נכות ומעלה (או הוגשה בקשה להכרה וצפויים 50%), ומצב הדיור: אין ולא הייתה דירה ב-10 השנים האחרונות; או חלק קטן משליש דירה בשווי עד 528,000 ₪; או דירה שאינה מותאמת לנכות; או מכירת דירה ללא כניסה לדירה חדשה. מי שאינו עומד בתנאים יכול לפנות לוועדה מייעצת לדיור (למשל 35%-49% בפגיעת רגליים, או מתחת ל-50% בפגיעת ראש/נפש).",
+      "eligibility_rules": {
+        "min_disability_percent": 50,
+        "notes": "חריגים דרך ועדה מייעצת: 35%-49% פגיעת רגליים; מתחת ל-50% פגיעת ראש או נפש."
+      },
+      "rates": [
+        {
+          "label_he": "סכום בסיסי (עד)",
+          "amount": 2894,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "בסיס",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "הורה לילדים מתחת גיל 18 (עד)",
+          "amount": 4700,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "הורה לילדים מתחת 18",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "מרותקים לכיסא גלגלים (עד)",
+          "amount": 4700,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "כיסא גלגלים",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "סטודנט בתקופת לימודים",
+          "amount": 1447,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "סטודנט",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "דרגת נכות מיוחדת 100%+ (עד)",
+          "amount": 6506,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "100%+",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "100%+ משותקים/קטועים/פגיעת ראש עיקרית (עד)",
+          "amount": 9396,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "100%+ מיוחד",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "השתתפות עצמית (הפחתה)",
+          "amount": 352,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "השתתפות עצמית",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [
+        "חוזה שכירות חתום וסרוק במלואו",
+        "אישור חסר דירה ממשרד הבינוי והשיכון (עלות 80 ₪) - למי שאין ולא הייתה דירה ב-10 השנים האחרונות",
+        "לסטודנטים: אישור לימודים לשנת הלימודים הנוכחית",
+        "אישור רשמי על סיוע מגורם נוסף, אם יש"
+      ],
+      "how_to_apply_he": "מילוי הטופס הדיגיטלי וצירוף המסמכים. יש לחדש את הזכאות בכל שנה לקראת סיום החוזה. בקשות לוועדה מייעצת: פנייה דרך האזור האישי.",
+      "submission_channel": "personal_area",
+      "deadline_he": "ההשתתפות ניתנת עד 6 שנים או עד הכניסה לדירה שנרכשה (המוקדם); חידוש שנתי; מגיל 65 ללא הגבלת זמן בתנאים מסוימים.",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/rent",
+          "quote_he": "סכום ההשתתפות בשכר דירה הוא עד 2,894 ₪ בחודש.",
+          "fetched_at": "2026-11-18T14:28:31.254Z",
+          "content_sha256": "717a32ea5fcfdd5dadffd5b21d65389809149e91156dc2b836f11f388ec16c4b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/rent",
+          "quote_he": "הורה לילדים מתחת גיל 18 – עד 4,700 ₪ בחודש",
+          "fetched_at": "2026-11-18T14:28:31.254Z",
+          "content_sha256": "717a32ea5fcfdd5dadffd5b21d65389809149e91156dc2b836f11f388ec16c4b"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/rent",
+          "quote_he": "מרותקים לכיסא גלגלים – עד 4,700 ₪ בחודש",
+          "fetched_at": "2026-11-18T14:28:31.254Z",
+          "content_sha256": "717a32ea5fcfdd5dadffd5b21d65389809149e91156dc2b836f11f388ec16c4b"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/rent",
+          "quote_he": "סטודנטים – לסטודנטים בתקופת הלימודים ניתן תשלום מופחת בסך 1,447 ₪",
+          "fetched_at": "2026-11-18T14:28:31.254Z",
+          "content_sha256": "717a32ea5fcfdd5dadffd5b21d65389809149e91156dc2b836f11f388ec16c4b"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/rent",
+          "quote_he": "דרגת נכות מיוחדת 100%+ – עד 6,506 ₪ בחודש.",
+          "fetched_at": "2026-11-18T14:28:31.254Z",
+          "content_sha256": "717a32ea5fcfdd5dadffd5b21d65389809149e91156dc2b836f11f388ec16c4b"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/housing/rent",
+          "quote_he": "במקרים האלה ישולם סכום של עד 9,396 ₪ בחודש:",
+          "fetched_at": "2026-11-18T14:28:31.254Z",
+          "content_sha256": "717a32ea5fcfdd5dadffd5b21d65389809149e91156dc2b836f11f388ec16c4b"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/housing/rent",
+          "quote_he": "במקרים מסוימים, ייתכן שיופחתו מהזכאות 352 ₪, בהתאם לגובה שכר הדירה שלך:",
+          "fetched_at": "2026-11-18T14:28:31.254Z",
+          "content_sha256": "717a32ea5fcfdd5dadffd5b21d65389809149e91156dc2b836f11f388ec16c4b"
+        }
+      ],
+      "verified": false,
+      "notes_he": "השתתפות עצמית: ייתכן שיופחתו 352 ₪ מהזכאות. ניתן לקבל סיוע מכמה גורמים במקביל עד גובה שכר הדירה. קוד תלוש לא צוין בטקסט."
+    },
+    {
+      "code": "housing-rent-moving-costs-refund",
+      "name_he": "החזר הובלת תכולת דירה (למקבלי השתתפות בשכר דירה)",
+      "area": "housing",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר הוצאות הובלה לפי קבלה (עם כתובת היעד) עד 2,908 ₪.",
+      "eligibility_he": "מי שקיבל השתתפות בשכר דירה.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "הובלה (מקסימום)",
+          "amount": 2908,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "קבלה על ההובלה הכוללת את כתובת היעד"
+      ],
+      "how_to_apply_he": "שליחת חשבונית/קבלה למחלקת הרווחה במחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/rent",
+          "quote_he": "הובלה של תכולת הדירה – ניתן לקבל החזר עבור הובלת תכולת הדירה בהתאם לסכום ששילמת בפועל לפי קבלה ועד למקסימום של 2,908 ₪",
+          "fetched_at": "2026-11-18T14:28:31.254Z",
+          "content_sha256": "717a32ea5fcfdd5dadffd5b21d65389809149e91156dc2b836f11f388ec16c4b"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "housing-rent-brokerage-fee-refund",
+      "name_he": "החזר דמי תיווך (למקבלי השתתפות בשכר דירה)",
+      "area": "housing",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר דמי תיווך - בגובה דמי התיווך או סכום הזכאות לשכר דירה, הנמוך מביניהם.",
+      "eligibility_he": "מי שקיבל השתתפות בשכר דירה.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "דמי תיווך (עד סכום הזכאות לשכר דירה)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית או קבלה"
+      ],
+      "how_to_apply_he": "שליחה למחלקת הרווחה במחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/rent",
+          "quote_he": "דמי תיווך - סכום ההחזר הוא עד סכום הזכאות לשכר דירה, או בגובה דמי התיווך (הנמוך מביניהם).",
+          "fetched_at": "2026-11-18T14:28:31.254Z",
+          "content_sha256": "717a32ea5fcfdd5dadffd5b21d65389809149e91156dc2b836f11f388ec16c4b"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "housing-rent-lawyer-fee-refund",
+      "name_he": "החזר שכר טרחת עו\"ד בחוזה שכירות (למקבלי השתתפות בשכר דירה)",
+      "area": "housing",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר של 50% מסכום הזכאות שנקבע או 50% משכר הטרחה, הנמוך מביניהם.",
+      "eligibility_he": "חתמת על חוזה שכירות בליווי עורך דין בתשלום, ומקבל/ת השתתפות בשכר דירה.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "שיעור החזר שכר טרחה",
+          "amount": 50,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "החוזה שנחתם בינך לבין עורך הדין, או מכתב ממנו עם גובה שכר הטרחה"
+      ],
+      "how_to_apply_he": "שליחה דרך האזור האישי ליחידת הרווחה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/rent",
+          "quote_he": "שכר טרחה לעורך/עורכת דין - אם חתמת על חוזה השכירות בליווי של עורך דין בתשלום, ההחזר יהיה בגובה 50% מסכום הזכאות שנקבע לך, או 50% משכר הטרחה (הנמוך מביניהם).",
+          "fetched_at": "2026-11-18T14:28:31.254Z",
+          "content_sha256": "717a32ea5fcfdd5dadffd5b21d65389809149e91156dc2b836f11f388ec16c4b"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "housing-adjustment-grant",
+      "name_he": "מענק התאמת דירה למצב הרפואי",
+      "area": "housing",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "מענק חד-פעמי להשתתפות בעלות התאמות הדירה למצב התפקודי; משולם כהחזר הוצאות לפי קבלות. אין להתחיל עבודות לפני אישור המחוז.",
+      "eligibility_he": "נקבעו 20% נכות ומעלה (או 10% אם הפגיעה הוכרה עד 31.12.1995); דירת מגורים בבעלותך/ההורים/קיבוץ/דיור ציבורי/שכירות מוגנת (שכירות רגילה במקרים מיוחדים). המענק ניתן פעם אחת; במקרה של החמרה ניתן לבדוק מענק נוסף.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10
+      },
+      "rates": [
+        {
+          "label_he": "מענק 20%-49% (עד)",
+          "amount": 46922,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "20%-49%",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "מענק 35%+ רגליים/ראש/נפש/פוסט-טראומה (עד)",
+          "amount": 58990,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "35%+",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "מענק 50%+ (עד)",
+          "amount": 58990,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "50%+",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "מענק נוסף להחזרת דירה שכורה לקדמותה (100%+ משותקים בכיסא גלגלים)",
+          "amount": 33352,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "100%+ שכירות",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [
+        "שתי הצעות מחיר עם פירוט השינויים כפי שבדוח המרפא בעיסוק",
+        "תעודות קבלן רשום בפנקס הקבלנים (הצעות מעל 50,000 ₪) או קבלן מורשה",
+        "קבלות על התשלום (כהחזר הוצאות)"
+      ],
+      "how_to_apply_he": "פנייה למחלקת הרווחה במחוז; ביקור מרפא בעיסוק; בחירת קבלן; מילוי טופס דיגיטלי להתאמת דירה עם הצעות מחיר; אישור המחוז; העברת קבלות דרך האזור האישי.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/adjustment",
+          "quote_he": "20% עד 49% נכות - סכום המענק הוא עד 46,922 ₪",
+          "fetched_at": "2026-11-18T14:28:34.309Z",
+          "content_sha256": "1e905ef3a622e7f73fd3e410145d8ffb590c61de08d0e58a4f7571e3b6708bdb"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/adjustment",
+          "quote_he": "35% נכות ומעלה בשל פגיעת רגליים, ראש, נפש או פוסט-טראומה - סכום המענק הוא עד 58,990 ₪",
+          "fetched_at": "2026-11-18T14:28:34.309Z",
+          "content_sha256": "1e905ef3a622e7f73fd3e410145d8ffb590c61de08d0e58a4f7571e3b6708bdb"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/adjustment",
+          "quote_he": "50% נכות ומעלה - סכום המענק הוא עד 58,990 ₪",
+          "fetched_at": "2026-11-18T14:28:34.309Z",
+          "content_sha256": "1e905ef3a622e7f73fd3e410145d8ffb590c61de08d0e58a4f7571e3b6708bdb"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/adjustment",
+          "quote_he": "בתום תקופת השכירות ניתן לקבל מענק נוסף בסך 33,352 ₪ להחזרת הדירה השכורה לקדמותה.",
+          "fetched_at": "2026-11-18T14:28:34.309Z",
+          "content_sha256": "1e905ef3a622e7f73fd3e410145d8ffb590c61de08d0e58a4f7571e3b6708bdb"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/adjustment",
+          "quote_he": "אין להתחיל את עבודות התאמת הדירה, וגם לא לתת התחייבות כלשהי לגביהן, לפני קבלת אישור מהמחוז להצעת המחיר.",
+          "fetched_at": "2026-11-18T14:28:34.309Z",
+          "content_sha256": "1e905ef3a622e7f73fd3e410145d8ffb590c61de08d0e58a4f7571e3b6708bdb"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/housing/adjustment",
+          "quote_he": "המענק ניתן פעם אחת בלבד. עם זאת, במקרה של החמרה במצב התפקודי שמחייב ביצוע התאמה לדירה, ניתן לבדוק את האפשרות לקבלת מענק פעם נוספת.",
+          "fetched_at": "2026-11-18T14:28:34.309Z",
+          "content_sha256": "1e905ef3a622e7f73fd3e410145d8ffb590c61de08d0e58a4f7571e3b6708bdb"
+        }
+      ],
+      "verified": false,
+      "notes_he": "המקור משלים: הוראה 62.12. 35% בפגיעת רגליים/ראש/נפש/פוסט-טראומה זכאים לסכום המוגדל."
+    },
+    {
+      "code": "housing-adjustment-grant-parents-home-100plus",
+      "name_he": "מענק התאמת דירת ההורים (דרגת נכות מיוחדת 100%+ בשיתוק וריתוק לכיסא גלגלים)",
+      "area": "housing",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "מענק מוגדל להתאמת דירת ההורים למי שמתגורר עם ההורים (בהתחייבות לשנתיים), או מענק להתאמה לצורך ביקורים.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ בשל שיתוק וריתוק לכיסא גלגלים. מענק מוגדל מותנה בהתחייבות לגור עם ההורים שנתיים לפחות; לא יינתן סיוע להחזרת דירת ההורים למצבה הקודם.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true,
+        "injury_types": [
+          "limbs"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "מענק מוגדל - מגורים עם ההורים (עד)",
+          "amount": 338246,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מגורים עם ההורים",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "מענק לביקורים בדירת ההורים (עד)",
+          "amount": 33352,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "ביקורים",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "כמו מענק התאמת דירה - פנייה למחלקת הרווחה במחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/adjustment",
+          "quote_he": "מגורים עם ההורים - אם מקום המגורים שלך הוא דירה בבעלות ההורים ניתן לקבל מענק מוגדל להתאמת הדירה בסך מקסימלי של 338,246 ₪",
+          "fetched_at": "2026-11-18T14:28:34.309Z",
+          "content_sha256": "1e905ef3a622e7f73fd3e410145d8ffb590c61de08d0e58a4f7571e3b6708bdb"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/adjustment",
+          "quote_he": "מגורים בדירה אחרת - רק במקרה של דרגת נכות 100%+ עם שיתוק וריתוק לכיסא גלגלים, אפשר לקבל מענק להתאמת דירת ההורים לצורך ביקורים, בסך מקסימלי של 33,352 ₪",
+          "fetched_at": "2026-11-18T14:28:34.309Z",
+          "content_sha256": "1e905ef3a622e7f73fd3e410145d8ffb590c61de08d0e58a4f7571e3b6708bdb"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "housing-elevator-lift-grant",
+      "name_he": "מענק להתקנת מעלית, מעלון, זחליל או מדרגון",
+      "area": "housing",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "מענק להתקנת מעלית/מעלון/זחליל/מדרגון כחלק מהתאמת הדירה; המענק מהווה חלופה לסיוע להחלפת דירה; משולם כהחזר לפי חשבונית וקבלות מקור.",
+      "eligibility_he": "לפי הוראה 62.12: דרגת נכות של לפחות 35% בגפיים תחתונות, או 50%+ בכל סוגי הפגימה, עקב החמרה בנכות המוכרת; התקנה בדירה בבעלותך, בבית פרטי או בבית משותף (שלך או של הוריך).",
+      "eligibility_rules": {
+        "min_disability_percent": 35,
+        "injury_types": [
+          "limbs",
+          "other"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "מענק התקנה (לפי סוג)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לרווחה במחוז; בבית משותף נדרשים היתר בנייה והחלטת ועד הבית.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/equipment",
+          "quote_he": "אם יש לך צורך בהתקנת מעלית, מעלון, זחליל או מדרגון כחלק מהתאמת דירה למגבלות הרפואיות שלך, באפשרותך לקבל מענק למטרה זו",
+          "fetched_at": "2026-11-18T14:25:44.821Z",
+          "content_sha256": "69db8ae6c35959ef1a7f67cc4e415d8aab5f074e83bdb8f6be35e59ff2353939"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum-umb.mod.gov.il/media/smjcako4/6212.pdf",
+          "quote_he": "א.המענק להתקנת המעלון מהווה חלופה לסיוע להחלפת דירה.",
+          "fetched_at": "2026-11-18T14:32:25.593Z",
+          "content_sha256": "7329545b73ebbb46b131873a2ae71247444206979ddd17a5c3f0b1d6288b2a1e"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכום המירבי לפי סוג הציוד נמצא בנספח להוראה 62.12 שחלקו בצילום אינו קריא בצורה מהימנה ולכן הוגדר null. לא יינתן סיוע לביטוח שנתי/אחזקה/תיקונים, למעט משותקי 100%+."
+    },
+    {
+      "code": "housing-renovation-loan",
+      "name_he": "הלוואה לשיפוץ דירה",
+      "area": "housing",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "הלוואה לשיפוץ מבני (תוספת בנייה, שיפור סטנדרט) בבית או בשטח המשותף; ניתנת אחת ל-10 שנים; ההחזרים יורדים מהתגמול. אישור עקרוני תקף שנה.",
+      "eligibility_he": "נקבעו 20% נכות ומעלה לצמיתות (כולל 100%+); שיפוצים מבניים בלבד (לא עיצוב או מוצרי חשמל); הלוואה אחת ל-10 שנים; יכולת החזר וערבים.",
+      "eligibility_rules": {
+        "min_disability_percent": 20
+      },
+      "rates": [
+        {
+          "label_he": "הלוואה עד 100% נכות",
+          "amount": 243310,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "עד 100%",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "הלוואה דרגת נכות 100%+",
+          "amount": 315550,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "100%+",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה לסיוע בדיור",
+        "הצעות מחיר מפורטות משני קבלנים (עוסק מורשה)",
+        "היתר בנייה - אם נדרש",
+        "אישור ועד הבית - אם בשטח משותף",
+        "קבלה על 10% לפחות מסכום ההלוואה שאושרה"
+      ],
+      "how_to_apply_he": "שלב 1: בקשת אישור עקרוני עם הטופס והמסמכים. שלב 2: אישור עקרוני (תקף שנה) - רק אז מתחילים עבודות. שלב 3: שליחת קבלה על 10%. שלב 4: מימוש דרך בנק אוצר החייל.",
+      "submission_channel": "personal_area",
+      "deadline_he": "האישור העקרוני תקף למשך שנה אחת.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/renovation",
+          "quote_he": "עד 100% נכות – סכום ההלוואה החדש הוא 243,310 ₪",
+          "fetched_at": "2026-11-18T14:28:37.359Z",
+          "content_sha256": "1caa89229a96b9b82ab58fd34ef9002a9e184e606a425187517fe87fe49790ed"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/renovation",
+          "quote_he": "דרגת נכות 100%+ – סכום ההלוואה החדש הוא 315,550 ₪",
+          "fetched_at": "2026-11-18T14:28:37.359Z",
+          "content_sha256": "1caa89229a96b9b82ab58fd34ef9002a9e184e606a425187517fe87fe49790ed"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/renovation",
+          "quote_he": "את ההלוואה לשיפוץ הדירה אפשר לבקש אם מתקיימים ארבעת התנאים הבאים יחד:",
+          "fetched_at": "2026-11-18T14:28:37.359Z",
+          "content_sha256": "1caa89229a96b9b82ab58fd34ef9002a9e184e606a425187517fe87fe49790ed"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/renovation",
+          "quote_he": "הלוואות קודמות – אפשר לקבל הלוואה לשיפוץ דירה אחת ל-10 שנים.",
+          "fetched_at": "2026-11-18T14:28:37.359Z",
+          "content_sha256": "1caa89229a96b9b82ab58fd34ef9002a9e184e606a425187517fe87fe49790ed"
+        }
+      ],
+      "verified": false,
+      "notes_he": "המקורות משלימים: הוראה 62.01. ריבית: ריבית החשב הכללי (כ-5%) לפי עמוד ההלוואות."
+    },
+    {
+      "code": "housing-first-arrangement-loan",
+      "name_he": "הלוואה להתארגנות ראשונית (סידור ראשון)",
+      "area": "housing",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "הלוואה חד-פעמית לכל מטרה (מעבר דירה, ריהוט, הקמת עסק, חתונה, לידה, החזר חוב וכו'); הסכום לפי אחוזי הנכות. ריבית עדכנית 4.78% נכון לינואר 2025.",
+      "eligibility_he": "נקבעו 20% נכות ומעלה (נכות זמנית צריכה להיות בתוקף 6 חודשים לפחות, בכפוף לאישור רפואי שהקבועה לא תפחת מ-20%); לא התקבל בעבר סיוע למטרה זו, למעט גירושין עם עזיבת הדירה המשותפת.",
+      "eligibility_rules": {
+        "min_disability_percent": 20
+      },
+      "rates": [
+        {
+          "label_he": "סידור ראשון 20%-29% (עד)",
+          "amount": 7680,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "20%-29%",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "סידור ראשון 30%-39% (עד)",
+          "amount": 7680,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "30%-39%",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "סידור ראשון 40%-49% (עד)",
+          "amount": 16580,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "40%-49%",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "סידור ראשון 50%-69% (עד)",
+          "amount": 20370,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "50%-69%",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "סידור ראשון 70%-99% (עד)",
+          "amount": 24700,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "70%-99%",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "סידור ראשון 100% (כולל 100%+) (עד)",
+          "amount": 35650,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "100%",
+          "citation_id": "c6"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה לסיוע בדיור",
+        "הסכם גירושין מלא - במקרה של גירושין"
+      ],
+      "how_to_apply_he": "הגשת המסמכים למחלקת הרווחה במחוז; ההלוואה ניתנת דרך הבנק (אוצר החייל/הבינלאומי) לפי מדריך קבלת הלוואות.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "20%-29% עד51,700 עד7,680עד *59,380 (עד25,850–החלפת דירה)",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "30%-39% עד82,560 עד7,680עד 90,240 (עד41,280–החלפת דירה)",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "40%-49% עד155,280 עד16,580עד171,860 (עד77,640–החלפת דירה)",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "50%-69% עד229,410 עד20,370עד249,780 (עד114,705–החלפת דירה)",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "70%-99% עד256,700 עד24,700עד281,400 (עד128,350–החלפת דירה)",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "100% עד334,300עד 35,650(כולל לנכים100%+ מיוחדת) עד369,950 (עד167,150–החלפת דירה)",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/housing/arrangement",
+          "quote_he": "ההלוואה להתארגנות ראשונית (סידור ראשון) תינתן בהתאם לתנאים האלה:",
+          "fetched_at": "2026-11-18T14:28:43.598Z",
+          "content_sha256": "b695203d9f9aa14158dd96a2486eff1920962ae2971eebe322e7fec9122564e7"
+        }
+      ],
+      "verified": false,
+      "notes_he": "טבלת הסכומים אינה מופיעה בצילום עמוד האתר. הסכומים כאן לפי נספח ב להוראה 62.01 (18.7.2022) המעודכנת למדד דצמבר 2021 ומתעדכנת בינואר מדי שנה - ייתכן שאינם עדכניים. 100% כולל 100%+ מיוחדת."
+    },
+    {
+      "code": "housing-first-apartment-purchase-assistance",
+      "name_he": "סיוע ברכישת דירה ראשונה (הלוואה ומענק)",
+      "area": "housing",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "הלוואה ומענק חד-פעמיים לרכישת דירה ראשונה שמתאימה לצרכים בעקבות הפגיעה; סכום ההלוואה לפי אחוזי הנכות.",
+      "eligibility_he": "הלוואה: 20% נכות ומעלה לצמיתות (נכות זמנית - ל-6 חודשים לפחות מהגשת הבקשה, והרופא המחוזי יבחן אם צפוי לפחות 20% לצמיתות); אין ולא הייתה בבעלותך דירה או חלק מדירה ב-10 השנים האחרונות (או עד שליש דירה בשווי נמוך מכ-500,000 ₪); יכולת החזר - התשלומים יורדים מהתגמול ונדרשים ערב או שניים. מענק: נכות לצמיתות 35% ומעלה בשל פגיעה ברגליים או פגיעת נפש, ראש או פוסט טראומה, או 50% ומעלה בכל סוגי הפגיעות, וכן היעדר בעלות על דירה ב-10 השנים האחרונות. הלוואה מוגדלת: עד 20% מעל סכום ההלוואה לפי אחוז הנכות, או תוספת של עד מחצית ההפרש למדרגה הבאה (הגבוה); עם 2 ילדים ומעלה (עד גיל 24) המתגוררים איתך - עד הסכום המלא של המדרגה הבאה. הדירה צריכה להיות מותאמת ככל האפשר לפגיעה ולא ניתן לבקש בנוסף מענק התאמת דירה לשינויים נרחבים.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "הלוואה מ-20%; מענק מ-35% (רגליים, נפש, ראש, פוסט טראומה) או 50% (כל סוגי הפגיעות)."
+      },
+      "rates": [
+        {
+          "label_he": "הלוואה לרכישת דירה ראשונה 20%-29% (עד)",
+          "amount": 51700,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "20%-29%",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "הלוואה לרכישת דירה ראשונה 30%-39% (עד)",
+          "amount": 82560,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "30%-39%",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "הלוואה לרכישת דירה ראשונה 30%-34% פגיעת רגליים בלבד (עד)",
+          "amount": 113450,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "30%-34% רגליים",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "הלוואה לרכישת דירה ראשונה 40%-49% (עד)",
+          "amount": 155280,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "40%-49%",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "הלוואה לרכישת דירה ראשונה 50%-69% (עד)",
+          "amount": 229410,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "50%-69%",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "הלוואה לרכישת דירה ראשונה 70%-99% (עד)",
+          "amount": 256700,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "70%-99%",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "הלוואה לרכישת דירה ראשונה 100% (כולל 100%+) (עד)",
+          "amount": 334300,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "100%",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "מענק לרכישת דירה ראשונה - 35%-49% נכות בגפיים תחתונות (עד) [לפי הוראה 62.07, מדד דצמבר 2022]",
+          "amount": 33426,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מענק 35%-49% רגליים",
+          "valid_from": "2022-12-01",
+          "citation_id": "c17"
+        },
+        {
+          "label_he": "מענק לרכישת דירה ראשונה - 50%-89% נכות בגפיים תחתונות (עד) [הוראה 62.07]",
+          "amount": 100377,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מענק 50%-89% רגליים",
+          "valid_from": "2022-12-01",
+          "citation_id": "c18"
+        },
+        {
+          "label_he": "מענק לרכישת דירה ראשונה - 50%-89% נכות בכל סוגי הפגימות (עד) [הוראה 62.07]",
+          "amount": 66951,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מענק 50%-89% כל הפגימות",
+          "valid_from": "2022-12-01",
+          "citation_id": "c19"
+        },
+        {
+          "label_he": "מענק לרכישת דירה ראשונה - 90%-100% נכות בכל סוגי הפגימות (עד) [הוראה 62.07]",
+          "amount": 123073,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מענק 90%-100% כל הפגימות",
+          "valid_from": "2022-12-01",
+          "citation_id": "c20"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה לסיוע בדיור והצהרת הזכאי (נספח ג)",
+        "חוזה רכישת דירה - מציין במפורש את הקומה והאם יש בבניין מעלית",
+        "קבלה על תשלום ראשון",
+        "אישור חסר דירה ממשרד הבינוי והשיכון (עלות 80 ₪; מי שאין ולא הייתה דירה או חלק ממנה ב-10 השנים האחרונות) או תצהיר עו\"ד",
+        "רכישה מחברה ציבורית לשיכון: קבלה על תשלום דמי רישום",
+        "רכישה מבני משפחה: הערת אזהרה בטאבו או אישור רישום זכויות ברשות מקרקעי ישראל",
+        "בניית בית: היתר בנייה, הצעות מחיר, הסכם עם הקבלן, אישור מפקח/מהנדס/אדריכל על גמר בניית השלד",
+        "אישור רופא מחוזי לנכות זמנית - רשות"
+      ],
+      "how_to_apply_he": "הגשת המסמכים למחלקת הרווחה במחוז (באזור האישי). לצורך מימוש ההלוואה האגף מודיע לבנק אוצר החייל שמתקשר להמשך התהליך; ההחזרים יורדים מהתגמול מדי חודש. במשפחה שכולה עם זכאות כפולה - סיוע משולב (הגבוה מבין שתי הזכאויות ומחצית מהאחרת, ולא יותר ממחיר הדירה).",
+      "submission_channel": "personal_area",
+      "deadline_he": "ברכישת דירה/בית קיים - יש לבקש אחרי ששילמת לפחות את התשלום הראשון ולפני התשלום האחרון; בבניית בית - אחרי סיום בניית השלד ולפני קבלת טופס 4; נכות רטרואקטיבית - עד 30 חודשים מיום הכניסה לדירה. תוקפה של החלטת סיוע הוא שנה אחת מיום קבלתה.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "20%-29% עד51,700",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "30%-39% עד82,560",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "30%-34%* (רגליים בלבד) עד113,450*",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "40%-49% עד155,280",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "50%-69% עד229,410",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "70%-99% עד256,700",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "100% עד334,300עד",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/housing/buying",
+          "quote_he": "הלוואה ומענק שניתנים באופן חד-פעמי לצורך רכישת דירה ראשונה שתתאים לצרכים שלך בעקבות הפגיעה",
+          "fetched_at": "2026-11-18T14:25:42.099Z",
+          "content_sha256": "afec73ad4d5105cdc83b9adb0fef4540c6a5b160f07b339883323ddb75ee507d"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "רכישת דירה ראשונה.",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/housing/buying/first",
+          "quote_he": "אחוזי נכות – אם נקבעו לך 20% נכות ומעלה לצמיתות.",
+          "fetched_at": "2026-11-18T18:28:57.438Z",
+          "content_sha256": "0ca619c53ee4f39592da476d8e58d10acfbbe9f9afa30471fe76c2ffa67b415b"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/housing/buying/first",
+          "quote_he": "היעדר בעלות על דירה – אין ולא הייתה בבעלותך דירה או חלק מדירה ב-10 השנים האחרונות (או שיש בבעלותך שליש דירה או פחות, שהשווי שלו נמוך מכ-500,000 ₪).",
+          "fetched_at": "2026-11-18T18:28:57.438Z",
+          "content_sha256": "0ca619c53ee4f39592da476d8e58d10acfbbe9f9afa30471fe76c2ffa67b415b"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/housing/buying/first",
+          "quote_he": "אם נקבעו לך אחוזי נכות רטרואקטיבית, ניתן להגיש בקשה עד 30 חודשים מיום הכניסה לדירה שרכשת.",
+          "fetched_at": "2026-11-18T18:28:57.438Z",
+          "content_sha256": "0ca619c53ee4f39592da476d8e58d10acfbbe9f9afa30471fe76c2ffa67b415b"
+        },
+        {
+          "id": "c13",
+          "url": "https://shikum.mod.gov.il/housing/buying/first",
+          "quote_he": "ברכישה של דירה או בית קיימים – יש לבקש את הסיוע אחרי ששילמת לפחות את התשלום הראשון, ולפני ששילמת את התשלום האחרון.",
+          "fetched_at": "2026-11-18T18:28:57.438Z",
+          "content_sha256": "0ca619c53ee4f39592da476d8e58d10acfbbe9f9afa30471fe76c2ffa67b415b"
+        },
+        {
+          "id": "c14",
+          "url": "https://shikum.mod.gov.il/housing/buying/first",
+          "quote_he": "35% ומעלה בשל פגיעה ברגליים או בשל פגיעת נפש, ראש או פוסט טראומה",
+          "fetched_at": "2026-11-18T18:28:57.438Z",
+          "content_sha256": "0ca619c53ee4f39592da476d8e58d10acfbbe9f9afa30471fe76c2ffa67b415b"
+        },
+        {
+          "id": "c15",
+          "url": "https://shikum.mod.gov.il/housing/buying/first",
+          "quote_he": "אם יש לך 2 ילדים ויותר (עד גיל 24) המתגוררים עימך, באפשרותך לקבל הלוואה מוגדלת עד הסכום המלא של מדרגת הזכאות הבאה.",
+          "fetched_at": "2026-11-18T18:28:57.438Z",
+          "content_sha256": "0ca619c53ee4f39592da476d8e58d10acfbbe9f9afa30471fe76c2ffa67b415b"
+        },
+        {
+          "id": "c16",
+          "url": "https://shikum.mod.gov.il/housing/buying/first",
+          "quote_he": "(בעלות של 80 ₪)",
+          "fetched_at": "2026-11-18T18:28:57.438Z",
+          "content_sha256": "0ca619c53ee4f39592da476d8e58d10acfbbe9f9afa30471fe76c2ffa67b415b"
+        },
+        {
+          "id": "c17",
+          "url": "https://shikum-umb.mod.gov.il/media/m4xdd5bs/6207.pdf",
+          "quote_he": "נכה שדרגת נכותו מ-35%עד49% על הגפיים התחתונות עד33,426",
+          "fetched_at": "2026-11-18T18:31:24.984Z",
+          "content_sha256": "e1bfdfddc6ea9350582026aeac2311b0bb4e43ff5c2b5f3434692b1a8815b0a1"
+        },
+        {
+          "id": "c18",
+          "url": "https://shikum-umb.mod.gov.il/media/m4xdd5bs/6207.pdf",
+          "quote_he": "נכה שדרגת נכותו מ-50%עד89% על הגפיים התחתונות עד100,377",
+          "fetched_at": "2026-11-18T18:31:24.984Z",
+          "content_sha256": "e1bfdfddc6ea9350582026aeac2311b0bb4e43ff5c2b5f3434692b1a8815b0a1"
+        },
+        {
+          "id": "c19",
+          "url": "https://shikum-umb.mod.gov.il/media/m4xdd5bs/6207.pdf",
+          "quote_he": "נכה שדרגת נכותו מ-50%עד89% בכל סוגי הפגימות עד66,951",
+          "fetched_at": "2026-11-18T18:31:24.984Z",
+          "content_sha256": "e1bfdfddc6ea9350582026aeac2311b0bb4e43ff5c2b5f3434692b1a8815b0a1"
+        },
+        {
+          "id": "c20",
+          "url": "https://shikum-umb.mod.gov.il/media/m4xdd5bs/6207.pdf",
+          "quote_he": "נכה שדרגת נכותו מ-90%עד100% בכל סוגי הפגימות עד123,073",
+          "fetched_at": "2026-11-18T18:31:24.984Z",
+          "content_sha256": "e1bfdfddc6ea9350582026aeac2311b0bb4e43ff5c2b5f3434692b1a8815b0a1"
+        }
+      ],
+      "verified": false,
+      "notes_he": "סכומי ההלוואה לפי הוראה 62.01 (מדד דצמבר 2021, מתעדכנים בינואר) - בעמוד הנוכחי הסכום נבחר דינמית לפי אחוז הנכות ואינו בטקסט השמור. סכומי המענק לפי הוראה 62.07 (19.4.2023, מדד דצמבר 2022; מתעדכנים מדי ינואר) - ייתכן שאינם עדכניים; בהוראה זכאות המענק לרגליים היא 35%-89% ו-50%-100% בכל סוגי הפגימות (העמוד הנוכחי עדיף). המענק מותנה בנכות לצמיתות ובדירה בקומה נמוכה (קרקע, או קומה א'/ב' עם מעלית) או באישור ועדה מחוזית. סיוע לרכישה חד-פעמי ולסעיף זכאות אחד בלבד."
+    },
+    {
+      "code": "housing-apartment-replacement-assistance",
+      "name_he": "סיוע בהחלפת דירה שבבעלותך",
+      "area": "housing",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "הלוואה ומענק חד-פעמיים להחלפת דירה בבעלותך לדירה שמתאימה לצרכים בעקבות הפגיעה; עד 50% מהסיוע לרכישת דירה ראשונה ולא יותר מהפער בין מחיר הדירות.",
+      "eligibility_he": "הלוואה: לא קיבלת בעבר סיוע לרכישת דירה ראשונה/החלפה/כיסוי משכנתה; 20% נכות ומעלה לצמיתות (זמנית - ל-6 חודשים לפחות); הדירה להחלפה היא היחידה שבבעלותך (או עד שליש דירה בשווי נמוך מכ-500,000 ₪); מרפא בעיסוק קבע שהדירה אינה מתאימה ולא ניתן להתאימה; הדירה הנמכרת זולה מהחדשה; יכולת החזר וערבים. מענק: דירה לא מתאימה שלא ניתן להתאימה; נכות לצמיתות של 35% ומעלה (רגליים/נפש/ראש/פוסט טראומה), 60% ומעלה (לב/ריאות) או 90%-100% (כל הפגיעות); דירה יחידה; הדירה הנמכרת זולה מהחדשה. אם ההחלפה קשורה לנכות או לשינוי בהרכב המשפחתי - אפשר הלוואה ומענק; אחרת - הלוואה בלבד. הלוואה מוגדלת: עד 20% מעל או תוספת של עד מחצית ההפרש למדרגה הבאה (הגבוה).",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "הלוואה מ-20% לצמיתות; מענק מ-35% (רגליים/נפש/ראש/פוסט טראומה), 60% (לב/ריאות) או 90%-100% (כל הפגיעות)."
+      },
+      "rates": [
+        {
+          "label_he": "שיעור מרבי מהסיוע לדירה ראשונה",
+          "amount": 50,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "מענק להחלפת דירה (זהה לכל הזכאים) - עד",
+          "amount": 173748,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מענק החלפה",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה לסיוע בדיור",
+        "חוזה מכירת דירה (עם ציון הקומה והמעלית)",
+        "חוזה רכישת דירה בצירוף קבלה על תשלום ראשון (עם ציון הקומה והמעלית)",
+        "רכישה מבני משפחה: הערת אזהרה בטאבו או אישור רישום זכויות ברשות מקרקעי ישראל",
+        "בניית בית: היתר בנייה, הצעות מחיר, הסכם עם הקבלן, אישור מפקח/מהנדס/אדריכל על גמר בניית השלד"
+      ],
+      "how_to_apply_he": "הגשת המסמכים למחלקת הרווחה במחוז (באזור האישי); מרפא בעיסוק יבדוק נגישות הדירה הנוכחית. הלוואה: האגף מודיע לבנק אוצר החייל, וההחזרים יורדים מהתגמול. אפשר לקבל בנוסף הלוואת סידור ראשון, מענק התאמת דירה, הלוואת שיפוץ וליווי וייעוץ בקנייה ומכירה. משפחות שכולות עם זכאות כפולה - סיוע משולב.",
+      "submission_channel": "personal_area",
+      "deadline_he": "ברכישת דירה/בית קיים - אחרי התשלום הראשון ולפני התשלום האחרון; בבניית בית - אחרי סיום השלד ולפני טופס 4; נכות רטרואקטיבית - עד 30 חודשים מיום הכניסה. תוקפה של החלטת סיוע הוא שנה אחת.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "מרבי של עד50%מהסיוע המפורט למחוסר דיור",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/buying",
+          "quote_he": "הלוואה ומענק שניתנים באופן חד-פעמי לצורך החלפת דירה שבבעלותך לדירה שתתאים לצרכים שלך בעקבות הפגיעה",
+          "fetched_at": "2026-11-18T14:25:42.099Z",
+          "content_sha256": "afec73ad4d5105cdc83b9adb0fef4540c6a5b160f07b339883323ddb75ee507d"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/buying/exchange",
+          "quote_he": "אם הסיבה להחלפת הדירה קשורה לנכות המוכרת או שהיא נדרשת בגלל שינוי בהרכב המשפחתי, אפשר לבקש הלוואה או מענק או את שניהם יחד.",
+          "fetched_at": "2026-11-18T18:28:54.410Z",
+          "content_sha256": "b45b036feba2e15ea98bd3480d27dd3c4487a039498568fed0607b761d949b2e"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/buying/exchange",
+          "quote_he": "60% נכות ומעלה בשל פגיעה בלב או בריאות",
+          "fetched_at": "2026-11-18T18:28:54.410Z",
+          "content_sha256": "b45b036feba2e15ea98bd3480d27dd3c4487a039498568fed0607b761d949b2e"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/buying/exchange",
+          "quote_he": "אם נקבעו לך אחוזי נכות רטרואקטיבית, ניתן להגיש בקשה עד 30 חודשים מיום הכניסה לדירה שרכשת.",
+          "fetched_at": "2026-11-18T18:28:54.410Z",
+          "content_sha256": "b45b036feba2e15ea98bd3480d27dd3c4487a039498568fed0607b761d949b2e"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/housing/buying/exchange",
+          "quote_he": "ברכישה של דירה או בית קיימים – יש לבקש את הסיוע אחרי ששילמת לפחות את התשלום הראשון, ולפני ששילמת את התשלום האחרון.",
+          "fetched_at": "2026-11-18T18:28:54.410Z",
+          "content_sha256": "b45b036feba2e15ea98bd3480d27dd3c4487a039498568fed0607b761d949b2e"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/housing/buying/exchange",
+          "quote_he": "סכום המענק להחלפת דירה זהה עבור כל הזכאים למענק - עד 173,748 ₪.",
+          "fetched_at": "2026-11-18T18:28:54.410Z",
+          "content_sha256": "b45b036feba2e15ea98bd3480d27dd3c4487a039498568fed0607b761d949b2e"
+        }
+      ],
+      "verified": false,
+      "notes_he": "סכום המענק מהעמוד הנוכחי (173,748 ₪, זהה לכל הזכאים) עדיף על הוראה 62.07 (2023) שבה המענק להחלפה הוא עד 66,951 ₪ (מדד דצמבר 2022). סכום ההלוואה לפי אחוז הנכות - בטבלת הרכישה (housing-first-apartment-purchase-assistance); ההלוואה להחלפה מוגבלת לשיעור מהסיוע ולפער המחירים. לא ניתן לבקש בנוסף מענק התאמת דירה לשינויים נרחבים (אלא בהחמרה עתידית)."
+    },
+    {
+      "code": "housing-mortgage-cover-loan",
+      "name_he": "הלוואה לכיסוי משכנתה",
+      "area": "housing",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "הלוואה חד-פעמית לכיסוי משכנתה למי שמתקשה בהחזר החודשי.",
+      "eligibility_he": "כל התנאים: (1) 20% נכות ומעלה (נכות זמנית - נותרו 6 חודשים לפחות והרופא המחוזי אישר שלא תרד מ-20%); (2) לא קיבלת בעבר סיוע לרכישת או החלפת דירה; (3) המשכנתה נלקחה לקניית דירת המגורים הנוכחית בלבד; (4) זו דירתך היחידה. ההלוואה חד-פעמית. בהחלפת דירה - לא תעלה על הפער בין מחיר המכירה למחיר הרכישה. הלוואה מוגדלת: עד 20% מעל או תוספת של עד מחצית ההפרש למדרגה הבאה (הגבוה).",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "נכות זמנית: 6 חודשים לפחות עד תום הזמניות ואישור רופא מחוזי שלא תרד מתחת ל-20%."
+      },
+      "rates": [
+        {
+          "label_he": "סכום ההלוואה",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה להלוואה לכיסוי משכנתה (דיגיטלי)",
+        "אישור מהבנק המפרט את תנאי המשכנתה והוכחת תשלום",
+        "ברכישת דירה ראשונה: חוזה רכישה",
+        "בהחלפת דירה: חוזה רכישה וחוזה מכירה"
+      ],
+      "how_to_apply_he": "מילוי טופס בקשה דיגיטלי וצירוף המסמכים. ההלוואה ניתנת על ידי בנק אוצר החייל, נרשמת לפקודת הבנק למשכנתאות ולא משולמת לחשבונך.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/buying",
+          "quote_he": "אם יש לך קושי בהחזר תשלום המשכנתה, באפשרותך לקבל הלוואה חד פעמית לכיסוי משכנתה, שנועדה להקל עליך בתשלום החודשי",
+          "fetched_at": "2026-11-18T14:25:42.099Z",
+          "content_sha256": "afec73ad4d5105cdc83b9adb0fef4540c6a5b160f07b339883323ddb75ee507d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+          "quote_he": "סיוע לכיסוי חלקי/ מלאשלמשכנתא",
+          "fetched_at": "2026-11-18T14:32:32.328Z",
+          "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/buying/mortgage-loan",
+          "quote_he": "אחוזי נכות – נקבעו לך 20% נכות ומעלה.",
+          "fetched_at": "2026-11-18T18:29:00.599Z",
+          "content_sha256": "ebe798a51609522e547b48133d795913eff5f9cf305568638e3bbc33e97e81f0"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/buying/mortgage-loan",
+          "quote_he": "מטרת המשכנתה – המשכנתה נלקחה לצורך קניית דירת המגורים הנוכחית שלך בלבד.",
+          "fetched_at": "2026-11-18T18:29:00.599Z",
+          "content_sha256": "ebe798a51609522e547b48133d795913eff5f9cf305568638e3bbc33e97e81f0"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/buying/mortgage-loan",
+          "quote_he": "אם קיבלת אישור להלוואה, תוקף האישור הוא למשך שנה.",
+          "fetched_at": "2026-11-18T18:29:00.599Z",
+          "content_sha256": "ebe798a51609522e547b48133d795913eff5f9cf305568638e3bbc33e97e81f0"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/housing/buying/mortgage-loan",
+          "quote_he": "ההלוואה תירשם לפקודת הבנק למשכנתאות, ולא תשולם לחשבונך.",
+          "fetched_at": "2026-11-18T18:29:00.599Z",
+          "content_sha256": "ebe798a51609522e547b48133d795913eff5f9cf305568638e3bbc33e97e81f0"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/housing/buying/mortgage-loan",
+          "quote_he": "אישור מהבנק המפרט את תנאי המשכנתה והוכחת תשלום",
+          "fetched_at": "2026-11-18T18:29:00.599Z",
+          "content_sha256": "ebe798a51609522e547b48133d795913eff5f9cf305568638e3bbc33e97e81f0"
+        }
+      ],
+      "verified": false,
+      "deadline_he": "תוקף האישור להלוואה הוא שנה.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "notes_he": "סכום ההלוואה המקסימלי נקבע לפי אחוזי הנכות (הטבלה אינה בטקסט השמור) - לכן null. לפי הוראה 62.01 הישנה נדרשו גם ניסיון לפריסה מקסימלית ופער 20% בהחזר - העמוד הנוכחי אינו מזכיר זאת."
+    },
+    {
+      "code": "housing-purchase-assistance-100plus",
+      "name_he": "סיוע ברכישת דירה לדרגת נכות מיוחדת 100%+ (לצמיתות)",
+      "area": "housing",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "מעטפת סיוע חד-פעמית לרכישת דירת קבע מותאמת או לבניית בית לנכים בדרגת נכות מיוחדת 100%+ לצמיתות: מענק לרכישה/בנייה, הנחה ברכישת קרקע, הנחה במס רכישה ומענק קבוע לאחזקת הבית.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ לצמיתות; אין בבעלותך דירה, או שיש דירה שגורמים מקצועיים באגף קבעו שאינה מתאימה למגבלות הרפואיות ולא ניתן להתאימה בשיפוץ. רמה א': שיתוק (פראפלגיה, קוואדרופלגיה), פגיעת ראש, קטיעת שתי גפיים תחתונות או קטיעת יד ורגל; רמה ב': כל השאר. בהחלפת דירה (דירה יחידה לא מתאימה): המענק = סכום הזכאות פחות שווי הדירה הנמכרת לפי חוזה (בדירה חדשה מקבלן מתווסף מע\"מ לסכום הזכאות לפני הניכוי); אם שווי הדירה גבוה מהסיוע המקסימלי - אין מענק להחלפה.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true,
+        "notes": "דרגת נכות מיוחדת 100%+ לצמיתות בלבד; נכות נמוכה יותר - ראו housing-first-apartment-purchase-assistance."
+      },
+      "rates": [
+        {
+          "label_he": "מענק לרכישת דירה ראשונה - רמה א' (שיתוק, פגיעת ראש, קטיעת שתי גפיים תחתונות, קטיעת יד ורגל) - ללא מע\"מ",
+          "amount": 3215325,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "excluded",
+          "subcategory": "רמה א'",
+          "valid_from": "2025-01-01",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "מענק לרכישת דירה ראשונה - רמה ב' (כל השאר) - ללא מע\"מ",
+          "amount": 2701068,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "excluded",
+          "subcategory": "רמה ב'",
+          "valid_from": "2025-01-01",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "הלוואה לכיסוי משכנתה - שיעור מרבי מסכום המענק (למי שלא מימש סיוע לדיור בעבר ויש לו משכנתה)",
+          "amount": 75,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "הלוואה לכיסוי משכנתה",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "הנחה בחכירת קרקע מרמ\"י (לחסרי דירה) - תשלום מערך הקרקע עד שווי 2 מיליון ₪",
+          "amount": 31,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "חכירת קרקע - עד 2 מיליון",
+          "citation_id": "c9"
+        },
+        {
+          "label_he": "הנחה בחכירת קרקע מרמ\"י - תשלום מערך הקרקע על סכום מעל 2 מיליון ₪",
+          "amount": 91,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "חכירת קרקע - מעל 2 מיליון",
+          "citation_id": "c9"
+        }
+      ],
+      "required_documents_he": [
+        "בניית בית: תוכניות אדריכלית לאישור לפני הגשה לרשות המקומית ופרטי הקרקע (לפני חתימה על חוזה)",
+        "רכישת דירה: פרטי הדירה כולל תוכנית (לפני חתימה על חוזה); בבניין משותף - גנרטור חירום ולפחות 2 מעליות",
+        "טיוטת חוזה כולל נספח תשלומים (לאחר אישור המחוז)",
+        "אישורים להתקדמות הבנייה (למשל אישור מפקח בנייה) לצורך תשלום; קבלה על העברת התשלום לקבלן"
+      ],
+      "how_to_apply_he": "5 שלבים: (1) פגישת ייעוץ במחוז ואישור עקרוני; (2) בחירת נכס - האחריות עליך; אין לחתום על חוזה או זיכרון דברים לפני אישור רשמי מהמחוז; אפשר הפניה ללא עלות לחברת ליווי; בבנייה - המלצה להגרלת קרקע של רמ\"י; (3) בדיקת התאמה על ידי מרפא בעיסוק; (4) אישור העסקה - טיוטת חוזה עם נספח תשלומים; (5) תשלום ישירות לחשבונך לפי התקדמות הבנייה/לוח התשלומים בחוזה ולאחר אישורים, ושליחת קבלה למחוז. פנייה למחלקת הרווחה במחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/buying",
+          "quote_he": "מעטפת סיוע חד-פעמית לרכישת דירת קבע מותאמת, או לבניית בית שיתאים לצרכים ולמגבלות שלך.",
+          "fetched_at": "2026-11-18T14:25:42.099Z",
+          "content_sha256": "afec73ad4d5105cdc83b9adb0fef4540c6a5b160f07b339883323ddb75ee507d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/buying/100plus",
+          "quote_he": "הזכאות לסיוע ברכישת דירה ניתנת בהתאם לתנאים האלה:",
+          "fetched_at": "2026-11-18T18:28:51.379Z",
+          "content_sha256": "fe84c564c2a72f6dd7ed6021c268a88aec8737abcc7b4f811cfb927007e8c8e0"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/buying/100plus",
+          "quote_he": "אין לחתום על חוזה רכישה או זיכרון דברים לפני קבלת אישור רשמי מהמחוז שלך באגף השיקום.",
+          "fetched_at": "2026-11-18T18:28:51.379Z",
+          "content_sha256": "fe84c564c2a72f6dd7ed6021c268a88aec8737abcc7b4f811cfb927007e8c8e0"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/buying/100plus",
+          "quote_he": "סכום המענק שמצוין כאן אינו כולל מע\"מ. אם רכשת דירה מקבלן, יתווסף מע\"מ על פי חוק לסכום המענק.",
+          "fetched_at": "2026-11-18T18:28:51.379Z",
+          "content_sha256": "fe84c564c2a72f6dd7ed6021c268a88aec8737abcc7b4f811cfb927007e8c8e0"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/buying/100plus",
+          "quote_he": "המענק ישולם ישירות לחשבון שלך בהתאם להתקדמות הבנייה או לוח התשלומים בחוזה",
+          "fetched_at": "2026-11-18T18:28:51.379Z",
+          "content_sha256": "fe84c564c2a72f6dd7ed6021c268a88aec8737abcc7b4f811cfb927007e8c8e0"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/housing/buying/100plus",
+          "quote_he": "רמה א' – מענק בסך 3,215,325 ₪ ישולם למי שנקבעה דרגה נכות מיוחדת בשל שיתוק",
+          "fetched_at": "2026-11-18T18:28:51.379Z",
+          "content_sha256": "fe84c564c2a72f6dd7ed6021c268a88aec8737abcc7b4f811cfb927007e8c8e0"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/housing/buying/100plus",
+          "quote_he": "רמה ב' – מענק בסך 2,701,068 ₪ ישולם למי שאינם נכללים ברמה א'",
+          "fetched_at": "2026-11-18T18:28:51.379Z",
+          "content_sha256": "fe84c564c2a72f6dd7ed6021c268a88aec8737abcc7b4f811cfb927007e8c8e0"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/housing/buying/100plus",
+          "quote_he": "יש לך זכאות להלוואה (עד 75% מסכום המענק).",
+          "fetched_at": "2026-11-18T18:28:51.379Z",
+          "content_sha256": "fe84c564c2a72f6dd7ed6021c268a88aec8737abcc7b4f811cfb927007e8c8e0"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/housing/buying/100plus",
+          "quote_he": "תשלום של 31% בלבד מערך הקרקע עד שווי של 2 מיליון ₪. על כל סכום מעל זה - 91% מהערך",
+          "fetched_at": "2026-11-18T18:28:51.379Z",
+          "content_sha256": "fe84c564c2a72f6dd7ed6021c268a88aec8737abcc7b4f811cfb927007e8c8e0"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכומים מעודכנים לינואר 2025 (לפי העמוד). זכויות נוספות לפי העמוד: הנחה במס רכישה, מענק אחזקת דירה שנתי (בחודש יולי, אוטומטי, לבעלי דירה/בית קבע - ראו רשומות מענקים), השתתפות שנתית בביטוח מעלית/מעלון (ראו housing-elevator-insurance-100plus), סיוע בשער חשמלי ודוד שמש/חימום בגז אחת ל-10 שנים (ראו household-solar-boiler-100plus, household-electric-parking-gate-100plus)."
+    },
+    {
+      "code": "housing-mortgage-registration-fee-exemption",
+      "name_he": "פטור מאגרת רישום משכנתה",
+      "area": "housing",
+      "payment_model": "passive_discount",
+      "summary_he": "פטור מלא מאגרת רישום משכנתה ברשות לרישום מקרקעין במשרד המשפטים; האישור ניתן לך ולבן/בת זוגך.",
+      "eligibility_he": "20% נכות ומעלה (או 10% ומעלה אם הוכרת לפני 31.12.1995). הזכאות לך ולבן/בת זוגך במשכנתה משותפת (אם נרשמה לפני הנישואין ונישאתם תוך 12 חודשים - החזר רטרואקטיבי). הפטור הוא רק על אגרת רישום המשכנתה ברשות לרישום מקרקעין - לא על פתיחת תיק בבנק.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10
+      },
+      "rates": [
+        {
+          "label_he": "אגרת רישום משכנתה שמתוכה ניתן פטור מלא (סכום האגרה ב-2025)",
+          "amount": 183,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "אגרה 2025",
+          "valid_from": "2025-01-01",
+          "valid_to": "2025-12-31",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [
+        "אישור פטור מאגרת רישום משכנתה (מורד מהאזור האישי - \"אישורים להורדה\")"
+      ],
+      "how_to_apply_he": "הורדת האישור באזור האישי (\"אישורים להורדה\" - כפתור \"הורדה\") והגשתו ללשכה לרישום מקרקעין (טאבו).",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/discount",
+          "quote_he": "פטור מלא מאגרת רישום משכנתה ברשות לרישום מקרקעין במשרד המשפטים. האישור לפטור ניתן לך ולבן או בת זוגך",
+          "fetched_at": "2026-11-18T14:28:40.592Z",
+          "content_sha256": "7efc95cac8310abc0693a710a58da54e84d53778e4cb69f70b9e532f1cb7fd12"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/discount/mortgage",
+          "quote_he": "יש לך זכאות לפטור מאגרת רישום משכנתה אם נקבעו לך 20% נכות ומעלה (או 10% ומעלה אם הוכרת לפני 31.12.1995).",
+          "fetched_at": "2026-11-18T18:29:06.491Z",
+          "content_sha256": "bb8ed37b93cf5a06e72568f4cf0d31096db48a4510de634b15e017bbc53253dd"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/discount/mortgage",
+          "quote_he": "כדי להוריד את האישור לפטור מאגרת רישום משכנתה, יש להיכנס לאזור האישי, לבחור בקטגוריה \"אישורים להורדה\", ושם ללחוץ על כפתור \"הורדה\" לצד האישור.",
+          "fetched_at": "2026-11-18T18:29:06.491Z",
+          "content_sha256": "bb8ed37b93cf5a06e72568f4cf0d31096db48a4510de634b15e017bbc53253dd"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/discount/mortgage",
+          "quote_he": "סכום האגרה נכון לשנת 2025 הוא 183 ₪.",
+          "fetched_at": "2026-11-18T18:29:06.491Z",
+          "content_sha256": "bb8ed37b93cf5a06e72568f4cf0d31096db48a4510de634b15e017bbc53253dd"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הרשומה מציגה את סכום האגרה המשולמת בפועל (183 ₪ ב-2025) שהפטור חוסך; הפטור מלא (100%)."
+    },
+    {
+      "code": "housing-property-tax-discount",
+      "name_he": "הנחה בארנונה",
+      "area": "housing",
+      "payment_model": "passive_discount",
+      "summary_he": "הנחה בארנונה מהרשות המקומית; האישור מועבר ישירות לרשות לפי כתובת המגורים המעודכנת באגף.",
+      "eligibility_he": "10% נכות ומעלה, מתחילת הזכאות לתגמולים או למענק החד-פעמי. מוכר לפנים משורת הדין - ההחלטה לפי שיקול דעת הרשות המקומית. הנחה רק לשנה הנוכחית (אין החזר רטרואקטיבי). נכות מיוחדת 100%+ - החזר נוסף של 40% מהארנונה ששולמה לאחר ההנחה (בקבלה למחלקת הרווחה).",
+      "eligibility_rules": {
+        "min_disability_percent": 10,
+        "notes": "דרגת נכות מיוחדת 100%+ זכאית להחזר נוסף בשיעור 40%."
+      },
+      "rates": [
+        {
+          "label_he": "הנחה בארנונה (עד 70 מ\"ר לעד 4 נפשות; עד 90 מ\"ר ל-5 נפשות ומעלה)",
+          "amount": 66.66,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "הנחה בסיסית",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "החזר נוסף לדרגת נכות מיוחדת 100%+ - מהארנונה ששולמה לאחר ההנחה",
+          "amount": 40,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "החזר נוסף 100%+",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "אישור הנכות מועבר לרשות המקומית לפי כתובת המגורים המעודכנת באגף - לקבלת ההנחה יש לפנות לרשות המקומית (בחלק מהעיריות נדרש להגיש אישור נכות מהאזור האישי). בעת מעבר דירה - אישור חד-פעמי ממחלקת הרווחה. החזר 40% (100%+): קבלה על תשלום הארנונה למחלקת הרווחה במחוז.",
+      "submission_channel": "other",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/discount",
+          "quote_he": "אם הוכרת כנכה צה\"ל יש לך זכאות להנחה בארנונה מהרשות המקומית באזור המגורים שלך. האישור להנחה מועבר ישירות לרשות המקומית שלך בהתאם לכתובת המגורים המעודכנת באגף השיקום",
+          "fetched_at": "2026-11-18T14:28:40.592Z",
+          "content_sha256": "7efc95cac8310abc0693a710a58da54e84d53778e4cb69f70b9e532f1cb7fd12"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/discount/property",
+          "quote_he": "יש לך זכאות להנחה בארנונה אם נקבעו לך 10% נכות ומעלה.",
+          "fetched_at": "2026-11-18T18:29:09.429Z",
+          "content_sha256": "9a6ca490d72fddd4a3538acabd1a901e3de0a29cce22d3588c105d6cf29f604d"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/discount/property",
+          "quote_he": "אפשר לקבל הנחה רק עבור השנה הנוכחית – לא ניתן לקבל החזר רטרואקטיבי.",
+          "fetched_at": "2026-11-18T18:29:09.429Z",
+          "content_sha256": "9a6ca490d72fddd4a3538acabd1a901e3de0a29cce22d3588c105d6cf29f604d"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/discount/property",
+          "quote_he": "עד 4 נפשות בבית – הנחה של 66.66% בארנונה עד לשטח של 70 מטר מתוך שטח הדירה",
+          "fetched_at": "2026-11-18T18:29:09.429Z",
+          "content_sha256": "9a6ca490d72fddd4a3538acabd1a901e3de0a29cce22d3588c105d6cf29f604d"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/discount/property",
+          "quote_he": "5 נפשות ומעלה - הנחה של 66.66% בארנונה עד לשטח של 90 מטר מתוך שטח הדירה",
+          "fetched_at": "2026-11-18T18:29:09.429Z",
+          "content_sha256": "9a6ca490d72fddd4a3538acabd1a901e3de0a29cce22d3588c105d6cf29f604d"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/housing/discount/property",
+          "quote_he": "הרשות המקומית מעניקה הנחה בארנונה של 66.66% בהתאם להרכב המשפחתי:",
+          "fetched_at": "2026-11-18T18:29:09.429Z",
+          "content_sha256": "9a6ca490d72fddd4a3538acabd1a901e3de0a29cce22d3588c105d6cf29f604d"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/housing/discount/property",
+          "quote_he": "ההחזר הנוסף הוא בשיעור 40% מתשלום הארנונה ששילמת לאחר קבלת ההנחה על הארנונה מהרשות המקומית שלך.",
+          "fetched_at": "2026-11-18T18:29:09.429Z",
+          "content_sha256": "9a6ca490d72fddd4a3538acabd1a901e3de0a29cce22d3588c105d6cf29f604d"
+        }
+      ],
+      "verified": false,
+      "notes_he": "ההנחה ניתנת על ידי הרשות המקומית. דוגמה בעמוד: 3 נפשות בדירה של 100 מ\"ר - הנחה על 70 מ\"ר בלבד."
+    },
+    {
+      "code": "housing-water-bill-discount",
+      "name_he": "הנחה בתשלום חשבון המים",
+      "area": "housing",
+      "payment_model": "passive_discount",
+      "summary_he": "הנחה בחשבון המים הביתי; פרטי הזכאים מועברים אוטומטית לתאגידי המים.",
+      "eligibility_he": "אחד מהתנאים: 50% נכות ומעלה; או תשלום תגמול אובדן כושר עבודה (נצרך) או תגמול פרישה מוקדמת (גם בפחות מ-50% נכות). ההנחה רק על חשבון ביתי בכתובת המגורים.",
+      "eligibility_rules": {
+        "min_disability_percent": 50,
+        "notes": "או מקבלי תגמול אובדן כושר עבודה (נצרך) / פרישה מוקדמת גם בפחות מ-50% נכות."
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "אוטומטי: האגף מעביר את הפרטים לתאגיד המים לפי כתובת המגורים המעודכנת (בפעם הראשונה כחודשיים). ההנחה בתוקף מתחילת הזכאות או מתחילת השנה הקלנדרית שבה הוענקה - המאוחר מביניהם.",
+      "submission_channel": "automatic",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/discount",
+          "quote_he": "הנחה בחשבון המים הביתי של נכי צה\"ל. פרטי הזכאים מועברים באופן אוטומטי לתאגידי המים שמעניקים את ההנחה",
+          "fetched_at": "2026-11-18T14:28:40.592Z",
+          "content_sha256": "7efc95cac8310abc0693a710a58da54e84d53778e4cb69f70b9e532f1cb7fd12"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/discount/water",
+          "quote_he": "נכי צה\"ל זכאים לתוספת של 3.5 מ\"ק מים בחודש בתעריף נמוך (כלומר, בסך הכול 7 מ\"ק מים בחודש).",
+          "fetched_at": "2026-11-18T18:29:15.559Z",
+          "content_sha256": "62df597dc52f78dcd6847c9e2c9308c3f0641dfe55ef45265521fac8cb478ad5"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/discount/water",
+          "quote_he": "הזכאות להנחה בחשבון המים ניתנת למי שעונה על אחד מהתנאים האלה:",
+          "fetched_at": "2026-11-18T18:29:15.559Z",
+          "content_sha256": "62df597dc52f78dcd6847c9e2c9308c3f0641dfe55ef45265521fac8cb478ad5"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/discount/water",
+          "quote_he": "אחוזי נכות – נקבעו לך 50% נכות ומעלה",
+          "fetched_at": "2026-11-18T18:29:15.559Z",
+          "content_sha256": "62df597dc52f78dcd6847c9e2c9308c3f0641dfe55ef45265521fac8cb478ad5"
+        }
+      ],
+      "verified": false,
+      "notes_he": "ההנחה אינה באחוזים: כל התושבים משלמים תעריף נמוך על 3.5 מ\"ק בחודש ונכי צה\"ל זכאים ל-3.5 מ\"ק נוספים בתעריף נמוך (סה\"כ 7 מ\"ק); צריכה מעבר - תעריף רגיל. לכן שורת התעריף באחוזים הוסרה."
+    },
+    {
+      "code": "housing-electricity-bill-discount",
+      "name_he": "הנחה בתשלום חשבון החשמל",
+      "area": "housing",
+      "payment_model": "passive_discount",
+      "summary_he": "הנחה בתעריף הביתי של חשבון החשמל; רשימת הזכאים מועברת אוטומטית לחברת החשמל.",
+      "eligibility_he": "אחד מהתנאים: 50% נכות ומעלה; או תשלום תגמול אובדן כושר עבודה (נצרך) או תגמול פרישה מוקדמת (גם בפחות מ-50% נכות). ההנחה אישית, בתעריף ביתי בלבד, ואוטומטית רק אם חשבון החשמל על שמך. במקבץ דיור (בית אבות, הוסטל, קיבוץ) - פנייה לאחראי במקבץ (מונה משני).",
+      "eligibility_rules": {
+        "min_disability_percent": 50,
+        "notes": "או מקבלי תגמול אובדן כושר עבודה (נצרך) / פרישה מוקדמת גם בפחות מ-50% נכות."
+      },
+      "rates": [
+        {
+          "label_he": "הנחה על צריכת 400 הקוט\"ש הראשונים בכל חודש (תעריף ביתי)",
+          "amount": 50,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "400 קוט\"ש ראשונים",
+          "citation_id": "c5"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "אוטומטי: רשימת הזכאים מועברת לחברת החשמל (בפעם הראשונה כחודשיים; ההנחה רטרואקטיבית ממועד תחילת הזכאות). אם החשבון רשום על שם אחר - לפנות לחברת החשמל.",
+      "submission_channel": "automatic",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/discount",
+          "quote_he": "הנחה בתעריף הביתי של חשבון החשמל, רשימת הזכאים מועברת אוטומטית לחברת החשמל",
+          "fetched_at": "2026-11-18T14:28:40.592Z",
+          "content_sha256": "7efc95cac8310abc0693a710a58da54e84d53778e4cb69f70b9e532f1cb7fd12"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/discount/electricity",
+          "quote_he": "אחוזי נכות – נקבעו לך 50% נכות ומעלה",
+          "fetched_at": "2026-11-18T18:29:03.376Z",
+          "content_sha256": "2a8273512e24118ddb69e6ecf6a87833a83c547ff1268961764e4f3ee883373d"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/discount/electricity",
+          "quote_he": "חברת החשמל מעניקה את ההנחה באופן אוטומטי רק אם חשבון החשמל רשום על שמך.",
+          "fetched_at": "2026-11-18T18:29:03.376Z",
+          "content_sha256": "2a8273512e24118ddb69e6ecf6a87833a83c547ff1268961764e4f3ee883373d"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/discount/electricity",
+          "quote_he": "העברת הנתונים בפעם הראשונה יכולה להימשך כחודשיים. ההנחה תינתן לך רטרואקטיבית החל ממועד תחילת הזכאות להנחה.",
+          "fetched_at": "2026-11-18T18:29:03.376Z",
+          "content_sha256": "2a8273512e24118ddb69e6ecf6a87833a83c547ff1268961764e4f3ee883373d"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/discount/electricity",
+          "quote_he": "ההנחה שמגיעה לך היא בסך 50% על צריכת 400 הקילוואט-שעה (קוט\"ש) הראשונים בכל חודש.",
+          "fetched_at": "2026-11-18T18:29:03.376Z",
+          "content_sha256": "2a8273512e24118ddb69e6ecf6a87833a83c547ff1268961764e4f3ee883373d"
+        }
+      ],
+      "verified": false,
+      "notes_he": "שיעור/מכסת ההנחה לא פורסמו בצילומים."
+    },
+    {
+      "code": "housing-lease-consent-fee-exemption",
+      "name_he": "פטור מדמי הסכמה להעברת מקרקעין (רמ\"י)",
+      "area": "housing",
+      "payment_model": "passive_discount",
+      "summary_he": "פטור מתשלום דמי הסכמה לרשות מקרקעי ישראל אם הקרקע מוחזקת בחכירה וללא היוון.",
+      "eligibility_he": "50% נכות ומעלה לצמיתות; קרקע המוחזקת בחכירה וללא היוון. הפטור מיום זכאותך לתגמולים; ניתן פעם אחת בלבד; היישום בפועל לפי החלטת רשות מקרקעי ישראל. דמי הסכמה משולמים במכירת הנכס או בהעברת זכויות ללא תמורה לבן/בת משפחה.",
+      "eligibility_rules": {
+        "min_disability_percent": 50,
+        "notes": "נכות לצמיתות; פעם אחת בלבד."
+      },
+      "rates": [
+        {
+          "label_he": "דמי הסכמה (פטור)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "אישור זכאות לפטור מדמי הסכמה (מורד מהאזור האישי - \"אישורים להורדה\")",
+        "טופס בקשה למתן פטור/הנחה מתשלום דמי הסכמה (באתר רמ\"י)"
+      ],
+      "how_to_apply_he": "הורדת האישור באזור האישי (\"אישורים להורדה\") וצירופו לטופס בקשה לפטור/הנחה מתשלום דמי הסכמה באתר רשות מקרקעי ישראל.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/discount",
+          "quote_he": "יש לך אפשרות לקבל פטור מתשלום דמי הסכמה לרשות מקרקעי ישראל, אם הקרקע מוחזקת על ידך בחכירה וללא היוון",
+          "fetched_at": "2026-11-18T14:28:40.592Z",
+          "content_sha256": "7efc95cac8310abc0693a710a58da54e84d53778e4cb69f70b9e532f1cb7fd12"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/discount/transfer",
+          "quote_he": "ניתן לקבל פטור מתשלום דמי הסכמה לרשות מקרקעי ישראל, אם נקבעו לך 50% נכות ומעלה לצמיתות. הפטור יינתן מיום זכאותך לתגמולים.",
+          "fetched_at": "2026-11-18T18:29:12.736Z",
+          "content_sha256": "ed0edf44cb7623b77dac2383e18180c42c39dfe75447d9235d0e3be3c3c784f6"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/discount/transfer",
+          "quote_he": "יישום הפטור מדמי ההסכמה ייקבע על פי החלטת רשות מקרקעי ישראל. הזכאות ניתנת פעם אחת בלבד.",
+          "fetched_at": "2026-11-18T18:29:12.736Z",
+          "content_sha256": "ed0edf44cb7623b77dac2383e18180c42c39dfe75447d9235d0e3be3c3c784f6"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/discount/transfer",
+          "quote_he": "את אישור הזכאות לפטור מתשלום דמי הסכמה ניתן להוריד באזור האישי, תחת קטגוריית \"אישורים להורדה\".",
+          "fetched_at": "2026-11-18T18:29:12.736Z",
+          "content_sha256": "ed0edf44cb7623b77dac2383e18180c42c39dfe75447d9235d0e3be3c3c784f6"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הפטור מלא; סכום דמי ההסכמה נקבע לפי ערך הנכס ושווי הקרקע בעת ההעברה (לכן null)."
+    },
+    {
+      "code": "housing-mod-owned-apartment-rental",
+      "name_he": "מגורים בשכירות בדירה בבעלות משרד הביטחון",
+      "area": "housing",
+      "payment_model": "direct_provider",
+      "summary_he": "אכלוס בדירות משרד הביטחון בתנאי שכירות, במקרים חריגים של מצב כלכלי קשה ומצוקת דיור; ועדת דיור בוחנת מועמדים כשמתפנה דירה.",
+      "eligibility_he": "50% נכות ומעלה לצמיתות, מחוסרי דיור בלבד, במצב כלכלי קשה. לא ניתן להגיש בקשה יזומה לוועדת הדיור.",
+      "eligibility_rules": {
+        "min_disability_percent": 50
+      },
+      "rates": [
+        {
+          "label_he": "שכר דירה",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לעובדת הרווחה במחוז; המחוז מעביר שמות מועמדים כשמתפנה דירה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/renting-apartments",
+          "quote_he": "התנאי הבסיסי לזכאות לאכלוס בדירה שבבעלות משרד הביטחון הוא 50% נכות ומעלה לצמיתות, למחוסרי דיור בלבד.",
+          "fetched_at": "2026-11-18T14:28:47.192Z",
+          "content_sha256": "ab283fc74e58ee754265da741ea4caf766c1625e017c7117e2493db43fe24a06"
+        }
+      ],
+      "verified": false,
+      "notes_he": "אין סכום שכירות בצילום."
+    },
+    {
+      "code": "housing-consults-accompaniment",
+      "name_he": "ייעוץ וליווי כלכלי במציאת פתרונות דיור",
+      "area": "housing",
+      "payment_model": "direct_provider",
+      "summary_he": "ליווי מקצועי (ספקים בהסכם) בשכירת דירה, רכישה, מכירה וקבלת משכנתה. אינו כולל תיווך, שמאות וייעוץ משפטי.",
+      "eligibility_he": "פגיעת ראש 20%+, או פגיעה נפשית/פוסט-טראומה 20%+, או דרגת נכות מיוחדת 100%+.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "injury_types": [
+          "head",
+          "mental",
+          "ptsd"
+        ],
+        "notes": "או דרגת נכות מיוחדת 100%+."
+      },
+      "rates": [
+        {
+          "label_he": "שירות ליווי",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לעובדת הרווחה במחוז; לאחר אישור בוחרים ספק מבין הספקים שבהסכם ומתאמים פגישה ראשונית.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/housing-consults",
+          "quote_he": "שירות הליווי והייעוץ למציאת פתרונות דיור ניתן למי שעונה על אחד מהתנאים האלה:",
+          "fetched_at": "2026-11-18T14:28:49.473Z",
+          "content_sha256": "c6f79752796a453d38d42f52900108ae1ca86f90418412c847c7476794610679"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/housing-consults",
+          "quote_he": "לקבלת השירות יש לפנות לעובדת הרווחה במחוז שלך.",
+          "fetched_at": "2026-11-18T14:28:49.473Z",
+          "content_sha256": "c6f79752796a453d38d42f52900108ae1ca86f90418412c847c7476794610679"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "housing-elevator-insurance-100plus",
+      "name_he": "השתתפות בביטוח שנתי למעלית/מעלון/מדרגון (100%+ משותקים)",
+      "area": "housing",
+      "payment_model": "claim_refund",
+      "summary_he": "השתתפות של 75% מעלות הביטוח השנתי (כולל בדיקת מהנדס), עד 6,497 ₪ לשנה, לכל אחד מהם.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ משותק (פרפלג/קוודרופלג) עם בית/דירה דו-קומתיים בבעלותו או בבעלות הוריו עם מעלית/מעלון/מדרגון.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true
+      },
+      "rates": [
+        {
+          "label_he": "ביטוח שנתי - תקרה",
+          "amount": 6497,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "שיעור השתתפות",
+          "amount": 75,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "קבלה וחשבונית מס מקור על התשלום"
+      ],
+      "how_to_apply_he": "פנייה לעובד/ת הרווחה במחוז עם המסמכים.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum-umb.mod.gov.il/media/zvpjfla0/6213.pdf",
+          "quote_he": "75%מעלות הביטוח השנתי למעלית/מעלון כולל בדיקת מהנדס עד6,497 שנתי",
+          "fetched_at": "2026-11-18T14:32:36.514Z",
+          "content_sha256": "6e70d7837cbd6cc4f157409ce34813d2516943c4968a191f6ec6755adaf57193"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכום לפי הוראה 62.13 (מעודכן למדד דצמבר 2022; מתעדכן בינואר) - ייתכן שאינו עדכני."
+    },
+    {
+      "code": "housing-renovation-loan-100plus-20-years",
+      "name_he": "הלוואה לשיפוץ הבית לאחר 20 שנות מגורים (100%+)",
+      "area": "housing",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "הלוואה חד-פעמית לשיפוץ הבית בתום 20 שנות מגורים בבית בבעלותו, בהצגת קבלות לפחות עד הסכום המאושר.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ בכל סוגי הפגימות המתגורר בבית בבעלותו מעל 20 שנה.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true
+      },
+      "rates": [
+        {
+          "label_he": "הלוואה לשיפוץ (עד)",
+          "amount": 121590,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "קבלות לפחות עד גובה סכום ההלוואה המאושר"
+      ],
+      "how_to_apply_he": "פנייה לעובד/ת הרווחה במחוז; טיפול המחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum-umb.mod.gov.il/media/zvpjfla0/6213.pdf",
+          "quote_he": "בסכום שאושר עד121,590",
+          "fetched_at": "2026-11-18T14:32:36.514Z",
+          "content_sha256": "6e70d7837cbd6cc4f157409ce34813d2516943c4968a191f6ec6755adaf57193"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכום לפי הוראה 62.13 (מעודכן למדד דצמבר 2022) - ייתכן שאינו עדכני."
+    }
+  ]
+}

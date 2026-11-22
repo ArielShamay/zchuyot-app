@@ -1,0 +1,100 @@
+# Supplementary closed list (user-approved 2026-11-18): detail pages linked from already-captured
+# official index pages, missing from the first targeted run. Same rules: 1 request / 3s, no link following.
+
+# family / children
+https://shikum.mod.gov.il/family/education/beginning
+https://shikum.mod.gov.il/family/education/high
+https://shikum.mod.gov.il/family/grants/bar-mizva
+https://shikum.mod.gov.il/family/grants/child-marriage
+https://shikum.mod.gov.il/family/grants/marriage
+https://shikum.mod.gov.il/family/grants/single-mother
+
+# housing
+https://shikum.mod.gov.il/housing/buying/100plus
+https://shikum.mod.gov.il/housing/buying/exchange
+https://shikum.mod.gov.il/housing/buying/first
+https://shikum.mod.gov.il/housing/buying/mortgage-loan
+https://shikum.mod.gov.il/housing/discount/electricity
+https://shikum.mod.gov.il/housing/discount/mortgage
+https://shikum.mod.gov.il/housing/discount/property
+https://shikum.mod.gov.il/housing/discount/transfer
+https://shikum.mod.gov.il/housing/discount/water
+https://shikum.mod.gov.il/housing/equipment/air-conditioning
+https://shikum.mod.gov.il/housing/equipment/phone
+https://shikum.mod.gov.il/housing/equipment/washing-machine
+https://shikum.mod.gov.il/housing/equipment/water-boiler
+
+# medical
+https://shikum.mod.gov.il/medical/equipment/clothing-payment
+https://shikum.mod.gov.il/medical/equipment/consumable
+https://shikum.mod.gov.il/medical/medicine/cannabis-buy
+https://shikum.mod.gov.il/medical/medicine/cannabis-license
+https://shikum.mod.gov.il/medical/medicine/mimun-medicine
+https://shikum.mod.gov.il/medical/physical-fitness/chiropractic
+https://shikum.mod.gov.il/medical/physical-fitness/exercise-machines
+https://shikum.mod.gov.il/medical/physical-fitness/hippotherapy
+https://shikum.mod.gov.il/medical/physical-fitness/occupational-therapy
+https://shikum.mod.gov.il/medical/relaxation/accompanied
+https://shikum.mod.gov.il/medical/relaxation/asthma
+https://shikum.mod.gov.il/medical/relaxation/hospitalization
+https://shikum.mod.gov.il/medical/relaxation/mental
+https://shikum.mod.gov.il/medical/relaxation/psoriasis
+
+# rehabilitation / studies
+https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring
+https://shikum.mod.gov.il/rehabilitation/study/living
+https://shikum.mod.gov.il/rehabilitation/study/preparation
+https://shikum.mod.gov.il/rehabilitation/study/supplies
+https://shikum.mod.gov.il/rehabilitation/study/tutor
+
+# transportation / medical vehicle
+https://shikum.mod.gov.il/transportation/medical-vehicle/accessories
+https://shikum.mod.gov.il/transportation/medical-vehicle/accompany-driver
+https://shikum.mod.gov.il/transportation/medical-vehicle/car-insurance
+https://shikum.mod.gov.il/transportation/medical-vehicle/first
+https://shikum.mod.gov.il/transportation/medical-vehicle/mobility
+https://shikum.mod.gov.il/transportation/medical-vehicle/replace
+https://shikum.mod.gov.il/transportation/medical-vehicle/state
+https://shikum.mod.gov.il/transportation/medical-vehicle/terms
+
+# contacts
+https://shikum.mod.gov.il/ContactUs/Pages/default.aspx
+
+# PDFS directly linked from the pages above (appended 2026-11-18T18:30:57.484Z, cap 80; 37 found)
+https://shikum-umb.mod.gov.il/media/e0zg1xvk/8029.pdf
+https://shikum-umb.mod.gov.il/media/m1hphzo2/%D7%94%D7%A9%D7%AA%D7%AA%D7%A4%D7%95%D7%AA-%D7%91%D7%9E%D7%99%D7%9E%D7%95%D7%9F-%D7%9C%D7%99%D7%9E%D7%95%D7%93%D7%99-%D7%94%D7%A9%D7%9B%D7%9C%D7%94-%D7%92%D7%91%D7%95%D7%94%D7%94-%D7%9C%D7%99%D7%9C%D7%93.pdf
+https://shikum-umb.mod.gov.il/media/zhjltl3a/8021.pdf
+https://shikum-umb.mod.gov.il/media/eujdh0hz/8017.pdf
+https://shikum-umb.mod.gov.il/media/stbh23ly/8501.pdf
+https://shikum-umb.mod.gov.il/media/de1kuddk/8016.pdf
+https://shikum-umb.mod.gov.il/media/ssonp5n0/8031.pdf
+https://shikum-umb.mod.gov.il/media/3pfdvjgm/%D7%91%D7%A7%D7%A9%D7%94-%D7%9C%D7%A1%D7%99%D7%95%D7%A2-%D7%91%D7%93%D7%99%D7%95%D7%A8.pdf
+https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf
+https://shikum-umb.mod.gov.il/media/m4xdd5bs/6207.pdf
+https://shikum-umb.mod.gov.il/media/cymd1jez/8015.pdf
+https://shikum-umb.mod.gov.il/media/rjsbxxuj/8014.pdf
+https://shikum-umb.mod.gov.il/media/k3sbrffx/%D7%AA%D7%99%D7%A7%D7%95%D7%9F-%D7%94%D7%95%D7%A8%D7%90%D7%94-5104-%D7%A6%D7%99%D7%95%D7%93-%D7%A2%D7%96%D7%A8-%D7%9C%D7%A0%D7%9B%D7%99%D7%9D-%D7%A7%D7%A9%D7%99%D7%9D.pdf
+https://shikum-umb.mod.gov.il/media/zvpjfla0/6213.pdf
+https://shikum-umb.mod.gov.il/media/aikbo5av/hozer_015.pdf
+https://shikum-umb.mod.gov.il/media/whukq5b1/tfisa05.pdf
+https://shikum-umb.mod.gov.il/media/qsbm5jnd/hozer_013.pdf
+https://shikum-umb.mod.gov.il/media/e45kg5fl/%D7%94%D7%A6%D7%94%D7%A8%D7%94-%D7%A2%D7%9C-%D7%90%D7%99-%D7%A7%D7%91%D7%9C%D7%AA-%D7%AA%D7%A9%D7%9C%D7%95%D7%9D-%D7%9E%D7%92%D7%95%D7%A8%D7%9D-%D7%90%D7%97%D7%A8.pdf
+https://shikum-umb.mod.gov.il/media/10dpj1lc/hozer_009.pdf
+https://shikum-umb.mod.gov.il/media/nqanmgkj/5309.pdf
+https://shikum-umb.mod.gov.il/media/32zgcnyb/5021.pdf
+https://shikum-umb.mod.gov.il/media/pg3pz3kp/5016.pdf
+https://shikum-umb.mod.gov.il/media/vurntol1/hozer_017.pdf
+https://shikum-umb.mod.gov.il/media/gb5hoabu/5008.pdf
+https://shikum-umb.mod.gov.il/media/f3ypjtg0/5013.pdf
+https://shikum-umb.mod.gov.il/media/iwmjr0vj/5313.pdf
+https://shikum-umb.mod.gov.il/media/1lmh5vex/5316.pdf
+https://shikum-umb.mod.gov.il/media/h1rjhc2t/hozer_005.pdf
+https://shikum-umb.mod.gov.il/media/ix1arapd/5005.pdf
+https://shikum-umb.mod.gov.il/media/431f4lvk/7101.pdf
+https://shikum-umb.mod.gov.il/media/y20b0ss1/%D7%94%D7%A6%D7%94%D7%A8%D7%94-%D7%91%D7%92%D7%99%D7%9F-%D7%A7%D7%91%D7%9C%D7%AA-%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99-%D7%A2%D7%96%D7%A8.pdf
+https://shikum-umb.mod.gov.il/media/l0bf3kz4/%D7%98%D7%95%D7%A4%D7%A1-%D7%9C%D7%9E%D7%99-%D7%A9%D7%90%D7%99%D7%A0%D7%95-%D7%9B%D7%A9%D7%99%D7%A8-%D7%9C%D7%A0%D7%94%D7%99%D7%92%D7%94.pdf
+https://shikum-umb.mod.gov.il/media/q3tjcjuk/5602.pdf
+https://shikum-umb.mod.gov.il/media/3pshwbio/5605.pdf
+https://shikum-umb.mod.gov.il/media/j04d3y5c/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93-%D7%94%D7%91%D7%99%D7%98%D7%97%D7%95%D7%9F-062026.pdf
+https://shikum-umb.mod.gov.il/media/4n2jugfl/5603.pdf
+https://shikum-umb.mod.gov.il/media/bkxnlgzt/6402.pdf

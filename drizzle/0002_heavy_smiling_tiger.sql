@@ -1,0 +1,2 @@
+CREATE INDEX "documents_household_storage_key_idx" ON "documents" USING btree ("household_id","storage_key");--> statement-breakpoint
+CREATE UNIQUE INDEX "payments_household_payslip_line_uq" ON "payments" USING btree ("household_id","payslip_line_id") WHERE "payments"."payslip_line_id" is not null;

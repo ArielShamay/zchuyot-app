@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-11-18T18:00:00Z",
+  "contacts": [
+    {
+      "label_he": "מוקד אגף השיקום (קוד חיוג קצר)",
+      "kind": "phone",
+      "value": "*8150",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/about/action/personal-area",
+        "quote_he": "ניתן לפנות למוקד הטלפוני של אגף השיקום במספר * 8 1 5 0 או 03-7776777",
+        "fetched_at": "2026-11-18T14:26:48.552Z",
+        "content_sha256": "5e70d088a59fc7c426fba5e41a938d213ebec302792c82fcae2661ccaf7a89f8"
+      }
+    },
+    {
+      "label_he": "מוקד אגף השיקום",
+      "kind": "phone",
+      "value": "03-7776777",
+      "hours_he": "ימים ראשון עד חמישי, 8:00-18:00",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/about/action/personal-area",
+        "quote_he": "ניתן לפנות למוקד הטלפוני של אגף השיקום במספר * 8 1 5 0 או 03-7776777",
+        "fetched_at": "2026-11-18T14:26:48.552Z",
+        "content_sha256": "5e70d088a59fc7c426fba5e41a938d213ebec302792c82fcae2661ccaf7a89f8"
+      }
+    },
+    {
+      "label_he": "מוקד אגף השיקום - שעות פעילות",
+      "kind": "phone",
+      "value": "03-7776777",
+      "hours_he": "ימים ראשון עד חמישי, 8:00-18:00",
+      "citation": {
+        "url": "https://shikum-umb.mod.gov.il/media/cizd2pep/6201.pdf",
+        "quote_he": "ניתן לפנות למוקד הטלפוני של אגף השיקום03-7776777בימים ראשון עד חמישי מ-8:00עד 18:00",
+        "fetched_at": "2026-11-18T14:32:32.328Z",
+        "content_sha256": "0c60dedf72aae1f659427c32d19b7b3b82e0c0de957a3d9e10f4585a45cbd6f1"
+      }
+    },
+    {
+      "label_he": "אתר אגף השיקום",
+      "kind": "url",
+      "value": "https://www.shikum.mod.gov.il",
+      "citation": {
+        "url": "https://shikum-umb.mod.gov.il/media/3pfdvjgm/%D7%91%D7%A7%D7%A9%D7%94-%D7%9C%D7%A1%D7%99%D7%95%D7%A2-%D7%91%D7%93%D7%99%D7%95%D7%A8.pdf",
+        "quote_he": "המוקד הטלפוני:03-7776777| אתר האינטרנט:www.shikum.mod.gov.il",
+        "fetched_at": "2026-11-18T14:32:30.140Z",
+        "content_sha256": "30806fc8420a5cdd76321b90521ff85066e8820a1dab1f56465bf54915384f90"
+      }
+    },
+    {
+      "label_he": "מוקד שירות ומידע לפצועי מלחמת התקומה",
+      "kind": "phone",
+      "value": "*6500",
+      "hours_he": "ימים ראשון עד חמישי, 8:00-18:00",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/about/harvot-barzel/moked-harvot",
+        "quote_he": "מספר טלפון: * 6 5 0 0 או 03-7776777 שעות פעילות: מ-8:00 עד 18:00 בימים ראשון עד חמישי",
+        "fetched_at": "2026-11-18T14:30:44.153Z",
+        "content_sha256": "7c571da7682c026ec48312b1e2034c8c10da7c554edd6e26875db752491a8d01"
+      }
+    },
+    {
+      "label_he": "קו תמיכה \"נפש אחת\"",
+      "kind": "phone",
+      "value": "*8944",
+      "hours_he": "24/7 כולל חגים",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/about/harvot-barzel/moked-harvot",
+        "quote_he": "קו תמיכה 'נפש אחת' למתמודדים עם פוסט טראומה, טלפון: * 8 9 4 4, ימי ושעות פעילות: 7 ימים בשבוע, 24 שעות ביממה כולל בחגים",
+        "fetched_at": "2026-11-18T14:30:44.153Z",
+        "content_sha256": "7c571da7682c026ec48312b1e2034c8c10da7c554edd6e26875db752491a8d01"
+      }
+    },
+    {
+      "label_he": "מרכז \"בידיים טובות\" - סיוע בהכנה לוועדה רפואית",
+      "kind": "phone",
+      "value": "*3757",
+      "hours_he": "ימים ראשון עד חמישי, 8:00-17:00",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/about/harvot-barzel/moked-harvot",
+        "quote_he": "טלפון: * 3 7 5 7, ימי ושעות פעילות: ראשון עד חמישי, בין השעות 8:00 עד 17:00",
+        "fetched_at": "2026-11-18T14:30:44.153Z",
+        "content_sha256": "7c571da7682c026ec48312b1e2034c8c10da7c554edd6e26875db752491a8d01"
+      }
+    },
+    {
+      "label_he": "מרכז \"בידיים טובות\" - דוא\"ל",
+      "kind": "email",
+      "value": "beyadaimtovot@femi.com",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/updates/4023",
+        "quote_he": "מייל: beyadaimtovot@femi.com",
+        "fetched_at": "2026-11-18T14:30:52.640Z",
+        "content_sha256": "0b4254697ad329904802bc6f95c50f1135137078466874ef3fa5397a7cf19e2b"
+      }
+    },
+    {
+      "label_he": "מוקד טיפולים - דוא\"ל לשליחת מסמכי טיפול נפשי",
+      "kind": "email",
+      "value": "shikum_mokedtipulim@mod.gov.il",
+      "citation": {
+        "url": "https://shikum.mod.gov.il/family/support/therapy",
+        "quote_he": "או במייל shikum_mokedtipulim@mod.gov.il",
+        "fetched_at": "2026-11-18T14:26:21.278Z",
+        "content_sha256": "a13361a0b8f8907123934f67ee6dc4c7dd1a9cbdbd4d764a534165bce96a338d"
+      }
+    }
+  ]
+}

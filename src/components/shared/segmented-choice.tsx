@@ -1,0 +1,95 @@
+"use client";
+
+import { Check, type LucideIcon } from "lucide-react";
+import { useId, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+export type ChoiceOption<T extends string = string> = {
+  value: T;
+  label: string;
+  description?: ReactNode;
+  icon?: LucideIcon;
+  disabled?: boolean;
+};
+
+type Props<T extends string> = {
+  options: ChoiceOption<T>[];
+  value: T | null;
+  onValueChange: (value: T) => void;
+  /** Accessible name when not wrapped in <FormField group>. */
+  "aria-label"?: string;
+  "aria-describedby"?: string;
+  "aria-invalid"?: boolean | "true" | "false";
+  name?: string;
+  /** 1 = stacked big rows (default for long labels), 2 = two columns. Default: auto from option count. */
+  columns?: 1 | 2;
+  className?: string;
+};
+
+/**
+ * Big radio buttons (min 56px). Built on native radios, so arrow keys, Space and form semantics work
+ * everywhere. The checked option shows a check icon, not just a colour.
+ */
+export function SegmentedChoice<T extends string>({
+  options,
+  value,
+  onValueChange,
+  name,
+  columns,
+  className,
+  ...aria
+}: Props<T>) {
+  const autoName = useId();
+  const groupName = name ?? autoName;
+  const cols = columns ?? (options.length === 2 ? 2 : 1);
+  return (
+    <div
+      role="radiogroup"
+      aria-label={aria["aria-label"]}
+      aria-describedby={aria["aria-describedby"]}
+      aria-invalid={aria["aria-invalid"]}
+      data-slot="segmented-choice"
+      className={cn("grid gap-2", cols === 2 ? "grid-cols-2" : "grid-cols-1", className)}
+    >
+      {options.map((opt) => {
+        const Icon = opt.icon;
+        const checked = opt.value === value;
+        return (
+          <label
+            key={opt.value}
+            className={cn(
+              "relative flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border-2 bg-card px-4 py-3 text-base transition-colors",
+              "has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
+              checked ? "border-primary bg-accent text-accent-foreground" : "border-input hover:bg-muted/60",
+              opt.disabled && "cursor-not-allowed opacity-50",
+            )}
+          >
+            <input
+              type="radio"
+              name={groupName}
+              value={opt.value}
+              checked={checked}
+              disabled={opt.disabled}
+              onChange={() => onValueChange(opt.value)}
+              className="peer sr-only"
+            />
+            {Icon ? <Icon className="size-5 shrink-0" aria-hidden="true" /> : null}
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="font-medium">{opt.label}</span>
+              {opt.description ? <span className="text-sm text-muted-foreground">{opt.description}</span> : null}
+            </span>
+            <span
+              aria-hidden="true"
+              className={cn(
+                "flex size-6 shrink-0 items-center justify-center rounded-full border-2",
+                checked ? "border-primary bg-primary text-primary-foreground" : "border-input",
+              )}
+            >
+              {checked ? <Check className="size-4" /> : null}
+            </span>
+          </label>
+        );
+      })}
+    </div>
+  );
+}

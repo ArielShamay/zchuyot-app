@@ -1,0 +1,753 @@
+{
+  "area": "children",
+  "generated_at": "2026-11-18T18:38:45.551Z",
+  "entitlements": [
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "code": "children-daycare-participation",
+      "name_he": "השתתפות במעון / טיפול לגיל הרך",
+      "area": "children",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר הוצאות מעון או טיפול (כולל מטפלת פרטית עם עסק רשום) לילדי מתמודדים עם פוסט טראומה, פגיעת נפש או פגיעת ראש.",
+      "eligibility_he": "20% נכות ומעלה (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995), מתוכם 10% לפחות בשל פוסט טראומה, פגיעת נפש או פגיעת ראש. הילד טרם הגיע לגיל 4 או טרם סיים את המעון - המאוחר מביניהם.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "ptsd",
+          "mental",
+          "head"
+        ],
+        "child_age_max": 4,
+        "notes": "הילד עוד לא הגיע לגיל 4 או עוד לא סיים את המעון - המאוחר מביניהם. לפחות 10% מהנכות בשל פוסט טראומה / פגיעת נפש / פגיעת ראש."
+      },
+      "rates": [
+        {
+          "label_he": "החזר מעון/טיפול לגיל הרך - לכל ילד לחודש",
+          "amount": 3144,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "valid_from": "2026-09-01",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "אישור רישום רשמי של המסגרת החינוכית על דף לוגו רשמי, או עם חותמת או עם חתימה דיגיטלית, הכולל: שם הילד, שם המסגרת, מספר עוסק או ח\"פ, תקופת הרישום",
+        "בבקשת החזר למטפל/ת: מספר העוסק של המטפל/ת"
+      ],
+      "how_to_apply_he": "שליחת אישור הרישום הרשמי דרך האזור האישי באתר אגף השיקום.",
+      "submission_channel": "personal_area",
+      "deadline_he": "הדף הרשמי אינו מציין מועד אחרון להגשה למעון.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "סכום ההחזר: 3,144 ₪ לכל ילד לחודש (נכון לספטמבר 2026). לפי החלטת הממשלה, הסכום יתעדכן בכל ינואר.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "אחוזי נכות - נקבעו לך 20% נכות ומעלה (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995), מתוכם 10% לפחות בשל פוסט טראומה, פגיעת נפש או פגיעת ראש.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "גיל הילד - הילד שלך עוד לא הגיע לגיל 4 או עוד לא סיים את המעון - המאוחר מביניהם.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "כדי לבקש החזר יש לשלוח אישור רישום רשמי של המסגרת החינוכית על דף לוגו רשמי, או עם חותמת או עם חתימה דיגיטלית.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "שם הילד שם המסגרת מספר עוסק או ח\"פ (חברה פרטית) תקופת הרישום",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum-umb.mod.gov.il/media/rd3bbfr1/8401.pdf",
+          "quote_he": "גיל הילד הינו עד6שנים, או עד סיום גן חובה, המאוחר ביניהם.",
+          "fetched_at": "2026-11-18T14:31:25.726Z",
+          "content_sha256": "f1305894879b4816f39f997c15dd45110481ffa247f53abde4155be5e33f6c3b"
+        }
+      ],
+      "notes_he": "הוראה 84.01 (23.11.2022, נספח ג') קובעת גם צורך בחוות דעת של פסיכיאטר/פסיכולוג/עובד שיקום שבגלל מצבו הנפשי של הנכה יש צורך בהוצאת הילד מהבית, ו\"השתתפות עצמית\" לבית אב (386 ש\"ח לחודש, נכון לאוגוסט 2022, תקרה 3,036 ש\"ח אז) - הדף הרשמי העדכני אינו מזכיר השתתפות עצמית; יש לאמת מול המחוז. ההוראה מציינת גיל \"עד 6 או עד סיום גן חובה\" בעוד הדף העדכני מציין גיל 4. הסכום מתעדכן בכל ינואר לפי הדף."
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "code": "children-afterschool-preschool",
+      "name_he": "צהרון לגיל גן (עירייה / טרום-טרום חובה עד גן חובה)",
+      "area": "children",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר הוצאות צהרון לילדי גן עד גן חובה כולל (גם מטפל/ת פרטי/ת עם עסק רשום), לילדי מתמודדים עם פוסט טראומה, פגיעת נפש או פגיעת ראש.",
+      "eligibility_he": "20% נכות ומעלה (או 10% אם הפגיעה הוכרה עד 31.12.1995), מתוכם 10% לפחות בשל פוסט טראומה, פגיעת נפש או פגיעת ראש. הילד טרם הגיע לגיל 6 או טרם סיים גן חובה - המאוחר מביניהם.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "ptsd",
+          "mental",
+          "head"
+        ],
+        "child_age_max": 6,
+        "notes": "הילד עוד לא הגיע לגיל 6 או עוד לא סיים גן חובה - המאוחר מביניהם."
+      },
+      "rates": [
+        {
+          "label_he": "החזר צהרון גן - לכל ילד לחודש",
+          "amount": 1000,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "valid_from": "2026-09-01",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "אישור רישום רשמי של המסגרת החינוכית על דף לוגו רשמי, או עם חותמת או עם חתימה דיגיטלית, הכולל: שם הילד, שם המסגרת, מספר עוסק או ח\"פ, תקופת הרישום",
+        "בבקשת החזר למטפל/ת: מספר העוסק"
+      ],
+      "how_to_apply_he": "שליחת אישור רישום רשמי דרך האזור האישי באתר אגף השיקום.",
+      "submission_channel": "personal_area",
+      "deadline_he": "הדף הרשמי אינו מציין מועד אחרון להגשה.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "סכום ההחזר: 1,000 ₪ לכל ילד לחודש (נכון לספטמבר 2026). לפי החלטת הממשלה, הסכום יתעדכן בכל ינואר.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "גיל הילד - הילד שלך עוד לא הגיע לגיל 6 או עוד לא סיים גן חובה - המאוחר מביניהם.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "כדי לבקש החזר יש לשלוח אישור רישום רשמי של המסגרת החינוכית על דף לוגו רשמי, או עם חותמת או עם חתימה דיגיטלית.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "שם הילד שם המסגרת מספר עוסק או ח\"פ (חברה פרטית) תקופת הרישום",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        }
+      ],
+      "notes_he": "הוראה 84.01 (2022) מתייחסת למעון/צהרון עד גיל 6 או סיום גן חובה, בכפוף לחוות דעת מקצועית על צורך בהוצאת הילד מהבית."
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "code": "children-afterschool-grades-1-4",
+      "name_he": "צהרון לילדי כיתה א'-ד' (פוסט טראומה)",
+      "area": "children",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר הוצאות צהרון לאחר שעות בית הספר לילדי כיתות א'-ד' של נכה עם 30% נכות ומעלה בשל פוסט טראומה.",
+      "eligibility_he": "30% נכות ומעלה בשל פוסט טראומה; הילד לומד בכיתה א'-ד'; לא משולם סיוע לפנימייה לאותו ילד.",
+      "eligibility_rules": {
+        "min_disability_percent": 30,
+        "injury_types": [
+          "ptsd"
+        ],
+        "notes": "הילד בכיתה א'-ד'. אין זכאות במקביל לסיוע פנימייה לאותו ילד. לפי הוראה 84.22: נדרש אישור פסיכיאטר/פסיכולוג על צורך בשהיית הילדים מחוץ לבית, והסיוע ניתן לחודשי ספטמבר-יוני."
+      },
+      "rates": [
+        {
+          "label_he": "החזר צהרון כיתות א'-ד' - לכל ילד לחודש",
+          "amount": 408,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "valid_from": "2026-09-01",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "אישור רישום רשמי של המסגרת החינוכית על דף לוגו רשמי, או עם חותמת או עם חתימה דיגיטלית, הכולל: שם הילד, שם המסגרת, מספר עוסק או ח\"פ, תקופת הרישום"
+      ],
+      "how_to_apply_he": "שליחת אישור רישום רשמי דרך האזור האישי באתר אגף השיקום.",
+      "submission_channel": "personal_area",
+      "deadline_he": "לפי הוראה 84.22: הסיוע ניתן לחודשי הלימודים ספטמבר-יוני כנגד קבלה, ומשולם במסגרת אותה שנת לימודים בה בוצעה ההוצאה.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "סכום ההחזר: 408 ₪ לכל ילד לחודש (נכון לספטמבר 2026). לפי החלטת הממשלה, הסכום יתעדכן בכל ינואר.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "נקבעו לך 30% נכות ומעלה בשל פוסט טראומה",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "כיתת הלימוד - הילד לומד בכיתה א' עד ד'",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "פנימייה - לא משולם לך סיוע עבור פנימייה לאותו הילד",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        }
+      ],
+      "notes_he": "הוראה 84.22 (3.5.2023) קבעה בנספח א' תקרה של 368 ש\"ח לחודש (מדד אוגוסט 2022) - סכום ישן; הדף הרשמי מציג 408 ש\"ח נכון לספטמבר 2026. ההוראה מחייבת אישור פסיכיאטר/פסיכולוג/עובד שיקום על צורך בשהיית הילד מחוץ לבית; הדף הרשמי אינו מזכיר זאת."
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "code": "children-summer-camp",
+      "name_he": "קייטנה ומסגרות בחופשות (כולל מחנות קיץ של תנועות נוער)",
+      "area": "children",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר הוצאות קייטנה / מסגרת חינוכית בחופשות מהגן ומבית הספר, עד תקרה שנתית לילד ובכפוף לתשלום בפועל.",
+      "eligibility_he": "30% נכות ומעלה בשל פוסט טראומה; הילד הגיע לגיל 4 או התחיל גן עירייה (המוקדם מביניהם) וטרם סיים כיתה י\"ב.",
+      "eligibility_rules": {
+        "min_disability_percent": 30,
+        "injury_types": [
+          "ptsd"
+        ],
+        "child_age_min": 4,
+        "notes": "מגיל 4 או תחילת גן עירייה (המוקדם) ועד סיום כיתה י\"ב. לפי הוראה 84.22 אין סיוע לקייטנה למי שמקבל סיוע למעון לאותה תקופה."
+      },
+      "rates": [
+        {
+          "label_he": "תקרת החזר קייטנה - לכל ילד לשנה (לא יותר ממה ששולם בפועל)",
+          "amount": 1707.18,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "valid_from": "2026-09-01",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "אישור רישום עם פרטי המסגרת ועלות המסגרת (חובה לציין את הסכום)",
+        "אישור רישום רשמי של המסגרת החינוכית על דף לוגו רשמי, או עם חותמת או עם חתימה דיגיטלית, הכולל: שם הילד, שם המסגרת, מספר עוסק או ח\"פ, תקופת הרישום",
+        "אם בחופש הגדול הילד רשום למסגרת של משרד החינוך - אפשר להגיש אישורי רישום גם לה"
+      ],
+      "how_to_apply_he": "שליחת אישור רישום דרך האזור האישי באתר אגף השיקום; באישור יש לציין את עלות המסגרת.",
+      "submission_channel": "personal_area",
+      "deadline_he": "לפי הוראה 84.22: בקשה שהוגשה תוך שנה מיום ההוצאה בפועל, כנגד קבלה.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "סכום ההחזר: עד 1,707.18 ₪ בשנה לכל ילד (אך לא יותר ממה ששילמת בפועל).",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "לצורך קבלת ההחזר יש לשלוח אישור רישום דרך האזור האישי שלך באתר אגף השיקום. באישור הרישום יש לציין את עלות המסגרת.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "הילד שלך הגיע לגיל 4 או התחיל גן עירייה (המוקדם מביניהם) ועוד לא סיים כיתה י\"ב",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum-umb.mod.gov.il/media/bo0jrtao/8422.pdf",
+          "quote_he": "והיא תשולם בגין בקשה שהוגשה תוך שנה מיום ההוצאה בפועל כנגד הצגת קבלה על התשלום.",
+          "fetched_at": "2026-11-18T14:31:32.176Z",
+          "content_sha256": "39dd6081fea85ffbd7f4e277c544d6c84a2dd49ba7f96409818c02f959eb94dc"
+        }
+      ],
+      "notes_he": "הוראה 84.22 (2023, נספח א') קבעה תקרה ישנה של 1,608.26 ש\"ח בשנה (מדד מרץ 2023); הדף הרשמי מציג 1,707.18 ש\"ח נכון לספטמבר 2026. הוראה 84.22 מגדירה שנת קייטנות ספטמבר-אוגוסט, וניתן לפצל את ההשתתפות בין כמה קייטנות בתוך התקרה."
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "code": "children-boarding-school",
+      "name_he": "השתתפות בהוצאות פנימייה לילדים",
+      "area": "children",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר הוצאות פנימייה (בתנאי פנימייה מלאים) לילדי נכה עם פגיעת נפש / ראש / פוסט טראומה המקבל תגמול אובדן כושר עבודה.",
+      "eligibility_he": "20% נכות ומעלה בשל פוסט טראומה, פגיעת נפש או פגיעת ראש (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995), ומשולם תגמול אובדן כושר עבודה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "ptsd",
+          "mental",
+          "head"
+        ],
+        "requires_benefit_types": [
+          "nitzrach"
+        ],
+        "notes": "לפי הוראה 84.01: נדרשת חוות דעת פסיכיאטר/פסיכולוג/עובד שיקום על צורך בהוצאת הילד מהבית לפנימייה."
+      },
+      "rates": [
+        {
+          "label_he": "החזר פנימייה - בגובה ההוצאה בפועל לפי קבלות מקור (סכום מקסימלי לא פורסם בדף)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [
+        "אישור רישום רשמי לפנימייה הכולל שם הילד, תקופת הרישום וסכום התשלום החודשי, ובו נאמר שהילד לומד בתנאי פנימייה מלאים",
+        "חשבונית מס קבלה / קבלה על התשלום ואופן התשלום (הוראת קבע / אשראי / העברה בנקאית)"
+      ],
+      "how_to_apply_he": "שליחת אישור הרישום ומסמכי הפנימייה דרך האזור האישי באתר אגף השיקום.",
+      "submission_channel": "personal_area",
+      "deadline_he": "הדף הרשמי אינו מציין מועד אחרון.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "נקבעו לך 20% נכות ומעלה בשל פוסט טראומה, פגיעת נפש או פגיעת ראש (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995).",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "משולם לך תגמול אובדן כושר עבודה.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "אישור רישום רשמי לפנימייה – הכולל את שם הילד, תקופת הרישום, סכום התשלום החודשי.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum-umb.mod.gov.il/media/rd3bbfr1/8401.pdf",
+          "quote_he": "מימון הוצאות פנימייה לילדי הנכה",
+          "fetched_at": "2026-11-18T14:31:25.726Z",
+          "content_sha256": "f1305894879b4816f39f997c15dd45110481ffa247f53abde4155be5e33f6c3b"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "את אישור הרישום (ואת מסמכי הפנימייה) יש לשלוח דרך האזור האישי שלך באתר אגף השיקום.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        }
+      ],
+      "notes_he": "סכום ההחזר לפנימייה אינו מפורסם כמספר בדף הרשמי. הוראה 84.01 (נספח ג') קובעת החזר \"בגובה ההוצאות בפועל (עפ\"י קבלות מקור)\" ללא סכום מקסימלי נקוב."
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "code": "children-single-parent-afterschool",
+      "name_he": "סיוע צהרון להורה יחידני (מקרן עיזבונות)",
+      "area": "children",
+      "payment_model": "claim_refund",
+      "summary_he": "סיוע במימון צהרון לילדי נכי צה\"ל שהם הורים יחידניים, מותנה בקיום מקורות תקציביים בקרן עיזבונות.",
+      "eligibility_he": "נכה צה\"ל שהוא הורה יחידני. הסיוע ממומן מקרן עיזבונות ותלוי בקיום מקורות תקציביים. לבדיקת הזכאות יש לפנות למחוז.",
+      "eligibility_rules": {
+        "notes": "הורה יחידני. אחוזי נכות וסוג פגיעה אינם מוגבלים בדף הרשמי. הסיוע מותנה בתקציב הקרן."
+      },
+      "rates": [
+        {
+          "label_he": "סיוע צהרון - לילד לחודש",
+          "amount": 850,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית מס או קבלה"
+      ],
+      "how_to_apply_he": "לפנות למחוז לבדיקת זכאות; התשלום כהחזר כספי לאחר הגשת חשבונית מס או קבלה.",
+      "submission_channel": "other",
+      "deadline_he": "לא צוין.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "צהרון - 850 ₪ בחודש לילד",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "הסיוע ממומן מקרן עיזבונות והוא מותנה בקיומם של מקורות תקציביים בקרן.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "לבדיקת הזכאות לסיוע יש לפנות למחוז שלך, התשלום עצמו יבוצע בצורת החזרים כספיים, לאחר הגשת חשבונית מס או קבלה.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        }
+      ],
+      "notes_he": "הוראה 11.03 (עיזבונות וקרנות) מפרטת \"נכת צה\"ל חד הורית\" - 850 ש\"ח לצהרון, 1,250 ש\"ח לקייטנה, בטופס בקשה, בביצוע כנגד קבלות מקוריות וחשבונית מס."
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "code": "children-single-parent-camp",
+      "name_he": "סיוע קייטנה להורה יחידני (מקרן עיזבונות)",
+      "area": "children",
+      "payment_model": "claim_refund",
+      "summary_he": "סיוע במימון קייטנה לילדי נכי צה\"ל שהם הורים יחידניים, מותנה בקיום מקורות תקציביים בקרן עיזבונות.",
+      "eligibility_he": "נכה צה\"ל שהוא הורה יחידני. הסיוע ממומן מקרן עיזבונות ותלוי בקיום מקורות תקציביים.",
+      "eligibility_rules": {
+        "notes": "הורה יחידני. הסיוע מותנה בתקציב הקרן."
+      },
+      "rates": [
+        {
+          "label_he": "סיוע קייטנה - לילד (תדירות לא צוינה בדף)",
+          "amount": 1250,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית מס או קבלה"
+      ],
+      "how_to_apply_he": "לפנות למחוז לבדיקת זכאות; התשלום כהחזר כספי לאחר הגשת חשבונית מס או קבלה.",
+      "submission_channel": "other",
+      "deadline_he": "לא צוין.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "קייטנה - 1,250 ₪ לילד",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/education/participation",
+          "quote_he": "הסיוע ממומן מקרן עיזבונות והוא מותנה בקיומם של מקורות תקציביים בקרן.",
+          "fetched_at": "2026-11-18T14:26:18.315Z",
+          "content_sha256": "493688cf22d6678c0b4ad75ae18f8340dfa3753b75aa41b521649ad99640de3b"
+        }
+      ],
+      "notes_he": "הדף אינו מציין אם הסכום הוא לשנה או לקייטנה; הוזן כ-one_time. הפירוט בהוראה 11.03."
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "code": "children-school-year-grant",
+      "name_he": "מענק תחילת שנת לימודים לילד",
+      "area": "children",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק שנתי אוטומטי למקבלי תגמול אובדן כושר עבודה (נצרך) עבור כל ילד מגיל 6 עד 17 (כולל), משולם בתגמול אוגוסט.",
+      "eligibility_he": "מקבל תגמול אובדן כושר עבודה (נצרך) במשך שנה לפחות; ילד בגיל 6 עד 17 (כולל) - הגיל נקבע לפי השנה הקלנדרית שבה משולם המענק, ללא קשר למוסד הלימודים.",
+      "eligibility_rules": {
+        "requires_benefit_types": [
+          "nitzrach"
+        ],
+        "child_age_min": 6,
+        "child_age_max": 17
+      },
+      "rates": [
+        {
+          "label_he": "מענק תחילת שנת לימודים - לכל ילד, משולם בתגמול אוגוסט",
+          "amount": 368,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "citation_id": "c3"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "לא נדרשת פנייה - המענק משולם אוטומטית אם פרטי הילדים מעודכנים במערכת (ניתן לבדוק באזור האישי). אם המענק לא הופיע בתלוש אוגוסט - לפנות למחלקת הרווחה במחוז.",
+      "submission_channel": "automatic",
+      "pays_in_month": 8,
+      "deadline_he": "משולם אוטומטית בתגמול חודש אוגוסט. אם לא שולם - לפנות למחלקת הרווחה במחוז.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/work-loss",
+          "quote_he": "יש לך זכאות למענק שנתי בסך 351 ש\"ח עבור כל ילד מגיל 6 עד 17 (כולל). המענק משולם באופן אוטומטי בחודש אוגוסט.",
+          "fetched_at": "2026-11-18T14:28:58.890Z",
+          "content_sha256": "91c545b70924dacf7d045c8b026e3ab4c4e869fe1f255572496e6a26c019a550"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/education",
+          "quote_he": "לרגל תחילת שנת הלימודים, משולם באופן אוטומטי מענק שנתי למי שמקבל תגמול אובדן כושר עבודה (נצרך) עבור כל ילד מגיל 6 עד 17 (כולל)",
+          "fetched_at": "2026-11-18T14:25:33.142Z",
+          "content_sha256": "f127541223db1ce8dec542c096907a2eedf6514fc9ef6cc7da6268696996685e"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/education/beginning",
+          "quote_he": "מענק בסך 368 ₪ משולם בתגמול חודש אוגוסט עבור כל ילד שעונה על תנאי הזכאות.",
+          "fetched_at": "2026-11-18T18:28:35.917Z",
+          "content_sha256": "47229bdec25d663c2edd2ca12e8854a97162426758f2a2234d4591065f6dda20"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/education/beginning",
+          "quote_he": "משולם לך תגמול אובדן כושר עבודה (נצרך) במשך שנה לפחות",
+          "fetched_at": "2026-11-18T18:28:35.917Z",
+          "content_sha256": "47229bdec25d663c2edd2ca12e8854a97162426758f2a2234d4591065f6dda20"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/family/education/beginning",
+          "quote_he": "אם מגיע לך לקבל את המענק והוא לא מופיע בתלוש אוגוסט ששולם לך, יש לפנות למחלקת הרווחה במחוז שלך.",
+          "fetched_at": "2026-11-18T18:28:35.917Z",
+          "content_sha256": "47229bdec25d663c2edd2ca12e8854a97162426758f2a2234d4591065f6dda20"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum-umb.mod.gov.il/media/e0zg1xvk/8029.pdf",
+          "quote_he": "תשלום המענק לזכאים יבוצע אוטומטית פעם בשנה בתגמול אוגוסט",
+          "fetched_at": "2026-11-18T18:30:57.487Z",
+          "content_sha256": "c867c6b73f8ae4891209ea4b4ad6e5fa6f47c5d971b01907ae54c71b0ea22e02"
+        }
+      ],
+      "notes_he": "הסכום 368 ₪ לפי הדף הייעודי (תמונת תלוש מ-15.9.2026) והוא גובר על 351 ₪ שהופיע בדף תגמול אובדן כושר עבודה, ועל 329 ₪ בהוראה 80.29 (מעודכן ליולי 2022). קוד תלוש לא פורסם בדף (בהוראה 80.29 מופיע קוד הטבה 450)."
+    },
+    {
+      "verified": false,
+      "prior_approval_required": false,
+      "code": "children-higher-education",
+      "name_he": "מימון לימודי השכלה גבוהה לילדים",
+      "area": "children",
+      "payment_model": "claim_refund",
+      "summary_he": "נכי צה\"ל זכאים להשתתפות במימון לימודי השכלה גבוהה לילדים; ניתן לקבל את המימון פעם אחת בלבד עבור כל ילד.",
+      "eligibility_he": "נכה צה\"ל עם 20% נכות ומעלה (10% ומעלה אם הוכר לפני 31.12.1995); ילד עד גיל 30 הלומד במוסד להשכלה גבוהה מוכר מל\"ג, בית ספר על-תיכוני עם תעודת הסמכה ממשרד ממשלתי, מוסד מוסמך לפי הרשאה חוקית או בית ספר לטכנאים והנדסאים (י\"ג-י\"ד). פעם אחת לכל ילד, עד 3 שנים (4 במקצועות בני 4 שנים). לא משולם לילד שמקבל מהמדינה מענק אחר למימון לימודים. הזכאות מתחילה במועד הוועדה הרפואית שהכירה בנכות, ללא תשלום רטרואקטיבי לשנים קודמות.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "child_age_max": 30,
+        "notes": "פעם אחת לכל ילד; עד 3 שנות לימוד (4 במקצועות של 4 שנים); שני הורים נכים או הורה שכול - ניתן לממש זכאות אחת בלבד."
+      },
+      "rates": [
+        {
+          "label_he": "שיעור המימון משכר הלימוד ששולם בפועל (עד התקרה שנקבעה על ידי המל\"ג)",
+          "amount": 40,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "reimbursement_rate",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "תקרת מימון לשנת לימודים מלאה - עד אחוז זה משכר הלימוד שקבעה המל\"ג",
+          "amount": 40,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "ceiling_full_year",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "תקרת מימון לסמסטר אחד בלבד - עד אחוז זה משכר הלימוד שקבעה המל\"ג",
+          "amount": 20,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "ceiling_one_semester",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [
+        "טופס דיגיטלי למימון לימודי השכלה גבוהה",
+        "אישור לימודים רשמי וחתום ממוסד הלימודים",
+        "אישור תשלום ממוכן ממדור חשבונות סטודנטים (מתאריך שלאחר תום הסמסטר הראשון, עם מרכיבי שכר הלימוד) או חתימת הנהלת בית הספר על חלק ב' של הטופס",
+        "לילד בשירות סדיר - אישור ממינהל הסגל בצה\"ל (אישור מיחידת השירות לא יתקבל)",
+        "אם התקבל תשלום או החזר שכר לימוד מגורם אחר - אסמכתה על המימון הנוסף"
+      ],
+      "how_to_apply_he": "לאחר תום הסמסטר הראשון - מילוי הטופס הדיגיטלי באתר בצירוף המסמכים הנדרשים (טופס ש201/1 לפי הוראה 80.21, מוגש למחלקת הרווחה במחוז).",
+      "submission_channel": "other",
+      "deadline_he": "הגשה מ-1 בפברואר עד 31 בדצמבר של אותה שנה (לאחר תום הסמסטר הראשון).",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/education",
+          "quote_he": "נכי צה\"ל זכאים להשתתפות במימון לימודי השכלה גבוהה לילדים. ניתן לקבל את מימון הלימודים פעם אחת בלבד עבור כל ילד או ילדה",
+          "fetched_at": "2026-11-18T14:25:33.142Z",
+          "content_sha256": "f127541223db1ce8dec542c096907a2eedf6514fc9ef6cc7da6268696996685e"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/abroad",
+          "quote_he": "לימודים – מימון שכר לימוד, החזר עבור לימודי ילדים במוסד להשכלה גבוהה",
+          "fetched_at": "2026-11-18T14:29:16.660Z",
+          "content_sha256": "44cfa55abbafcd9b9e0063348e9983f90dbef25bd17fe7aad5e91e04e3f241b0"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/education/high",
+          "quote_he": "סכום המימון הוא 40% משכר הלימוד ששילמתם בפועל, אך לא יותר מהתשלום המקסימלי",
+          "fetched_at": "2026-11-18T18:28:36.959Z",
+          "content_sha256": "e6a948a9c29f80fa70c6b0e4bdc32b461d7534e5718a60fb3876726d1eb3f9e2"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/education/high",
+          "quote_he": "לימודי סמסטר אחד בלבד - התשלום המקסימלי הוא עד 20% משכר הלימוד שקבעה המועצה להשכלה גבוהה באותה השנה",
+          "fetched_at": "2026-11-18T18:28:36.959Z",
+          "content_sha256": "e6a948a9c29f80fa70c6b0e4bdc32b461d7534e5718a60fb3876726d1eb3f9e2"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/family/education/high",
+          "quote_he": "שנת לימודים מלאה - התשלום המקסימלי הוא עד 40% משכר הלימוד שקבעה המועצה להשכלה גבוהה באותה השנה",
+          "fetched_at": "2026-11-18T18:28:36.959Z",
+          "content_sha256": "e6a948a9c29f80fa70c6b0e4bdc32b461d7534e5718a60fb3876726d1eb3f9e2"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/family/education/high",
+          "quote_he": "אחוזי נכות – נקבעו לך 20% נכות ומעלה (או 10% ומעלה אם הוכרת לפני 31.12.1995)",
+          "fetched_at": "2026-11-18T18:28:36.959Z",
+          "content_sha256": "e6a948a9c29f80fa70c6b0e4bdc32b461d7534e5718a60fb3876726d1eb3f9e2"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/family/education/high",
+          "quote_he": "גיל הילד – ניתן לקבל מימון ללימודי הילד עד הגיעו לגיל 30",
+          "fetched_at": "2026-11-18T18:28:36.959Z",
+          "content_sha256": "e6a948a9c29f80fa70c6b0e4bdc32b461d7534e5718a60fb3876726d1eb3f9e2"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/family/education/high",
+          "quote_he": "בקשות למימון ניתן להגיש לאחר תום סמסטר ראשון, החל מ-1 בפברואר ועד 31 בדצמבר באותה שנה.",
+          "fetched_at": "2026-11-18T18:28:36.959Z",
+          "content_sha256": "e6a948a9c29f80fa70c6b0e4bdc32b461d7534e5718a60fb3876726d1eb3f9e2"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/family/education/high",
+          "quote_he": "מימון הלימודים לילד ישולם למשך תקופת לימודים של עד 3 שנים.",
+          "fetched_at": "2026-11-18T18:28:36.959Z",
+          "content_sha256": "e6a948a9c29f80fa70c6b0e4bdc32b461d7534e5718a60fb3876726d1eb3f9e2"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/family/education/high",
+          "quote_he": "כדי להגיש בקשה למימון לימודי השכלה גבוהה, יש למלא את הטופס הדיגיטלי, בצירוף המסמכים האלה:",
+          "fetched_at": "2026-11-18T18:28:36.959Z",
+          "content_sha256": "e6a948a9c29f80fa70c6b0e4bdc32b461d7534e5718a60fb3876726d1eb3f9e2"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum-umb.mod.gov.il/media/zhjltl3a/8021.pdf",
+          "quote_he": "גובה ההחזר יהיה בשיעור של40%משכר הלימודששולם בפועל",
+          "fetched_at": "2026-11-18T18:31:03.621Z",
+          "content_sha256": "daa128a8944925cf9fcfba786b6917dbd950d5dd8f071f4f3bc28bd56c0688b2"
+        }
+      ],
+      "notes_he": "התקרה הכספית בש\"ח לכל שנת לימודים (לפי שכר הלימוד שקבעה המל\"ג) מוצגת בדף כבחירת שנה/תמונה ואינה בטקסט שנשמר - amount לא נקבע. אם הנכות הוכרה אחרי תחילת שנת הלימודים: 1/10 משכר הלימוד המלא כפול מספר החודשים שנותרו. אוניברסיטה פתוחה: מינימום 2 קורסים בסמסטר, עד 3 שנים. פטירת ההורה הנכה - המימון נמשך עד תום התוכנית שאושרה. הוראה 80.21 (22.12.2020) עקבית עם הדף.",
+      "deadline_rule": {
+        "type": "date_range",
+        "value": {
+          "from": "02-01",
+          "to": "12-31"
+        }
+      }
+    },
+    {
+      "verified": false,
+      "prior_approval_required": null,
+      "code": "children-mentoring",
+      "name_he": "שירותי חונכות לילדים",
+      "area": "children",
+      "payment_model": "direct_provider",
+      "summary_he": "חונכות בהיקף 4 שעות שבועיות (ב-2 ימים) לילדים בגילי 5-18 של נכים עם פוסט טראומה, פגיעה נפשית או פגיעת ראש; משרד הביטחון מממן ישירות לחברת החונכות.",
+      "eligibility_he": "20% נכות לפחות (או 10% אם הפגיעה הוכרה לפני 1996), והפגיעה הוכרה בגלל פוסט טראומה, פגיעה נפשית או פגיעת ראש. ילדים מגיל 5 עד 18.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "ptsd",
+          "mental",
+          "head"
+        ],
+        "child_age_min": 5,
+        "child_age_max": 18,
+        "notes": "בחריגים ניתן לשלב חונך לפני גיל 5 או להמשיך מעל 18 עד סיום כיתה י\"ב (תפיסת הפעלה)."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "טופס בקשה דיגיטלי לשילוב חונכות לילד"
+      ],
+      "how_to_apply_he": "מילוי טופס הבקשה הדיגיטלי באתר; לאחר אישור זכאות פונים לחברת חונכות בהסכם עם משרד הביטחון, ובסיום ההתאמה החברה פונה למחוז לקבלת הפניה.",
+      "submission_channel": "personal_area",
+      "deadline_he": "לא צוין.",
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/support/mentoring",
+          "quote_he": "החונכות תינתן בהיקף של 4 שעות שבועיות, שיחולקו ל-2 ימים בשבוע.",
+          "fetched_at": "2026-11-18T14:26:27.858Z",
+          "content_sha256": "2c497ab29f617c9c771a5773825ec3a4618e8166ae81a80a75ba6f3420ff5e0c"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/support/mentoring",
+          "quote_he": "נקבעו לך 20% נכות לפחות (או 10% אם פגיעתך הוכרה לפני 1996)",
+          "fetched_at": "2026-11-18T14:26:27.858Z",
+          "content_sha256": "2c497ab29f617c9c771a5773825ec3a4618e8166ae81a80a75ba6f3420ff5e0c"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/support/mentoring",
+          "quote_he": "שירותי חונכות לילדים (מגיל 5 עד 18) ניתנים למי שעונה על שני התנאים האלה",
+          "fetched_at": "2026-11-18T14:26:27.858Z",
+          "content_sha256": "2c497ab29f617c9c771a5773825ec3a4618e8166ae81a80a75ba6f3420ff5e0c"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/support/mentoring",
+          "quote_he": "משרד הביטחון מממן את שירותי החונכות",
+          "fetched_at": "2026-11-18T14:26:27.858Z",
+          "content_sha256": "2c497ab29f617c9c771a5773825ec3a4618e8166ae81a80a75ba6f3420ff5e0c"
+        }
+      ],
+      "notes_he": "השירות ניתן בעין (ספק) ואין סכום בדף. ספקים בפריסה ארצית מפורטים בדף (ORS, מטב, עמל ומעבר ועוד)."
+    }
+  ]
+}

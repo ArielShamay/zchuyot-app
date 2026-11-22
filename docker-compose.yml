@@ -1,0 +1,42 @@
+# Production-style stack: app + PostgreSQL 17.
+# Before first start: create .env.production (see docs/operations.md and .env.example). It is NOT committed.
+# Required there: BETTER_AUTH_SECRET, BETTER_AUTH_URL (public https URL), FILE_ENCRYPTION_KEY, CRON_SECRET,
+#                 POSTGRES_PASSWORD (used below). DATABASE_URL is set here from POSTGRES_PASSWORD.
+# Start:  docker compose --env-file .env.production up -d --build
+#   (--env-file is required so ${POSTGRES_PASSWORD} below is interpolated; env_file only feeds the containers)
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      POSTGRES_DB: zchuyot
+      POSTGRES_USER: zchuyot
+      # POSTGRES_PASSWORD comes from .env.production
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zchuyot -d zchuyot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://zchuyot:${POSTGRES_PASSWORD}@db:5432/zchuyot
+      IMPORT_CATALOG: ${IMPORT_CATALOG:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    volumes:
+      - appdata:/app/data   # encrypted uploads (data/uploads); back this up together with the DB
+
+volumes:
+  pgdata:
+  appdata:

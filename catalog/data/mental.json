@@ -1,0 +1,868 @@
+{
+  "area": "mental",
+  "generated_at": "2026-11-18T18:42:05Z",
+  "entitlements": [
+    {
+      "code": "mental-psychotherapy",
+      "name_he": "טיפול נפשי (פסיכותרפיה) - פרטני, זוגי, משפחתי וקבוצתי",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "התחייבות (הפניה) למטפלים שעובדים עם אגף השיקום; האגף משלם ישירות למטפל. תדירות ואופי הטיפול נקבעים במחלקת השיקום במחוז.",
+      "eligibility_he": "נכות 20% ומעלה (10% ומעלה אם הפגיעה הוכרה עד 31.12.1995), או אישור לטיפול רפואי בזמן תהליך ההכרה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10
+      },
+      "rates": [
+        {
+          "label_he": "תעריף שעת טיפול - לא פורסם באתר כסכום עדכני",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_hour",
+          "vat": "unknown",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [
+        "חתימה של המטופל למטפל בסיום כל טיפול על טופס אישור קבלת הטיפול"
+      ],
+      "how_to_apply_he": "פנייה לעובדת השיקום במחוז לקבלת התחייבות והכוונה לבחירת מטפל; הפקת ההתחייבות לפי תוכנית הטיפול האישית שאושרה.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/therapy",
+          "quote_he": "נקבעו לך 20% נכות ומעלה (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995)",
+          "fetched_at": "2026-11-18T14:25:56.996Z",
+          "content_sha256": "a683d7f9af308fe28b85418c53f89fab86489e5ce0520d4f4baf38fb2265d01d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/treatment/therapy",
+          "quote_he": "אגף השיקום יעביר את התשלום ישירות למטפל.",
+          "fetched_at": "2026-11-18T14:25:56.996Z",
+          "content_sha256": "a683d7f9af308fe28b85418c53f89fab86489e5ce0520d4f4baf38fb2265d01d"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/treatment/therapy",
+          "quote_he": "ההתחייבות לטיפול מונפקת בהתאם לתוכנית הטיפול האישית שאושרה לך.",
+          "fetched_at": "2026-11-18T14:25:56.996Z",
+          "content_sha256": "a683d7f9af308fe28b85418c53f89fab86489e5ce0520d4f4baf38fb2265d01d"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הוראה 84.03 (2014) מאפשרת גם מסלול החזר כספי עד תעריף משהב\"ט, אך נספח התעריפים בה מעודכן ל-1.6.03 בלבד; תעריף עדכני לפי סוג מטפל לא פורסם בתמונות המקור ולכן לא הוזן. הוראה 84.03 קובעת מכסות אישור של עד 12 חודשים בכל פעם (נספח ג' מפרט שעות שבועיות לפי אחוזי נכות וסוג פגיעה)."
+    },
+    {
+      "code": "mental-psychotherapy-in-recognition",
+      "name_he": "טיפול נפשי בזמן תהליך ההכרה בנכות",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "מי שהגיש בקשה להכרה וקיבל אישור לטיפול רפואי בשל מצב נפשי יכול לקבל התחייבות לטיפול נפשי עד לסיום בדיקת הבקשה. משך ותדירות נקבעים אישית.",
+      "eligibility_he": "בקשה להכרה בנכות בבדיקה ואישור לטיפול רפואי (אט\"ר) בשל מצב נפשי.",
+      "eligibility_rules": {
+        "injury_types": [
+          "mental",
+          "ptsd"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה ליועץ לטיפול נפשי במחוז באמצעות פנייה באזור האישי.",
+      "submission_channel": "personal_area",
+      "deadline_he": "ההתחייבות ניתנת עד לסיום הטיפול בבקשה להכרה; אם הבקשה נדחית, מימון טיפולים עתידיים מופסק.",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/therapy",
+          "quote_he": "אם הגשת בקשה להכרה בנכות וקיבלת אישור לטיפול רפואי בשל מצב נפשי, אפשר לקבל התחייבות לטיפול נפשי בזמן תהליך ההכרה ועד לסיום הטיפול בבקשה.",
+          "fetched_at": "2026-11-18T14:25:56.996Z",
+          "content_sha256": "a683d7f9af308fe28b85418c53f89fab86489e5ce0520d4f4baf38fb2265d01d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/treatment/therapy",
+          "quote_he": "דחיית בקשה להכרה בנכות - אם בקשתך להכרה כנכה צה\"ל תידחה, מימון הטיפולים העתידיים יופסק.",
+          "fetched_at": "2026-11-18T14:25:56.996Z",
+          "content_sha256": "a683d7f9af308fe28b85418c53f89fab86489e5ce0520d4f4baf38fb2265d01d"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-psychotherapy-retroactive-refund",
+      "name_he": "החזר הוצאות טיפול נפשי רטרואקטיבי (לפני ההכרה)",
+      "area": "mental",
+      "payment_model": "claim_refund",
+      "summary_he": "מי שהוכר רטרואקטיבית וקיבל טיפול נפשי לפני הגשת הבקשה להכרה יכול לקבל החזר הוצאות לפי מועד תחילת הנכות שנקבע. קבלות מוגשות רק אחרי שהטיפול התקיים.",
+      "eligibility_he": "הוכרת רטרואקטיבית כנכה צה\"ל וקיבלת טיפול נפשי לפני הגשת הבקשה.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "שיעור/תקרת ההחזר לא פורסמו באתר",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "קבלות על הטיפולים (לאחר שהטיפול התקיים)"
+      ],
+      "how_to_apply_he": "הגשת קבלות לפי הנחיות המחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/therapy",
+          "quote_he": "תשלום רטרואקטיבי – אם הוכרת רטרואקטיבית כנכה צה\"ל, וקיבלת טיפול נפשי לפני שהגשת בקשה להכרה, באפשרותך לקבל החזר הוצאות עבור טיפולים אלו בהתאם למועד תחילת הנכות שנקבע.",
+          "fetched_at": "2026-11-18T14:25:56.996Z",
+          "content_sha256": "a683d7f9af308fe28b85418c53f89fab86489e5ce0520d4f4baf38fb2265d01d"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-psychotherapy-abroad",
+      "name_he": "מימון טיפול נפשי למתגוררים בחו\"ל",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "מי שנקבעו לו אחוזי נכות בשל פגיעה נפשית או פגיעת ראש יכול לקבל מימון לטיפול נפשי גם אם הוא מתגורר מחוץ לישראל. נדרש אישור מראש.",
+      "eligibility_he": "אחוזי נכות בשל פגיעה נפשית או פגיעת ראש.",
+      "eligibility_rules": {
+        "injury_types": [
+          "mental",
+          "head"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה למחוז השיקום או דרך הנציגויות בחו\"ל; יש לקבל אישור מראש; נדרשים מסמכי הכשרה ורישיון של המטפל.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/therapy",
+          "quote_he": "טיפול בחו\"ל – אם נקבעו לך אחוזי נכות בשל פגיעה נפשית או פגיעת ראש, באפשרותך לקבל מימון לטיפול נפשי גם אם מקום מגוריך הוא מחוץ לישראל.",
+          "fetched_at": "2026-11-18T14:25:56.996Z",
+          "content_sha256": "a683d7f9af308fe28b85418c53f89fab86489e5ce0520d4f4baf38fb2265d01d"
+        }
+      ],
+      "verified": false,
+      "notes_he": "תפיסת ההפעלה \"טיפול פסיכולוגי לשוהים בחו\"ל\" קובעת שהמימון מאושר לפי שיקול דעת ובאישור מראש (ללא סכומים)."
+    },
+    {
+      "code": "mental-harvot-barzel-treatment-in-recognition",
+      "name_he": "טיפול נפשי לפצועי חרבות ברזל בתהליך הכרה (12 מפגשים במכון בהסדר)",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "מי שהגיש בקשה להכרה בפגיעה פיזית בלבד ועדיין לא קיבל אישור הכרה עקרוני זכאי ל-12 מפגשים במכונים בהסדר; לאחר אישור עקרוני משך ותדירות נקבעים אישית מול עובדת השיקום.",
+      "eligibility_he": "פצוע מלחמת התקומה (חרבות ברזל) שהגיש בקשה להכרה.",
+      "eligibility_rules": {
+        "injury_types": [
+          "mental",
+          "ptsd",
+          "other"
+        ],
+        "notes": "גם בפגיעה פיזית בלבד."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "מכתב הזכאות שנשלח לאחר הגשת הבקשה (להצגה במכון)"
+      ],
+      "how_to_apply_he": "פנייה למכון בהסדר עם מכתב הזכאות; האגף מסדיר את התשלום מול המכון. מוקד *6500.",
+      "submission_channel": "provider",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/harvot-barzel/mental-treatment",
+          "quote_he": "אם הבקשה עדיין בבדיקה ולא התקבל אישור הכרה עקרוני – מגיע לך 12 מפגשים במכונים לטיפול נפשי שבהסדר עם משרד הביטחון.",
+          "fetched_at": "2026-11-18T14:30:34.737Z",
+          "content_sha256": "0a52502e44ec816bceb525df93942965657ecd906a61267f4a14379da6266853"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-complementary-medicine-wallet",
+      "name_he": "רפואה משלימה \"נפש אחת\" - ארנק שנתי באפליקציית Shikum.Me",
+      "area": "mental",
+      "payment_model": "annual_wallet",
+      "summary_he": "סל שנתי לרפואה משלימה ורפואה מונעת (כולל מנויי כושר) במימוש באפליקציה, ללא חשבוניות. יתרה לא עוברת לשנה הבאה. מימוש באפליקציה בלבד החל מ-1.1.2027 (בתקופת הסתגלות עד 31.12.26 אפשר עדיין החזר).",
+      "eligibility_he": "נכות 20% לפחות (10% אם הוכרה לפני 31.12.1995) והפגיעה הוכרה בשל פוסט טראומה, פגיעה נפשית או פגיעת ראש; או דרגת נכות מיוחדת 100%+. לנכים בלבד, לא לבני משפחה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "mental",
+          "ptsd",
+          "head"
+        ],
+        "notes": "או דרגת נכות מיוחדת 100%+."
+      },
+      "rates": [
+        {
+          "label_he": "סל שנתי (שנה קלנדרית, ינואר עד דצמבר)",
+          "amount": 6600,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "valid_from": "2026-01-01",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "הסכום נטען אוטומטית באפליקציית Shikum.Me; בחירת מטפל והזמנה באפליקציה או במוקד 074-7174830.",
+      "submission_channel": "app",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/alternative",
+          "quote_he": "בכל שנה יש לך זכאות לקבל טיפולי רפואה משלימה בסך 6,600 ₪ לשנה קלנדרית (מינואר עד דצמבר)",
+          "fetched_at": "2026-11-18T14:26:00.279Z",
+          "content_sha256": "13f671e8c664ca211a0760cce2a2f58b1aa2e8521fbf4f8104131faa82880fdc"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/treatment/alternative",
+          "quote_he": "החל מתאריך 1/1/27 טיפולי רפואה משלימה יינתנו באמצעות האפליקציה בלבד, ובסכום של עד 6,600 ₪ לשנה.",
+          "fetched_at": "2026-11-18T14:26:00.279Z",
+          "content_sha256": "13f671e8c664ca211a0760cce2a2f58b1aa2e8521fbf4f8104131faa82880fdc"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/treatment/alternative",
+          "quote_he": "נקבעו לך 20% נכות לפחות, והפגיעה שלך הוכרה בגלל פוסט טראומה, פגיעה נפשית או פגיעת ראש (או 10% אם פגיעתך הוכרה לפני 31.12.1995).",
+          "fetched_at": "2026-11-18T14:26:00.279Z",
+          "content_sha256": "13f671e8c664ca211a0760cce2a2f58b1aa2e8521fbf4f8104131faa82880fdc"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/treatment/alternative",
+          "quote_he": "מנוי לרשת סניפי פרופיט בסכום של 118 ₪",
+          "fetched_at": "2026-11-18T14:26:00.279Z",
+          "content_sha256": "13f671e8c664ca211a0760cce2a2f58b1aa2e8521fbf4f8104131faa82880fdc"
+        }
+      ],
+      "verified": false,
+      "notes_he": "מחירי מנויי כושר באפליקציה (לפי הדף): רשת פרופיט 118 ₪, סטודיואים 236 ₪, משולב 354 ₪ (תדירות החיוב לא צוינה). הספקים קובעים תעריפים בעצמם. אין הגבלה על מספר הטיפולים כל עוד לא עברו את הסכום השנתי."
+    },
+    {
+      "code": "mental-complementary-medicine-transition-refund",
+      "name_he": "רפואה משלימה - החזר הוצאות בתקופת הסתגלות (עד 31.12.26)",
+      "area": "mental",
+      "payment_model": "claim_refund",
+      "summary_he": "עד 31.12.2026 אפשר להמשיך להגיש קבלות להחזר (רפואה משלימה בלבד) באזור האישי. בחירה במסלול זה גורעת 6,600 ₪ מהיתרה באפליקציה. תקופת ההסתגלות רק למי שקיבל טיפולי רפואה משלימה ב-2025.",
+      "eligibility_he": "כמו הארנק השנתי, ובנוסף נדרש שקיבלת טיפולי רפואה משלימה בשנת 2025; מי שמממש לראשונה ב-2026 אינו זכאי להחזר בתקופה זו.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "mental",
+          "ptsd",
+          "head"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "תקרת החזרים כוללת בתקופת ההסתגלות",
+          "amount": 3000,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "valid_from": "2026-07-01",
+          "valid_to": "2026-12-31",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "החזר מוגבל ל",
+          "amount": 6600,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "valid_from": "2026-07-01",
+          "valid_to": "2026-12-31",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית מס/קבלה עם: פרטי המטפל או המכון, מספר עוסק, תאריך הטיפול, סוג הטיפול והסכום ששולם"
+      ],
+      "how_to_apply_he": "טופס דיגיטלי להחזרי הוצאות רפואה משלימה באזור האישי, או שליחה במייל shikum_mokedalternativ@mod.gov.il.",
+      "submission_channel": "personal_area",
+      "deadline_he": "קבלות לתקופת ההסתגלות עד 31.12.26; קבלות של טיפולי 2025 הוגשו עד 30.6.26.",
+      "deadline_rule": {
+        "type": "fixed_date",
+        "value": "2026-12-31"
+      },
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/alternative",
+          "quote_he": "ניתן יהיה להמשיך להגיש קבלות להחזר הוצאות בתקופת ההסתגלות עד לסכום כולל של 3,000 ש\"ח.",
+          "fetched_at": "2026-11-18T14:26:00.279Z",
+          "content_sha256": "13f671e8c664ca211a0760cce2a2f58b1aa2e8521fbf4f8104131faa82880fdc"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/treatment/alternative",
+          "quote_he": "החזר כספי בתקופה זו מוגבל ל-6,600 ₪.",
+          "fetched_at": "2026-11-18T14:26:00.279Z",
+          "content_sha256": "13f671e8c664ca211a0760cce2a2f58b1aa2e8521fbf4f8104131faa82880fdc"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/treatment/alternative",
+          "quote_he": "את חשבוניות המס/קבלה עבור תקופת ההסתגלות יש לשלוח עד 31.12.26 בטופס הדיגיטלי להחזרי הוצאות טיפולי רפואה משלימה באזור האישי.",
+          "fetched_at": "2026-11-18T14:26:00.279Z",
+          "content_sha256": "13f671e8c664ca211a0760cce2a2f58b1aa2e8521fbf4f8104131faa82880fdc"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הדף מציין גם 3,000 ₪ (סכום כולל להגשת קבלות) וגם 6,600 ₪ (מגבלת החזר שגורעת מהיתרה באפליקציה) - לא ברור מהדף כיצד השניים מתיישבים; יש לאמת מול האגף. רשימת הטיפולים המזכים בהחזר מפורטת בדף."
+    },
+    {
+      "code": "mental-ptsd-novel-treatments",
+      "name_he": "טיפולים חדשניים לפוסט טראומה (Prism נוירו-פידבק, Deep TMS)",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "התחייבות לטיפולי נוירו-פידבק (Prism, 15 מפגשים) או Deep TMS (20-30 מפגשים) במרפאה, בכפוף לאישור רופא מומחה ולאחר שלא הושג שיפור מספק בטיפולים מקובלים.",
+      "eligibility_he": "המלצת רופא מומחה מטפל; אי-שיפור מספק בטיפולים מקובלים; הנחת עבודה של פוסט טראומה.",
+      "eligibility_rules": {
+        "injury_types": [
+          "ptsd"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [
+        "המלצה לטיפול מרופא מומחה מטפל"
+      ],
+      "how_to_apply_he": "שליחת המלצת הרופא המומחה למרפאה במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/ptsd",
+          "quote_he": "כדי לקבל התחייבות לאחד מהטיפולים, יש לשלוח למרפאה במחוז המלצה לטיפול מרופא מומחה המטפל בך.",
+          "fetched_at": "2026-11-18T14:27:33.459Z",
+          "content_sha256": "453cfcce707e332849eb7486e76ff760d7e400c046da5e04e2cfaae48f657949"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/treatment/ptsd",
+          "quote_he": "הטיפולים ניתנים בכפוף לאישור של רופא מומחה, ולאחר שלא הושג שיפור מספק בטיפולים המקובלים והמומלצים.",
+          "fetched_at": "2026-11-18T14:27:33.459Z",
+          "content_sha256": "453cfcce707e332849eb7486e76ff760d7e400c046da5e04e2cfaae48f657949"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-intimacy-therapy",
+      "name_he": "טיפול בתפקוד האינטימי",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "מימון טיפול במרפאות בבתי חולים: אבחון, תוכנית טיפול אישית (שיקום, ייעוץ, טיפול תרופתי). תרופות כמו ויאגרה/סיאליס - עד 8 כדורים בחודש.",
+      "eligibility_he": "פגיעה בתפקוד המיני שהוכרה (גם ללא אחוזי נכות) או בתהליך הכרה עם אט\"ר; או נכות נפשית/פוסט טראומה 30% לפחות (לצמיתות או בתוקף ל-3 שנים); או פגיעת ראש 40% לפחות עם אנצפלופתיה.",
+      "eligibility_rules": {
+        "injury_types": [
+          "mental",
+          "ptsd",
+          "head",
+          "other"
+        ],
+        "notes": "נפשי/פוסט טראומה: 30% לפחות; פגיעת ראש עם אנצפלופתיה: 40% לפחות; פגיעה בתפקוד המיני: ללא סף אחוזים."
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "הפקת התחייבות לטיפול ראשוני באזור האישי למרפאה מתמחה בבית חולים; לאחר אבחון - התחייבות ספציפית לפי ההמלצות. אם אין אפשרות באזור האישי - פנייה למרפאה במחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/treatment/intimacy-therapy",
+          "quote_he": "פגיעה נפשית או פוסט טראומה – נקבעו לך 30% נכות לפחות בשל פגיעה זו. הנכות צריכה להיות לצמיתות, או בתוקף ל-3 שנים",
+          "fetched_at": "2026-11-18T14:27:36.628Z",
+          "content_sha256": "a20a65ce8dcc374e968ed93464b6fc9cfab4b254f0586351b2b048af680e7fda"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/treatment/intimacy-therapy",
+          "quote_he": "פגיעת ראש – נקבעו לך 40% נכות לפחות בשל פגיעת ראש ואנציפלופתיה",
+          "fetched_at": "2026-11-18T14:27:36.628Z",
+          "content_sha256": "a20a65ce8dcc374e968ed93464b6fc9cfab4b254f0586351b2b048af680e7fda"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/treatment/intimacy-therapy",
+          "quote_he": "במקרה של המלצה על תרופות כמו ויאגרה או סיאליס, דרך האגף ניתן לקבל עד 8 כדורים בחודש, גם אם המינון בהמלצה הרפואית גבוה יותר.",
+          "fetched_at": "2026-11-18T14:27:36.628Z",
+          "content_sha256": "a20a65ce8dcc374e968ed93464b6fc9cfab4b254f0586351b2b048af680e7fda"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-family-therapy-institutes",
+      "name_he": "טיפול נפשי לבני משפחה - מכונים בהסדר (שעה שבועית)",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "שעת טיפול אחת בשבוע לכל בן/בת משפחה זכאי (פרטני, זוגי או משפחתי). התחייבות באזור האישי: 4 טיפולים ל-28 יום, אישית ובתוקף לכל מטפלי המכון; לא ניתן להחליף מכון עד תום 28 הימים.",
+      "eligibility_he": "נכות 20% לפחות (10% אם הוכר לפני 1996). בני משפחה זכאים: הורים, בן/בת זוג (נשואים), ילדים בגיל 7 עד 30. חייל בודד - אדם משמעותי אחד.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "child_age_min": 7,
+        "child_age_max": 30
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "בחירת מכון בהסדר, ואז הפקת התחייבות באזור האישי (כל התחייבות ל-4 טיפולים ל-28 יום).",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/support/therapy",
+          "quote_he": "ניתן לקבל שעת טיפול אחת בשבוע לכל בן או בת משפחה שזכאים לטיפול.",
+          "fetched_at": "2026-11-18T14:26:21.278Z",
+          "content_sha256": "a13361a0b8f8907123934f67ee6dc4c7dd1a9cbdbd4d764a534165bce96a338d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/support/therapy",
+          "quote_he": "מפיקים התחייבות באזור האישי – כל התחייבות היא ל-4 טיפולים לתקופה של 28 יום.",
+          "fetched_at": "2026-11-18T14:26:21.278Z",
+          "content_sha256": "a13361a0b8f8907123934f67ee6dc4c7dd1a9cbdbd4d764a534165bce96a338d"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/family/support/therapy",
+          "quote_he": "המשפחה שלך זכאית למימון טיפולים נפשיים אם נקבעו לך 20% נכות לפחות (או 10% אם קיבלת הכרה לפני 1996)",
+          "fetched_at": "2026-11-18T14:26:21.278Z",
+          "content_sha256": "a13361a0b8f8907123934f67ee6dc4c7dd1a9cbdbd4d764a534165bce96a338d"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/family/support/therapy",
+          "quote_he": "הזכאות כוללת הורים, בן או בת זוג (נשואים), וילדים (מגיל 7 עד 30).",
+          "fetched_at": "2026-11-18T14:26:21.278Z",
+          "content_sha256": "a13361a0b8f8907123934f67ee6dc4c7dd1a9cbdbd4d764a534165bce96a338d"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-family-therapy-refund",
+      "name_he": "טיפול נפשי לבני משפחה - החזר הוצאות (למי שהחל לפני 20.10.26)",
+      "area": "mental",
+      "payment_model": "claim_refund",
+      "summary_he": "מי שהחל לקבל החזר הוצאות לפני 20.10.26 יכול להמשיך עם מטפליו הקבועים: עד 384 ₪ כולל מע\"מ (328 ₪ ללא מע\"מ) לשעה שבועית לכל בן משפחה, בתנאי שהמטפל מוסמך משרד הבריאות או הרווחה.",
+      "eligibility_he": "כמו מסלול המכונים, ובנוסף: התחלת קבלת החזר לפני 20.10.26. מטפלים: פסיכולוג מומחה, עו\"ס עם תואר שני, מטפל באמנות עם תואר שני, פסיכיאטר העוסק בפסיכותרפיה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "child_age_min": 7,
+        "child_age_max": 30
+      },
+      "rates": [
+        {
+          "label_he": "החזר לשעת טיפול (כולל מע\"מ)",
+          "amount": 384,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "included",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "החזר לשעת טיפול (ללא מע\"מ)",
+          "amount": 328,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "excluded",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה להחזר הוצאות טיפולים למשפחה",
+        "חשבונית מס/קבלה עם פרטי המטופלים, הגורם המטפל ותחום ההתמחות, מספר עוסק, תאריך, סוג הטיפול והסכום"
+      ],
+      "how_to_apply_he": "שליחה באזור האישי או במייל shikum_mokedtipulim@mod.gov.il; קבלות רק לאחר שהטיפול התקיים.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/support/therapy",
+          "quote_he": "סכום ההחזר הוא 384 ₪ (כולל מע\"מ) או 328 ₪ (ללא מע\"מ) עבור שעת טיפול אחת בשבוע לכל אחד ואחת במשפחה: טיפול פרטני או זוגי או משפחתי.",
+          "fetched_at": "2026-11-18T14:26:21.278Z",
+          "content_sha256": "a13361a0b8f8907123934f67ee6dc4c7dd1a9cbdbd4d764a534165bce96a338d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/support/therapy",
+          "quote_he": "מי שהחלו לקבל החזר הוצאות עבור טיפול נפשי לפני 20.10.26 יכולים להמשיך לקבל החזר הוצאות עבור המטפלים הקבועים שלהם.",
+          "fetched_at": "2026-11-18T14:26:21.278Z",
+          "content_sha256": "a13361a0b8f8907123934f67ee6dc4c7dd1a9cbdbd4d764a534165bce96a338d"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-family-complementary-children",
+      "name_he": "רפואה משלימה לילדים (7-18) במקום טיפול נפשי - החזר דרך קופות החולים",
+      "area": "mental",
+      "payment_model": "claim_refund",
+      "summary_he": "לילדי נכים בגיל 7 עד 18 אפשר לקבל החזר על טיפול רפואה משלימה אחד בשבוע (דרך קופות החולים בלבד) במקום טיפול נפשי; עד 351 ₪ כולל מע\"מ (300 ₪ ללא מע\"מ) לטיפול.",
+      "eligibility_he": "ילדים בגיל 7 עד 18 של נכה בעל נכות 20% לפחות (10% אם הוכר לפני 1996). טיפול פרטי - רק עם אישור קופה בתוקף שהמטפל ספק רפואה משלימה שלה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "child_age_min": 7,
+        "child_age_max": 18
+      },
+      "rates": [
+        {
+          "label_he": "החזר מרבי לטיפול (כולל מע\"מ)",
+          "amount": 351,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "included",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "החזר מרבי לטיפול (ללא מע\"מ)",
+          "amount": 300,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "excluded",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה להחזר הוצאות טיפולים למשפחה",
+        "חשבונית מס/קבלה על תשלום לקופת החולים; בפעם הראשונה צילום ספח ת\"ז"
+      ],
+      "how_to_apply_he": "שליחה באזור האישי או במייל shikum_mokedtipulim@mod.gov.il.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/support/therapy",
+          "quote_he": "ההחזרים ישולמו בהתאם לחשבונית על תשלום לקופת החולים ועד לסכום ההחזר המקסימלי בסך 351 ₪ (כולל מע\"מ) או 300 ₪ (ללא מע\"מ) לטיפול.",
+          "fetched_at": "2026-11-18T14:26:21.278Z",
+          "content_sha256": "a13361a0b8f8907123934f67ee6dc4c7dd1a9cbdbd4d764a534165bce96a338d"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-harvot-family-therapy-in-recognition",
+      "name_he": "טיפול נפשי לבני משפחה של פצועי חרבות ברזל בתהליך הכרה",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "12 מפגשים (שבועיים) לבן/בת משפחה, ועוד 12 לפי צורך, במכון בהסדר או בהחזר עד 328 ₪ ללא מע\"מ (384 ₪ כולל מע\"מ) למפגש. אחים - רק דרך מכון.",
+      "eligibility_he": "הבקשה להכרה אושרה עקרונית (נכתב במכתב ההכרה); הזכאות עד שנה מיום ההכרה. בני משפחה: הורים, בן/בת זוג, ילדים 7-30, אחים 7-18.",
+      "eligibility_rules": {
+        "child_age_min": 7,
+        "child_age_max": 30
+      },
+      "rates": [
+        {
+          "label_he": "החזר מרבי למפגש (ללא מע\"מ)",
+          "amount": 328,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "excluded",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "החזר מרבי למפגש (כולל מע\"מ)",
+          "amount": 384,
+          "currency": "ILS",
+          "unit": "per_session",
+          "vat": "included",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "בפנייה למכון: צילום ת\"ז כולל ספח",
+        "להחזר: קבלות/חשבונית מס"
+      ],
+      "how_to_apply_he": "פנייה למכון בהסדר או הגשת קבלות באזור האישי / במייל shikum_mokedtipulim@mod.gov.il.",
+      "submission_channel": "provider",
+      "deadline_he": "הזכאות למשפחה עד שנה מיום ההכרה.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/support/therapy",
+          "quote_he": "החזר כספי - אפשר לקבל החזר הוצאות עד 328 ₪ למפגש (ללא מע\"מ) או 384₪ (כולל מע\"מ)",
+          "fetched_at": "2026-11-18T14:26:21.278Z",
+          "content_sha256": "a13361a0b8f8907123934f67ee6dc4c7dd1a9cbdbd4d764a534165bce96a338d"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/support/therapy",
+          "quote_he": "הזכאות למשפחה קיימת כל עוד אין שינוי במעמד ההכרה שלך, ועד לשנה מיום ההכרה.",
+          "fetched_at": "2026-11-18T14:26:21.278Z",
+          "content_sha256": "a13361a0b8f8907123934f67ee6dc4c7dd1a9cbdbd4d764a534165bce96a338d"
+        }
+      ],
+      "verified": false,
+      "notes_he": "תפיסת הפעלה \"טיפול נפשי עבור בני משפחה\" קובעת שעד 12 טיפולים לשנה מיום הפציעה, ו-12 נוספים לפי צורך."
+    },
+    {
+      "code": "mental-children-mentoring",
+      "name_he": "שירותי חונכות לילדים (גיל 5-18)",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "חונכות ברוח \"אח בוגר\" בהיקף 4 שעות שבועיות (2 ימים בשבוע) לילדי נכים עם פוסט טראומה, פגיעה נפשית או פגיעת ראש; ניתנת דרך חברות בהסכם.",
+      "eligibility_he": "נכות 20% לפחות (10% אם הוכר לפני 1996) והפגיעה הוכרה בגלל פוסט טראומה, פגיעה נפשית או פגיעת ראש. ילדים 5-18.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "mental",
+          "ptsd",
+          "head"
+        ],
+        "child_age_min": 5,
+        "child_age_max": 18
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "מילוי טופס בקשה דיגיטלי באתר; לאחר אישור - פנייה לאחת החברות בהסכם; החברה מקבלת הפניה מהמחוז.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/family/support/mentoring",
+          "quote_he": "החונכות תינתן בהיקף של 4 שעות שבועיות, שיחולקו ל-2 ימים בשבוע.",
+          "fetched_at": "2026-11-18T14:26:27.858Z",
+          "content_sha256": "2c497ab29f617c9c771a5773825ec3a4618e8166ae81a80a75ba6f3420ff5e0c"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/family/support/mentoring",
+          "quote_he": "שירותי חונכות לילדים (מגיל 5 עד 18) ניתנים למי שעונה על שני התנאים האלה:",
+          "fetched_at": "2026-11-18T14:26:27.858Z",
+          "content_sha256": "2c497ab29f617c9c771a5773825ec3a4618e8166ae81a80a75ba6f3420ff5e0c"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-therapy-groups",
+      "name_he": "קבוצות טיפוליות לנכים ובני משפחותיהם",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "טיפול קבוצתי בפריסה ארצית לסיוע ותמיכה כחלק מהשיקום האישי; בחלק מהקבוצות פעילות חוץ חווייתית בליווי עובדים סוציאליים.",
+      "eligibility_he": "פרטים לא מופיעים בדף שנשמר (רק תיאור כללי בעמוד הנושא).",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לעובדת השיקום במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/mental-therapy",
+          "quote_he": "טיפול קבוצתי לנכי צה\"ל ובני משפחותיהם בכל הארץ, לסיוע ותמיכה במגוון תחומים כחלק מתהליך השיקום האישי.",
+          "fetched_at": "2026-11-18T14:27:06.486Z",
+          "content_sha256": "cbc4de7bc7a164b5f00697d5ea46400ee7bf72fa3e74899fe2286ebf916906e5"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הוראה 84.03: החזר הוצאות השתתפות בקבוצה טיפולית מבוצע רק כהחזר כספי ולא בהפניה."
+    },
+    {
+      "code": "mental-rehab-farms",
+      "name_he": "חוות שיקומיות להתמודדות עם פוסט טראומה",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "תוכנית ייחודית בחווה שיקומית בהסדר עם משרד הביטחון, עד 6 חודשים (אינדיבידואלי): מפגשים אישיים וקבוצתיים, פעילות גוף ונפש, עבודה חקלאית, בעלי חיים.",
+      "eligibility_he": "מי שיש לו תסמינים פוסט טראומטיים; פרטי זכאות מלאים לא נשמרו.",
+      "eligibility_rules": {
+        "injury_types": [
+          "ptsd"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לעובדת השיקום במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/about/harvot-barzel/mental-treatment",
+          "quote_he": "משך התוכנית הוא אינדיבידואלי וייקבע בהתאם למצב האישי, לתקופה של עד 6 חודשים.",
+          "fetched_at": "2026-11-18T14:30:34.737Z",
+          "content_sha256": "0a52502e44ec816bceb525df93942965657ecd906a61267f4a14379da6266853"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-supportive-housing",
+      "name_he": "שהייה במסגרת תומכת: בית מאזן, בית מעגן, בית בטוח",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "בית מאזן בקהילה (מניעת אשפוז פסיכיאטרי), בית מעבר \"בית מעגן\" (שיקום והכנה לקהילה) ובית בטוח (חלופת אשפוז מיידית בזמן משבר).",
+      "eligibility_he": "פרטי זכאות לא נשמרו (רק תיאור כללי).",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לעובדת השיקום במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/mental-therapy",
+          "quote_he": "בתים המהווים מניעת אשפוז פסיכיאטרי לטווח קצר למתמודדים עם משבר נפשי, וכוללים מעטפת תמיכה וליווי של צוות מקצועי",
+          "fetched_at": "2026-11-18T14:27:06.486Z",
+          "content_sha256": "cbc4de7bc7a164b5f00697d5ea46400ee7bf72fa3e74899fe2286ebf916906e5"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/mental-therapy",
+          "quote_he": "מסגרת שיקומית תומכת ומלווה למתמודדים עם פוסט טראומה, שמטרתה לספק יציבות, חיזוק הכוח הפנימי, תכנית שיקום והכנה לקראת החזרה לקהילה",
+          "fetched_at": "2026-11-18T14:27:06.486Z",
+          "content_sha256": "cbc4de7bc7a164b5f00697d5ea46400ee7bf72fa3e74899fe2286ebf916906e5"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/mental-therapy",
+          "quote_he": "הבתים הבטוחים מהווים חלופת אשפוז מיידית ונקודתית למתמודדים עם פוסט טראומה בזמן של משבר נפשי ואישי",
+          "fetched_at": "2026-11-18T14:27:06.486Z",
+          "content_sha256": "cbc4de7bc7a164b5f00697d5ea46400ee7bf72fa3e74899fe2286ebf916906e5"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-ptsd-service-dog",
+      "name_he": "כלב סיוע להתמודדות עם פוסט טראומה",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "כלב סיוע שנועד להקל על תסמיני פוסט טראומה בכל שעות היום.",
+      "eligibility_he": "פרטי זכאות לא נשמרו (רק תיאור כללי).",
+      "eligibility_rules": {
+        "injury_types": [
+          "ptsd"
+        ]
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לעובדת השיקום/מרפאה במחוז.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/mental-therapy",
+          "quote_he": "כלב סיוע נועד לעזור לך להקל על ההתמודדות עם תסמיני פוסט טראומה בכל שעות היום",
+          "fetched_at": "2026-11-18T14:27:06.486Z",
+          "content_sha256": "cbc4de7bc7a164b5f00697d5ea46400ee7bf72fa3e74899fe2286ebf916906e5"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "mental-recuperation-hotel",
+      "name_he": "הבראה בבית מלון למתמודדים עם פגיעה נפשית",
+      "area": "mental",
+      "payment_model": "direct_provider",
+      "summary_he": "שהייה בבית מלון לשינוי אווירה ומנוחה בתהליך ההחלמה. הזמנה דרך חברות התיירות של האגף; החזר נסיעות אוטומטי עד 150 ק\"מ לכל כיוון (סה\"כ עד 300 ק\"מ לשנת זכאות).",
+      "eligibility_he": "פגיעה נפשית בנכות של 10% ומעלה. ימי הבראה נוספים (השלמה למענק ההבראה השנתי): נכות נפשית 10%-29% - השלמה ל-5 ימים (נכות כוללת עד 29%: תוספת 5 ימים; 30%-39%: תוספת 2 ימים; 40%+: אין תוספת); נכות נפשית 30%-49% - השלמה ל-7 ימים (נכות כוללת 30%-39%: תוספת 4 ימים; 40%-49%: תוספת 2 ימים; 50%+: אין תוספת); נכות נפשית 50%+ - אין תוספת (משולם מענק הבראה ל-11 ימים), ומי שאושר לו מלווה יכול לפצל את 11 ימי המלווה ולהמיר אותם להבראה של 5 ימים עבורו ועבור המלווה ללא תוספת תשלום עצמי. נכות 100%+ - תוספת למלווה במסגרת המענק. אי אפשר להמיר את הימים למענק כספי.",
+      "eligibility_rules": {
+        "injury_types": [
+          "mental",
+          "ptsd"
+        ],
+        "min_disability_percent": 10,
+        "notes": "ימי ההבראה לפי אחוזי הנכות הנפשית והנכות הכוללת (ראו eligibility_he)."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "סיכום רפואי עדכני (לבקשת מימון מלווה)"
+      ],
+      "how_to_apply_he": "הזמנה דרך חברות התיירות \"אשת טורס\" / \"השטיח המעופף\", בכל אחד מהמלונות בהסדר. הזמנת הבראה בים המלח למתמודדים עם פגיעה נפשית אפשרית רק 45 יום לפני מועד השהייה. מלווה - בקשה למרפאה במחוז עם סיכום רפואי. תט\"ר - בקשה עם אישור שהייה; החזר נסיעה אוטומטי תוך 3 חודשים ללא מסמכים.",
+      "submission_channel": "provider",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/medical/relaxation",
+          "quote_he": "התמודדות יומיומית עם פגיעה נפשית, מצריכה לעיתים שינוי אווירה ותקופת מנוחה לחיזוק הנפש. באפשרותך לקבל הבראה בבית מלון שתסייע לך בתהליך ההחלמה והחזרה לשגרה.",
+          "fetched_at": "2026-11-18T14:25:23.790Z",
+          "content_sha256": "ff650b023f0e79dad6aa1fc6fdae9067fcb2192479ae5bf9d8819d509b47de88"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/expenses",
+          "quote_he": "הבראה למתמודדים עם פגיעה נפשית – ניתן לקבל בשנה החזרי נסיעות לבית המלון למרחק מצטבר של עד 150 ק\"מ לכל כיוון, סך הכול עד 300 ק\"מ לכל שנת הזכאות",
+          "fetched_at": "2026-11-18T14:26:39.402Z",
+          "content_sha256": "b8f5b679969a264738cb2483d6b52c5b39b65eda96768a83f7602e6aeb4c08d5"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/mental",
+          "quote_he": "אם דרגת נכותך בין 10% ל-29% נכות עבור פגיעה נפשית, יש לך זכאות להשלמה ל-5 ימי הבראה.",
+          "fetched_at": "2026-11-18T18:30:06.548Z",
+          "content_sha256": "13d745683920bc78131d695d754c0b27fd1210dd9c70e21321890c6f0bb78759"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/mental",
+          "quote_he": "אם דרגת נכותך בין 30% ל-49% נכות עבור פגיעה נפשית, יש לך זכאות להשלמה ל-7 ימי הבראה:",
+          "fetched_at": "2026-11-18T18:30:06.548Z",
+          "content_sha256": "13d745683920bc78131d695d754c0b27fd1210dd9c70e21321890c6f0bb78759"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/mental",
+          "quote_he": "אם דרגת נכותך 50% נכות נפשית ומעלה אין לך זכאות לתוספת ימי הבראה, עבור אחוזי נכות אלה משולם מענק הבראה שנתי עבור 11 ימי הבראה.",
+          "fetched_at": "2026-11-18T18:30:06.548Z",
+          "content_sha256": "13d745683920bc78131d695d754c0b27fd1210dd9c70e21321890c6f0bb78759"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/mental",
+          "quote_he": "לא ניתן להמיר את תוספת ימי ההבראה למענק כספי, אלא רק להשתמש בהם להזמנת נופש בבית מלון.",
+          "fetched_at": "2026-11-18T18:30:06.548Z",
+          "content_sha256": "13d745683920bc78131d695d754c0b27fd1210dd9c70e21321890c6f0bb78759"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/medical/relaxation/mental",
+          "quote_he": "לתשומת ליבך, הזמנת הבראה בים המלח למתמודדים עם פגיעה נפשית אפשרית רק 45 יום לפני מועד השהייה.",
+          "fetched_at": "2026-11-18T18:30:06.548Z",
+          "content_sha256": "13d745683920bc78131d695d754c0b27fd1210dd9c70e21321890c6f0bb78759"
+        }
+      ],
+      "verified": false,
+      "notes_he": "ימי ההבראה מוצגים כמספרי ימים (לא כסכומי כסף) ולכן אין שורות תעריף."
+    }
+  ]
+}

@@ -1,0 +1,980 @@
+{
+  "area": "rehab_studies",
+  "generated_at": "2026-11-18T18:39:58.171Z",
+  "entitlements": [
+    {
+      "code": "rehab-tuition-funding",
+      "name_he": "מימון שכר לימוד והכשרה מקצועית",
+      "area": "rehab_studies",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר שכר הלימוד ששולם בפועל ללימודים אקדמיים או הכשרה מקצועית, עד תקרה של פי 3 משכר הלימוד האוניברסיטאי של המועצה להשכלה גבוהה. המימון לתקופת הלימודים המקובלת (עד 4 שנים במוסד ללא תקופה מקובלת).",
+      "eligibility_he": "נקבעו 20% נכות ומעלה (או אישור הכרה עקרוני וצפי ל-20%+); לא משולם תגמול אובדן כושר עבודה/תג\"מ; ניתן להשלים לימודים עד שנתיים לפני גיל פרישה (60 לנשים, 65 לגברים). מימון חוזר - החמרה רפואית, הפסקת עבודה שלא מרצון או לימודים הכרחיים להעסקה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20
+      },
+      "rates": [
+        {
+          "label_he": "תקרת מימון שכר לימוד לשנת הלימודים תשפ\"ה (2024-2025)",
+          "amount": 36609,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "ceiling",
+          "valid_from": "2024-10-01",
+          "valid_to": "2025-09-30",
+          "citation_id": "c6"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה לאישור תכנית לימודים לרכישת מקצוע",
+        "אישור קבלה למוסד הלימודים",
+        "תוכנית לימודים",
+        "אישור על תשלום שכר הלימוד"
+      ],
+      "how_to_apply_he": "גיבוש תוכנית לימודים עם עובדת השיקום במחוז לפני ההרשמה; לאחר ההרשמה שליחת המסמכים. לאחר אישור משולם החזר שכר הלימוד ששולם בפועל (עד התקרה).",
+      "submission_channel": "personal_area",
+      "deadline_he": "במקרה דחייה - ערעור לוועדה המחוזית בתוך 30 יום מקבלת ההודעה.",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "המימון משולם בהתאם לשכר הלימוד שלך, כאשר הסכום המקסימלי הוא עד פי 3 משכר הלימוד האוניברסיטאי של המועצה להשכלה גבוהה.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "אחוזי נכות – נקבעו לך 20% נכות ומעלה, או אם קיבלת אישור הכרה עקרוני, וגורם רפואי מטעם האגף העריך שצפויים להיקבע לך 20% נכות ומעלה",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "לאחר אישור הבקשה, ישולם לחשבון הבנק שלך החזר בסך שכר הלימוד ששילמת בפועל (אך לא יותר מסכום המימון המקסימלי).",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "אם הבקשה שלך תידחה, באפשרותך לערער על כך לוועדה המחוזית בתוך 30 יום מקבלת הודעת הדחייה.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "אם משולמת לך מלגת לימודים מגורם אחר (כמו מלגת משרד החינוך), היא תופחת מסכום המימון שישולם לך מאגף השיקום.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "סכום המימון לשנת הלימודים הנוכחית (תשפ\"ה, 2024-2025) הוא 36,609 ₪.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הדף מציג את שנת תשפ\"ה כ\"נוכחית\" - ייתכן שהסכום עודכן; יש לבדוק מול האתר. מלגה מגורם אחר מופחתת. שינוי תוכנית: בשינוי רפואי - מימון מלא; מסיבות אישיות - מלא עד תחילת שנה ב', אחריה בהפחתת המימון ששולם. לימוד רב-תחומי עד 4 שנים. תואר שני רק ברפואה, פסיכולוגיה וקרימינולוגיה (שלישי - רפואה)."
+    },
+    {
+      "code": "rehab-tuition-continued-funding",
+      "name_he": "מימון המשך לימודים (חידוש שנתי)",
+      "area": "rehab_studies",
+      "payment_model": "claim_refund",
+      "summary_he": "בתחילת כל שנת לימודים יש להגיש מסמכים לחידוש המימון: טופס בקשה להמשך מימון, אישור עמידה בחובות אקדמיים וגיליון ציונים, אישור מעבר שנה, אישור תשלום ומערכת שעות.",
+      "eligibility_he": "מי שאושר לו מימון שכר לימוד.",
+      "eligibility_rules": {
+        "min_disability_percent": 20
+      },
+      "rates": [],
+      "required_documents_he": [
+        "טופס בקשה להמשך מימון לימודים",
+        "אישור ממוסד הלימודים על עמידה בכל החובות האקדמיים (כולל גיליון ציונים מהשנה הקודמת)",
+        "אישור ממוסד הלימודים על מעבר לשנת הלימודים הבאה",
+        "אישור תשלום שכר לימוד",
+        "מערכת שעות מעודכנת לשנת הלימודים"
+      ],
+      "how_to_apply_he": "שליחת המסמכים דרך האזור האישי בתחילת כל שנת לימודים.",
+      "submission_channel": "personal_area",
+      "deadline_he": "בתחילת כל שנת לימודים.",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "בתחילת כל שנת לימודים יש לשלוח את המסמכים האלה:",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "טופס בקשה להמשך מימון לימודים",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        }
+      ],
+      "verified": false,
+      "notes_he": "אין סכומים."
+    },
+    {
+      "code": "rehab-tuition-retroactive",
+      "name_he": "מימון שכר לימוד רטרואקטיבי (הכרה רטרואקטיבית)",
+      "area": "rehab_studies",
+      "payment_model": "claim_refund",
+      "summary_he": "מי שהוכר כנכה צה\"ל רטרואקטיבית עבור תקופה שבה למד יכול לבקש סיוע רטרואקטיבי במימון הלימודים.",
+      "eligibility_he": "הוכרת כנכה צה\"ל רטרואקטיבית עבור תקופה שבה למדת.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "הגשת בקשה לעובדת השיקום במחוז.",
+      "submission_channel": "other",
+      "deadline_he": "תוך 30 חודשים ממועד ההחלטה להכרה בנכות.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 30
+      },
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "את הבקשה לתשלום רטרואקטיבי יש להגיש לעובדת השיקום שלך במחוז תוך 30 חודשים ממועד ההחלטה להכרה בנכות.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        }
+      ],
+      "verified": false,
+      "notes_he": "אין סכומים."
+    },
+    {
+      "code": "rehab-advanced-degrees",
+      "name_he": "מימון לתארים מתקדמים",
+      "area": "rehab_studies",
+      "payment_model": "claim_refund",
+      "summary_he": "מימון תואר שני רק ברפואה, פסיכולוגיה וקרימינולוגיה; ברפואה גם תואר שלישי.",
+      "eligibility_he": "כללי הזכאות למימון שכר לימוד חלים.",
+      "eligibility_rules": {
+        "min_disability_percent": 20
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "בתיאום עם עובדת השיקום במחוז, כמו מימון שכר לימוד.",
+      "submission_channel": "other",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "ניתן לקבל מימון ללימודי תואר שני רק במקצועות האלה: רפואה, פסיכולוגיה וקרימינולוגיה.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "בלימודי רפואה ניתן לקבל מימון גם לתואר שלישי.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "rehab-study-living-allowance",
+      "name_he": "תגמול לימודים (דמי מחייה)",
+      "area": "rehab_studies",
+      "payment_model": "automatic_grant",
+      "summary_he": "תגמול לימודים חודשי לצרכי מחייה כדי לאפשר להתרכז בלימודים. מותנה בתוכנית לימודים של 15 שעות שבועיות ומעלה ובאישור מימון שכר לימוד או לימודי הכנה.",
+      "eligibility_he": "אושרה זכאות למימון שכר לימוד או למימון לימודי הכנה. תוכנית לימודים של 15 שעות שבועיות ומעלה מקנה זכאות אוטומטית (מתחת ל-15 שעות - בדיקה פרטנית; בפריסת לימודים ממושכת - ללא תלות בשעות). התגמול משולם במקום התגמול הבסיסי למשך תקופת הלימודים שאושרה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "מותנה באישור מימון שכר לימוד או לימודי הכנה; 15 שעות שבועיות ומעלה."
+      },
+      "rates": [
+        {
+          "label_he": "סכום תגמול הלימודים החודשי - משתנה לפי אחוזי הנכות והרכב התא המשפחתי (הטבלה מוצגת בדף כתמונה/בחירה ולא נשמרה בטקסט)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "amount_not_in_text",
+          "citation_id": "c10"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "אין צורך בבקשה נפרדת - אם אושרה זכאות למימון לימודים, התגמול משולם אוטומטית בכל חודש. לתשלום רטרואקטיבי (למי שהוכר רטרואקטיבית לתקופת לימודים) - בקשה לעובדת השיקום במחוז.",
+      "submission_channel": "automatic",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study",
+          "quote_he": "תגמול לימודים חודשי שמשולם לצרכי מחייה, כדי לאפשר לך להתרכז בלימודים ובהתפתחות האישית",
+          "fetched_at": "2026-11-18T14:25:50.877Z",
+          "content_sha256": "8af8cacb9f7b33f47ee07148747f79605677cc777b7d48edabb4aa187fee5a9e"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "תשלומי דמי קיום | תגמול לימודים - תגמול לימודים חודשי שמשולם לצרכי מחייה, כדי לאפשר לך להתרכז בלימודים ובהתפתחות האישית",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "תגמול לימודים (דמי מחייה) – יש לך אפשרות לקבל תגמול לימודים, אם תוכנית הלימודים שלך כוללת 15 שעות לימוד שבועיות ומעלה.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/living",
+          "quote_he": "זכאות למימון לימודים - אושרה לך זכאות למימון שכר לימוד או למימון לימודי הכנה.",
+          "fetched_at": "2026-11-18T18:30:16.003Z",
+          "content_sha256": "fcdf26d6d8c5cc1b9dcff33a2e429c5456701386ec3a3210df8588780efb192c"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/living",
+          "quote_he": "היקף הלימודים - אם תכנית הלימודים שלך כוללת 15 שעות לימוד שבועיות ומעלה, יש לך זכאות אוטומטית גם למלגת מחייה. עבור היקף לימודים נמוך מ-15 שעות שבועיות, יש לבדוק את הזכאות לתגמול.",
+          "fetched_at": "2026-11-18T18:30:16.003Z",
+          "content_sha256": "fcdf26d6d8c5cc1b9dcff33a2e429c5456701386ec3a3210df8588780efb192c"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/living",
+          "quote_he": "אם אושרה לך פריסת לימודים ממושכת יותר, תגמול הלימודים ישולם ללא תלות במספר שעות הלימוד השבועיות.",
+          "fetched_at": "2026-11-18T18:30:16.003Z",
+          "content_sha256": "fcdf26d6d8c5cc1b9dcff33a2e429c5456701386ec3a3210df8588780efb192c"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/living",
+          "quote_he": "לימודי הכנה - התגמול ישולם למשך 24 חודשים לכל היותר",
+          "fetched_at": "2026-11-18T18:30:16.003Z",
+          "content_sha256": "fcdf26d6d8c5cc1b9dcff33a2e429c5456701386ec3a3210df8588780efb192c"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/living",
+          "quote_he": "אם בתוכנית הלימודים שבחרת ישנה בחינת הסמכה שמהווה תנאי להעסקה בתחום (כמו בחינת הסמכה לעורכי הדין או רואי חשבון), תגמול הלימודים ישולם למשך חצי שנה נוספת לאחר סיום הלימודים כדי לאפשר לך ללמוד לבחינה.",
+          "fetched_at": "2026-11-18T18:30:16.003Z",
+          "content_sha256": "fcdf26d6d8c5cc1b9dcff33a2e429c5456701386ec3a3210df8588780efb192c"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/living",
+          "quote_he": "תגמול הלימודים משולם במקום התגמול הבסיסי שלך למשך תקופת הלימודים.",
+          "fetched_at": "2026-11-18T18:30:16.003Z",
+          "content_sha256": "fcdf26d6d8c5cc1b9dcff33a2e429c5456701386ec3a3210df8588780efb192c"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/living",
+          "quote_he": "סכום התגמול משתנה בהתאם לאחוזי הנכות שלך ולהרכב התא המשפחתי, לצפייה בסכום התגמול יש לבחור את אחוז הנכות:",
+          "fetched_at": "2026-11-18T18:30:16.003Z",
+          "content_sha256": "fcdf26d6d8c5cc1b9dcff33a2e429c5456701386ec3a3210df8588780efb192c"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/living",
+          "quote_he": "אם אושרה לך זכאות למימון לימודים, התגמול ישולם באופן אוטומטי בכל חודש.",
+          "fetched_at": "2026-11-18T18:30:16.003Z",
+          "content_sha256": "fcdf26d6d8c5cc1b9dcff33a2e429c5456701386ec3a3210df8588780efb192c"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/living",
+          "quote_he": "את הבקשה יש להגיש לעובדת השיקום שלך במחוז תוך 30 חודשים ממועד ההחלטה להכרה בנכות.",
+          "fetched_at": "2026-11-18T18:30:16.003Z",
+          "content_sha256": "fcdf26d6d8c5cc1b9dcff33a2e429c5456701386ec3a3210df8588780efb192c"
+        },
+        {
+          "id": "c13",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/living",
+          "quote_he": "מתאים לאחוזי נכות: 20% עד 100%",
+          "fetched_at": "2026-11-18T18:30:16.003Z",
+          "content_sha256": "fcdf26d6d8c5cc1b9dcff33a2e429c5456701386ec3a3210df8588780efb192c"
+        }
+      ],
+      "verified": false,
+      "notes_he": "סכום התגמול (לפי אחוזי נכות והרכב משפחה) מוצג בדף כבחירה/תמונה ואינו בטקסט שנשמר - לא נקבע amount. הוראה 71.01 מוזכרת כמסמך רלוונטי (לא נשמר טקסט מפורט).",
+      "deadline_he": "התגמול משולם כל חודש בתקופת הלימודים שאושרה (הכנה - עד 24 חודשים; אקדמיה/הכשרה - תקופת הלימודים המקובלת, ועוד חצי שנה לבחינת הסמכה). בקשה לתשלום רטרואקטיבי - תוך 30 חודשים ממועד ההחלטה על הכרה בנכות."
+    },
+    {
+      "code": "rehab-study-equipment",
+      "name_he": "סיוע ברכישת ציוד ללימודים",
+      "area": "rehab_studies",
+      "payment_model": "claim_refund",
+      "summary_he": "סיוע לרכישת ציוד ללימודים: מענק אוטומטי של 500 ₪ בכל שנת לימודים, החזר עד 3,000 ₪ (חד-פעמי) על מחשב אישי, ומימון מלא לציוד עזר מותאם למצב הרפואי המוכר.",
+      "eligibility_he": "אושרה זכאות למימון שכר לימוד; הסיוע ניתן במהלך תקופת הלימודים שאושרה. ציוד עזר מותאם - בעקבות מצב רפואי שהוכר במשרד הביטחון.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "מותנה באישור מימון שכר לימוד לתקופת הלימודים."
+      },
+      "rates": [
+        {
+          "label_he": "מענק אוטומטי שנתי לרכישת ציוד לימודים",
+          "amount": 500,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "annual_equipment_grant",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "החזר רכישת מחשב אישי - מקסימום, חד-פעמי לכל תקופת הלימודים",
+          "amount": 3000,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "computer_refund_max",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [
+        "מחשב: קבלה על שם הנכה עבור רכישת המחשב",
+        "ציוד עזר מותאם: המלצת רופא/ה מומחה/ית רלוונטי/ת, אישור המרפאה במחוז ושתי הצעות מחיר מספקים שונים"
+      ],
+      "how_to_apply_he": "מענק 500 ₪ - משולם אוטומטית לחשבון הבנק לאחר אישור תוכנית הלימודים. מחשב - הגשת קבלה לעובדת השיקום. ציוד עזר מותאם - המלצת רופא מומחה, אישור המרפאה במחוז ו-2 הצעות מחיר ליועצת התעסוקה במחוז; היועצת מציעה דגם מספקי משרד הביטחון, ואם לא מתאים - אפשר לרכוש דגם אחר ולקבל החזר לפי קבלה עד המקסימום שאושר.",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study",
+          "quote_he": "סיוע ברכישת ציוד ללימודים",
+          "fetched_at": "2026-11-18T14:25:50.877Z",
+          "content_sha256": "8af8cacb9f7b33f47ee07148747f79605677cc777b7d48edabb4aa187fee5a9e"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "ציוד ללימודים – כדי לאפשר לך להתמקד כמה שיותר בלימודים עצמם, יש לך זכאות לקבל סיוע ברכישת ציוד ללימודים שכולל: מענק שנתי לרכישת ציוד, החזר לרכישת מחשב ומימון לציוד עזר מותאם למצבך.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "בכל שנת לימודים ישולם לך מענק בסך 500 ₪ לרכישת ציוד לימודים.",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "באפשרותך לרכוש מחשב לצרכי הלימודים ולקבל החזר בסכום מקסימלי בסך 3,000 ₪.",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "הסיוע ברכישת ציוד ללימודים ניתן אם אושרה לך זכאות למימון שכר לימוד - ניתן לקבל אותו במהלך תקופת הלימודים שאושרה.",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "המענק ישולם לך באופן אוטומטי לחשבון הבנק שלך לאחר אישור תכנית הלימודים שלך.",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "ההחזר על רכישת המחשב הוא חד-פעמי לכל תקופת הלימודים, עבור מחשב שנרכש במהלך תקופת הלימודים.",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "לקבלת ההחזר יש להגיש לעובדת השיקום שלך קבלה על שמך עבור רכישת המחשב.",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "אם יש לך צורך בציוד עזר מיוחד ללימודים בעקבות מצבך הרפואי שהוכר במשרד הביטחון, באפשרותך לקבל מימון מלא לרכישתו.",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "המלצה מרופא מומחה – אם יש לך צורך בציוד מיוחד למצבך הרפואי יש לקבל על כך אישור מרופא/רופאה עם מומחיות רלוונטית",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "הצעת מחיר – יש לפנות לשני ספקים לצורך קבלת הצעת מחיר עבור הציוד הדרוש.",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "הגשת בקשה – להגיש את ההמלצה מהרופא/הרופאה המומחים, אישור המרפאה ו-2 הצעות המחיר ליועצת התעסוקה שלך במחוז.",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        },
+        {
+          "id": "c13",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/supplies",
+          "quote_he": "מתאים לאחוזי נכות: 20% עד 100%",
+          "fetched_at": "2026-11-18T18:30:21.586Z",
+          "content_sha256": "4b6be2f1af71d4a53a5bda6e57d2b63eafad4f063928f6751ae5c0320e6fb9ac"
+        }
+      ],
+      "verified": false,
+      "notes_he": "ציוד עזר מותאם: מימון מלא (ללא תקרה מפורסמת בדף) - מומלץ להיפגש עם יועצת התעסוקה במחוז.",
+      "deadline_he": "במהלך תקופת הלימודים שאושרה; החזר המחשב חד-פעמי (אפשר להמתין לרכישה בהמשך התקופה)."
+    },
+    {
+      "code": "rehab-tutoring",
+      "name_he": "מימון שיעורי עזר ומורים פרטיים",
+      "area": "rehab_studies",
+      "payment_model": "claim_refund",
+      "summary_he": "מימון מלא לשיעורי עזר פרטיים או במוסד לימודים, בהחזר הוצאות, עד 15,000 ₪ לתוכנית של עד 3 שנים או 20,000 ₪ לתוכנית של 4 שנים ומעלה (לכל תקופת הלימודים).",
+      "eligibility_he": "אושר מימון שכר לימוד לתוכנית שיקום בלימודים, וניתן אישור מקדים מעובדת השיקום למימון שיעורי עזר ולהיקף הסיוע (לפי מצבך, הצורך ואופי הלימודים). השיעורים במהלך תקופת הלימודים שאושרה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20
+      },
+      "rates": [
+        {
+          "label_he": "תקרת מימון שיעורי עזר לכל תקופת הלימודים - תוכנית עד 3 שנים",
+          "amount": 15000,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "up_to_3_years",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "תקרת מימון שיעורי עזר לכל תקופת הלימודים - תוכנית של 4 שנים ומעלה",
+          "amount": 20000,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "4_years_plus",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [
+        "טופס הצהרה על קבלת שיעורי עזר חתום בידי המורה המאשר את שעות הלימוד (טופס נפרד לכל מורה)",
+        "קבלה או הוכחת תשלום למורה"
+      ],
+      "how_to_apply_he": "קבלת אישור מקדים מעובדת השיקום; לאחר השיעורים - שליחת טופס ההצהרה והוכחת התשלום באזור האישי. אפשר להגיש פעם בחודש, בסמסטר או מרוכז לשנת הלימודים.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study",
+          "quote_he": "בזמן הלימודים מגיע לך מימון לשיעורי עזר ומורים פרטיים שיסייעו לך להצליח בתוכנית הלימודים שבחרת",
+          "fetched_at": "2026-11-18T14:25:50.877Z",
+          "content_sha256": "8af8cacb9f7b33f47ee07148747f79605677cc777b7d48edabb4aa187fee5a9e"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "שיעורי עזר – בהתאם לאישור מקדים מעובדת השיקום, יש לך אפשרות לקבל מימון לשיעורי עזר ומורים פרטיים בזמן הלימודים, שיסייעו לך להצליח בתוכנית הלימודים שבחרת.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tutor",
+          "quote_he": "עד 3 שנים - סכום המימון לכל תקופת הלימודים הוא 15,000 ₪",
+          "fetched_at": "2026-11-18T18:30:24.882Z",
+          "content_sha256": "4c22b68907f62e0157667d0bdced587b823909bfdda4305b06af02a7fcde395c"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tutor",
+          "quote_he": "4 שנים ומעלה - סכום המימון לכל תקופת הלימודים הוא 20,000 ₪",
+          "fetched_at": "2026-11-18T18:30:24.882Z",
+          "content_sha256": "4c22b68907f62e0157667d0bdced587b823909bfdda4305b06af02a7fcde395c"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tutor",
+          "quote_he": "קיבלת אישור למימון שכר לימוד עבור תוכנית שיקום בלימודים.",
+          "fetched_at": "2026-11-18T18:30:24.882Z",
+          "content_sha256": "4c22b68907f62e0157667d0bdced587b823909bfdda4305b06af02a7fcde395c"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tutor",
+          "quote_he": "ניתן לך אישור מקדים מעובדת השיקום למימון שיעורי עזר ולהיקף הסיוע. האישור ניתן בהתאם למצבך, לצורך בסיוע ואופי הלימודים.",
+          "fetched_at": "2026-11-18T18:30:24.882Z",
+          "content_sha256": "4c22b68907f62e0157667d0bdced587b823909bfdda4305b06af02a7fcde395c"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tutor",
+          "quote_he": "טופס הצהרה על קבלת שיעורי עזר - על המורה לחתום על הטופס ולאשר את שעות הלימודים שניתנו (אם קיבלת שיעורים ממספר מורים, יש למלא טופס נפרד עבור כל מורה).",
+          "fetched_at": "2026-11-18T18:30:24.882Z",
+          "content_sha256": "4c22b68907f62e0157667d0bdced587b823909bfdda4305b06af02a7fcde395c"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tutor",
+          "quote_he": "הוכחת תשלום - יש לצרף קבלה או הוכחה על כך שהועבר תשלום למורה.",
+          "fetched_at": "2026-11-18T18:30:24.882Z",
+          "content_sha256": "4c22b68907f62e0157667d0bdced587b823909bfdda4305b06af02a7fcde395c"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tutor",
+          "quote_he": "את המסמכים ניתן להגיש פעם בחודש, פעם בסמסטר או באופן מרוכז עבור שנת הלימודים כולה.",
+          "fetched_at": "2026-11-18T18:30:24.882Z",
+          "content_sha256": "4c22b68907f62e0157667d0bdced587b823909bfdda4305b06af02a7fcde395c"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tutor",
+          "quote_he": "לשליחת המסמכים באזור האישי",
+          "fetched_at": "2026-11-18T18:30:24.882Z",
+          "content_sha256": "4c22b68907f62e0157667d0bdced587b823909bfdda4305b06af02a7fcde395c"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tutor",
+          "quote_he": "מתאים לאחוזי נכות: 20% עד 100%",
+          "fetched_at": "2026-11-18T18:30:24.882Z",
+          "content_sha256": "4c22b68907f62e0157667d0bdced587b823909bfdda4305b06af02a7fcde395c"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tutor",
+          "quote_he": "המימון לשיעורי העזר ניתן כהחזר הוצאות. כדי לקבל את ההחזר יש להגיש:",
+          "fetched_at": "2026-11-18T18:30:24.882Z",
+          "content_sha256": "4c22b68907f62e0157667d0bdced587b823909bfdda4305b06af02a7fcde395c"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכום הוא תקרה כוללת לכל תקופת הלימודים (ניתן לנצל לפי הצורך). הדף מציג תמונת תשלום חודשי מ-27.5.2026.",
+      "deadline_he": "ניתן להגיש מסמכים חודשית, סמסטריאלית או מרוכזת לשנה; מועד אחרון לא פורסם בדף."
+    },
+    {
+      "code": "rehab-prep-courses",
+      "name_he": "מימון לימודי הכנה והשלמת בגרויות",
+      "area": "rehab_studies",
+      "payment_model": "claim_refund",
+      "summary_he": "סל הטבות להכנה ללימודים: מימון תוכניות לימוד ומבדקי הכנה כגון השלמת בגרויות, פסיכומטרי, מכינות, לימודי הכשרה ואבחון לקויות למידה.",
+      "eligibility_he": "לימודי ההכנה נדרשים לקבלה ללימודים או כהכנה נפשית ומקצועית לשיקום, באישור עובדי השיקום; לא משולם תגמול אובדן כושר עבודה (נצרך) או תג\"מ; מימון עד 24 חודשים (הארכה לפי היעדרות רפואית באישור המרפאה במחוז). שני סלים: סל הכנה מורחב (השלמת בגרויות, מכינה קדם-אקדמית, לימודי הכשרה) וסל משלים (פסיכומטרי, אבחון לקויות למידה, בחינות מיון, אבחון תעסוקתי).",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "לא משולם נצרך/תג\"מ; אישור עובדת שיקום; עד 24 חודשים."
+      },
+      "rates": [
+        {
+          "label_he": "סל הכנה מורחב - תקרת מימון שנתית (עד פי 3 משכר הלימוד האוניברסיטאי של המל\"ג) לשנת תשפ\"ה 2024-2025, למשך עד 24 חודשים",
+          "amount": 36609,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "expanded_basket",
+          "valid_from": "2024-10-01",
+          "valid_to": "2025-09-30",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "סל משלים (פסיכומטרי, אבחון לקויות למידה, בחינות מיון, אבחון תעסוקתי, תיק עבודות וכד') - עד סכום כולל למימוש ב-24 חודשים",
+          "amount": 10000,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "complementary_basket",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [
+        "לימודים במוסד מוכר: קבלה או אישור תשלום",
+        "לימודים במסגרת פרטית: טופס בקשה להחזר הוצאות ללימודים פרטיים חתום בידי המורה הפרטי"
+      ],
+      "how_to_apply_he": "פנייה לעובדת השיקום במחוז לבדיקת זכאות ובניית תוכנית הכנה מאושרת; לאחר מכן הגשת המסמכים להחזר הוצאות. ניתן לבדוק זכאות רטרואקטיבית גם אחרי תחילת הלימודים.",
+      "submission_channel": "other",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study",
+          "quote_he": "מימון לימודי הכנה והשלמת בגרויות",
+          "fetched_at": "2026-11-18T14:25:50.877Z",
+          "content_sha256": "8af8cacb9f7b33f47ee07148747f79605677cc777b7d48edabb4aa187fee5a9e"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study",
+          "quote_he": "סל הטבות לצורך הכנה ללימודים שכולל מימון לתוכניות לימוד ומבדקי הכנה כמו: השלמת בגרויות, פסיכומטרי, מכינות, לימודי הכשרה, אבחון לקויות למידה ועוד",
+          "fetched_at": "2026-11-18T14:25:50.877Z",
+          "content_sha256": "8af8cacb9f7b33f47ee07148747f79605677cc777b7d48edabb4aa187fee5a9e"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "סכום המימון לשנת הלימודים הנוכחית (תשפ\"ה, 2024-2025) הוא 36,609 ₪.",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "במסגרת הסל המשלים באפשרותך לקבל מימון של עד 10,000 ₪ סך הכול למימוש במשך שנתיים (24 חודשים)",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "במסגרת סל ההכנה המורחב מגיע לך מימון שנתי בסך של עד פי 3 משכר הלימוד האוניברסיטאי של המועצה להשכלה גבוהה, למשך שנתיים (24 חודשים).",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "תהליך השיקום – לימודי ההכנה נדרשים לצורך קבלתך ללימודים או כהכנה נפשית ומקצועית לתהליך השיקום שלך, ויש לך אישור למימון לימודי ההכנה מעובדי השיקום.",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "לא משולם לך תגמול אובדן כושר עבודה (נצרך) או תגמול מיוחד (תג\"מ).",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "תקופת ההכנה – ניתן לקבל מימון ללימודי ההכנה למשך 24 חודשים לכל היותר.",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "מימון לימודי ההכנה (סל ההכנה מורחב והסל המשלים), ניתנים בצורה של החזר הוצאות.",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "לימודים במוסד מוכר – יש להגיש את הקבלה או אישור התשלום",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "לימודים במסגרת פרטית – יש למלא טופס בקשה להחזר הוצאות ללימודים פרטיים ולהחתים את המורה הפרטי",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "כדי לבדוק את זכאותך ללימודי הכנה ולבניית תוכנית הלימודים המותאמת עבורך יש לפנות לעובדת השיקום שלך במחוז.",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c13",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "ניתן לפנות לבדיקת הזכאות רטרואקטיבית ולקבל החזר גם לאחר תחילת הלימודים.",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c14",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "את הבקשה יש להגיש לעובדת השיקום שלך במחוז תוך 30 חודשים ממועד ההחלטה להכרה בנכות.",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c15",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "אם נרשמת ליותר מ-15 שעות לימוד שבועיות במסגרת לימודי ההכנה, יש לך זכאות לתגמול לימודים (דמי מחייה) חודשי.",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        },
+        {
+          "id": "c16",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/preparation",
+          "quote_he": "מתאים לאחוזי נכות: 20% עד 100%",
+          "fetched_at": "2026-11-18T18:30:18.277Z",
+          "content_sha256": "7d56a952ef664cf8961bf2416166cde25bb3fc2a064e0f7c23f06a98cee34cfe"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הדף מציג את שנת תשפ\"ה (2024-2025) כ\"נוכחית\" - ייתכן שהסכום עודכן; לבדוק מול האתר. מעל 15 שעות שבועיות בלימודי הכנה - זכאות גם לתגמול לימודים (דמי מחייה).",
+      "deadline_he": "בקשה רטרואקטיבית - תוך 30 חודשים ממועד ההחלטה על הכרה בנכות; מימון הכנה עד 24 חודשים."
+    },
+    {
+      "code": "rehab-adapted-study-programs",
+      "name_he": "תוכניות לימוד מותאמות לנכי צה\"ל",
+      "area": "rehab_studies",
+      "payment_model": "direct_provider",
+      "summary_he": "תוכניות לימוד ייחודיות במוסדות לימוד ברחבי הארץ המותאמות לנכי צה\"ל; ניתן לקבל מימון לתוכניות מותאמות למי שהוכרו על ידי האגף.",
+      "eligibility_he": "מי שהוכרו על ידי האגף.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "בתיאום עם עובדת השיקום במחוז.",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study",
+          "quote_he": "תוכניות לימוד ייחודיות במוסדות לימוד ברחבי הארץ שמותאמות לנכי צה\"ל",
+          "fetched_at": "2026-11-18T14:25:50.877Z",
+          "content_sha256": "8af8cacb9f7b33f47ee07148747f79605677cc777b7d48edabb4aa187fee5a9e"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/tuition",
+          "quote_he": "בנוסף, אפשר לקבל מימון לתוכניות לימוד מותאמות, המיועדות למי שהוכרו על ידי האגף.",
+          "fetched_at": "2026-11-18T14:30:07.495Z",
+          "content_sha256": "601018f51c6b0de79e2eb269ff4c194ea2f9b4ae5946ccad3970945811f36a26"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "rehab-academic-mentoring",
+      "name_he": "חונכות אקדמית",
+      "area": "rehab_studies",
+      "payment_model": "direct_provider",
+      "summary_he": "שירות תמיכה בלימודים אקדמיים (תואר ראשון או מכינה קדם-אקדמית) לנכי צה\"ל שהוכרו בעקבות פוסט טראומה/פגיעה נפשית או בתהליך הכרה: ליווי רכז/ת מקצועי/ת או ליווי אינטנסיבי עם חונך אקדמי. ללא עלות, מופעל על ידי חברת \"נתן\".",
+      "eligibility_he": "נכי ונכות צה\"ל שהוכרו בעקבות פוסט טראומה או פגיעה נפשית (מעמד 06) - עם 20% נכות לפחות (10% אם ההכרה עד סוף 1995); או פצועי חרבות ברזל בתהליך הכרה לאחר הערכת אחוזי נכות (מעמד 03, הכרה עקרונית). סטודנטים לתואר ראשון במוסד המוכר על ידי המל\"ג או לומדי מכינה קדם-אקדמית. הזכאות לכל תוכנית הלימודים, בכפוף להמשכיות שנתית.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "injury_types": [
+          "mental",
+          "ptsd"
+        ],
+        "notes": "בתהליך הכרה (מעמד 03 לאחר הערכת אחוזי נכות) - זכאות גם ללא אחוזי נכות סופיים."
+      },
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לעובדת הסוציאלית במחוז; לאחר בחירת תוכנית הלימודים והמסלול (מסלול א' או ב') עובדת השיקום יוצרת קשר עם חברת \"נתן\", שמתאמת פגישת היכרות.",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study",
+          "quote_he": "חונכות אקדמית יכולה לסייע בהתמודדות עם אתגרים בתקופת הלימודים באקדמיה.",
+          "fetched_at": "2026-11-18T14:25:50.877Z",
+          "content_sha256": "8af8cacb9f7b33f47ee07148747f79605677cc777b7d48edabb4aa187fee5a9e"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "חונכות אקדמית היא שירות תמיכה בלימודים אקדמיים.",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "השירות הוא ללא עלות מצידך.",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "את השירות מפעילה חברת \"נתן\", המאושרת ומפוקחת על ידי משרד הבריאות. הזכאות היא למשך כל תוכנית הלימודים.",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "מסלול א' - ליווי תומך של רכז או רכזת מקצועית - ליווי של אחת לחודש",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "מסלול ב' – ליווי אינטנסיבי של רכז או רכזת מקצועיים ושל חונך או חונכת אקדמיים - רכז או רכזת מקצועית פעם בחודש, ובנוסף, 4 שעות חונכות אישית אקדמית שבועיות.",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "השירות מיועד לנכי ונכות צה\"ל שהוכרו בעקבות פוסט טראומה או פגיעה נפשית, או שנמצאים בתהליך ההכרה, במקרים הבאים:",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "לאחר ההכרה בנכות - אם נקבעו לך 20 אחוזי נכות לפחות (או 10 אחוזי נכות לפחות אם ההכרה הייתה עד סוף שנת 1995)",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "בתהליך ההכרה - פצועי ופצועות חרבות ברזל, במהלך תהליך ההכרה, לאחר הערכת אחוזי הנכות (מעמד 03, הכרה עקרונית).",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "מבחינת אופי הלימודים - התוכנית מיועדת לסטודנטים לתואר ראשון במוסדות אקדמיים שמוכרים על ידי המועצה להשכלה גבוהה, וכן ללומדים במכינה קדם-אקדמית.",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "בשלב ראשון יש לפנות לעובדת הסוציאלית במחוז שלך.",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "לאחר ההחלטה על תוכנית הלימודים ועל המסלול הנכון עבורך בשירותי החונכות האקדמית, עובדת השיקום תיצור קשר עם חברת \"נתן\".",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        },
+        {
+          "id": "c13",
+          "url": "https://shikum.mod.gov.il/rehabilitation/study/academic-mentoring",
+          "quote_he": "בסוף כל שנת לימודים, חברת \"נתן\" תעביר לעובדת הסוציאלית במחוז שלך דו\"ח מקצועי לדיון ובחינה של המשך תוכנית החונכות לשנה נוספת.",
+          "fetched_at": "2026-11-18T18:30:12.846Z",
+          "content_sha256": "75717690877763f608deee7400a77d87d7b094eaac05717db925f0cbc798e7e3"
+        }
+      ],
+      "verified": false,
+      "deadline_he": "אין מועד הגשה; בסוף כל שנת לימודים דו\"ח מקצועי לבחינת המשך לשנה נוספת.",
+      "notes_he": "ללא עלות למשתמש. אין סכום מפורסם (שירות ישיר דרך ספק)."
+    },
+    {
+      "code": "rehab-employment-support",
+      "name_he": "חיפוש ושילוב בעבודה (שיקום תעסוקתי)",
+      "area": "rehab_studies",
+      "payment_model": "direct_provider",
+      "summary_he": "ליווי בתהליך חיפוש עבודה ושילוב במקום העבודה, הכנה לריאיונות ולמרכזי הערכה, ומידע למעסיקים.",
+      "eligibility_he": "נכי צה\"ל; פנייה ליועצת התעסוקה במחוז.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה ליועצת התעסוקה במחוז.",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation",
+          "quote_he": "אנחנו מלווים אותך בתהליך חיפוש העבודה בהתאם לצרכים שלך ובשילוב במקום העבודה החדש",
+          "fetched_at": "2026-11-18T14:25:08.823Z",
+          "content_sha256": "f8388fa503cd947bfd3f97fc9bc864f4018da200d7866db167d3a01eb819ffe5"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/finance-consult",
+          "quote_he": "שיקום תעסוקתי – באפשרותך לפנות ליועצת התעסוקה במחוז שלך לצורך מציאת מקום עבודה וסיוע בתהליך הקבלה והשילוב בעבודה.",
+          "fetched_at": "2026-11-18T14:29:13.634Z",
+          "content_sha256": "49d2cf9228763ea1527a396321925fab77b17591da8b4fde7039f9f7315d6a99"
+        }
+      ],
+      "verified": false,
+      "notes_he": "אין סכומים בדפי התעסוקה שנקלטו."
+    },
+    {
+      "code": "rehab-layoff-prevention",
+      "name_he": "סיוע במניעת פיטורים והתערבות במקום העבודה",
+      "area": "rehab_studies",
+      "payment_model": "direct_provider",
+      "summary_he": "סיוע ותמיכה למי שנקלע למצב במקום העבודה שלא ברור לו איך להתמודד איתו, כולל מניעת פיטורים.",
+      "eligibility_he": "נכי צה\"ל.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לאגף (דף ייעודי לא נקלט).",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/rehabilitation/employment",
+          "quote_he": "אנחנו כאן בשבילך, נותנים לך גב, ומעניקים לך סיוע אם נקלעת למצב במקום העבודה שלא ברור לך איך להתמודד איתו",
+          "fetched_at": "2026-11-18T14:30:04.484Z",
+          "content_sha256": "fc40de8bd53c4c2896da26f4ba25912acc106023e74de611714da5f859fe45f9"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "rehab-job-search-benefit",
+      "name_he": "תגמול חיפוש עבודה (מחוסר פרנסה)",
+      "area": "rehab_studies",
+      "payment_model": "automatic_grant",
+      "summary_he": "תגמול זמני שנועד לסייע בזמן חיפוש עבודה; מופיע בתלוש תחת \"תשלומי מחוסר פרנסה\". הדף המפורט לא נקלט.",
+      "eligibility_he": "לפי דף ייעודי שלא נקלט.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "סכום (דף ייעודי לא נקלט)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "amount_not_captured",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "מול המחוז.",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/basic",
+          "quote_he": "אם משולם לך אחד מהתגמולים האלה, תשולם לך רק התוספת בגיל הפרישה: תגמולי אובדן כושר עבודה (נצרך), תגמול חיפוש עבודה (למחוסר פרנסה), תגמול ימי מחלה (תט\"ר) מלא למשך יותר מ-90 יום.",
+          "fetched_at": "2026-11-18T14:28:52.485Z",
+          "content_sha256": "3753d813afab623be16b649658c724b96faa29fb8b6abdae4067ee266b5ab842"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "תשלומי מחוסר פרנסה | תגמול חיפוש עבודה – תגמול זמני שנועד לסייע לך בזמן חיפוש עבודה",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        }
+      ],
+      "verified": false,
+      "notes_he": "מידע מינימלי בלבד."
+    }
+  ]
+}

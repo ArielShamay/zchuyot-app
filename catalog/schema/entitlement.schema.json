@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zchuyot-app.local/catalog/entitlement.schema.json",
+  "title": "Entitlement catalog file (catalog/data/<area>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["area", "generated_at", "entitlements"],
+  "properties": {
+    "area": { "$ref": "#/$defs/area" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "entitlements": { "type": "array", "items": { "$ref": "#/$defs/entitlement" } }
+  },
+  "$defs": {
+    "area": {
+      "enum": ["mental", "medical", "children", "family_events", "vehicle", "housing", "household", "grants_payments", "rehab_studies", "process"]
+    },
+    "paymentModel": {
+      "enum": ["claim_refund", "direct_provider", "annual_wallet", "automatic_grant", "passive_discount", "loan_or_large_grant", "event_grant"]
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "url", "quote_he", "fetched_at", "content_sha256"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Unique within the record, e.g. c1" },
+        "url": { "type": "string", "format": "uri", "description": "Must equal a url or final_url in catalog/sources/manifest.json" },
+        "quote_he": { "type": "string", "minLength": 3, "description": "Verbatim substring of the saved source text (whitespace-normalised)" },
+        "fetched_at": { "type": "string", "format": "date-time" },
+        "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "content_sha256 of the manifest entry at extraction time" }
+      }
+    },
+    "rate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label_he", "amount", "currency", "unit", "vat", "citation_id"],
+      "properties": {
+        "label_he": { "type": "string", "minLength": 1 },
+        "amount": { "type": ["number", "null"], "description": "null = not published on the official site. Every non-null amount must appear in the quote of citation_id." },
+        "currency": { "const": "ILS" },
+        "unit": { "enum": ["per_session", "per_hour", "per_month", "per_year", "one_time", "percent", "per_day", "per_night"] },
+        "vat": { "enum": ["included", "excluded", "unknown"] },
+        "subcategory": { "type": "string" },
+        "valid_from": { "type": "string", "format": "date" },
+        "valid_to": { "type": "string", "format": "date" },
+        "citation_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "eligibilityRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min_disability_percent": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "min_disability_percent_pre1996": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "injury_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["mental", "ptsd", "head", "limbs", "back", "vision", "hearing", "other"] },
+          "description": "any-of; empty or absent = no injury-type restriction"
+        },
+        "requires_special_rating_100plus": { "type": "boolean" },
+        "requires_benefit_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["tagmul", "nitzrach", "tagam"] },
+          "description": "any-of"
+        },
+        "child_age_min": { "type": ["number", "null"], "minimum": 0 },
+        "child_age_max": { "type": ["number", "null"], "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "deadlineRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "value"],
+      "properties": {
+        "type": { "enum": ["months_after_event", "fixed_date", "date_range"] },
+        "value": {
+          "description": "months_after_event: integer months; fixed_date: 'YYYY-MM-DD' or 'MM-DD'; date_range: {from,to}",
+          "anyOf": [
+            { "type": "integer", "minimum": 0 },
+            { "type": "string" },
+            { "type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": { "from": { "type": "string" }, "to": { "type": "string" } } }
+          ]
+        }
+      }
+    },
+    "entitlement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code", "name_he", "area", "payment_model", "summary_he", "eligibility_he", "eligibility_rules", "rates",
+        "required_documents_he", "how_to_apply_he", "submission_channel", "prior_approval_required", "citations", "verified"
+      ],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable English kebab-case id" },
+        "name_he": { "type": "string", "minLength": 1 },
+        "area": { "$ref": "#/$defs/area" },
+        "payment_model": { "$ref": "#/$defs/paymentModel" },
+        "summary_he": { "type": "string", "minLength": 1 },
+        "eligibility_he": { "type": "string" },
+        "eligibility_rules": { "$ref": "#/$defs/eligibilityRules" },
+        "rates": { "type": "array", "items": { "$ref": "#/$defs/rate" } },
+        "required_documents_he": { "type": "array", "items": { "type": "string" } },
+        "how_to_apply_he": { "type": "string" },
+        "submission_channel": { "enum": ["personal_area", "email", "mail", "district_clinic", "app", "automatic", "provider", "other"] },
+        "deadline_he": { "type": "string" },
+        "deadline_rule": { "$ref": "#/$defs/deadlineRule" },
+        "pays_in_month": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "payslip_code": { "type": "string" },
+        "prior_approval_required": { "type": ["boolean", "null"], "description": "null = not stated on the official site" },
+        "citations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/citation" } },
+        "verified": { "const": false, "description": "Always false from extraction agents; a human reviewer flips it in the admin UI later." },
+        "notes_he": { "type": "string" }
+      }
+    }
+  }
+}

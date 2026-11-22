@@ -1,0 +1,964 @@
+{
+  "area": "household",
+  "generated_at": "2026-11-18T18:45:25Z",
+  "entitlements": [
+    {
+      "code": "household-appliances-refund",
+      "name_he": "החזר על רכישת מוצרי חשמל לבית",
+      "area": "household",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר הוצאות עבור מוצרי חשמל לבית כגון מכונת ומייבש כביסה, מקרר, מדיח כלים ועוד.",
+      "eligibility_he": "לפי הפגיעה ואחוזי הנכות ולכל מוצר בנפרד (טווח כללי 20%-100%): מכונת כביסה - 50% נכות ומעלה בשל פגיעת יד (רכישה חד-פעמית); החלפה כל 6 שנים - 70% ומעלה באי-שליטה על עצבי הסוגרים, 100% ומעלה בקטיעה/פגיעה בשתי גפיים עליונות או שתי תחתונות או גפה עליונה ותחתונה או כוויות, או דרגת נכות מיוחדת 100%+ בשל קטיעה, כוויות או פגיעת ראש. מייבש כביסה - 50% ומעלה בשל פגיעה בידיים/ברגליים ולפחות 30% מתוכם אוסטאומיאליטיס כרוני. מקרר - 100% ומעלה בפגיעה בשתי גפיים תחתונות/עליונות או בכוויות. מדיח כלים - חי לבד ו-50% ומעלה בשל פגיעה ביד. פותחן קופסאות - 50% ומעלה בשל פגיעה ביד. מכונת גילוח חשמלית - 20% ומעלה בשל פגיעה ביד. אסלה חשמלית - 100% ומעלה בקטיעה/פגיעה בשתי גפיים עליונות. אינטרקום - דרגת נכות מיוחדת 100%+ בקטיעה/פגיעה בשתי גפיים תחתונות. בדרגת נכות מיוחדת 100%+ בשל שיתוק בשתי גפיים תחתונות - מענק שנתי אוטומטי במקום החזרים.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "הסף משתנה לפי המוצר (20%-100%); ראו eligibility_he. נכות 10%-19% - ראו household-appliances-refund-10-19."
+      },
+      "rates": [
+        {
+          "label_he": "מכונת כביסה - עד (החלפה כל 6 שנים בתנאים מסוימים)",
+          "amount": 2020,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מכונת כביסה",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "מייבש כביסה (החלפה כל 10 שנים)",
+          "amount": 1537,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מייבש כביסה",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "מקרר - עד (החלפה כל 10 שנים)",
+          "amount": 4020,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מקרר",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "מדיח כלים - עד (החלפה פעם ב-10 שנים)",
+          "amount": 2005,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מדיח כלים",
+          "citation_id": "c9"
+        },
+        {
+          "label_he": "פותחן קופסאות חשמלי - עד, חד-פעמי",
+          "amount": 150,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "פותחן קופסאות",
+          "citation_id": "c10"
+        },
+        {
+          "label_he": "מכונת גילוח חשמלית - עד (החלפה פעם בחמש שנים)",
+          "amount": 440,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מכונת גילוח",
+          "citation_id": "c11"
+        },
+        {
+          "label_he": "אסלה חשמלית - עד (החלפה פעם ב-10 שנים)",
+          "amount": 1144,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "אסלה חשמלית",
+          "citation_id": "c12"
+        },
+        {
+          "label_he": "מערכת אינטרקום לדלת - עד (החלפה פעם ב-15 שנה)",
+          "amount": 1166,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "אינטרקום",
+          "citation_id": "c13"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית מס/קבלה על שמך",
+        "בתיקון: קבלה על שמך עם פירוט המכשיר וסוג התיקון (עד 700 ₪); מעל 700 ₪ - הצעת מחיר לפני התיקון"
+      ],
+      "how_to_apply_he": "רכישה עצמית ושליחת חשבונית מס/קבלה על שמך למרפאה במחוז לקבלת ההחזר; מומלץ ליצור קשר עם המרפאה לפני הרכישה לוודא זכאות. החלפה בתום התקופה - כמו ברכישה הראשונה. תיקון לפני מועד ההחלפה: עד 700 ₪ - לבצע ולהגיש קבלה; מעל 700 ₪ - לבקש אישור מראש בצירוף הצעת מחיר.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/equipment",
+          "quote_he": "פירוט התנאים לקבלת החזר הוצאות מאגף השיקום עבור מוצרי חשמל לבית: מכונת ומייבש כביסה, מקרר, מדיח כלים ועוד",
+          "fetched_at": "2026-11-18T14:25:44.821Z",
+          "content_sha256": "69db8ae6c35959ef1a7f67cc4e415d8aab5f074e83bdb8f6be35e59ff2353939"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "התשלום ניתן בצורה של החזר הוצאות בהתאם לחשבונית מס/קבלה על שמך לאחר הרכישה. יש לשלוח אותה למרפאה במחוז לצורך קבלת ההחזר.",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "אם עלות התיקון היא עד 700 ₪, יש לבצע את התיקון ולהגיש למרפאה במחוז שלך בקשה להחזר כספי בצירוף קבלה על שמך עם פירוט המכשיר וסוג התיקון",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "אם נקבעה לך דרגת נכות מיוחדת 100%+ בשל שיתוק בשתי הגפיים התחתונות, משולם לך מענק שנתי באופן אוטומטי.",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "זכאות לרכישת מכונת כביסה והחלפתה כל 6 שנים:",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "סכום הסיוע המקסימלי לרכישת מכונת כביסה הוא 2,020 ₪",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "סכום הסיוע הוא 1,537 ₪, וניתן להחליף את המייבש כל 10 שנים.",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "סכום הסיוע המקסימלי לרכישת מקרר הוא 4,020 ₪",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "סכום הסיוע המקסימלי לרכישת מדיח כלים הוא 2,005 ₪",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "החזר חד-פעמי של עד 150 ₪ עבור רכישת פותחן קופסאות חשמלי",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "סכום ההחזר הוא עד 440 ₪, וניתן להחליף את המכונה פעם בחמש שנים.",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "סכום ההחזר הוא עד 1,144 ₪, וניתן להחליף אסלה פעם ב-10 שנים.",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        },
+        {
+          "id": "c13",
+          "url": "https://shikum.mod.gov.il/housing/equipment/washing-machine",
+          "quote_he": "סכום ההחזר הוא עד 1,166 ₪, וניתן להחליף את המערכת פעם ב-15 שנה.",
+          "fetched_at": "2026-11-18T18:29:24.559Z",
+          "content_sha256": "0e07d20780ccc3723fde920d78926b4cb13824fe873953115072c3f92014a39c"
+        }
+      ],
+      "verified": false,
+      "notes_he": "מחזוריות ההחלפה מצוינת בתיאור כל מוצר. אין מע\"מ מצוין. מוצרים נוספים לנכות 10%-19%: household-appliances-refund-10-19."
+    },
+    {
+      "code": "household-appliances-refund-10-19",
+      "name_he": "החזר חד-פעמי על 4 מוצרי חשמל (נכות 10%-19%)",
+      "area": "household",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר חד-פעמי, לפי הפריט עד תקרה, על מקרר, טלוויזיה, מכונת כביסה ותנור בישול ואפיה, בתנאים מיוחדים.",
+      "eligibility_he": "נכות 10%-19% (כולל) המקבל תגמול, ובמקרים: נישא/הוכר כידוע בציבור (נישואין מ-1.4.87 ואילך, כשלא היה נשוי לפני הוועדה הראשונה) או משפחה חד-הורית; ללא החזר קודם.",
+      "eligibility_rules": {
+        "min_disability_percent": 10,
+        "notes": "טווח 10%-19% בלבד; תנאי נישואין/הורות יחידנית."
+      },
+      "rates": [
+        {
+          "label_he": "מקרר חשמלי (עד)",
+          "amount": 1730,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מקרר",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "מכונת כביסה (עד)",
+          "amount": 955,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "מכונת כביסה",
+          "citation_id": "c2"
+        },
+        {
+          "label_he": "טלוויזיה (עד)",
+          "amount": 1104,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "טלוויזיה",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "תנור בישול ואפיה (עד)",
+          "amount": 1178,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "תנור בישול ואפיה",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [
+        "קבלה מקורית על שם הזכאי עם כתובתו והמוצרים",
+        "למשפחה חד-הורית: צילום תעודת זהות ותצהיר (נספח ב להוראה)"
+      ],
+      "how_to_apply_he": "פנייה לעובד/ת הרווחה במחוז; ההחזר לא יעלה על עלות המוצר בעת הרכישה.",
+      "submission_channel": "personal_area",
+      "deadline_he": "יש לפנות תוך שנה מיום רכישת המוצר.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum-umb.mod.gov.il/media/lziecvva/6601.pdf",
+          "quote_he": "מקרר חשמלי1,730",
+          "fetched_at": "2026-11-18T14:33:29.071Z",
+          "content_sha256": "cd7d6920a9da1e958a333e412e017658bae17434266c2683605c83971bc70b52"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum-umb.mod.gov.il/media/lziecvva/6601.pdf",
+          "quote_he": "מכונת כביסה955",
+          "fetched_at": "2026-11-18T14:33:29.071Z",
+          "content_sha256": "cd7d6920a9da1e958a333e412e017658bae17434266c2683605c83971bc70b52"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum-umb.mod.gov.il/media/lziecvva/6601.pdf",
+          "quote_he": "טלוויזיה1,104",
+          "fetched_at": "2026-11-18T14:33:29.071Z",
+          "content_sha256": "cd7d6920a9da1e958a333e412e017658bae17434266c2683605c83971bc70b52"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum-umb.mod.gov.il/media/lziecvva/6601.pdf",
+          "quote_he": "תנור בישול ואפיה1,178",
+          "fetched_at": "2026-11-18T14:33:29.071Z",
+          "content_sha256": "cd7d6920a9da1e958a333e412e017658bae17434266c2683605c83971bc70b52"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum-umb.mod.gov.il/media/lziecvva/6601.pdf",
+          "quote_he": "הנכה רשאי לפנות בבקשה לקבלת ההחזר למחוז השיקום בו הוא מטופל, תוך שנה מיום רכישת המוצר.",
+          "fetched_at": "2026-11-18T14:33:29.071Z",
+          "content_sha256": "cd7d6920a9da1e958a333e412e017658bae17434266c2683605c83971bc70b52"
+        }
+      ],
+      "verified": false,
+      "notes_he": "התעריפים לפי מדד אפריל 2022 במסמך (הוראה 66.01 מ-2.5.2023) ומתעדכנים בחודש מאי - ייתכן שאינם עדכניים. המענק השנתי האוטומטי לציוד ביתי (20%+) שייך לסוכן המענקים."
+    },
+    {
+      "code": "household-air-conditioner-heater-refund",
+      "name_he": "החזר על מזגן ומתקן חימום לבית",
+      "area": "household",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר הוצאות עבור רכישת מזגנים ומתקן חימום ביתי.",
+      "eligibility_he": "ארבע רמות לפי הפגיעה ואחוזי הנכות (לצמיתות או נכות זמנית לשנה רצופה לפחות). רמה 1: אסתמה 40%+, טרשת נפוצה 50%+, כוויות 30%-79%, פגיעת ראש 60%+, אי שליטה על עצבי הסוגרים 70%+, אי ספיקת כליות/מחלות כבד או לב ב-100% נכות (לפחות 50% מהם). רמה 2: פגיעת ראש והמיפלגיה/אפילפסיה ב-100%, המיפלגיה וחוסר תפקוד מלא של היד ב-100% (חי לבד), קוואדרופלגיה בדרגת נכות מיוחדת 100%+. רמה 3: כוויות 80%-99%. רמה 4: כוויות 100%+, 100%+ בשתי גפיים תחתונות/עליונות, פגיעה משולבת בגפה עליונה ותחתונה, פגיעת ראש בדרגת נכות מיוחדת 100%+. בדרגת נכות מיוחדת 100%+ בשיתוק שתי גפיים תחתונות - מענק שנתי אוטומטי במקום החזרים.",
+      "eligibility_rules": {
+        "min_disability_percent": 30,
+        "notes": "מתאים לאחוזי נכות 30%-100%+; הרמה לפי הפגיעה (ראו eligibility_he)."
+      },
+      "rates": [
+        {
+          "label_he": "רמה 1 - מזגן (מפוצל 1.5 כ\"ס, כולל הובלה, התקנה ומע\"מ) - עד",
+          "amount": 4160,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "included",
+          "subcategory": "רמה 1",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "רמה 2 - מזגן (מפוצל 2.5 כ\"ס, כולל הובלה, התקנה ומע\"מ) - עד",
+          "amount": 5357,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "included",
+          "subcategory": "רמה 2",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "רמה 3 - מזגן - עד",
+          "amount": 4160,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "included",
+          "subcategory": "רמה 3 - מזגן",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "רמה 3 - מתקן חימום דירתי או מזגן נוסף - עד",
+          "amount": 5357,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "included",
+          "subcategory": "רמה 3 - חימום/מזגן נוסף",
+          "citation_id": "c9"
+        },
+        {
+          "label_he": "רמה 4 - שני מזגנים או מזגן ומתקן חימום - עד לכל אחד",
+          "amount": 5357,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "included",
+          "subcategory": "רמה 4 - לכל פריט",
+          "citation_id": "c10"
+        },
+        {
+          "label_he": "קוואדרופלגיה 100%+ - מזגן 2.5 כ\"ס בנוסף למענק השנתי - עד",
+          "amount": 5351,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "included",
+          "subcategory": "קוואדרופלגיה",
+          "citation_id": "c11"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית מס/קבלה על שמך",
+        "בתיקון: עד 700 ₪ - קבלה מקורית עם פירוט המכשיר וסוג התיקון; מעל 700 ₪ - הצעת מחיר לפני התיקון"
+      ],
+      "how_to_apply_he": "רכישה עצמית ושליחת חשבונית מס/קבלה על שמך למרפאה במחוז; מומלץ ליצור קשר עם המרפאה לפני הרכישה. החלפת מזגנים אחת ל-10 שנים (מועד ההחלפה מופיע ב\"ציוד ארוך טווח\" באזור האישי). תיקון לפני ההחלפה: עד 700 ₪ - לבצע ולהגיש קבלה; מעל 700 ₪ - בקשה לאישור מראש עם הצעת מחיר.",
+      "submission_channel": "district_clinic",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/equipment",
+          "quote_he": "פירוט התנאים לקבלת החזר הוצאות מאגף השיקום עבור רכישת מזגנים ומתקן חימום ביתי",
+          "fetched_at": "2026-11-18T14:25:44.821Z",
+          "content_sha256": "69db8ae6c35959ef1a7f67cc4e415d8aab5f074e83bdb8f6be35e59ff2353939"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/equipment/air-conditioning",
+          "quote_he": "הזכאות להחזר ניתנת לפי הפגיעות המפורטות בכל רמה אם אחוזי הנכות שנקבעו הם לצמיתות או במקרה של נכות זמנית - לתקופה של שנה רצופה לפחות.",
+          "fetched_at": "2026-11-18T18:29:18.561Z",
+          "content_sha256": "808dbc8388ab3a62b17c8b408a5dba2f64a827ca903751b7817d82a83ab274ea"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/equipment/air-conditioning",
+          "quote_he": "את המזגנים שבזכאות שלך ניתן להחליף אחת ל-10 שנים.",
+          "fetched_at": "2026-11-18T18:29:18.561Z",
+          "content_sha256": "808dbc8388ab3a62b17c8b408a5dba2f64a827ca903751b7817d82a83ab274ea"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/equipment/air-conditioning",
+          "quote_he": "התשלום ניתן כהחזר הוצאות בהתאם לחשבונית מס/קבלה על שמך לאחר הרכישה. יש לשלוח אותה למרפאה במחוז לצורך קבלת ההחזר.",
+          "fetched_at": "2026-11-18T18:29:18.561Z",
+          "content_sha256": "808dbc8388ab3a62b17c8b408a5dba2f64a827ca903751b7817d82a83ab274ea"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/equipment/air-conditioning",
+          "quote_he": "עלות התיקון היא עד 700 ₪ (כולל)",
+          "fetched_at": "2026-11-18T18:29:18.561Z",
+          "content_sha256": "808dbc8388ab3a62b17c8b408a5dba2f64a827ca903751b7817d82a83ab274ea"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/housing/equipment/air-conditioning",
+          "quote_he": "סכום ההחזר ברמה 1 הוא עד 4,160 ₪ עבור מזגן.",
+          "fetched_at": "2026-11-18T18:29:18.561Z",
+          "content_sha256": "808dbc8388ab3a62b17c8b408a5dba2f64a827ca903751b7817d82a83ab274ea"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/housing/equipment/air-conditioning",
+          "quote_he": "סכום ההחזר ברמה 2 הוא עד 5,357 ₪ עבור מזגן.",
+          "fetched_at": "2026-11-18T18:29:18.561Z",
+          "content_sha256": "808dbc8388ab3a62b17c8b408a5dba2f64a827ca903751b7817d82a83ab274ea"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/housing/equipment/air-conditioning",
+          "quote_he": "מזגן - החזר עד 4,160 ₪",
+          "fetched_at": "2026-11-18T18:29:18.561Z",
+          "content_sha256": "808dbc8388ab3a62b17c8b408a5dba2f64a827ca903751b7817d82a83ab274ea"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/housing/equipment/air-conditioning",
+          "quote_he": "מתקן חימום דירתי או מזגן נוסף – עד 5,357 ₪",
+          "fetched_at": "2026-11-18T18:29:18.561Z",
+          "content_sha256": "808dbc8388ab3a62b17c8b408a5dba2f64a827ca903751b7817d82a83ab274ea"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/housing/equipment/air-conditioning",
+          "quote_he": "שני מזגנים – החזר עד 5,357 ₪ לכל אחד",
+          "fetched_at": "2026-11-18T18:29:18.561Z",
+          "content_sha256": "808dbc8388ab3a62b17c8b408a5dba2f64a827ca903751b7817d82a83ab274ea"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/housing/equipment/air-conditioning",
+          "quote_he": "בנוסף למענק ניתן לקבל החזר כספי על רכישת מזגן 2.5 כוחות סוס (עד 5,351 ₪)",
+          "fetched_at": "2026-11-18T18:29:18.561Z",
+          "content_sha256": "808dbc8388ab3a62b17c8b408a5dba2f64a827ca903751b7817d82a83ab274ea"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכומים כוללים את עלות המכשיר, ההובלה, ההתקנה ומע\"מ. בעמוד מופיעה סתירה פנימית בסכום המזגן לקוואדרופלגיה בהערה (5,351 ₪) לעומת רמה 2 (5,357 ₪) - נרשם כפי שפורסם. מענקי החימום/הקירור השנתיים האוטומטיים שייכים לסוכן המענקים."
+    },
+    {
+      "code": "household-hearing-daily-aids",
+      "name_he": "ציוד עזר יומיומי ללקויות שמיעה",
+      "area": "household",
+      "payment_model": "direct_provider",
+      "summary_he": "אביזרי עזר לחיי היומיום למי שיש לו לקות שמיעה או חירשות בעקבות פגיעה מוכרת.",
+      "eligibility_he": "לקות שמיעה או חירשות בעקבות הפגיעה שהוכרה.",
+      "eligibility_rules": {
+        "injury_types": [
+          "hearing"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "אביזרי עזר",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "ראו עמוד משנה באתר האגף.",
+      "submission_channel": "other",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/equipment",
+          "quote_he": "אם יש לך לקות שמיעה או חירשות בעקבות הפגיעה שהוכרה, באפשרותך לקבל אביזרי עזר שיאפשרו לך להתנהל בחיי היומיום עם לקות השמיעה",
+          "fetched_at": "2026-11-18T14:25:44.821Z",
+          "content_sha256": "69db8ae6c35959ef1a7f67cc4e415d8aab5f074e83bdb8f6be35e59ff2353939"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "household-standing-armchair",
+      "name_he": "כורסת הקמה / עמידה",
+      "area": "household",
+      "payment_model": "direct_provider",
+      "summary_he": "כורסת עמידה למי שמתקשה משמעותית במעבר מישיבה לעמידה בגלל הפגיעה המוכרת, בהתאם לאישור הרופא המחוזי.",
+      "eligibility_he": "קושי משמעותי במעבר מישיבה לעמידה בגלל הפגיעה המוכרת; אישור הרופא המחוזי.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "כורסת הקמה",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "ראו עמוד משנה באתר האגף.",
+      "submission_channel": "other",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/equipment",
+          "quote_he": "אם יש לך קושי משמעותי במעבר מישיבה לעמידה בגלל הפגיעה המוכרת שלך, באפשרותך לקבל כורסת עמידה בהתאם לאישור הרופא המחוזי.",
+          "fetched_at": "2026-11-18T14:25:44.821Z",
+          "content_sha256": "69db8ae6c35959ef1a7f67cc4e415d8aab5f074e83bdb8f6be35e59ff2353939"
+        }
+      ],
+      "verified": false
+    },
+    {
+      "code": "household-landline-installation-grant",
+      "name_he": "השתתפות בעלות התקנת קו טלפון",
+      "area": "household",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "מענק חד-פעמי לסיוע בעלות התקנת טלפון קווי בבית או העברתו למיקום חדש.",
+      "eligibility_he": "20% נכות ומעלה (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995); הגשת הבקשה עד שנה מתאריך התקנת הטלפון או העברתו. המענק להתקנה/העברה של קו טלפון ביתי בלבד, לא כולל קו אינטרנט.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10
+      },
+      "rates": [
+        {
+          "label_he": "שיעור ההשתתפות בעלות התקנת הטלפון הקווי",
+          "amount": 50,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "שיעור",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "תקרה - התקנת קו טלפון חדש",
+          "amount": 78,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "התקנה חדשה",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "תקרה - העברת הטלפון למיקום חדש בבית",
+          "amount": 9,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "העברה",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [
+        "בקשה דיגיטלית",
+        "קבלה על שמך המעידה על התקנה או העברה של טלפון קווי בביתך"
+      ],
+      "how_to_apply_he": "הגשת בקשה דיגיטלית וצירוף קבלה על שמך; לאחר אישור המענק משולם לחשבון הבנק.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/housing/equipment",
+          "quote_he": "מענק חד פעמי שנועד לסייע בעלות התקנת טלפון קווי בבית, או העברתו למיקום חדש",
+          "fetched_at": "2026-11-18T14:25:44.821Z",
+          "content_sha256": "69db8ae6c35959ef1a7f67cc4e415d8aab5f074e83bdb8f6be35e59ff2353939"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/housing/equipment/phone",
+          "quote_he": "תאריך התקנה: הגשת הבקשה היא עד שנה מתאריך התקנת הטלפון או העברתו",
+          "fetched_at": "2026-11-18T18:29:21.782Z",
+          "content_sha256": "6951673b83908aad05e4785d11e247283094fe7e3cf0ee4394999ea19ae40f4d"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/equipment/phone",
+          "quote_he": "לאחר אישור הבקשה, המענק ישולם לחשבון הבנק שלך.",
+          "fetched_at": "2026-11-18T18:29:21.782Z",
+          "content_sha256": "6951673b83908aad05e4785d11e247283094fe7e3cf0ee4394999ea19ae40f4d"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/equipment/phone",
+          "quote_he": "המענק מתייחס להתקנה או העברה של קו טלפון ביתי בלבד, ולא כולל התקנת קו אינטרנט.",
+          "fetched_at": "2026-11-18T18:29:21.782Z",
+          "content_sha256": "6951673b83908aad05e4785d11e247283094fe7e3cf0ee4394999ea19ae40f4d"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/equipment/phone",
+          "quote_he": "השתתפות בגובה של 50% מסכום התקנת הטלפון הקווי ועד לתקרה של:",
+          "fetched_at": "2026-11-18T18:29:21.782Z",
+          "content_sha256": "6951673b83908aad05e4785d11e247283094fe7e3cf0ee4394999ea19ae40f4d"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/housing/equipment/phone",
+          "quote_he": "78 ₪ בהתקנת קו טלפון חדש",
+          "fetched_at": "2026-11-18T18:29:21.782Z",
+          "content_sha256": "6951673b83908aad05e4785d11e247283094fe7e3cf0ee4394999ea19ae40f4d"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/housing/equipment/phone",
+          "quote_he": "9 ₪ בהעברת הטלפון למיקום חדש בבית",
+          "fetched_at": "2026-11-18T18:29:21.782Z",
+          "content_sha256": "6951673b83908aad05e4785d11e247283094fe7e3cf0ee4394999ea19ae40f4d"
+        }
+      ],
+      "verified": false,
+      "deadline_he": "הגשת הבקשה עד שנה מתאריך התקנת הטלפון או העברתו.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "notes_he": "מענק חד-פעמי לפי העמוד. מענק הטלפון החודשי/השנתי שייך לסוכן המענקים."
+    },
+    {
+      "code": "household-solar-boiler-100plus",
+      "name_he": "השתתפות בדוד שמש וקולטים (דרגת נכות מיוחדת 100%+)",
+      "area": "household",
+      "payment_model": "claim_refund",
+      "summary_he": "השתתפות בהתקנת דוד שמש וקולטים (או מערכת חימום מים בגז) לפי קבלה וחשבונית מס מקור; מכסה שנתית של 20 דודים; לא פחות מ-10 שנים מזכאות קודמת.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ בכל סוגי הפגיעה; אפשר לחלופין סיוע עד התקרה לרכישת מערכת חימום מים בגז; הסיוע אחת ל-10 שנים. בירור מראש מול עובדת הרווחה במחוז.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true
+      },
+      "rates": [
+        {
+          "label_he": "דוד שמש - עד",
+          "amount": 1966,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "דוד שמש",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "קולטים - עד (אם רק אחד הפריטים התקלקל - ההחזר עבורו בלבד)",
+          "amount": 1747,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "קולטים",
+          "citation_id": "c8"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית מס/קבלה"
+      ],
+      "how_to_apply_he": "בירור זכאות מראש מול עובדת הרווחה במחוז, ואז הגשת הבקשה באזור האישי; ההשתתפות כהחזר כספי לאחר הגשת חשבונית מס/קבלה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum-umb.mod.gov.il/media/zvpjfla0/6213.pdf",
+          "quote_he": "עד1,600-לדוד שמש",
+          "fetched_at": "2026-11-18T14:32:36.514Z",
+          "content_sha256": "6e70d7837cbd6cc4f157409ce34813d2516943c4968a191f6ec6755adaf57193"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum-umb.mod.gov.il/media/zvpjfla0/6213.pdf",
+          "quote_he": "עד1,500- לקולטים",
+          "fetched_at": "2026-11-18T14:32:36.514Z",
+          "content_sha256": "6e70d7837cbd6cc4f157409ce34813d2516943c4968a191f6ec6755adaf57193"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/equipment",
+          "quote_he": "נכים ונכות בדרגת נכות מיוחדת 100%+ זכאים בתנאים מסוימים לסיוע במימון התקנת דודי שמש וקולטים (או לחילופין מערכת חימום מים בגז), ולסיוע במימון התקנת שער חשמלי לחניה.",
+          "fetched_at": "2026-11-18T14:25:44.821Z",
+          "content_sha256": "69db8ae6c35959ef1a7f67cc4e415d8aab5f074e83bdb8f6be35e59ff2353939"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/equipment/water-boiler",
+          "quote_he": "הזכאות להשתתפות במימון דוד שמש תחול במקרה של דרגת נכות מיוחדת 100%+ על כל סוגי הפגיעה.",
+          "fetched_at": "2026-11-18T18:29:27.509Z",
+          "content_sha256": "3743c160ce4705bfe5b837172ba2986747ae277bbc1ae149230270bec9d8d6d0"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/equipment/water-boiler",
+          "quote_he": "ניתן לקבל את הסיוע אחת ל-10 שנים.",
+          "fetched_at": "2026-11-18T18:29:27.509Z",
+          "content_sha256": "3743c160ce4705bfe5b837172ba2986747ae277bbc1ae149230270bec9d8d6d0"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/housing/equipment/water-boiler",
+          "quote_he": "ההשתתפות בתשלום תהיה בצורת החזר כספי לאחר הגשת חשבונית מס/קבלה, גם במקרה של דודי שמש וגם במקרה של שער חשמלי.",
+          "fetched_at": "2026-11-18T18:29:27.509Z",
+          "content_sha256": "3743c160ce4705bfe5b837172ba2986747ae277bbc1ae149230270bec9d8d6d0"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/housing/equipment/water-boiler",
+          "quote_he": "עד 1,966 ₪ לדוד שמש.",
+          "fetched_at": "2026-11-18T18:29:27.509Z",
+          "content_sha256": "3743c160ce4705bfe5b837172ba2986747ae277bbc1ae149230270bec9d8d6d0"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/housing/equipment/water-boiler",
+          "quote_he": "עד 1,747 ₪ לקולטים אם רק אחד מהפריטים התקלקל, ההחזר ישולם עבורו בלבד.",
+          "fetched_at": "2026-11-18T18:29:27.509Z",
+          "content_sha256": "3743c160ce4705bfe5b837172ba2986747ae277bbc1ae149230270bec9d8d6d0"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכומים מהעמוד הנוכחי (1,966 ₪ דוד, 1,747 ₪ קולטים) עדיפים על הוראה 62.13 הישנה (1,600 ₪ ו-1,500 ₪, מדד ינואר 2023). סכום ההשתתפות מחולק בין הדוד לקולטים."
+    },
+    {
+      "code": "household-electric-parking-gate-100plus",
+      "name_he": "השתתפות בהתקנת שער חשמלי לחניה (100%+)",
+      "area": "household",
+      "payment_model": "claim_refund",
+      "summary_he": "השתתפות חד-פעמית של 75% מעלות התקנת שער חשמלי בבית צמוד קרקע, עד התקרה.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ על פגיעת ראש, שיתוק (פראפלגיה או קוואדרופלגיה), קטיעת שתי רגליים או קטיעת יד ורגל; בונה, קונה או מחזיק בית צמוד קרקע ומתקין בחנייתו שער חשמלי. הסיוע אחת ל-10 שנים.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true
+      },
+      "rates": [
+        {
+          "label_he": "שיעור השתתפות בעלות התקנת שער חשמלי לחניה",
+          "amount": 75,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "שיעור",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "תקרת השתתפות בשער חשמלי לחניה (אחת ל-10 שנים)",
+          "amount": 7090,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "תקרה",
+          "citation_id": "c5"
+        }
+      ],
+      "required_documents_he": [
+        "חשבונית מס/קבלה"
+      ],
+      "how_to_apply_he": "בירור זכאות מראש מול עובדת הרווחה במחוז, ואז הגשת הבקשה באזור האישי; החזר כספי לאחר הגשת חשבונית מס/קבלה.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum-umb.mod.gov.il/media/zvpjfla0/6213.pdf",
+          "quote_he": "75%מעלות התקנתהשער החשמלי",
+          "fetched_at": "2026-11-18T14:32:36.514Z",
+          "content_sha256": "6e70d7837cbd6cc4f157409ce34813d2516943c4968a191f6ec6755adaf57193"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum-umb.mod.gov.il/media/zvpjfla0/6213.pdf",
+          "quote_he": "75%מעלות התקנתהשער החשמלי עד6,497 חד-פעמי",
+          "fetched_at": "2026-11-18T14:32:36.514Z",
+          "content_sha256": "6e70d7837cbd6cc4f157409ce34813d2516943c4968a191f6ec6755adaf57193"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/housing/equipment/water-boiler",
+          "quote_he": "אם יש לך דרגת נכות מיוחדת 100%+ על פגיעת ראש, שיתוק (פראפלגיה או קוודרופלגיה) או על קטיעת שתי רגליים או קטיעת יד ורגל, יש לך זכאות להשתתפות בעלות התקנת שער חשמלי לחניה.",
+          "fetched_at": "2026-11-18T18:29:27.509Z",
+          "content_sha256": "3743c160ce4705bfe5b837172ba2986747ae277bbc1ae149230270bec9d8d6d0"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/housing/equipment/water-boiler",
+          "quote_he": "הזכאות היא רק עבור נכים ונכות שבונים, קונים או מחזיקים בבעלותם בית צמוד קרקע - ומתקינים בחנייתו שער חשמלי.",
+          "fetched_at": "2026-11-18T18:29:27.509Z",
+          "content_sha256": "3743c160ce4705bfe5b837172ba2986747ae277bbc1ae149230270bec9d8d6d0"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/housing/equipment/water-boiler",
+          "quote_he": "סכום ההשתתפות יהיה בשיעור של 75% מעלות התקנת השער החשמלי, ועד לסכום מקסימלי של 7,090 ₪.",
+          "fetched_at": "2026-11-18T18:29:27.509Z",
+          "content_sha256": "3743c160ce4705bfe5b837172ba2986747ae277bbc1ae149230270bec9d8d6d0"
+        }
+      ],
+      "verified": false,
+      "notes_he": "התקרה מהעמוד הנוכחי (7,090 ₪) עדיפה על הוראה 62.13 הישנה (6,497 ₪, מדד דצמבר 2022)."
+    },
+    {
+      "code": "household-debt-coverage-loan",
+      "name_he": "הלוואה לכיסוי חובות",
+      "area": "household",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "הלוואה (דרך בנק אוצר החייל) לכיסוי חובות הקשורים ישירות לפגיעה או להתחייבויות שקדמו לה; מוגבלת לפעם אחת עם קיזוז סיוע קודם.",
+      "eligibility_he": "נקבעו 20% נכות ומעלה (10% אם הפגיעה הוכרה עד 31.12.1995); ניתן לממש תוך שנתיים מיום ההכרה; החוב קשור לפגיעה או להתחייבות קודמת ללא יכולת החזר (כולל חובות עסקיים).",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10
+      },
+      "rates": [
+        {
+          "label_he": "הלוואה מקסימלית עד 49% נכות",
+          "amount": 44057,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "עד 49%",
+          "citation_id": "c1"
+        },
+        {
+          "label_he": "הלוואה מקסימלית 50% נכות ומעלה",
+          "amount": 66838,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "50%+",
+          "citation_id": "c2"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה לסיוע בכיסוי חובות",
+        "מסמך המעיד על החוב",
+        "תדפיסי עו\"ש 3 חודשים (שלך ושל בן/בת הזוג)",
+        "ריכוז יתרות בחשבונות הבנק",
+        "ריכוז הלוואות בחשבונות הבנק"
+      ],
+      "how_to_apply_he": "מילוי טופס דיגיטלי וצירוף מסמכים; לאחר אישור פונים לסניף בנק אוצר החייל למימוש.",
+      "submission_channel": "personal_area",
+      "deadline_he": "מימוש הסיוע תוך שנתיים מיום ההכרה.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 24
+      },
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/debt",
+          "quote_he": "עד 49% נכות – הלוואה מקסימלית בסך 44,057 ₪",
+          "fetched_at": "2026-11-18T14:29:07.649Z",
+          "content_sha256": "4b85d3a8e5b3d02126cc2587301024d2a5b11f26ad23d4ee6216f23e20e89cca"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/debt",
+          "quote_he": "50% נכות ומעלה – הלוואה מקסימלית בסך 66,838 ₪",
+          "fetched_at": "2026-11-18T14:29:07.649Z",
+          "content_sha256": "4b85d3a8e5b3d02126cc2587301024d2a5b11f26ad23d4ee6216f23e20e89cca"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/debt",
+          "quote_he": "מדובר בסיוע שניתן לקבל פעם אחת בלבד.",
+          "fetched_at": "2026-11-18T14:29:07.649Z",
+          "content_sha256": "4b85d3a8e5b3d02126cc2587301024d2a5b11f26ad23d4ee6216f23e20e89cca"
+        }
+      ],
+      "verified": false,
+      "notes_he": "מקור משלים: הוראה 60.05 (סכומים ישנים יותר, לא נעשה בהם שימוש)."
+    },
+    {
+      "code": "household-loans-via-soldier-bank",
+      "name_he": "הלוואות מאגף השיקום (תהליך כללי, בנק אוצר החייל)",
+      "area": "household",
+      "payment_model": "loan_or_large_grant",
+      "summary_he": "הלוואות לדיור, לרכב ולסיוע כלכלי ניתנות דרך בנק אוצר החייל; ההחזר יורד מהתגמול החודשי הבסיסי; ריבית החשב הכללי (כ-5%); ייתכנו ערבים.",
+      "eligibility_he": "אין הלוואה לכל מטרה. ההחזר החודשי הכולל עד גובה התגמול החודשי הבסיסי. אישור האגף תקף שנה.",
+      "eligibility_rules": {},
+      "rates": [
+        {
+          "label_he": "ריבית (ריבית החשב הכללי, בקירוב)",
+          "amount": 5,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [
+        "טופס מתאים להלוואה המבוקשת",
+        "התחייבות לפירעון הלוואה (כשנדרש)"
+      ],
+      "how_to_apply_he": "שלב 1: פנייה לעובדת הרווחה במחוז דרך האזור האישי לבירור סכום והחזר. שלב 2: אישור באגף. שלב 3: פנייה מהבנק. שלב 4: ערבים. שלב 5: בדיקה פיננסית. שלב 6: מימוש.",
+      "submission_channel": "personal_area",
+      "deadline_he": "תוקף האישור הוא שנה מיום קבלתו.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 12
+      },
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/loans",
+          "quote_he": "הריבית על ההלוואה היא ריבית החשב הכללי (כ-5%), והיא מתעדכנת בכל 5 שנים.",
+          "fetched_at": "2026-11-18T14:29:10.410Z",
+          "content_sha256": "074d6ecea5686707d4483070e72747a1dec5cadf22881d391da62b3fd1c3b04b"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/loans",
+          "quote_he": "תוקף האישור הוא לשנה אחת מיום קבלתו.",
+          "fetched_at": "2026-11-18T14:29:10.410Z",
+          "content_sha256": "074d6ecea5686707d4483070e72747a1dec5cadf22881d391da62b3fd1c3b04b"
+        }
+      ],
+      "verified": false,
+      "notes_he": "ערבים: שכירים עם שכר נטו של לפחות 5,000 ₪; גיל מרבי 65 (הלוואה עד 10 שנים) או 55 (מעל 10 שנים). הריבית מתעדכנת בכל 5 שנים."
+    },
+    {
+      "code": "household-financial-guidance",
+      "name_he": "ליווי וייעוץ להתנהלות כלכלית נכונה (מכון פיל\"ת)",
+      "area": "household",
+      "payment_model": "direct_provider",
+      "summary_he": "ליווי אישי/זוגי/משפחתי של כ-8 חודשים וסדנאות (4 מפגשים קבוצתיים של 3 שעות ומפגש אישי) להתנהלות כלכלית.",
+      "eligibility_he": "נקבעו 20% נכות ומעלה (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995).",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10
+      },
+      "rates": [
+        {
+          "label_he": "ליווי כלכלי",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "citation_id": "c1"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "פנייה לעובדת הרווחה במחוז וציון סוג הייעוץ (ליווי אישי או סדנאות); לאחר אישור הפרטים מועברים למכון פיל\"ת.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/finance-consult",
+          "quote_he": "באפשרותך לקבל ליווי כלכלי אם נקבעו לך 20% נכות ומעלה (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995).",
+          "fetched_at": "2026-11-18T14:29:13.634Z",
+          "content_sha256": "49d2cf9228763ea1527a396321925fab77b17591da8b4fde7039f9f7315d6a99"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/finance-consult",
+          "quote_he": "הליווי האישי נמשך כ-8 חודשים.",
+          "fetched_at": "2026-11-18T14:29:13.634Z",
+          "content_sha256": "49d2cf9228763ea1527a396321925fab77b17591da8b4fde7039f9f7315d6a99"
+        }
+      ],
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,2189 @@
+{
+  "area": "grants_payments",
+  "generated_at": "2026-11-18T18:00:00Z",
+  "entitlements": [
+    {
+      "code": "grants-basic-monthly",
+      "name_he": "תגמול בסיסי (חודשי)",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "תשלום חודשי קבוע לנכי צה\"ל המשולם אוטומטית לחשבון הבנק ללא הגשת בקשה. הסכום נקבע לפי אחוזי הנכות (סכום לכל אחוז), עם תוספת גיל מגיל 55 ותוספת בגיל הפרישה.",
+      "eligibility_he": "נקבעו 20% נכות ומעלה (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995). בנכות זמנית התגמול משולם לתקופה שנקבעה. בין 10% ל-19% לאחר 1.1.1996 משולם מענק חד-פעמי במקום תגמול קבוע.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "notes": "בין 10% ל-19% נכות לאחר 1.1.1996 - מענק חד-פעמי (ראו grants-onetime-1019)."
+      },
+      "rates": [
+        {
+          "label_he": "תגמול בסיסי - סכום לכל אחוז נכות",
+          "amount": 58.7,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "per_disability_percent",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "דוגמה: תגמול בסיסי ל-50% נכות",
+          "amount": 2935,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "example",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "תוספת גיל (דוגמה ל-50% נכות): תוספת קבועה מגיל 55, ועוד תוספת בגיל 57 ובגיל 59",
+          "amount": 406.51,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "age_supplement",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "תוספת בגיל הפרישה - אחוז מהתגמול הבסיסי",
+          "amount": 10,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "retirement_supplement",
+          "citation_id": "c6"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית, ללא צורך בבקשה.",
+      "submission_channel": "automatic",
+      "payslip_code": "001",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/basic",
+          "quote_he": "הזכאות לתגמול הבסיסי היא למי שנקבעו לו 20% נכות ומעלה (או 10% ומעלה אם הפגיעה הוכרה עד 31.12.1995).",
+          "fetched_at": "2026-11-18T14:28:52.485Z",
+          "content_sha256": "3753d813afab623be16b649658c724b96faa29fb8b6abdae4067ee266b5ab842"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "תגמול בסיסי (קוד 001) – סכום אחיד שנקבע על בסיס אחוזי הנכות שלך ועל רמת הזכאות שנקבעה עבורך",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/basic",
+          "quote_he": "סכום התגמול הבסיסי נקבע בהתאם לאחוזי הנכות שלך – עבור כל אחוז משולמים 58.7 ₪.",
+          "fetched_at": "2026-11-18T14:28:52.485Z",
+          "content_sha256": "3753d813afab623be16b649658c724b96faa29fb8b6abdae4067ee266b5ab842"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/basic",
+          "quote_he": "לדוגמה, אם נקבעו לך 50% נכות, משולם לך תגמול בסיסי בסך 2,935 ₪.",
+          "fetched_at": "2026-11-18T14:28:52.485Z",
+          "content_sha256": "3753d813afab623be16b649658c724b96faa29fb8b6abdae4067ee266b5ab842"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/basic",
+          "quote_he": "החל מגיל 55 תשולם לך תוספת קבועה לתגמול בסך 406.51 ₪, מגיל 57 תשולם לך תוספת נוספת בסך 406.51 ₪, וכך גם בגיל 59.",
+          "fetched_at": "2026-11-18T14:28:52.485Z",
+          "content_sha256": "3753d813afab623be16b649658c724b96faa29fb8b6abdae4067ee266b5ab842"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/basic",
+          "quote_he": "בנוסף, החל מגיל הפרישה תשולם לך תוספת קבועה בשיעור 10% מהתגמול הבסיסי שלך.",
+          "fetched_at": "2026-11-18T14:28:52.485Z",
+          "content_sha256": "3753d813afab623be16b649658c724b96faa29fb8b6abdae4067ee266b5ab842"
+        }
+      ],
+      "verified": false,
+      "notes_he": "טבלאות תוספת הגיל לפי אחוזי נכות וטבלת 10%-19% הן רכיבים אינטראקטיביים באתר ולא נקלטו בטקסט - לא נאספו סכומים נוספים. הדף מציין \"סכומי התגמול מעודכנים לשנת 2025\". מי שמקבל תגמול אובדן כושר עבודה/חיפוש עבודה/ימי מחלה מלא מעל 90 יום - תשולם רק תוספת גיל הפרישה."
+    },
+    {
+      "code": "grants-onetime-1019",
+      "name_he": "מענק נכות חד-פעמי (10%-19% נכות)",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק חד-פעמי למי שנקבעו לו בין 10% ל-19% נכות לצמיתות, המשולם אוטומטית בתשלום אחד לחשבון הבנק. בנכות זמנית משולמת מקדמה חודשית.",
+      "eligibility_he": "נקבעו 10% עד 19% נכות לצמיתות והתביעה הוגשה לראשונה לאחר 1.1.1996.",
+      "eligibility_rules": {
+        "min_disability_percent": 10,
+        "notes": "חל על 10%-19% נכות בלבד."
+      },
+      "rates": [
+        {
+          "label_he": "סכום המענק לפי אחוזי הנכות (טבלה אינטראקטיבית - לא נקלטה)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "by_disability_percent",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "דוגמה: מענק ל-19% נכות",
+          "amount": 239787.35,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "example",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "מקדמה בנכות זמנית (לכל חודש עד הוועדה החוזרת)",
+          "amount": 587,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "advance",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית.",
+      "submission_channel": "automatic",
+      "deadline_he": "המענק ישולם בסוף החודש שבו חלפו 45 יום מקביעת אחוזי הנכות בוועדה, אם לא הוגש ערעור.",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/maanak1019",
+          "quote_he": "המענק החד-פעמי משולם באופן אוטומטי בתשלום אחד ישירות לחשבון הבנק שלך.",
+          "fetched_at": "2026-11-18T14:28:55.715Z",
+          "content_sha256": "52892af875aae696f93397af51e4adbdae212dd33b5eab72dcdf32b8ceddfeef"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/maanak1019",
+          "quote_he": "המענק ישולם בסוף החודש שבו יחלפו 45 יום מקביעת אחוזי הנכות בוועדה, ואם לא הוגש ערעור על ההחלטה לוועדה עליונה.",
+          "fetched_at": "2026-11-18T14:28:55.715Z",
+          "content_sha256": "52892af875aae696f93397af51e4adbdae212dd33b5eab72dcdf32b8ceddfeef"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/maanak1019",
+          "quote_he": "אם אחוזי הנכות שלך עלו ל-20% ומעלה, תתחיל לקבל תגמול חודשי קבוע. בחלק מהמקרים יש צורך להחזיר חלק מהמענק החד-פעמי ששולם.",
+          "fetched_at": "2026-11-18T14:28:55.715Z",
+          "content_sha256": "52892af875aae696f93397af51e4adbdae212dd33b5eab72dcdf32b8ceddfeef"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/maanak1019",
+          "quote_he": "אם שולם לך מענק, ולאחר התשלום הופחתו אחוזי הנכות שלך – לא תתבקש להחזיר את המענק.",
+          "fetched_at": "2026-11-18T14:28:55.715Z",
+          "content_sha256": "52892af875aae696f93397af51e4adbdae212dd33b5eab72dcdf32b8ceddfeef"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/maanak1019",
+          "quote_he": "סכום המענק נקבע לפי אחוזי הנכות שנקבעו לך.",
+          "fetched_at": "2026-11-18T14:28:55.715Z",
+          "content_sha256": "52892af875aae696f93397af51e4adbdae212dd33b5eab72dcdf32b8ceddfeef"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/maanak1019",
+          "quote_he": "לדוגמה, נקבעו לך 19% נכות ושולם לך מענק בסך 239,787.35 ₪.",
+          "fetched_at": "2026-11-18T14:28:55.715Z",
+          "content_sha256": "52892af875aae696f93397af51e4adbdae212dd33b5eab72dcdf32b8ceddfeef"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/maanak1019",
+          "quote_he": "אם נקבעו לך בין 10% ל-19% נכות לתקופה זמנית, תשולם לך מקדמה בסך 587 ₪ לחודש כפול מספר החודשים עד הוועדה הרפואית החוזרת.",
+          "fetched_at": "2026-11-18T14:28:55.715Z",
+          "content_sha256": "52892af875aae696f93397af51e4adbdae212dd33b5eab72dcdf32b8ceddfeef"
+        }
+      ],
+      "verified": false,
+      "notes_he": "בעליית אחוזי הנכות ל-20%+ ייתכן צורך להחזיר חלק מהמענק לפי טבלת חודשים (10% - 108 חודשים עד 19% - 215 חודשים); בעליה בין 10% ל-19% משולם ההפרש; בהפחתה לא נדרש החזר. הסכומים בטבלה שבאתר אינם בטקסט שנקלט."
+    },
+    {
+      "code": "grants-work-loss",
+      "name_he": "תגמול אובדן כושר עבודה (נצרך)",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "תגמול חודשי למי שחלה ירידה משמעותית ביכולתו לעבוד עקב הפגיעה (נקרא בעבר נצרך / תג\"מ 6). ב-20%-49% נכות משולם כהשלמה לתגמול הבסיסי, ומ-50% נכות במקום התגמול הבסיסי. הסכום תלוי באחוזי הנכות ובמצב המשפחתי, ומופחת בהדרגה עם הכנסה מעבודה.",
+      "eligibility_he": "נכות של 20% ומעלה בשל פגיעה נפשית או פגיעת ראש, או 50% ומעלה בכל פגיעה אחרת; טרם גיל פרישה (נשים 62, גברים 67); הכנסה מעבודה נמוכה מ-10,550 ₪; אין אפשרות להתפרנס בגלל הנכות המוכרת. נבדק על ידי רופא מומחה ורופא תעסוקתי ומאושר בוועדה מחוזית.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "requires_benefit_types": [
+          "nitzrach"
+        ],
+        "notes": "20% ומעלה בפגיעה נפשית/ראש; 50% ומעלה בכל פגיעה אחרת."
+      },
+      "rates": [
+        {
+          "label_he": "תקרת הכנסה מעבודה לזכאות (ברוטו לחודש)",
+          "amount": 10550,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "income_ceiling",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "הכנסה מעבודה עד סכום זה - ללא הפחתה מהתגמול (ברוטו)",
+          "amount": 5571.75,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "income_threshold",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "סכום התגמול לפי אחוזי נכות ומצב משפחתי (טבלה אינטראקטיבית - לא נקלטה)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "by_disability_and_family",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [
+        "טופס בקשה לתגמול מחייה",
+        "עובד שכיר - 3 תלושי שכר אחרונים או טופס 106 של שנת העבודה האחרונה",
+        "עובד עצמאי - שומת מס מרואה חשבון",
+        "דמי אבטלה - אישור מביטוח לאומי"
+      ],
+      "how_to_apply_he": "מילוי טופס בקשה לתגמול מחייה (דיגיטלי) וצירוף המסמכים; לאחר מכן הפניה לבדיקת רופא מומחה ורופא תעסוקתי ואישור הוועדה המחוזית.",
+      "submission_channel": "personal_area",
+      "deadline_he": "הזכאות בפעם הראשונה ניתנת לשנה אחת, ולפני כל חידוש נבחנת העמידה בתנאי הסף.",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/work-loss",
+          "quote_he": "כדי שנבדוק את זכאותך לתגמול אובדן כושר עבודה יש למלא טופס בקשה לתגמול מחייה ולצרף את המסמכים האלה:",
+          "fetched_at": "2026-11-18T14:28:58.890Z",
+          "content_sha256": "91c545b70924dacf7d045c8b026e3ab4c4e869fe1f255572496e6a26c019a550"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/work-loss",
+          "quote_he": "עובד שכיר – 3 תלושי שכר אחרונים או טופס 106 של שנת העבודה האחרונה",
+          "fetched_at": "2026-11-18T14:28:58.890Z",
+          "content_sha256": "91c545b70924dacf7d045c8b026e3ab4c4e869fe1f255572496e6a26c019a550"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/work-loss",
+          "quote_he": "הזכאות בפעם הראשונה ניתנת לשנה אחת שאחריה אנו בוחנים את זכאותך פעם נוספת",
+          "fetched_at": "2026-11-18T14:28:58.890Z",
+          "content_sha256": "91c545b70924dacf7d045c8b026e3ab4c4e869fe1f255572496e6a26c019a550"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/work-loss",
+          "quote_he": "במידה והוחלט שלא לאשר לך זכאות לתגמול אובדן כושר עבודה, באפשרותך להגיש ערעור על ההחלטה לבית משפט.",
+          "fetched_at": "2026-11-18T14:28:58.890Z",
+          "content_sha256": "91c545b70924dacf7d045c8b026e3ab4c4e869fe1f255572496e6a26c019a550"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/work-loss",
+          "quote_he": "הכנסה – הכנסתך מעבודה נמוכה מ-10,550 ₪ (השכר הממוצע במשק).",
+          "fetched_at": "2026-11-18T14:28:58.890Z",
+          "content_sha256": "91c545b70924dacf7d045c8b026e3ab4c4e869fe1f255572496e6a26c019a550"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/work-loss",
+          "quote_he": "בהכנסה של עד 5,571.75 ₪ (ברוטו) אין שום הפחתה מהתגמול שלך.",
+          "fetched_at": "2026-11-18T14:28:58.890Z",
+          "content_sha256": "91c545b70924dacf7d045c8b026e3ab4c4e869fe1f255572496e6a26c019a550"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/work-loss",
+          "quote_he": "סכום התגמול נקבע בהתאם לאחוזי הנכות שלך ומצבך המשפחתי.",
+          "fetched_at": "2026-11-18T14:28:58.890Z",
+          "content_sha256": "91c545b70924dacf7d045c8b026e3ab4c4e869fe1f255572496e6a26c019a550"
+        }
+      ],
+      "verified": false,
+      "notes_he": "בהכנסה בין 5,571.75 ₪ ל-10,550 ₪ מופחתת מחצית מהסכום שמעל 5,571.75 ₪. מענק חג משולם (grants-holiday-*) למקבלי תגמול אצל 20%-49%. מענק תחילת שנת לימודים לילד מופיע בדף זה אך שייך לתחום הילדים."
+    },
+    {
+      "code": "grants-partial-work-loss",
+      "name_he": "תגמול אובדן כושר עבודה חלקי",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "תגמול למי שיכול לעבוד רק עד חצי או ¾ משרה בגלל הנכות המוכרת, זמנית או לצמיתות. משולם בנוסף לתגמול הבסיסי. הסכום נקבע לפי שיעור אובדן כושר העבודה והמצב המשפחתי.",
+      "eligibility_he": "ניתן לעבוד רק במשרה חלקית בגלל הנכות; הבקשה עד גיל הפרישה (נשים 62, גברים 67); לא משולם תגמול אובדן כושר עבודה (נצרך/תג\"מ) או תגמול פרישה מוקדמת. אין חובה לעבוד בפועל.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "דורש המלצה עדכנית (מחצי השנה האחרונה) של רופא מומחה מטפל."
+      },
+      "rates": [
+        {
+          "label_he": "50% אובדן כושר עבודה - ללא ילדים מתחת לגיל 21",
+          "amount": 3780,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "loss_50",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "50% אובדן כושר עבודה - עם ילדים מתחת לגיל 21",
+          "amount": 4906,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "loss_50",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "25% אובדן כושר עבודה - ללא ילדים מתחת לגיל 21",
+          "amount": 1890,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "loss_25",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "25% אובדן כושר עבודה - עם ילדים מתחת לגיל 21",
+          "amount": 2453,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "loss_25",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [
+        "המלצה עדכנית של רופא מומחה מטפל",
+        "לתגמול משלים עד גובה השכר: 3 תלושי שכר אחרונים, תלוש עם השכר המלא בעבר ותלוש של השכר במשרה חלקית"
+      ],
+      "how_to_apply_he": "שליחת הבקשה בצירוף המלצת הרופא המומחה למרפאה במחוז דרך האזור האישי; הרופא המחוזי (בדרך כלל לאחר בדיקת צוות רב-מקצועי) ממליץ לקצין התגמולים שמודיע על ההחלטה.",
+      "submission_channel": "personal_area",
+      "deadline_he": "בתגמול זמני - לחידוש יש להגיש בקשה חדשה; תגמול קבוע אינו דורש חידוש.",
+      "prior_approval_required": true,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/partial",
+          "quote_he": "את הבקשה לתגמול בצירוף ההמלצה מהרופא יש לשלוח דרך האזור האישי שלך.",
+          "fetched_at": "2026-11-18T14:29:01.472Z",
+          "content_sha256": "043eb96d37946b8562aeba24048089d2ff1b4735d5811e0a1f6f40f57122432f"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/partial",
+          "quote_he": "סכום התגמול מתעדכן פעמיים בשנה, בחודשים ינואר ויולי.",
+          "fetched_at": "2026-11-18T14:29:01.472Z",
+          "content_sha256": "043eb96d37946b8562aeba24048089d2ff1b4735d5811e0a1f6f40f57122432f"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/partial",
+          "quote_he": "תגמול זה משולם בנוסף לתגמול הבסיסי שמשולם לך בכל חודש.",
+          "fetched_at": "2026-11-18T14:29:01.472Z",
+          "content_sha256": "043eb96d37946b8562aeba24048089d2ff1b4735d5811e0a1f6f40f57122432f"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/partial",
+          "quote_he": "אם אין ילדים מתחת לגיל 21 - 3,780 ₪ בחודש",
+          "fetched_at": "2026-11-18T14:29:01.472Z",
+          "content_sha256": "043eb96d37946b8562aeba24048089d2ff1b4735d5811e0a1f6f40f57122432f"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/partial",
+          "quote_he": "אם יש ילדים מתחת לגיל 21 - 4,906 ₪ בחודש",
+          "fetched_at": "2026-11-18T14:29:01.472Z",
+          "content_sha256": "043eb96d37946b8562aeba24048089d2ff1b4735d5811e0a1f6f40f57122432f"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/partial",
+          "quote_he": "אם אין ילדים מתחת לגיל 21 - 1,890 ₪ בחודש",
+          "fetched_at": "2026-11-18T14:29:01.472Z",
+          "content_sha256": "043eb96d37946b8562aeba24048089d2ff1b4735d5811e0a1f6f40f57122432f"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/partial",
+          "quote_he": "אם יש ילדים מתחת לגיל 21 - 2,453 ₪ בחודש",
+          "fetched_at": "2026-11-18T14:29:01.472Z",
+          "content_sha256": "043eb96d37946b8562aeba24048089d2ff1b4735d5811e0a1f6f40f57122432f"
+        }
+      ],
+      "verified": false,
+      "notes_he": "ניתן לקבל תגמול גבוה יותר עד גובה השכר לפני הפציעה (תגמול משלים) בתנאים המפורטים בדף."
+    },
+    {
+      "code": "grants-special-needs",
+      "name_he": "תגמול צרכים מיוחדים (עזרת הזולת)",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "תשלום חודשי קבוע בנוסף לתגמול הבסיסי, לפי אחוזי נכות, סוג הפגיעה והמצב המשפחתי, עם תשלומים מוגדלים (אישה מנהלת משק בית, גיל שלישי, אלמנים, הורה יחיד, היריון ולידה).",
+      "eligibility_he": "נכות 20% עד 100% ו-100%+ (הסכום לפי אחוזי נכות וסוג פגיעה). תשלומים לפי מצב משפחתי משולמים רק אם עודכן המצב המשפחתי באגף (ניתן באזור האישי).",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "notes": "תנאים נפרדים לכל תשלום מוגדל - ראו שורות התעריף."
+      },
+      "rates": [
+        {
+          "label_he": "תגמול בסיסי לצרכים מיוחדים לפי אחוזי נכות וסוג פגיעה (טבלאות אינטראקטיביות - לא נקלטו)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "basic",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "אישה מנהלת משק בית (25%-49% נכות) - תשלום מוגדל",
+          "amount": 618.24,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "housewife",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "גיל שלישי (מגיל 70) - תוספת נוספת",
+          "amount": 412.16,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "third_age",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "מגיל 65 - מתגורר לבדו או עם בן/בת זוג סיעודיים",
+          "amount": 1648.64,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "third_age_alone",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "הורה יחיד, ילד עד גיל 14 - נכות 40%-65%",
+          "amount": 2885.12,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "single_parent_child_to_14",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "הורה יחיד, ילד עד גיל 14 - נכות 66%-100%",
+          "amount": 3709.44,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "single_parent_child_to_14",
+          "citation_id": "c9"
+        },
+        {
+          "label_he": "הורה יחיד, 100%+ - התגרשת והילד ברשותך",
+          "amount": 3091.2,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "single_parent_100plus",
+          "citation_id": "c10"
+        },
+        {
+          "label_he": "הורה יחיד, 100%+ - התגרשת והילד לא ברשותך",
+          "amount": 1545.6,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "single_parent_100plus",
+          "citation_id": "c11"
+        },
+        {
+          "label_he": "הורה יחיד, ילד מגיל 15 עד 17 - נכות 40%-65% (וגם 66%-100%)",
+          "amount": 3194.24,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "single_parent_child_15_17",
+          "citation_id": "c12"
+        },
+        {
+          "label_he": "היריון ולידה - 10%-19% נכות לוקומוטורית (הוכרה עד 31.12.1995)",
+          "amount": 1236.48,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "pregnancy",
+          "citation_id": "c13"
+        },
+        {
+          "label_he": "היריון ולידה - 20%-49% נכות",
+          "amount": 2472.96,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "pregnancy",
+          "citation_id": "c14"
+        },
+        {
+          "label_he": "היריון ולידה - 50%-99% נכות",
+          "amount": 7006.72,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "pregnancy",
+          "citation_id": "c15"
+        },
+        {
+          "label_he": "היריון ולידה - 100% נכות",
+          "amount": 10510.08,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "pregnancy",
+          "citation_id": "c16"
+        },
+        {
+          "label_he": "גבר 100%+ - לידת תאומים (עד גיל שנתיים לילדים)",
+          "amount": 3091.2,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "twins",
+          "citation_id": "c17"
+        },
+        {
+          "label_he": "אשפוז ממושך 100%+ (מהחודש הרביעי) - תגמול מופחת",
+          "amount": 1236.48,
+          "currency": "ILS",
+          "unit": "per_month",
+          "vat": "unknown",
+          "subcategory": "hospitalization",
+          "citation_id": "c18"
+        },
+        {
+          "label_he": "הפחתה בזכאים לליווי - לכל 4 שעות ליווי (מקסימום 45%)",
+          "amount": 7.5,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "escort_reduction",
+          "citation_id": "c19"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית לפי אחוזי הנכות וסוג הפגיעה; יש לעדכן מצב משפחתי באזור האישי כדי לקבל תשלומים מוגדלים.",
+      "submission_channel": "automatic",
+      "payslip_code": "015",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "אגף השיקום משלם את התגמול לצרכים מיוחדים באופן אוטומטי בהתאם לאחוזי הנכות וסוג הפגיעה.",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "תשלומים שניתנים בהתאם למצב משפחתי (כמו תשלום לאלמנים ואלמנות, תשלום להורים יחידים ותשלום עבור היריון ולידה) משולמים רק אם עדכנת את פרטי המצב המשפחתי שלך באגף השיקום.",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "תשלום צרכים מיוחדים | עזרת הזולת (קוד 015)",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "סכום התגמול הבסיסי לצרכים מיוחדים נקבע בהתאם לאחוזי הנכות שלך ומשולם בנוסף לתגמול הבסיסי לנכי צה\"ל.",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "סכום התשלום המוגדל הוא 618.24 ₪.",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "החל מגיל 70 משולמת תוספת נוספת בסך 412.16 ₪ בחודש.",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "בנוסף, החל מגיל 65 משולמת תוספת בסך 1,648.64 ₪ למי שמתגורר לבדו או עם בן או בת זוג סיעודיים (בהתאם לאישור רפואי ומבחן תלות).",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "40% עד 65% נכות – 2,885.12 ₪",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "66% עד 100% נכות – 3,709.44 ₪",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "התגרשת והילד ברשותך - 3,091.2 ₪",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c11",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "התגרשת והילד לא ברשותך –1,545.6 ₪",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c12",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "40% עד 65% נכות – 3,194.24 ₪",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c13",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "10% עד 19% נכות בשל פגיעה במערכת הלוקומוטורית (אם הפגיעה הוכרה עד 31.12.1995) – 1,236.48 ₪ בחודש",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c14",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "20% עד 49% נכות – 2,472.96 ₪ בחודש",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c15",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "50% עד 99% נכות – 7,006.72 ₪ בחודש",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c16",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "100% נכות – 10,510.08 ₪ בחודש",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c17",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "אם נולדו לך שני תינוקות ומעלה באותה הלידה, ישולמו לך בנוסף 3,091.2 ₪ עד שהילדים יגיעו לגיל שנתיים.",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c18",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "והחל מהחודש הרביעי ישולם לך תגמול בסך 1,236.48 ₪",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        },
+        {
+          "id": "c19",
+          "url": "https://shikum.mod.gov.il/payments/special-needs",
+          "quote_he": "עבור כל 4 שעות ליווי יופחת התגמול ב-7.5%, כאשר המקסימום שניתן להפחית זה 45% (למי שאושרו 24 שעות ליווי ומעלה).",
+          "fetched_at": "2026-11-18T14:29:04.934Z",
+          "content_sha256": "fa104b3bd6b57ace299e739d6df7b108d223c42e099e211964827e0589643781"
+        }
+      ],
+      "verified": false,
+      "notes_he": "מספר סכומים (למשל 3,091.2 ו-1,236.48) חוזרים בתנאים שונים. בני/בנות זוג של נכים שנפטרו ממשיכים לקבל 3 שנים. בקוואדרופלגיה ההפחתה בליווי היא 5.5% לכל 4 שעות עד 33%."
+    },
+    {
+      "code": "grants-family-after-death",
+      "name_he": "תגמול למשפחה לאחר פטירת נכה צה\"ל",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "לאחר פטירת נכה שקיבל תגמול חודשי, בן/בת הזוג (או ילדים מתחת לגיל 21 / סמוכים על שולחנו) ממשיכים לקבל 3 שנים תגמול בסכום זהה למה ששולם בפטירה (בסיסי, צרכים מיוחדים, אובדן כושר עבודה, אובדן כושר חלקי, חיפוש עבודה). בהמשך - תגמול לצמיתות או מתחדש כל 3 שנים בתנאים מסוימים.",
+      "eligibility_he": "נכה שהיה זכאי לתגמול חודשי עד פטירתו (20% נכות ומעלה, או 10% אם הוכרה עד 31.12.95). התגמול משולם לבן/בת זוג, ואם אין - לילדים מתחת לגיל 21 או סמוכים על שולחן הנכה.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10,
+        "notes": "הזכאות הנוגעת לנכה שנפטר; התשלום אינו כולל מענקים קבועים (הבראה, חימום, קירור וכד)."
+      },
+      "rates": [],
+      "required_documents_he": [
+        "טופס בקשה לתגמול למשפחה לאחר הפטירה",
+        "אישור ניהול חשבון בנק שאליו ישולם התגמול",
+        "להמשך אחרי 3 שנים: מכתב בקשה, מסמך על חשבון בנק, מסמך מהביטוח הלאומי על גובה קצבת השאירים"
+      ],
+      "how_to_apply_he": "נציגי אגף השיקום יוצרים קשר עם המשפחה לאחר הפטירה; שליחת המסמכים למחלקת הרווחה במחוז. לבקשת המשך לאחר 3 שנים - להגיש לקראת תום התקופה.",
+      "submission_channel": "other",
+      "deadline_he": "הבקשה להמשך תשלום מוגשת לקראת תום 3 השנים ממועד הפטירה.",
+      "deadline_rule": {
+        "type": "months_after_event",
+        "value": 36
+      },
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/passing",
+          "quote_he": "למשפחה ישולם למשך 3 שנים תגמול בסכום זהה לתגמול החודשי ששולם לנכה צה\"ל עד הפטירה.",
+          "fetched_at": "2026-11-18T14:29:22.742Z",
+          "content_sha256": "b7e01ad2c1630f344ee0227853fd39b6a2c189ec2aa5cad218dd44b3505e9c2f"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/passing",
+          "quote_he": "לצורך קבלת התגמול יש לשלוח למחלקת הרווחה במחוז את המסמכים האלה:",
+          "fetched_at": "2026-11-18T14:29:22.742Z",
+          "content_sha256": "b7e01ad2c1630f344ee0227853fd39b6a2c189ec2aa5cad218dd44b3505e9c2f"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/passing",
+          "quote_he": "את הבקשה לבדיקת הזכאות להמשך תשלום יש להגיש לקראת תום 3 השנים ממועד הפטירה.",
+          "fetched_at": "2026-11-18T14:29:22.742Z",
+          "content_sha256": "b7e01ad2c1630f344ee0227853fd39b6a2c189ec2aa5cad218dd44b3505e9c2f"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/passing",
+          "quote_he": "בשני המקרים, על אף שהזכאות תיקבע על ידי אגף השיקום, התשלום יבוצע על ידי אגף המשפחות.",
+          "fetched_at": "2026-11-18T14:29:22.742Z",
+          "content_sha256": "b7e01ad2c1630f344ee0227853fd39b6a2c189ec2aa5cad218dd44b3505e9c2f"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הדף כולל גם אפשרות הכרה כמשפחה שכולה; לאחר הכרה כזו הזכאות רק לפי חוק משפחות שכולות - יש לבחון מראש מה עדיף. אין סכומים בדף."
+    },
+    {
+      "code": "grants-abroad-residents",
+      "name_he": "תשלום למתגוררים בחו\"ל",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מי שעבר להתגורר בחו\"ל באופן קבוע יכול להמשיך לקבל חלק מהתשלומים: תגמולים (בתנאי עמידה בתנאי הזכאות), חלק מהמענקים וההטבות, מימון לימודים, מענק נישואים וטיפול רפואי. נדרשת הצהרת חיים שנתית.",
+      "eligibility_he": "מגורי קבע מחוץ לישראל יותר מ-183 יום בשנה. בשליחות של מוסד ציבורי/ממלכתי - תגמולים והטבות כמו בישראל.",
+      "eligibility_rules": {},
+      "rates": [],
+      "required_documents_he": [
+        "הצהרת חיים שנתית (שיחת וידאו עם עובד המחוז או טופס הצהרת חיים מאושר בנוטריון/נציגות ישראלית)",
+        "עדכון חשבון בנק בחו\"ל: אישור בעלות חשבון או צילום המחאה וקוד SWIFT"
+      ],
+      "how_to_apply_he": "עדכון כתובת באזור האישי; שליחת הצהרת חיים או תיאום שיחת וידאו מול מחלקת הרווחה במחוז; עדכון חשבון בנק בחו\"ל דרך מחלקת הרווחה.",
+      "submission_channel": "personal_area",
+      "deadline_he": "הצהרת חיים נדרשת פעם בשנה; בלי הצהרה יימשכו התשלומים עד 60 יום לאחר פקיעת תוקף ההצהרה האחרונה.",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/abroad",
+          "quote_he": "אם עברת להתגורר מחוץ לישראל באופן קבוע למשך יותר מ-183 יום בשנה באפשרותך להמשיך לקבל רק חלק מהתשלומים ששולמו לך בזמן המגורים בישראל.",
+          "fetched_at": "2026-11-18T14:29:16.660Z",
+          "content_sha256": "44cfa55abbafcd9b9e0063348e9983f90dbef25bd17fe7aad5e91e04e3f241b0"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/abroad",
+          "quote_he": "כדי להמשיך לקבל את התשלום בעת המגורים בחו\"ל, יש צורך להעביר אלינו הצהרת חיים פעם בשנה.",
+          "fetched_at": "2026-11-18T14:29:16.660Z",
+          "content_sha256": "44cfa55abbafcd9b9e0063348e9983f90dbef25bd17fe7aad5e91e04e3f241b0"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/abroad",
+          "quote_he": "אם לא נקבל הצהרת חיים, נמשיך לשלם את התגמולים וההטבות בחו\"ל עד 60 יום לאחר שיפוג תוקף ההצהרה האחרונה שלך.",
+          "fetched_at": "2026-11-18T14:29:16.660Z",
+          "content_sha256": "44cfa55abbafcd9b9e0063348e9983f90dbef25bd17fe7aad5e91e04e3f241b0"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/abroad",
+          "quote_he": "לא ניתן לקבל החזרים על עמלות שנגבות על ידי הבנקים בחו\"ל.",
+          "fetched_at": "2026-11-18T14:29:16.660Z",
+          "content_sha256": "44cfa55abbafcd9b9e0063348e9983f90dbef25bd17fe7aad5e91e04e3f241b0"
+        }
+      ],
+      "verified": false,
+      "notes_he": "אין סכומים בדף. לחזרה לישראל יש לשלוח תצהיר תושב חוזר, אישור תושב חוזר וצילום ספח ת.ז."
+    },
+    {
+      "code": "grants-abroad100-private-trip",
+      "name_he": "מענק לנסיעה פרטית לחו\"ל (דרגת נכות מיוחדת 100%+)",
+      "area": "grants_payments",
+      "payment_model": "claim_refund",
+      "summary_he": "מענק לנסיעה פרטית לחו\"ל מכל סיבה, אחת ל-3 שנים, למי שנקבעה לו דרגת נכות מיוחדת 100%+. הסכום נקבע לפי סוג הפגיעה בדולרים ומשולם בשקלים לפי שער הדולר היציג ב-16 לחודש הנסיעה, לאחר החזרה לישראל.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+; חלפו לפחות 3 שנים מיום הנסיעה הקודמת.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true
+      },
+      "rates": [
+        {
+          "label_he": "קוודרופלגיה - 2,500 דולר (משולם בשקלים; הסכום בדולר אינו ניתן לייצוג כ-ILS)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "quadriplegia_usd_2500",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "עיוורון - 2,300 דולר",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "blindness_usd_2300",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "פרפלגיה, קטיעת שתי רגליים, קטיעת שתי ידיים או כוויות - 1,800 דולר",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "paraplegia_etc_usd_1800",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "פגיעת ראש - 1,500 דולר",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "head_usd_1500",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [
+        "צילום כרטיסי הטיסה (הלוך וחזור)",
+        "קבלה על שמך המעידה על תשלום בפועל",
+        "בקוודרופלגיה או עיוורון: גם כרטיס הטיסה של המלווה"
+      ],
+      "how_to_apply_he": "שליחת המסמכים למחלקת הרווחה במחוז לאחר החזרה לישראל. המענק משולם לאחר החזרה.",
+      "submission_channel": "other",
+      "deadline_he": "אחת ל-3 שנים לפחות מהנסיעה הקודמת.",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/abroad100",
+          "quote_he": "את המענק ניתן לקבל אחת ל-3 שנים, בתנאי שחלפו 3 שנים לפחות מיום הנסיעה הקודמת.",
+          "fetched_at": "2026-11-18T14:29:19.730Z",
+          "content_sha256": "b90e925bc7a3aadb9afc566c019a0473fd756f57cbfd76b2c260009c111c2c38"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/abroad100",
+          "quote_he": "המענק משולם בשקלים בהתאם לשער הדולר היציג של בנק ישראל שהיה ב-16 לחודש, בחודש שבו נסעת לחו\"ל.",
+          "fetched_at": "2026-11-18T14:29:19.730Z",
+          "content_sha256": "b90e925bc7a3aadb9afc566c019a0473fd756f57cbfd76b2c260009c111c2c38"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/abroad100",
+          "quote_he": "כדי לקבל את המענק יש לשלוח את המסמכים האלה לאחר חזרתך לישראל למחלקת הרווחה במחוז שלך:",
+          "fetched_at": "2026-11-18T14:29:19.730Z",
+          "content_sha256": "b90e925bc7a3aadb9afc566c019a0473fd756f57cbfd76b2c260009c111c2c38"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/abroad100",
+          "quote_he": "קוודרופלגיה – מענק בסך 2,500 דולר",
+          "fetched_at": "2026-11-18T14:29:19.730Z",
+          "content_sha256": "b90e925bc7a3aadb9afc566c019a0473fd756f57cbfd76b2c260009c111c2c38"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/abroad100",
+          "quote_he": "עיוורון – מענק בסך 2,300 דולר",
+          "fetched_at": "2026-11-18T14:29:19.730Z",
+          "content_sha256": "b90e925bc7a3aadb9afc566c019a0473fd756f57cbfd76b2c260009c111c2c38"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/abroad100",
+          "quote_he": "פרפלגיה, קטיעת שתי רגליים, קטיעת שתי ידיים או כוויות – מענק בסך 1,800 דולר",
+          "fetched_at": "2026-11-18T14:29:19.730Z",
+          "content_sha256": "b90e925bc7a3aadb9afc566c019a0473fd756f57cbfd76b2c260009c111c2c38"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/abroad100",
+          "quote_he": "פגיעת ראש – מענק בסך 1,500 דולר",
+          "fetched_at": "2026-11-18T14:29:19.730Z",
+          "content_sha256": "b90e925bc7a3aadb9afc566c019a0473fd756f57cbfd76b2c260009c111c2c38"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכומים בדולרים (אין מטבע USD בסכימה, לכן amount=null והסכום מופיע בתווית ובציטוט)."
+    },
+    {
+      "code": "grants-abroad100-escort-work-trip",
+      "name_he": "מימון מלווה בנסיעת עבודה לחו\"ל (דרגת נכות מיוחדת 100%+)",
+      "area": "grants_payments",
+      "payment_model": "claim_refund",
+      "summary_he": "החזר הוצאות מלווה בנסיעת עבודה לחו\"ל במימון המעסיק, אחת לשנה לכל היותר ועד חודש: כרטיס טיסה לפי תעריף משרד הביטחון, 50% מדמי האש\"ל עד 30 יום, ביטוח רפואי בסיסי והוצאות נסיעה.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ ונסיעת עבודה לחו\"ל במימון המעסיק.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true
+      },
+      "rates": [
+        {
+          "label_he": "הוצאות מחייה למלווה - אחוז מדמי האש\"ל לעובדי מדינה (עד 30 יום)",
+          "amount": 50,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "living_expenses",
+          "citation_id": "c3"
+        }
+      ],
+      "required_documents_he": [
+        "אישור מהמעסיק על שליחה לחו\"ל מטעמו ובמימונו (יעד ומשך שהייה)",
+        "צילום 4 כרטיסי טיסה (שלך ושל המלווה, הלוך וחזור)",
+        "חשבונית או קבלה על הכרטיסים",
+        "אישורים על הוצאות מחייה",
+        "קבלה על ביטוח רפואי של המלווה",
+        "קבלות על הוצאות נסיעה ממקום הלינה ליעד"
+      ],
+      "how_to_apply_he": "שליחת המסמכים למחלקת הרווחה במחוז לאחר החזרה לישראל. המימון משולם כהחזר הוצאות.",
+      "submission_channel": "other",
+      "deadline_he": "המימון ניתן אחת לשנה לכל היותר, לתקופה של עד חודש.",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/abroad100",
+          "quote_he": "את המימון ניתן לקבל אחת לשנה לכל היותר למשך תקופה של עד חודש.",
+          "fetched_at": "2026-11-18T14:29:19.730Z",
+          "content_sha256": "b90e925bc7a3aadb9afc566c019a0473fd756f57cbfd76b2c260009c111c2c38"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/abroad100",
+          "quote_he": "המימון משולם כהחזר הוצאות לאחר חזרתך לישראל.",
+          "fetched_at": "2026-11-18T14:29:19.730Z",
+          "content_sha256": "b90e925bc7a3aadb9afc566c019a0473fd756f57cbfd76b2c260009c111c2c38"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/abroad100",
+          "quote_he": "ינתן תשלום בסך 50% מדמי האש\"ל (אוכל, שתייה, לינה) הנהוגים לעובדי מדינה בזמן שהות באותה מדינה, לתקופה של עד 30 יום",
+          "fetched_at": "2026-11-18T14:29:19.730Z",
+          "content_sha256": "b90e925bc7a3aadb9afc566c019a0473fd756f57cbfd76b2c260009c111c2c38"
+        }
+      ],
+      "verified": false,
+      "notes_he": "כרטיס הטיסה ממומן במלואו לפי תעריף משרד הביטחון (ללא סכום מפורסם)."
+    },
+    {
+      "code": "grants-recovery-annual",
+      "name_he": "מענק הבראה שנתי",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק הבראה אוטומטי אחת לשנה, בתגמול חודש יוני, לפי אחוזי הנכות (30% ומעלה), עם תוספות לפגיעות חמורות. בשנה הראשונה - באופן יחסי למספר חודשי הזכאות.",
+      "eligibility_he": "30% נכות ומעלה; או מקבל תגמול מיוחד שנה רצופה לפחות - מ-10% נכות. אשפוז של 6 חודשים ומעלה - הפסקת זכאות במהלך האשפוז.",
+      "eligibility_rules": {
+        "min_disability_percent": 30,
+        "notes": "מקבלי תגמול מיוחד שנה רצופה - מ-10% נכות (לא למתמודדים עם פגיעה נפשית שמקבלים הבראה במלון)."
+      },
+      "rates": [
+        {
+          "label_he": "מענק הבראה לפי אחוזי נכות (טבלה אינטראקטיבית - לא נקלטה)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "by_disability_percent",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "מקבלי תגמול מיוחד - סכום מינימום (או לפי אחוזי הנכות, הגבוה)",
+          "amount": 3299.8,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "special_benefit_recipients",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "100% נכות - עיוורון/המיפלגיה/קוודרופלגיה/פרפלגיה/פגיעה בשתי הגפיים העליונות - מענק כולל",
+          "amount": 13199.2,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "severe_100",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "דרגת נכות מיוחדת 100%+ (פרפלגיה, קוודרופלגיה, עיוורון מעל 50, קטיעות) - מענק כולל",
+          "amount": 19798.8,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "special_100plus",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "40%-49% בשל פגיעת לב - מענק כולל",
+          "amount": 5185.4,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "heart_40_49",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "30%-49% בשירות ונכות כוללת 50%+ (למעט לב) - מענק כולל",
+          "amount": 3771.2,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "combined_50plus",
+          "citation_id": "c9"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית ללא בקשה.",
+      "submission_channel": "automatic",
+      "pays_in_month": 6,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/recovery",
+          "quote_he": "בכל שנה בחודש יוני משולם מענק הבראה שנתי בהתאם לאחוזי הנכות.",
+          "fetched_at": "2026-11-18T14:29:25.294Z",
+          "content_sha256": "85381578fdc94e345bc5972492532e7d0a44e304201390803c2012ddab075c01"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/recovery",
+          "quote_he": "נקבעו לך 30% נכות ומעלה",
+          "fetched_at": "2026-11-18T14:29:25.294Z",
+          "content_sha256": "85381578fdc94e345bc5972492532e7d0a44e304201390803c2012ddab075c01"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/recovery",
+          "quote_he": "מענק ההבראה משולם באופן אוטומטי אחת לשנה בתגמול לחודש יוני – עבור אותה השנה.",
+          "fetched_at": "2026-11-18T14:29:25.294Z",
+          "content_sha256": "85381578fdc94e345bc5972492532e7d0a44e304201390803c2012ddab075c01"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/recovery",
+          "quote_he": "סכום מענק ההבראה השנתי נקבע בהתאם לאחוזי הנכות שלך:",
+          "fetched_at": "2026-11-18T14:29:25.294Z",
+          "content_sha256": "85381578fdc94e345bc5972492532e7d0a44e304201390803c2012ddab075c01"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/grants/recovery",
+          "quote_he": "סכום המענק במקרה זה יהיה 3,299.8 ₪ או לפי אחוזי הנכות (הגבוה מביניהם)",
+          "fetched_at": "2026-11-18T14:29:25.294Z",
+          "content_sha256": "85381578fdc94e345bc5972492532e7d0a44e304201390803c2012ddab075c01"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/grants/recovery",
+          "quote_he": "100% נכות בשל עיוורון, המיפלגיה, קוודרופלגיה, פרפלגיה או פגיעה/קטיעת שתי הגפיים העליונות – מענק כולל בסך 13,199.2 ₪",
+          "fetched_at": "2026-11-18T14:29:25.294Z",
+          "content_sha256": "85381578fdc94e345bc5972492532e7d0a44e304201390803c2012ddab075c01"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/grants/recovery",
+          "quote_he": "דרגת נכות מיוחדת 100%+ בשל פרפלגיה, קוודרופלגיה, עיוורון (מעל גיל 50) קטיעת שתי רגליים, קטיעת שתי ידיים, קטיעת רגל אחת ופגיעה ברגל השנייה – מענק כולל בסך 19,798.8 ₪",
+          "fetched_at": "2026-11-18T14:29:25.294Z",
+          "content_sha256": "85381578fdc94e345bc5972492532e7d0a44e304201390803c2012ddab075c01"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/payments/grants/recovery",
+          "quote_he": "בין 40% ל-49% בשל פגיעת לב - מענק כולל בסך 5,185.4 ₪",
+          "fetched_at": "2026-11-18T14:29:25.294Z",
+          "content_sha256": "85381578fdc94e345bc5972492532e7d0a44e304201390803c2012ddab075c01"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/payments/grants/recovery",
+          "quote_he": "ישולם מענק כולל בסך 3,771.2 ₪",
+          "fetched_at": "2026-11-18T14:29:25.294Z",
+          "content_sha256": "85381578fdc94e345bc5972492532e7d0a44e304201390803c2012ddab075c01"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הטבלה לפי אחוזי נכות היא רכיב אינטראקטיבי ולא נקלטה. שינוי באחוזי נכות אחרי התשלום אינו מחשב מחדש את המענק."
+    },
+    {
+      "code": "grants-heating-annual",
+      "name_he": "מענק שנתי לחימום הבית (דמי חימום)",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק חימום אוטומטי בתגמול חודש נובמבר, ב-7 רמות לפי אחוזי נכות, סוג הפגיעה ומקום המגורים (ירושלים/גליל).",
+      "eligibility_he": "50% נכות ומעלה (רמה לפי נכות, פגיעה ומקום מגורים; הנתונים נכונים לחודש נובמבר). לא משולם באשפוז 6+ חודשים ללא נישואין, בדיור מוגן במימון משרד הביטחון, או בחו\"ל קבוע עם פחות מ-100% נכות.",
+      "eligibility_rules": {
+        "min_disability_percent": 50
+      },
+      "rates": [
+        {
+          "label_he": "רמה 1 - 50% נכות ומעלה",
+          "amount": 1175,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_1",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "רמה 2 - 100% נכות/פגיעות ספציפיות",
+          "amount": 1236,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_2",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "רמה 3 - 50%+ ומגורים בסביבות ירושלים או הגליל",
+          "amount": 1543,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_3",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "רמה 4 - דרגת נכות מיוחדת 100%+ ועוד",
+          "amount": 2472,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_4",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "רמה 5 - 100%+ ומגורים בירושלים/גליל ועוד",
+          "amount": 3091,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_5",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "רמה 6 - 100%+ בשל קוודרופלגיה",
+          "amount": 8494,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_6",
+          "citation_id": "c9"
+        },
+        {
+          "label_he": "רמה 7 - 100%+ קוודרופלגיה ומגורים בירושלים/גליל",
+          "amount": 10627,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_7",
+          "citation_id": "c10"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית. כדאי לעדכן כתובת מגורים באזור האישי.",
+      "submission_channel": "automatic",
+      "pays_in_month": 11,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "המענק משולם בכל שנה באופן אוטומטי בתגמול של חודש נובמבר.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "ישנן 7 רמות זכאות שנקבעות בהתאם לאחוזי הנכות, לפגיעה שלך, ולמקום המגורים.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "סכום המענק בהתאם לרמת הזכאות שלך יחולק בחמש ויוכפל בהתאם לכמות החודשים שנותרו עד לחודש מרץ.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "סכום המענק הוא 1,175 ₪.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "סכום המענק הוא 1,236 ₪.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "סכום המענק הוא 1,543 ₪.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "סכום המענק הוא 2,472 ₪.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "סכום המענק הוא 3,091 ₪.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "סכום המענק הוא 8,494 ₪.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        },
+        {
+          "id": "c10",
+          "url": "https://shikum.mod.gov.il/payments/grants/heating",
+          "quote_he": "סכום המענק הוא 10,627 ₪.",
+          "fetched_at": "2026-11-18T14:29:28.702Z",
+          "content_sha256": "0d88e473fc1e9d59b3e5573034edf8a83045238b22ae8fd3798ca8d42c140d36"
+        }
+      ],
+      "verified": false,
+      "notes_he": "תנאי הרמות המלאים (פגיעות ספציפיות) מפורטים בעמוד המקור. זכאות שהחלה אחרי נובמבר - תשלום ראשון יחסי (סכום/5 כפול החודשים שנותרו עד מרץ)."
+    },
+    {
+      "code": "grants-cooling-annual",
+      "name_he": "מענק שנתי לקירור הבית (דמי קירור)",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק קירור אוטומטי בתגמול חודש מאי, ב-4 רמות לפי אחוזי נכות, פגיעה ומקום מגורים.",
+      "eligibility_he": "30%-100% נכות לפי רמות (למשל 50%-100% ביישובי דרום/בקעת הירדן/עמקים, כוויות 30%+, קוודרופלגיה/פראפלגיה 100%+). לא משולם באשפוז 6+ חודשים ללא נישואין, בדיור מוגן, או בחו\"ל קבוע.",
+      "eligibility_rules": {
+        "min_disability_percent": 30
+      },
+      "rates": [
+        {
+          "label_he": "רמה 1",
+          "amount": 646,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_1",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "רמה 2",
+          "amount": 1291,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_2",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "רמה 3 - 100%+ בשל קוודרופלגיה",
+          "amount": 4329,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_3",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "רמה 4 - 100%+ בשל פראפלגיה",
+          "amount": 1983,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_4",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית.",
+      "submission_channel": "automatic",
+      "pays_in_month": 5,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/cooling",
+          "quote_he": "המענק משולם בכל שנה באופן אוטומטי בתגמול של חודש מאי.",
+          "fetched_at": "2026-11-18T14:29:31.607Z",
+          "content_sha256": "8671cd80c2aaea63c42ee85577c7bab4f89c117013d4054ac4cfe0e99e034a67"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/cooling",
+          "quote_he": "ישנן 4 רמות זכאות שנקבעות בהתאם לאחוזי הנכות, לפגיעה שלך, ולמקום המגורים.",
+          "fetched_at": "2026-11-18T14:29:31.607Z",
+          "content_sha256": "8671cd80c2aaea63c42ee85577c7bab4f89c117013d4054ac4cfe0e99e034a67"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/cooling",
+          "quote_he": "סכום המענק בהתאם לרמת הזכאות שלך יחולק בחמש ויוכפל בהתאם לכמות החודשים שנותרו עד לספטמבר.",
+          "fetched_at": "2026-11-18T14:29:31.607Z",
+          "content_sha256": "8671cd80c2aaea63c42ee85577c7bab4f89c117013d4054ac4cfe0e99e034a67"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/cooling",
+          "quote_he": "סכום המענק הוא 646 ₪.",
+          "fetched_at": "2026-11-18T14:29:31.607Z",
+          "content_sha256": "8671cd80c2aaea63c42ee85577c7bab4f89c117013d4054ac4cfe0e99e034a67"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/grants/cooling",
+          "quote_he": "סכום המענק הוא 1,291 ₪.",
+          "fetched_at": "2026-11-18T14:29:31.607Z",
+          "content_sha256": "8671cd80c2aaea63c42ee85577c7bab4f89c117013d4054ac4cfe0e99e034a67"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/grants/cooling",
+          "quote_he": "סכום המענק הוא 4,329 ₪.",
+          "fetched_at": "2026-11-18T14:29:31.607Z",
+          "content_sha256": "8671cd80c2aaea63c42ee85577c7bab4f89c117013d4054ac4cfe0e99e034a67"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/grants/cooling",
+          "quote_he": "סכום המענק הוא 1,983 ₪.",
+          "fetched_at": "2026-11-18T14:29:31.607Z",
+          "content_sha256": "8671cd80c2aaea63c42ee85577c7bab4f89c117013d4054ac4cfe0e99e034a67"
+        }
+      ],
+      "verified": false,
+      "notes_he": "תנאי הרמות המלאים בעמוד המקור."
+    },
+    {
+      "code": "grants-income-tax-participation",
+      "name_he": "מענק השתתפות שנתי בתשלום מס הכנסה",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק שנתי אוטומטי בתגמול חודש ינואר למי ששילם מס הכנסה מעבודה או מפנסיה בשנה הקודמת, ב-3 רמות לפי אחוזי נכות. בשנה ראשונה - חלקי.",
+      "eligibility_he": "נכות 20% ומעלה (או 19% אם הפגיעה הוכרה עד 31.12.1995) ותשלום מס הכנסה על הכנסה מעבודה או פנסיה בשנה שקדמה לשנת התשלום. נכים בפטור ממס הכנסה (למשל 90%+) אינם זכאים.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 19
+      },
+      "rates": [
+        {
+          "label_he": "רמה 1 - נכות 19%-24% (שנת 2022, מעודכן למדד דצמבר 2022 - לפי הוראה 80.01)",
+          "amount": 264,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_1",
+          "valid_from": "2022-01-01",
+          "valid_to": "2022-12-31",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "רמה 2 - נכות 25%-49% (שנת 2022)",
+          "amount": 1335,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_2",
+          "valid_from": "2022-01-01",
+          "valid_to": "2022-12-31",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "רמה 3 - נכות 50%-89% או 90%-99% בגין פגימה אחת / 90%+ בגין מספר פגימות (שנת 2022)",
+          "amount": 2523,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_3",
+          "valid_from": "2022-01-01",
+          "valid_to": "2022-12-31",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "סכומים עדכניים לפי רמות (טבלה אינטראקטיבית בדף - לא נקלטה)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "current",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [
+        "אם לא שולם בינואר: אישור על תשלום מס (תלוש שכר, טופס 106 לשכיר או אישור תשלום מס לעצמאי) למחלקת הרווחה במחוז"
+      ],
+      "how_to_apply_he": "משולם אוטומטית לפי מידע מרשות המסים. אם לא שולם - שליחת אישור תשלום מס למחלקת הרווחה במחוז.",
+      "submission_channel": "automatic",
+      "pays_in_month": 1,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/income-tax",
+          "quote_he": "המענק משולם בכל שנה בחודש ינואר באופן אוטומטי.",
+          "fetched_at": "2026-11-18T14:29:34.887Z",
+          "content_sha256": "8dadcc6a00619d75c100c946a16c77c1f88d4e83749c74eb38fc9021dc5c98c9"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/income-tax",
+          "quote_he": "אחוזי נכות – נקבעו לך 20% נכות ומעלה או 19% אחוז נכות (אם הפגיעה הוכרה עד 31.12.1995)",
+          "fetched_at": "2026-11-18T14:29:34.887Z",
+          "content_sha256": "8dadcc6a00619d75c100c946a16c77c1f88d4e83749c74eb38fc9021dc5c98c9"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/income-tax",
+          "quote_he": "אם לא שולם לך המענק בחודש ינואר, באפשרותך לשלוח למחלקת הרווחה במחוז שלך אישור על תשלום מס",
+          "fetched_at": "2026-11-18T14:29:34.887Z",
+          "content_sha256": "8dadcc6a00619d75c100c946a16c77c1f88d4e83749c74eb38fc9021dc5c98c9"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum-umb.mod.gov.il/media/2zblfepi/8001.pdf",
+          "quote_he": "נכה בדרגת נכות19%-24%264(רמה ש\"ח01)",
+          "fetched_at": "2026-11-18T14:33:26.120Z",
+          "content_sha256": "889bc72f84fe5a2576deb327aec7ce4afa220d6ee59e880d3549a338c011c19d"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum-umb.mod.gov.il/media/2zblfepi/8001.pdf",
+          "quote_he": "נכה בדרגת נכות25%-49%1,335ש\"ח(רמה02)",
+          "fetched_at": "2026-11-18T14:33:26.120Z",
+          "content_sha256": "889bc72f84fe5a2576deb327aec7ce4afa220d6ee59e880d3549a338c011c19d"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum-umb.mod.gov.il/media/2zblfepi/8001.pdf",
+          "quote_he": "ונכה בדרגת נכות99%-90%בגין פגימה אחת2,523ש\"ח(רמה03)",
+          "fetched_at": "2026-11-18T14:33:26.120Z",
+          "content_sha256": "889bc72f84fe5a2576deb327aec7ce4afa220d6ee59e880d3549a338c011c19d"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/grants/income-tax",
+          "quote_he": "ישנן 3 רמות למענק בהתאם לאחוזי הנכות שנקבעו לך:",
+          "fetched_at": "2026-11-18T14:29:34.887Z",
+          "content_sha256": "8dadcc6a00619d75c100c946a16c77c1f88d4e83749c74eb38fc9021dc5c98c9"
+        }
+      ],
+      "verified": false,
+      "notes_he": "שורות הסכום ל-2022 מבוססות על נספח א' של הוראת אגף 80.01 (נוסח 19.1.2023, סכומי שנת 2022) - אינן עדכניות, והטקסט שנחלץ מה-PDF מעורבב (כיווניות); דף האתר עצמו מציג את הסכומים העדכניים בטבלה אינטראקטיבית שלא נקלטה. כותרת הדף מציינת טווח 19%-100%."
+    },
+    {
+      "code": "grants-home-equipment-annual",
+      "name_he": "מענק שנתי לציוד ביתי",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק שנתי אוטומטי לרכישת ציוד ביתי בתגמול חודש מרץ, בשתי רמות. בשנה הראשונה - באופן יחסי עד סוף השנה הקלנדרית.",
+      "eligibility_he": "רמה 1: 20% נכות ומעלה. רמה 2: 80% נכות ומעלה בשל פגיעה ביד או ברגל (איבר אחד, לא אחוז מצטבר).",
+      "eligibility_rules": {
+        "min_disability_percent": 20
+      },
+      "rates": [
+        {
+          "label_he": "רמה 1 - 20% נכות ומעלה",
+          "amount": 842,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_1",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "רמה 2 - 80% נכות ומעלה בשל פגיעה ביד או ברגל",
+          "amount": 1214,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_2",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית, ללא בקשה.",
+      "submission_channel": "automatic",
+      "pays_in_month": 3,
+      "payslip_code": "444",
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/home-equipment",
+          "quote_he": "המענק משולם בתגמול חודש מרץ באופן אוטומטי, ללא צורך בהגשת בקשה או פנייה אלינו.",
+          "fetched_at": "2026-11-18T14:29:37.443Z",
+          "content_sha256": "dd999ddc4db6f3cc86491ae42763bce7e708834d0ba2dfd5ad3f170ac02c36d8"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/receive/read-payment",
+          "quote_he": "מענק לציוד ביתי (קוד 444)",
+          "fetched_at": "2026-11-18T14:26:12.431Z",
+          "content_sha256": "59fb773ed1952a5ae0e219f30b8843381b2009f92d855d86f0ff066540fcec15"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/home-equipment",
+          "quote_he": "רמה 1 – מענק בסך 842 ₪ ישולם אם נקבעו לך 20% נכות ומעלה",
+          "fetched_at": "2026-11-18T14:29:37.443Z",
+          "content_sha256": "dd999ddc4db6f3cc86491ae42763bce7e708834d0ba2dfd5ad3f170ac02c36d8"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/home-equipment",
+          "quote_he": "רמה 2 – מענק בסך 1,214 ₪ ישולם אם נקבעו לך 80% נכות ומעלה בשל פגיעה ביד או ברגל",
+          "fetched_at": "2026-11-18T14:29:37.443Z",
+          "content_sha256": "dd999ddc4db6f3cc86491ae42763bce7e708834d0ba2dfd5ad3f170ac02c36d8"
+        }
+      ],
+      "verified": false,
+      "notes_he": "קוד התלוש 444 מופיע בהסבר קריאת התלוש תחת \"מענק לציוד ביתי\"."
+    },
+    {
+      "code": "grants-daily-equipment",
+      "name_he": "מענקים לציוד יומיומי (ציוד משתחק)",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "למי שיש קושי בשליטה בסוגרים: מענק ראשוני חד-פעמי ומענק שנתי קבוע (בתגמול חודש יולי) להחלפת ציוד יומיומי, בשתי רמות.",
+      "eligibility_he": "שיתוק (100%+ בשל פארפלגיה/קוואדרופלגיה) או 40%+ בשל פגיעה במערכת העיכול/דרכי השתן עם אי שליטה בסוגרים. רמה 1: 40%-69% (מעיים) או 40% (דרכי שתן); רמה 2: 70%+ או 100%+ פרפלגיה/קוודרופלגיה. מרפאת המחוז רשאית לאשר רמה 1 לפי קושי בפועל.",
+      "eligibility_rules": {
+        "min_disability_percent": 40
+      },
+      "rates": [
+        {
+          "label_he": "רמה 1 - מענק ראשוני חד-פעמי",
+          "amount": 2681,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "level_1_initial",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "רמה 1 - מענק שנתי קבוע",
+          "amount": 1115,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_1_annual",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "רמה 2 - מענק ראשוני חד-פעמי",
+          "amount": 5362,
+          "currency": "ILS",
+          "unit": "one_time",
+          "vat": "unknown",
+          "subcategory": "level_2_initial",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "רמה 2 - מענק שנתי קבוע",
+          "amount": 2235,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "level_2_annual",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית; בנכות נמוכה יותר ניתן לפנות למרפאה במחוז לבדיקת זכאות.",
+      "submission_channel": "automatic",
+      "pays_in_month": 7,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/daily",
+          "quote_he": "המענק השנתי ישולם בכל שנה עם תגמול חודש יולי.",
+          "fetched_at": "2026-11-18T14:29:40.387Z",
+          "content_sha256": "e344d3462d55ecaef4ffe4072895f3c0f55381ba475d7f0e99d0c7bed74cbb16"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/daily",
+          "quote_he": "המענק הראשוני החד-פעמי ישולם לאחר קביעת אחוז הנכות המזכה במענק.",
+          "fetched_at": "2026-11-18T14:29:40.387Z",
+          "content_sha256": "e344d3462d55ecaef4ffe4072895f3c0f55381ba475d7f0e99d0c7bed74cbb16"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/daily",
+          "quote_he": "סכום המענק הראשוני הוא 2,681 ₪ וסכום המענק השנתי הקבוע הוא 1,115 ₪.",
+          "fetched_at": "2026-11-18T14:29:40.387Z",
+          "content_sha256": "e344d3462d55ecaef4ffe4072895f3c0f55381ba475d7f0e99d0c7bed74cbb16"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/daily",
+          "quote_he": "סכום המענק הראשוני הוא 5,362 ₪ וסכום המענק השנתי הקבוע הוא 2,235 ₪.",
+          "fetched_at": "2026-11-18T14:29:40.387Z",
+          "content_sha256": "e344d3462d55ecaef4ffe4072895f3c0f55381ba475d7f0e99d0c7bed74cbb16"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הדף שייך לקטגוריית מענקים קבועים (/payments/grants/daily)."
+    },
+    {
+      "code": "grants-home-maintenance-100plus",
+      "name_he": "מענק לאחזקת דירה (דרגת נכות מיוחדת 100%+)",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק שנתי אוטומטי בתלוש חודש יולי לאחזקת דירה, לבעלי דרגת נכות מיוחדת 100%+ המתגוררים בדירה בבעלותם או בשכירות ממשרד הביטחון. מענק מוגדל בשיתוק או קטיעת שתי רגליים/ידיים.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ ומגורים בדירה בבעלות או בשכירות משרד הביטחון. בדירה שנרכשה - תחילת התשלום שנתיים אחרי האכלוס (יד ראשונה) או בשנה שאחרי האכלוס (יד שנייה).",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true
+      },
+      "rates": [
+        {
+          "label_he": "דירה או בית בבעלותך",
+          "amount": 6046,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "owned",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "דירה או בית בשכירות משרד הביטחון",
+          "amount": 12091,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "mod_rented",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "מענק מוגדל (שיתוק/קטיעת שתי רגליים/ידיים) - דירה",
+          "amount": 12091,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "enlarged_apartment",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "מענק מוגדל - דירת גן או גג",
+          "amount": 14138,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "enlarged_garden_roof",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "מענק מוגדל - בית",
+          "amount": 17768,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "enlarged_house",
+          "citation_id": "c7"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית; שאלות - מחלקת הרווחה במחוז.",
+      "submission_channel": "automatic",
+      "pays_in_month": 7,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/maintenance",
+          "quote_he": "המענק משולם באופן אוטומטי בתלוש התגמולים עבור חודש יולי.",
+          "fetched_at": "2026-11-18T14:29:43.434Z",
+          "content_sha256": "e50c35733e855120bebf62acbf05ebf327266935045155779f2f83e0dc5bd0c1"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/maintenance",
+          "quote_he": "אחוזי נכות – נקבעה לך דרגה נכות מיוחדת 100%+",
+          "fetched_at": "2026-11-18T14:29:43.434Z",
+          "content_sha256": "e50c35733e855120bebf62acbf05ebf327266935045155779f2f83e0dc5bd0c1"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/maintenance",
+          "quote_he": "דירה או בית בבעלותך – סכום המענק הוא 6,046 ₪",
+          "fetched_at": "2026-11-18T14:29:43.434Z",
+          "content_sha256": "e50c35733e855120bebf62acbf05ebf327266935045155779f2f83e0dc5bd0c1"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/maintenance",
+          "quote_he": "דירה או בית בשכירות משרד הביטחון – סכום המענק הוא 12,091 ₪",
+          "fetched_at": "2026-11-18T14:29:43.434Z",
+          "content_sha256": "e50c35733e855120bebf62acbf05ebf327266935045155779f2f83e0dc5bd0c1"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/grants/maintenance",
+          "quote_he": "דירה – סכום המענק כולל התוספת 12,091 ₪",
+          "fetched_at": "2026-11-18T14:29:43.434Z",
+          "content_sha256": "e50c35733e855120bebf62acbf05ebf327266935045155779f2f83e0dc5bd0c1"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/grants/maintenance",
+          "quote_he": "דירת גן או גג – סכום המענק כולל התוספת הוא 14,138 ₪",
+          "fetched_at": "2026-11-18T14:29:43.434Z",
+          "content_sha256": "e50c35733e855120bebf62acbf05ebf327266935045155779f2f83e0dc5bd0c1"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/grants/maintenance",
+          "quote_he": "בית - סכום המענק כולל התוספת הוא 17,768 ₪",
+          "fetched_at": "2026-11-18T14:29:43.434Z",
+          "content_sha256": "e50c35733e855120bebf62acbf05ebf327266935045155779f2f83e0dc5bd0c1"
+        }
+      ],
+      "verified": false,
+      "notes_he": "ייתכן שחופף לתחום הדיור; נאסף כאן כי הדף נמצא תחת /payments/grants."
+    },
+    {
+      "code": "grants-holiday-pesach",
+      "name_he": "מענק לחג הפסח (למקבלי תגמול אובדן כושר עבודה מיוחד)",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק חג אוטומטי לפסח בתגמול חודש מרץ, למקבלי תגמול אובדן כושר עבודה 20%-49% (תג\"מ 6) או תגמול אובדן כושר עבודה מיוחד (תג\"מ 5) לפחות שנה.",
+      "eligibility_he": "מקבל שנה לפחות (בחודשי תשלום המענק - מרץ ואוגוסט) תגמול אובדן כושר עבודה 20%-49% או תג\"מ 5.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "requires_benefit_types": [
+          "nitzrach"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "עם ילדים עד גיל 21 (לכל תשלום - פסח / ראש השנה)",
+          "amount": 732,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "with_children",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "ללא ילדים (לכל תשלום - פסח / ראש השנה)",
+          "amount": 364,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "no_children",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית.",
+      "submission_channel": "automatic",
+      "pays_in_month": 3,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/holiday",
+          "quote_he": "לרגל חג הפסח – בתגמול חודש מרץ",
+          "fetched_at": "2026-11-18T14:29:46.676Z",
+          "content_sha256": "a6d8340020ea8257c367b804475f36d0545e7cbe007f540570f8fe085215d574"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/holiday",
+          "quote_he": "מענקי החג משולמים למי שמקבל במשך שנה לפחות בחודשי תשלום המענק (מרץ ואוגוסט), את אחד מהתגמולים האלה:",
+          "fetched_at": "2026-11-18T14:29:46.676Z",
+          "content_sha256": "a6d8340020ea8257c367b804475f36d0545e7cbe007f540570f8fe085215d574"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/holiday",
+          "quote_he": "אם יש לך ילדים עד גיל 21 – 732 ₪ פעמיים בשנה",
+          "fetched_at": "2026-11-18T14:29:46.676Z",
+          "content_sha256": "a6d8340020ea8257c367b804475f36d0545e7cbe007f540570f8fe085215d574"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/holiday",
+          "quote_he": "אם אין לך ילדים – 364 ₪ פעמיים בשנה",
+          "fetched_at": "2026-11-18T14:29:46.676Z",
+          "content_sha256": "a6d8340020ea8257c367b804475f36d0545e7cbe007f540570f8fe085215d574"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכום מופיע כ\"פעמיים בשנה\" - סכום לכל תשלום (פסח וראש השנה). ראו גם grants-holiday-rosh-hashana."
+    },
+    {
+      "code": "grants-holiday-rosh-hashana",
+      "name_he": "מענק לראש השנה (למקבלי תגמול אובדן כושר עבודה מיוחד)",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק חג אוטומטי לראש השנה בתגמול חודש אוגוסט, בתנאי זכאות זהים למענק הפסח.",
+      "eligibility_he": "מקבל שנה לפחות (בחודשי תשלום המענק - מרץ ואוגוסט) תגמול אובדן כושר עבודה 20%-49% או תג\"מ 5.",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "requires_benefit_types": [
+          "nitzrach"
+        ]
+      },
+      "rates": [
+        {
+          "label_he": "עם ילדים עד גיל 21 (לכל תשלום)",
+          "amount": 732,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "with_children",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "ללא ילדים (לכל תשלום)",
+          "amount": 364,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "no_children",
+          "citation_id": "c4"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית.",
+      "submission_channel": "automatic",
+      "pays_in_month": 8,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/holiday",
+          "quote_he": "לרגל ראש השנה – בתגמול חודש אוגוסט",
+          "fetched_at": "2026-11-18T14:29:46.676Z",
+          "content_sha256": "a6d8340020ea8257c367b804475f36d0545e7cbe007f540570f8fe085215d574"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/holiday",
+          "quote_he": "מענקי החג משולמים למי שמקבל במשך שנה לפחות בחודשי תשלום המענק (מרץ ואוגוסט), את אחד מהתגמולים האלה:",
+          "fetched_at": "2026-11-18T14:29:46.676Z",
+          "content_sha256": "a6d8340020ea8257c367b804475f36d0545e7cbe007f540570f8fe085215d574"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/holiday",
+          "quote_he": "אם יש לך ילדים עד גיל 21 – 732 ₪ פעמיים בשנה",
+          "fetched_at": "2026-11-18T14:29:46.676Z",
+          "content_sha256": "a6d8340020ea8257c367b804475f36d0545e7cbe007f540570f8fe085215d574"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/holiday",
+          "quote_he": "אם אין לך ילדים – 364 ₪ פעמיים בשנה",
+          "fetched_at": "2026-11-18T14:29:46.676Z",
+          "content_sha256": "a6d8340020ea8257c367b804475f36d0545e7cbe007f540570f8fe085215d574"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכום \"פעמיים בשנה\" - סכום לכל תשלום."
+    },
+    {
+      "code": "grants-clothing-annual",
+      "name_he": "מענק ביגוד",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק שנתי אוטומטי בתגמול חודש יוני לרכישת ביגוד והנעלה מותאמים, למשתמשי מכשירים אורתופדיים/תותבות, בפגיעה ביד וברגל או בדרגת נכות מיוחדת 100%+. בזכאות משולבת משולם הגבוה.",
+      "eligibility_he": "שימוש במכשיר אורתופדי/תותבת מזכים; 50%+ ביד ו-50% נוספים ברגל; 100%+ בשל עיוורון, קוואדרופלגיה, פראפלגיה/קטיעת שתי רגליים או קטיעת שתי ידיים.",
+      "eligibility_rules": {
+        "min_disability_percent": 50
+      },
+      "rates": [
+        {
+          "label_he": "מכשיר אורתופדי / תותבת מזכה",
+          "amount": 1943,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "orthopedic_device",
+          "citation_id": "c3"
+        },
+        {
+          "label_he": "שני מכשירים אורתופדיים מזכים לשתי פגיעות שונות - מענק מוגדל",
+          "amount": 3885,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "two_devices",
+          "citation_id": "c4"
+        },
+        {
+          "label_he": "פגיעה ביד (50%+) וברגל (50%+)",
+          "amount": 5814,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "hand_and_leg",
+          "citation_id": "c5"
+        },
+        {
+          "label_he": "100%+ עיוורון",
+          "amount": 1416,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "blind_100plus",
+          "citation_id": "c6"
+        },
+        {
+          "label_he": "100%+ קוואדרופלגיה",
+          "amount": 3252,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "quad_100plus",
+          "citation_id": "c7"
+        },
+        {
+          "label_he": "100%+ פראפלגיה או קטיעת שתי רגליים",
+          "amount": 5814,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "para_100plus",
+          "citation_id": "c8"
+        },
+        {
+          "label_he": "100%+ קטיעת שתי ידיים",
+          "amount": 5883,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "double_hand_amputation_100plus",
+          "citation_id": "c9"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית; אם הזכאות התחילה אחרי התשלום - בתגמול הקרוב. אם לא שולם - פנייה למרפאה במחוז.",
+      "submission_channel": "automatic",
+      "pays_in_month": 6,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/clothing",
+          "quote_he": "מענק הביגוד משולם באופן אוטומטי בכל שנה בחודש יוני.",
+          "fetched_at": "2026-11-18T14:29:49.621Z",
+          "content_sha256": "af869ff51746d3b295f4858f8dd4733f75d85fc7de99b032433bb22e9c1168bd"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/clothing",
+          "quote_he": "אם יש לך זכאות למענק והוא לא שולם לך, יש לפנות למרפאה במחוז שלך.",
+          "fetched_at": "2026-11-18T14:29:49.621Z",
+          "content_sha256": "af869ff51746d3b295f4858f8dd4733f75d85fc7de99b032433bb22e9c1168bd"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/clothing",
+          "quote_he": "אם יש לך צורך בשימוש במכשיר אורתופדי או תותבות שמזכה במענק עבור פגיעה שהוכרה, ישולם לך מענק ביגוד בסך 1,943 ₪.",
+          "fetched_at": "2026-11-18T14:29:49.621Z",
+          "content_sha256": "af869ff51746d3b295f4858f8dd4733f75d85fc7de99b032433bb22e9c1168bd"
+        },
+        {
+          "id": "c4",
+          "url": "https://shikum.mod.gov.il/payments/grants/clothing",
+          "quote_he": "ישולם לך מענק מוגדל בסך 3,885 ₪.",
+          "fetched_at": "2026-11-18T14:29:49.621Z",
+          "content_sha256": "af869ff51746d3b295f4858f8dd4733f75d85fc7de99b032433bb22e9c1168bd"
+        },
+        {
+          "id": "c5",
+          "url": "https://shikum.mod.gov.il/payments/grants/clothing",
+          "quote_he": "(לא שקלול האחוזים על כמה פגיעות באותו איבר), ישולם לך מענק בסך 5,814 ₪.",
+          "fetched_at": "2026-11-18T14:29:49.621Z",
+          "content_sha256": "af869ff51746d3b295f4858f8dd4733f75d85fc7de99b032433bb22e9c1168bd"
+        },
+        {
+          "id": "c6",
+          "url": "https://shikum.mod.gov.il/payments/grants/clothing",
+          "quote_he": "עיוורון – ישולם מענק בסך 1,416 ₪",
+          "fetched_at": "2026-11-18T14:29:49.621Z",
+          "content_sha256": "af869ff51746d3b295f4858f8dd4733f75d85fc7de99b032433bb22e9c1168bd"
+        },
+        {
+          "id": "c7",
+          "url": "https://shikum.mod.gov.il/payments/grants/clothing",
+          "quote_he": "קוואדרופלגיה – ישולם מענק בסך 3,252 ₪",
+          "fetched_at": "2026-11-18T14:29:49.621Z",
+          "content_sha256": "af869ff51746d3b295f4858f8dd4733f75d85fc7de99b032433bb22e9c1168bd"
+        },
+        {
+          "id": "c8",
+          "url": "https://shikum.mod.gov.il/payments/grants/clothing",
+          "quote_he": "פראפלגיה או קטיעת שתי רגליים – ישולם מענק בסך 5,814 ₪",
+          "fetched_at": "2026-11-18T14:29:49.621Z",
+          "content_sha256": "af869ff51746d3b295f4858f8dd4733f75d85fc7de99b032433bb22e9c1168bd"
+        },
+        {
+          "id": "c9",
+          "url": "https://shikum.mod.gov.il/payments/grants/clothing",
+          "quote_he": "קטיעת שתי ידיים – ישולם מענק בסך 5,883 ₪",
+          "fetched_at": "2026-11-18T14:29:49.621Z",
+          "content_sha256": "af869ff51746d3b295f4858f8dd4733f75d85fc7de99b032433bb22e9c1168bd"
+        }
+      ],
+      "verified": false,
+      "notes_he": "רשימת המכשירים האורתופדיים המזכים מופיעה בדף נפרד שלא נקלט."
+    },
+    {
+      "code": "grants-phone-annual",
+      "name_he": "מענק השתתפות בהוצאות הטלפון",
+      "area": "grants_payments",
+      "payment_model": "automatic_grant",
+      "summary_he": "מענק שנתי אוטומטי בתגמול חודש ינואר, לפי אחוזי הנכות; רשום בתלוש כ\"החזר שיחות טלפון\". בעיוורון 100%+ משולם מענק כל חודש במקום שנתי.",
+      "eligibility_he": "20% נכות ומעלה (או 10% ומעלה אם הוכרה עד 31.12.1995).",
+      "eligibility_rules": {
+        "min_disability_percent": 20,
+        "min_disability_percent_pre1996": 10
+      },
+      "rates": [
+        {
+          "label_he": "סכום המענק לפי אחוזי נכות (טבלה אינטראקטיבית - לא נקלטה)",
+          "amount": null,
+          "currency": "ILS",
+          "unit": "per_year",
+          "vat": "unknown",
+          "subcategory": "by_disability_percent",
+          "citation_id": "c3"
+        }
+      ],
+      "required_documents_he": [],
+      "how_to_apply_he": "משולם אוטומטית.",
+      "submission_channel": "automatic",
+      "pays_in_month": 1,
+      "prior_approval_required": false,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/phone-bills",
+          "quote_he": "מענק ההשתתפות בהוצאות טלפון משולם באופן אוטומטי כל שנה ביחד עם התגמול לחודש ינואר. הוא רשום בתלוש כ-'החזר שיחות טלפון'.",
+          "fetched_at": "2026-11-18T14:29:53.321Z",
+          "content_sha256": "aa4ffc934a15efb50e154047e5d57459d95c44d316e1f1ba723542fff3dd5cc9"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/phone-bills",
+          "quote_he": "אבל אם נקבעה לך דרגת נכות מיוחדת 100%+ בשל עיוורון, ישולם לך מענק כל חודש במקום מענק שנתי.",
+          "fetched_at": "2026-11-18T14:29:53.321Z",
+          "content_sha256": "aa4ffc934a15efb50e154047e5d57459d95c44d316e1f1ba723542fff3dd5cc9"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/phone-bills",
+          "quote_he": "סכום המענק נקבע לפי אחוזי הנכות שנקבעו לך:",
+          "fetched_at": "2026-11-18T14:29:53.321Z",
+          "content_sha256": "aa4ffc934a15efb50e154047e5d57459d95c44d316e1f1ba723542fff3dd5cc9"
+        }
+      ],
+      "verified": false,
+      "notes_he": "הסכומים לפי אחוזי נכות אינם בטקסט שנקלט. קוד תלוש לא פורסם (פורסם רק שם השורה בתלוש)."
+    },
+    {
+      "code": "grants-national-health-insurance",
+      "name_he": "מענק השתתפות בדמי ביטוח בריאות ממלכתי",
+      "area": "grants_payments",
+      "payment_model": "claim_refund",
+      "summary_he": "מענק שנתי בגובה 75% מדמי הבריאות הממלכתי ששולמו בחודש מאי האחרון, לבעלי דרגת נכות מיוחדת 100%+ לצמיתות עם הכנסה מעבודה או פנסיה ללא זכאות לקצבת זיקנה.",
+      "eligibility_he": "דרגת נכות מיוחדת 100%+ לצמיתות; הכנסה מעבודה או פנסיה שמנוכה ממנה ביטוח בריאות; אין זכאות לקצבת זיקנה מהמדינה.",
+      "eligibility_rules": {
+        "requires_special_rating_100plus": true
+      },
+      "rates": [
+        {
+          "label_he": "אחוז מדמי הבריאות הממלכתי ששולמו בחודש מאי",
+          "amount": 75,
+          "currency": "ILS",
+          "unit": "percent",
+          "vat": "unknown",
+          "subcategory": "percent_of_health_tax",
+          "citation_id": "c3"
+        }
+      ],
+      "required_documents_he": [
+        "תלוש שכר של חודש מאי או אישור רואה חשבון"
+      ],
+      "how_to_apply_he": "הגשת בקשה דיגיטלית וצירוף תלוש שכר של חודש מאי או אישור רואה חשבון; לאחר האישור המענק משולם לחשבון הבנק.",
+      "submission_channel": "personal_area",
+      "prior_approval_required": null,
+      "citations": [
+        {
+          "id": "c1",
+          "url": "https://shikum.mod.gov.il/payments/grants/national-health-insurance",
+          "quote_he": "כדי לקבל מענק השתתפות יש להגיש בקשה דיגיטלית ולצרף תלוש שכר של חודש מאי, או אישור רואה חשבון.",
+          "fetched_at": "2026-11-18T14:29:58.580Z",
+          "content_sha256": "709d7d56113a20239aef6fa2b0600575e3809990446f6553fcd1fa6dbf64607e"
+        },
+        {
+          "id": "c2",
+          "url": "https://shikum.mod.gov.il/payments/grants/national-health-insurance",
+          "quote_he": "אחוזי נכות: נקבעה לך דרגת נכות מיוחדת 100%+ לצמיתות",
+          "fetched_at": "2026-11-18T14:29:58.580Z",
+          "content_sha256": "709d7d56113a20239aef6fa2b0600575e3809990446f6553fcd1fa6dbf64607e"
+        },
+        {
+          "id": "c3",
+          "url": "https://shikum.mod.gov.il/payments/grants/national-health-insurance",
+          "quote_he": "סכום המענק הוא בסכום של 75% מסכום דמי הבריאות הממלכתי ששילמת בחודש מאי האחרון, כפי שמופיע בתלוש שכר או בתלוש פנסיה.",
+          "fetched_at": "2026-11-18T14:29:58.580Z",
+          "content_sha256": "709d7d56113a20239aef6fa2b0600575e3809990446f6553fcd1fa6dbf64607e"
+        }
+      ],
+      "verified": false,
+      "notes_he": "בניגוד למענקים האוטומטיים - מחייב בקשה. לא מצוין חודש תשלום קבוע."
+    }
+  ]
+}

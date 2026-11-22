@@ -1,0 +1,55 @@
+import fs from "node:fs";
+import path from "node:path";
+
+export type MailMessage = { to: string; subject: string; text: string; html?: string };
+
+/**
+ * Email sender abstraction.
+ * - dev/test: logs to the server console AND appends to ./data/dev-mail.log
+ * - production: SMTP via nodemailer (SMTP_* env vars)
+ * Never await this inside auth callbacks (timing attacks) - use `void sendMail(...)`.
+ */
+export async function sendMail(msg: MailMessage): Promise<void> {
+  if (process.env.NODE_ENV === "production") {
+    await sendSmtp(msg);
+    return;
+  }
+  const entry = [
+    "=".repeat(60),
+    `[dev-mail] ${new Date().toISOString()}`,
+    `To: ${msg.to}`,
+    `Subject: ${msg.subject}`,
+    "",
+    msg.text,
+    "",
+  ].join("\n");
+  console.log(entry);
+  try {
+    const file = path.resolve(process.cwd(), "data", "dev-mail.log");
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.appendFileSync(file, entry + "\n", "utf8");
+  } catch (e) {
+    console.error("[dev-mail] failed to write log file", e);
+  }
+}
+
+async function sendSmtp(msg: MailMessage): Promise<void> {
+  const host = process.env.SMTP_HOST;
+  if (!host) throw new Error("SMTP_HOST is not configured");
+  const nodemailer = await import("nodemailer");
+  const transport = nodemailer.createTransport({
+    host,
+    port: Number(process.env.SMTP_PORT ?? 587),
+    secure: Number(process.env.SMTP_PORT ?? 587) === 465,
+    auth: process.env.SMTP_USER
+      ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+      : undefined,
+  });
+  await transport.sendMail({
+    from: process.env.SMTP_FROM ?? "זכויות <no-reply@zchuyot.local>",
+    to: msg.to,
+    subject: msg.subject,
+    text: msg.text,
+    html: msg.html,
+  });
+}
