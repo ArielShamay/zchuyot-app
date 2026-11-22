@@ -28,7 +28,7 @@ export function PageSection({
     <section id={id} aria-labelledby={headingId} data-slot="page-section" className={cn("mb-8 flex flex-col gap-3", className)}>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <Heading id={headingId} className="text-xl font-semibold">
+          <Heading id={headingId} className="text-xl font-bold text-brand-ink sm:text-2xl">
             {title}
           </Heading>
           {description ? <p className="text-base text-muted-foreground">{description}</p> : null}

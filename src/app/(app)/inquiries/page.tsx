@@ -61,7 +61,7 @@ export default async function InquiriesPage() {
         <div className="flex flex-col gap-8">
           {due.length > 0 ? (
             <section aria-labelledby="due-heading" className="flex flex-col gap-3">
-              <h2 id="due-heading" className="text-lg font-semibold">
+              <h2 id="due-heading" className="text-xl font-bold text-brand-ink">
                 הגיע הזמן לחזור ולבדוק
               </h2>
               <InquiryList items={due} today={today} claimOptions={claimOptions} />
@@ -69,7 +69,7 @@ export default async function InquiriesPage() {
           ) : null}
           {rest.length > 0 ? (
             <section aria-labelledby="all-heading" className="flex flex-col gap-3">
-              <h2 id="all-heading" className="text-lg font-semibold">
+              <h2 id="all-heading" className="text-xl font-bold text-brand-ink">
                 {due.length > 0 ? "שאר הבירורים" : "כל הבירורים"}
               </h2>
               <InquiryList items={rest} today={today} claimOptions={claimOptions} />

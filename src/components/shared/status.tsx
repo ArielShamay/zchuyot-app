@@ -71,23 +71,52 @@ export const claimStatusLabel = (s: ClaimStatus) => claimStatusMeta[s].label;
 const toneClass: Record<Tone, string> = {
   neutral: "bg-muted text-foreground ring-1 ring-foreground/10",
   info: "bg-secondary text-secondary-foreground ring-1 ring-primary/20",
-  attention: "bg-attention-soft text-attention ring-1 ring-attention/30",
+  attention: "bg-attention-soft text-attention-soft-foreground ring-1 ring-attention/30",
   success: "bg-success-soft text-success ring-1 ring-success/30",
 };
+
+/** Filled "monday style" colours for variant="cell" (AA: white on #505050/#265EB4/#A66811/#A64C11, #0B1155 on #45C18B). */
+const cellToneClass: Record<Tone, string> = {
+  neutral: "bg-[#505050] text-white",
+  info: "bg-[#265EB4] text-white",
+  attention: "bg-[#A66811] text-white",
+  success: "bg-[#45C18B] text-[#0B1155]",
+};
+const RUST_STATUSES: ClaimStatus[] = ["needs_completion", "rejected"];
 
 /** Status pill: icon + Hebrew text + calm colour (never colour only, never red). */
 export function ClaimStatusBadge({
   status,
   className,
   label,
+  variant = "soft",
 }: {
   status: ClaimStatus;
   className?: string;
+  /** "soft" (default): calm pill for cards. "cell": filled 48px table cell, full width of its container. */
+  variant?: "soft" | "cell";
   /** Override the default label. */
   label?: string;
 }) {
   const meta = claimStatusMeta[status];
   const Icon = meta.icon;
+  if (variant === "cell") {
+    return (
+      <span
+        data-slot="claim-status-badge"
+        data-status={status}
+        data-variant="cell"
+        className={cn(
+          "flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-3 text-sm font-bold",
+          RUST_STATUSES.includes(status) ? "bg-[#A64C11] text-white" : cellToneClass[meta.tone],
+          className,
+        )}
+      >
+        <Icon className="size-[18px] shrink-0" strokeWidth={1.8} aria-hidden="true" />
+        {label ?? meta.label}
+      </span>
+    );
+  }
   return (
     <span
       data-slot="claim-status-badge"

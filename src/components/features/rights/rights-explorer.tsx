@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -61,7 +61,7 @@ export function RightsExplorer({ items, initialQ = "", initialArea = "all" }: { 
           {(p) => (
             <div className="relative">
               <Search className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-              <Input {...p} type="search" className="ps-10" placeholder="למשל: צהרון, טיפול, מענק" value={q} onChange={(e) => update(e.target.value, area)} />
+              <Input {...p} type="search" variant="search" className="ps-11" placeholder="למשל: צהרון, טיפול, מענק" value={q} onChange={(e) => update(e.target.value, area)} />
             </div>
           )}
         </FormField>
@@ -71,7 +71,7 @@ export function RightsExplorer({ items, initialQ = "", initialArea = "all" }: { 
               {...p}
               value={area}
               onChange={(e) => update(q, e.target.value)}
-              className="h-12 w-full rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="h-12 w-full rounded-xl border border-input bg-field px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <option value="all">כל התחומים</option>
               {areas.map((a) => (
@@ -92,7 +92,7 @@ export function RightsExplorer({ items, initialQ = "", initialArea = "all" }: { 
             <Group key={g.key} title={g.title} items={byStatus(g.key)} empty={q || area !== "all" ? "לא נמצאו תוצאות." : g.empty} />
           ))}
           <Collapsible>
-            <CollapsibleTrigger className="group flex min-h-12 w-full items-center justify-between rounded-lg px-1 text-start text-lg font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+            <CollapsibleTrigger className="group flex min-h-12 w-full items-center justify-between rounded-lg px-1 text-start text-xl font-bold text-brand-ink outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
               <span>
                 לא רלוונטי כרגע <span className="text-base font-normal text-muted-foreground">({notRelevant.length})</span>
               </span>
@@ -112,10 +112,10 @@ export function RightsExplorer({ items, initialQ = "", initialArea = "all" }: { 
 function Group({ title, items, empty }: { title: string; items: RightsItem[]; empty: string }) {
   return (
     <section aria-label={title} className="flex flex-col gap-3">
-      <h2 className="text-xl font-semibold">
+      <h2 className="text-xl font-bold text-brand-ink">
         {title} <span className="text-base font-normal text-muted-foreground">({items.length})</span>
       </h2>
-      {items.length === 0 ? <p className="rounded-xl bg-card px-4 py-5 text-base text-muted-foreground ring-1 ring-foreground/10">{empty}</p> : <CardList items={items} />}
+      {items.length === 0 ? <p className="rounded-[12px] bg-card px-4 py-5 text-base text-muted-foreground ring-1 ring-border">{empty}</p> : <CardList items={items} />}
     </section>
   );
 }
@@ -135,10 +135,15 @@ function CardList({ items }: { items: RightsItem[] }) {
 
 function RightCard({ item: i }: { item: RightsItem }) {
   return (
-    <article className="relative flex h-full flex-col gap-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-muted/40" data-testid="right-card">
-      <p className="text-sm text-muted-foreground">{i.areaLabel}</p>
-      <h3 className="text-lg leading-snug font-semibold">
-        <Link href={`/rights/${i.code}`} className="outline-none after:absolute after:inset-0 after:rounded-xl">
+    <article className="relative flex h-full flex-col gap-2 rounded-[12px] bg-card p-4 ring-1 ring-border transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-secondary/50" data-testid="right-card">
+      <div className="flex items-center gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
+          <ShieldCheck className="size-5" aria-hidden="true" />
+        </span>
+        <p className="text-sm text-muted-foreground">{i.areaLabel}</p>
+      </div>
+      <h3 className="text-lg leading-snug font-bold text-brand-ink">
+        <Link href={`/rights/${i.code}`} className="outline-none after:absolute after:inset-0 after:rounded-[12px]">
           {i.name}
         </Link>
       </h3>
@@ -146,8 +151,8 @@ function RightCard({ item: i }: { item: RightsItem }) {
       <p className="text-sm">
         <span className="font-medium">{paymentModelLabel(i.paymentModel)}:</span> <span className="text-muted-foreground">{paymentModelPlain(i.paymentModel)}</span>
       </p>
-      <p className="text-base">
-        <span className="text-sm text-muted-foreground">סכום: </span>
+      <p className="text-base font-bold text-brand-navy">
+        <span className="text-sm font-normal text-muted-foreground">סכום: </span>
         <AmountText amount={i.amount} />
       </p>
       {i.reasons.length > 0 ? (

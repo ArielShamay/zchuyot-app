@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { FormField, PageSection, notify } from "@/components/shared";
+import { FormField, notify, PageSection } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { saveNotificationPrefsAction } from "@/server/actions/notifications";
@@ -18,7 +18,7 @@ const hhmm = (t: string) => t.slice(0, 5);
 
 function CheckRow({ id, checked, onChange, label, hint, disabled }: { id: string; checked: boolean; onChange?: (v: boolean) => void; label: string; hint?: string; disabled?: boolean }) {
   return (
-    <label htmlFor={id} className="flex min-h-14 cursor-pointer items-start gap-3 rounded-xl bg-card p-3 ring-1 ring-foreground/10 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ring">
+    <label htmlFor={id} className="flex min-h-14 cursor-pointer items-start gap-3 rounded-[12px] bg-card p-3 ring-1 ring-border has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ring">
       <input id={id} type="checkbox" className="mt-1 size-6 shrink-0 accent-[var(--primary)]" checked={checked} disabled={disabled} onChange={(e) => onChange?.(e.target.checked)} />
       <span className="flex flex-col">
         <span className="text-base font-medium">{label}</span>
@@ -64,7 +64,7 @@ export function NotificationSettingsForm({ initial, email }: Props) {
         <CheckRow id="ch-inapp" checked disabled label="באפליקציה" hint="תמיד פעיל, בלי להפריע לך" />
         <CheckRow id="ch-email" checked={emailOn} onChange={setEmailOn} label="במייל" hint={`נשלח אל ${email}`} />
         <CheckRow id="ch-push" checked={pushOn} onChange={setPushOn} label="התראה במכשיר" hint="מופיעה גם כשהאפליקציה סגורה" />
-        <div className="rounded-xl bg-card p-3 ring-1 ring-foreground/10">
+        <div className="rounded-[12px] bg-card p-3 ring-1 ring-border">
           <PushToggle onChange={setPushOn} />
         </div>
       </PageSection>

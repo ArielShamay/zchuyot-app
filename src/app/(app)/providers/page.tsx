@@ -28,7 +28,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
       href={`/providers/${p.id}`}
       title={p.name}
       description={[providerKindLabel(p.kind), p.subcategory].filter(Boolean).join(" · ")}
-      trailing={p.isActive ? undefined : <span className="rounded-full bg-muted px-3 py-0.5 text-sm">מוסתר</span>}
+      trailing={p.isActive ? undefined : <span className="rounded-full bg-muted px-3 py-0.5 text-sm font-semibold text-foreground ring-1 ring-border">מוסתר</span>}
     />
   );
 

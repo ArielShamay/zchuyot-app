@@ -205,7 +205,7 @@ export function ReceiptFields({
         {(p) => <MoneyInput {...p} value={draft.amountAgorot} onValueChange={(n) => onChange({ amountAgorot: n })} />}
       </FormField>
 
-      <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card px-4 py-2 ring-1 ring-foreground/10">
+      <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card px-4 py-2 ring-1 ring-border">
         <label htmlFor="vat-included" className="flex-1 text-base">
           <span className="font-medium">הסכום כולל מע״מ</span>
           <span className="block text-sm text-muted-foreground">רוב הקבלות כוללות מע״מ. אפשר לבדוק בשורת הסיכום בקבלה.</span>

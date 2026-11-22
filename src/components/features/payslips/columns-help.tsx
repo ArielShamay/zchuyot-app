@@ -8,7 +8,7 @@ export async function PayslipColumnsHelp() {
   const first = info.quotes.find((q) => q.url);
   const fetchedAt = info.quotes.reduce<Date | null>((acc, q) => (q.fetchedAt && (!acc || q.fetchedAt > acc) ? q.fetchedAt : acc), null);
   return (
-    <details className="rounded-xl bg-card ring-1 ring-foreground/10" data-testid="payslip-columns-help">
+    <details className="rounded-[12px] bg-card ring-1 ring-border" data-testid="payslip-columns-help">
       <summary className="flex min-h-12 cursor-pointer items-center px-4 text-base font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
         איך קוראים את התלוש (שוטף, הפרשים, העברה לבנק)
       </summary>

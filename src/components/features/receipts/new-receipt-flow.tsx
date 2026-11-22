@@ -291,14 +291,14 @@ export function NewReceiptFlow({ data, today, canWrite }: Props) {
       {step === "capture" ? (
         <section aria-labelledby="capture-heading" className="flex flex-col gap-5">
           <div>
-            <h2 id="capture-heading" ref={headingRef} tabIndex={-1} className="text-xl font-semibold outline-none">
+            <h2 id="capture-heading" ref={headingRef} tabIndex={-1} className="text-xl font-bold text-brand-ink outline-none">
               צילום או העלאת הקבלה
             </h2>
             <p className="mt-1 text-base text-muted-foreground">נקרא את הפרטים בשבילך, ואת תבדקו הכול במסך אחד לפני השמירה.</p>
           </div>
 
           {uploading ? (
-            <div role="status" className="flex items-center justify-center gap-3 rounded-xl bg-card px-4 py-10 text-lg ring-1 ring-foreground/10">
+            <div role="status" className="flex items-center justify-center gap-3 rounded-xl bg-card px-4 py-10 text-lg ring-1 ring-border">
               <Loader2 className="size-6 animate-spin motion-reduce:animate-none" aria-hidden="true" />
               מעלה את הקובץ…
             </div>
@@ -322,7 +322,7 @@ export function NewReceiptFlow({ data, today, canWrite }: Props) {
           )}
 
           {uploadError ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention">
+            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
               {uploadError}
             </p>
           ) : null}
@@ -332,14 +332,14 @@ export function NewReceiptFlow({ data, today, canWrite }: Props) {
       {step === "details" ? (
         <section aria-labelledby="details-heading" className="flex flex-col gap-5">
           <div>
-            <h2 id="details-heading" ref={headingRef} tabIndex={-1} className="text-xl font-semibold outline-none">
+            <h2 id="details-heading" ref={headingRef} tabIndex={-1} className="text-xl font-bold text-brand-ink outline-none">
               בדיקה אחרונה לפני שמירה
             </h2>
             <p className="mt-1 text-base text-muted-foreground">אפשר לשנות כל שדה בנגיעה.</p>
           </div>
 
           {doc ? (
-            <div className="flex items-center gap-3 rounded-xl bg-card p-3 ring-1 ring-foreground/10">
+            <div className="flex items-center gap-3 rounded-xl bg-card p-3 ring-1 ring-border">
               {doc.mime.startsWith("image/") ? (
                 // eslint-disable-next-line @next/next/no-img-element -- authenticated same-origin file route
                 <img src={`/api/files/${doc.id}`} alt="תצוגה מקדימה של הקבלה" className="size-20 shrink-0 rounded-lg bg-muted object-cover" />
@@ -410,7 +410,7 @@ export function NewReceiptFlow({ data, today, canWrite }: Props) {
 
           {members.length > 1 ? (
             <div className="flex flex-col gap-3">
-              <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card px-4 py-2 ring-1 ring-foreground/10">
+              <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card px-4 py-2 ring-1 ring-border">
                 <label htmlFor="split-toggle" className="flex flex-1 items-start gap-3 text-base">
                   <Split className="mt-1 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
                   <span>
@@ -442,7 +442,7 @@ export function NewReceiptFlow({ data, today, canWrite }: Props) {
           ) : null}
 
           {saveError ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention">
+            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
               {saveError}
             </p>
           ) : null}
@@ -510,7 +510,7 @@ export function NewReceiptFlow({ data, today, canWrite }: Props) {
 function OcrStatus({ ocr }: { ocr: OcrState }) {
   if (ocr.state === "idle") return null;
   return (
-    <div role="status" aria-live="polite" className="flex items-start gap-3 rounded-xl bg-card px-4 py-3 text-base ring-1 ring-foreground/10">
+    <div role="status" aria-live="polite" className="flex items-start gap-3 rounded-xl bg-card px-4 py-3 text-base ring-1 ring-border">
       {ocr.state === "running" ? (
         <>
           <Loader2 className="mt-0.5 size-5 shrink-0 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -588,14 +588,14 @@ function DoneStep({ result, onAnother }: { result: Extract<CreateReceiptData, { 
 
 function ItemCard({ item, showName }: { item: CreatedReceiptItem; showName: boolean }) {
   return (
-    <li className="flex flex-col gap-1 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+    <li className="flex flex-col gap-1 rounded-xl bg-card p-4 ring-1 ring-border">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-base font-medium">{showName ? item.memberName : "שולם"}</p>
-        <Money agorot={item.amountPaidAgorot} className="text-lg font-bold" />
+        <Money agorot={item.amountPaidAgorot} className="text-lg font-bold text-brand-navy" />
       </div>
       <p className="flex items-center justify-between gap-3 text-base">
         <span className="text-muted-foreground">צפוי לחזור</span>
-        {item.expectedRefundAgorot !== null ? <Money agorot={item.expectedRefundAgorot} className="font-semibold" /> : <UnknownAmount />}
+        {item.expectedRefundAgorot !== null ? <Money agorot={item.expectedRefundAgorot} className="font-bold text-brand-navy" /> : <UnknownAmount />}
       </p>
       {item.explanationHe ? <p className="text-sm text-muted-foreground">{item.explanationHe}</p> : null}
     </li>

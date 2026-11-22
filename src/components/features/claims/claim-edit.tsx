@@ -95,7 +95,7 @@ export function ClaimDetailsEditor({
             {(p) => <Input {...p} value={ref} onChange={(e) => setRef(e.target.value)} maxLength={60} dir="ltr" className="text-start" />}
           </FormField>
           {error ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
               {error}
             </p>
           ) : null}
@@ -177,9 +177,9 @@ export function ClaimExpenses({
       {expenses.length === 0 ? (
         <p className="text-base text-muted-foreground">עוד אין קבלות בבקשה.</p>
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10" data-slot="claim-expenses">
+        <ul className="divide-y overflow-hidden rounded-[12px] bg-card ring-1 ring-border" data-slot="claim-expenses">
           {expenses.map((e) => (
-            <li key={e.id} className="flex items-center gap-3 px-4 py-2.5">
+            <li key={e.id} className="flex min-h-14 items-center gap-3 px-4 py-2.5">
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-base font-medium">
                   {formatDate(e.serviceDate)}
@@ -189,7 +189,7 @@ export function ClaimExpenses({
                   צפוי: {e.expectedAgorot === null ? <UnknownAmount reason="עוד לא ידוע" /> : <Money agorot={e.expectedAgorot} />}
                 </span>
               </span>
-              <Money agorot={e.amountAgorot} className="text-base font-semibold" />
+              <Money agorot={e.amountAgorot} className="text-base font-bold text-brand-navy" />
               {editable ? (
                 <ConfirmDialog
                   title="להוציא את הקבלה מהבקשה?"
@@ -216,15 +216,15 @@ export function ClaimExpenses({
 
       {editable && addable.length > 0 ? (
         <div className="flex flex-col gap-2">
-          <h3 className="text-base font-semibold">קבלות של אותו ספק שאפשר להוסיף</h3>
-          <ul className="divide-y overflow-hidden rounded-xl ring-1 ring-foreground/10">
+          <h3 className="text-base font-bold text-brand-ink">קבלות של אותו ספק שאפשר להוסיף</h3>
+          <ul className="divide-y overflow-hidden rounded-[12px] ring-1 ring-border">
             {addable.map((e) => (
               <li key={e.id} className="flex items-center gap-3 px-4 py-2.5">
                 <span className="min-w-0 flex-1 text-base">
                   {formatDate(e.serviceDate)}
                   {e.receiptNumber ? <span className="text-muted-foreground"> · קבלה {e.receiptNumber}</span> : null}
                 </span>
-                <Money agorot={e.amountAgorot} className="text-base font-semibold" />
+                <Money agorot={e.amountAgorot} className="text-base font-bold text-brand-navy" />
                 <Button
                   variant="outline"
                   size="sm"

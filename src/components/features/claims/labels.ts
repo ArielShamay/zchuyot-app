@@ -46,9 +46,9 @@ export const INQUIRY_CHANNEL_LABEL: Record<InquiryChannelValue, string> = {
 /** User-language sections of the claims list. */
 export type ClaimSection = "action" | "waiting" | "done";
 export const CLAIM_SECTION_TITLE: Record<ClaimSection, string> = {
-  action: "צריך ממך משהו",
-  waiting: "בדרך אליך",
-  done: "הסתיימו",
+  action: "צריך לפעול",
+  waiting: "הוגשו, מחכות לתשובה",
+  done: "הושלמו",
 };
 export const CLAIM_SECTION_DESCRIPTION: Record<ClaimSection, string> = {
   action: "להשלים, להגיש או להחליט",
@@ -102,3 +102,10 @@ export function daysSince(from: Date | string, to: Date = new Date()): number {
   const b = new Date(formatIso(to) + "T00:00:00");
   return Math.round((b.getTime() - a.getTime()) / 86_400_000);
 }
+
+/** Group colours (spec section 5): bar/square colour, heading colour. */
+export const CLAIM_SECTION_COLOR: Record<ClaimSection, { bar: string; heading: string }> = {
+  action: { bar: "#A66811", heading: "#7A4B0C" },
+  waiting: { bar: "#265EB4", heading: "#283194" },
+  done: { bar: "#45C18B", heading: "#1F6B49" },
+};

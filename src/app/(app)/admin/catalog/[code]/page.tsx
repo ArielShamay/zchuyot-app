@@ -1,7 +1,6 @@
+import { PageHeader, PageSection } from "@/components/shared";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/shared/page-header";
-import { PageSection } from "@/components/shared/layout";
 import { SourceCitation } from "@/components/shared/source-citation";
 import { formatDate, formatMoney } from "@/components/shared/format";
 import { Badge } from "@/components/ui/badge";
@@ -70,7 +69,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
         {e.verified ? (
           <Badge variant="outline">מאומת{verification?.verifiedBy ? ` על ידי ${who(verification.verifiedBy)}` : ""}{verification?.at ? ` ב-${formatDate(verification.at)}` : ""}</Badge>
         ) : (
-          <Badge className="bg-attention-soft text-attention">לא מאומת</Badge>
+          <Badge className="bg-attention-soft text-attention-soft-foreground">לא מאומת</Badge>
         )}
         <bdi className="text-sm text-muted-foreground">{e.code}</bdi>
       </div>
@@ -104,13 +103,13 @@ export default async function Page({ params }: { params: Promise<{ code: string 
         {ratesSorted.length === 0 ? (
           <p className="text-base text-muted-foreground">אין תעריפים לזכות הזו.</p>
         ) : (
-          <div tabIndex={0} role="region" aria-label="טבלה, אפשר לגלול הצידה" className="relative overflow-x-auto rounded-xl bg-card ring-1 ring-foreground/10">
+          <div tabIndex={0} role="region" aria-label="טבלה, אפשר לגלול הצידה" className="relative overflow-x-auto rounded-[12px] bg-card ring-1 ring-border">
             <table className="w-full min-w-[48rem] text-start text-base">
               <caption className="sr-only">גרסאות תעריף</caption>
-              <thead className="border-b text-sm text-muted-foreground">
+              <thead className="bg-muted text-[13px] text-muted-foreground">
                 <tr>
                   {RATE_HEADERS.map((h, i) => (
-                    <th key={i} scope="col" className="p-3 text-start font-medium">
+                    <th key={i} scope="col" className="p-3 text-start font-semibold">
                       {h || <span className="sr-only">פעולות</span>}
                     </th>
                   ))}
@@ -145,7 +144,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
         ) : (
           <ul className="flex flex-col gap-3">
             {citations.map((c) => (
-              <li key={c.citationId} className="rounded-xl bg-card p-3 ring-1 ring-foreground/10">
+              <li key={c.citationId} className="rounded-[12px] bg-card p-3 ring-1 ring-border">
                 <SourceCitation url={c.url} fetchedAt={c.fetchedAt ?? new Date()} quote={c.quoteHe} title={c.title ?? undefined} />
               </li>
             ))}
@@ -159,7 +158,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
         ) : (
           <ul className="flex flex-col gap-2 text-base">
             {history.map((h, i) => (
-              <li key={i} className="rounded-lg bg-card p-3 ring-1 ring-foreground/10">
+              <li key={i} className="rounded-lg bg-card p-3 ring-1 ring-border">
                 {ACTION_HE[h.action] ?? h.action} · {who(h.actorUserId)} · {formatDate(h.at)}
               </li>
             ))}

@@ -16,7 +16,7 @@ export function AcceptInvite({ token, email }: { token: string; email: string })
         מחובר/ת בתור <bdi dir="ltr" className="font-semibold">{email}</bdi>. ההצטרפות אפשרית רק אם ההזמנה נשלחה לכתובת הזו.
       </p>
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base text-attention-soft-foreground">
           {error}
         </p>
       ) : null}

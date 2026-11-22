@@ -79,11 +79,11 @@ export function EntitlementControls({ code, initialState, isWallet, walletBalanc
       </FormField>
 
       {isWallet ? (
-        <div className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+        <div className="flex flex-col gap-3 rounded-[12px] bg-card p-4 ring-1 ring-border">
           <FormField label={`יתרה נוכחית בארנק השנתי (${year})`} description="אפשר לעדכן אחרי כל שימוש. אם לא ידוע, אפשר להשאיר ריק." showOptional>
             {(p) => <MoneyInput {...p} value={balance} onValueChange={setBalance} disabled={!canWrite} />}
           </FormField>
-          <Button variant="secondary" size="lg" onClick={saveBalance} disabled={!canWrite || pending} className="self-start">
+          <Button variant="outline" size="lg" onClick={saveBalance} disabled={!canWrite || pending} className="self-start">
             שמירת היתרה
           </Button>
         </div>

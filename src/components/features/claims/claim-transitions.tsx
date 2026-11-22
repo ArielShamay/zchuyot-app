@@ -166,7 +166,7 @@ export function ClaimTransitions({ claimId, status, allowed, gapRequired, defaul
     <>
       {others.length > 0 ? (
         <section aria-labelledby="transitions-heading" className="mb-8 flex flex-col gap-3">
-          <h2 id="transitions-heading" className="text-xl font-semibold">
+          <h2 id="transitions-heading" className="text-xl font-bold text-brand-ink">
             עדכון סטטוס
           </h2>
           <p className="text-base text-muted-foreground">מה קרה עם הבקשה? אפשר לבחור רק מה שרלוונטי כרגע.</p>
@@ -278,7 +278,7 @@ export function ClaimTransitions({ claimId, status, allowed, gapRequired, defaul
                 ) : null}
 
                 {error ? (
-                  <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+                  <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
                     {error}
                   </p>
                 ) : null}

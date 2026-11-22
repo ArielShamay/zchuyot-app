@@ -24,13 +24,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
         description="מה כבר חזר אליך, מה בדרך, ומה עוד אפשר להגיש."
         actions={
           <>
-            <Button asChild variant="secondary">
+            <Button asChild variant="outline">
               <Link href="/money/payslips">
                 <Banknote aria-hidden="true" />
                 תלושים
               </Link>
             </Button>
-            <Button asChild variant="secondary">
+            <Button asChild variant="outline">
               <Link href="/money/grants">
                 <CalendarDays aria-hidden="true" />
                 לוח מענקים
@@ -46,18 +46,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
             key={y}
             href={`/money?year=${y}`}
             aria-current={y === d.year ? "page" : undefined}
-            className={`inline-flex min-h-12 min-w-20 items-center justify-center rounded-lg px-4 text-base font-medium ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${y === d.year ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted"}`}
+            className={`inline-flex min-h-12 min-w-20 items-center justify-center rounded-full px-5 text-base font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${y === d.year ? "bg-brand-navy text-brand-navy-foreground" : "bg-card text-primary ring-1 ring-border hover:bg-secondary"}`}
           >
             {y}
           </Link>
         ))}
       </nav>
 
-      <section aria-label={`סיכום ${d.year}`} className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-3" data-testid="money-stats">
-        <StatCard label="התקבל" value={<Money agorot={s.receivedAgorot} />} tone="success" />
-        <StatCard label="בדרך" value={<Money agorot={s.inTransitAgorot} />} hint={hint(s.inTransitUnknownCount) ?? "בקשות שהוגשו וטרם שולמו"} href={`/claims?status=in_transit&year=${d.year}`} />
-        <StatCard label="טרם הוגש" value={<Money agorot={s.notSubmittedAgorot} />} hint={hint(s.notSubmittedUnknownCount) ?? "הוצאות שעוד לא בבקשה"} href="/submissions" />
-        <StatCard label="השתתפות עצמית" value={<Money agorot={s.selfParticipationAgorot} />} hint="ההפרש בין מה ששולם לתעריף הרשמי" />
+      <section aria-label={`סיכום ${d.year}`} className="mb-8 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-3" data-testid="money-stats">
+        <StatCard label="התקבל" value={<Money agorot={s.receivedAgorot} />} tone="success" valueClassName="text-3xl" />
+        <StatCard label="בדרך" tone="navy" valueClassName="text-3xl" value={<Money agorot={s.inTransitAgorot} />} hint={hint(s.inTransitUnknownCount) ?? "בקשות שהוגשו וטרם שולמו"} href={`/claims?status=in_transit&year=${d.year}`} />
+        <StatCard label="טרם הוגש" valueClassName="text-3xl text-brand-navy" value={<Money agorot={s.notSubmittedAgorot} />} hint={hint(s.notSubmittedUnknownCount) ?? "הוצאות שעוד לא בבקשה"} href="/submissions" />
+        <StatCard label="השתתפות עצמית" valueClassName="text-3xl text-brand-navy" value={<Money agorot={s.selfParticipationAgorot} />} hint="ההפרש בין מה ששולם לתעריף הרשמי" />
         <StatCard
           label="פער לא מוסבר"
           value={<Money agorot={s.unexplainedGapAgorot} />}
@@ -84,7 +84,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
         ) : (
           <div className="flex flex-col gap-4">
             {d.caps.length > 0 ? (
-              <ul className="flex flex-col gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10" data-testid="cap-list">
+              <ul className="flex flex-col gap-4 rounded-[12px] bg-card p-4 ring-1 ring-border" data-testid="cap-list">
                 {d.caps.map((c) => (
                   <li key={`${c.familyMemberId}|${c.entitlementId}`}>
                     <CapMeter label={`${c.memberName} · ${c.entitlementName}`} used={c.usedAgorot} cap={c.capAgorot} />

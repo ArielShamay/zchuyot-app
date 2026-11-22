@@ -55,23 +55,23 @@ export function LineMatcher({ line, suggestions, claims, grants, canWrite }: Pro
   }
 
   return (
-    <li className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10" data-testid="payslip-line" data-matched={line.matched ? "true" : "false"}>
+    <li className="flex flex-col gap-3 rounded-[12px] bg-card p-4 ring-1 ring-border" data-testid="payslip-line" data-matched={line.matched ? "true" : "false"}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
         <div className="min-w-0">
-          <h3 className="text-base font-semibold">{line.label}</h3>
+          <h3 className="text-base font-bold text-brand-ink">{line.label}</h3>
           <p className="text-sm text-muted-foreground">{line.code ? `קוד ${line.code}${line.codeLabel ? ` · ${line.codeLabel}` : ""}` : "ללא קוד"}</p>
         </div>
         <dl className="flex gap-5 text-end">
           <div>
             <dt className="text-sm text-muted-foreground">שוטף</dt>
-            <dd className="text-lg font-bold">
+            <dd className="text-lg font-bold text-brand-navy">
               <Money agorot={line.currentAgorot} />
             </dd>
           </div>
           {line.diffAgorot !== 0 ? (
             <div>
               <dt className="text-sm text-muted-foreground">הפרשים</dt>
-              <dd className="text-lg font-bold">
+              <dd className="text-lg font-bold text-brand-navy">
                 <Money agorot={line.diffAgorot} sign />
               </dd>
             </div>
@@ -91,7 +91,7 @@ export function LineMatcher({ line, suggestions, claims, grants, canWrite }: Pro
           {suggestions.length > 0 ? (
             <ul className="flex flex-col gap-3" aria-label="הצעות להתאמה">
               {suggestions.map((s, i) => (
-                <li key={i} className="flex flex-col gap-2 rounded-lg bg-accent/60 p-3">
+                <li key={i} className="flex flex-col gap-2 rounded-[12px] bg-accent/60 p-3">
                   <p className="text-sm font-medium text-accent-foreground">{confidenceText(s.confidence)}</p>
                   <p className="text-base">{s.reasonHe}</p>
                   <ul className="text-base">
@@ -137,7 +137,7 @@ export function LineMatcher({ line, suggestions, claims, grants, canWrite }: Pro
               />
             ) : (
               <div className="flex flex-wrap gap-2">
-                <Button variant="secondary" size="lg" onClick={() => setManual(true)} disabled={pending}>
+                <Button variant="outline" size="lg" onClick={() => setManual(true)} disabled={pending}>
                   שיוך ידני או פיצול
                 </Button>
                 <Button variant="ghost" size="lg" onClick={dismiss} disabled={pending}>
@@ -147,7 +147,7 @@ export function LineMatcher({ line, suggestions, claims, grants, canWrite }: Pro
             )
           ) : null}
           {error ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
               {error}
             </p>
           ) : null}

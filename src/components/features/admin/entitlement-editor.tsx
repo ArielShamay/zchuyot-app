@@ -164,7 +164,7 @@ export function EntitlementEditor({ code, initial }: { code: string; initial: Ed
         <Textarea value={v.eligibilityHe} onChange={(e) => set("eligibilityHe", e.target.value)} />
       </Field>
 
-      <fieldset className="flex flex-col gap-4 rounded-xl border p-4">
+      <fieldset className="flex flex-col gap-4 rounded-[12px] border p-4">
         <legend className="px-1 text-base font-semibold">כללי זכאות</legend>
         <div className="flex gap-2">
           <Button type="button" variant={rawMode ? "outline" : "secondary"} onClick={() => rawMode && switchMode(false)} aria-pressed={!rawMode}>
@@ -269,7 +269,7 @@ export function EntitlementEditor({ code, initial }: { code: string; initial: Ed
       </Field>
 
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
           {error}
         </p>
       ) : null}

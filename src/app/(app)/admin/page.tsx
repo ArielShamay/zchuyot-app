@@ -1,7 +1,6 @@
+import { PageHeader, PageSection } from "@/components/shared";
 import { BookOpen, FileSearch, Users } from "lucide-react";
 import Link from "next/link";
-import { PageHeader } from "@/components/shared/page-header";
-import { PageSection } from "@/components/shared/layout";
 import { StatCard } from "@/components/shared/cards";
 import { Button } from "@/components/ui/button";
 import { AREA_HE, PAYMENT_MODEL_HE, STATUS_HE, he } from "@/components/features/admin/labels";
@@ -18,8 +17,8 @@ const fmt = (iso: string) => new Date(iso).toLocaleString("he-IL", { dateStyle: 
 function Breakdown({ title, data, labels }: { title: string; data: Record<string, number>; labels: Record<string, string> }) {
   const entries = Object.entries(data).sort((a, b) => b[1] - a[1]);
   return (
-    <div className="rounded-xl bg-card p-4 ring-1 ring-foreground/10">
-      <h3 className="mb-2 text-base font-semibold">{title}</h3>
+    <div className="rounded-[12px] bg-card p-4 ring-1 ring-border">
+      <h3 className="mb-2 text-base font-bold text-brand-ink">{title}</h3>
       {entries.length === 0 ? (
         <p className="text-base text-muted-foreground">אין נתונים.</p>
       ) : (
@@ -45,7 +44,7 @@ export default async function Page() {
   return (
     <>
       <PageHeader title="ניהול" description="סקירה כללית למנהלי המערכת." />
-      <div role="note" className="mb-6 rounded-lg border border-attention/40 bg-attention-soft p-3 text-base font-medium text-attention">
+      <div role="note" className="mb-6 rounded-lg border border-attention/40 bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
         מותר להזין רק מידע ממקור רשמי
       </div>
 
@@ -64,7 +63,7 @@ export default async function Page() {
       </PageSection>
 
       <PageSection title="בדיקת מקורות אחרונה">
-        <div className="rounded-xl bg-card p-4 text-base ring-1 ring-foreground/10" data-testid="last-check">
+        <div className="rounded-[12px] bg-card p-4 text-base ring-1 ring-border" data-testid="last-check">
           {check.state === "running" ? (
             <p>בדיקה רצה כרגע.</p>
           ) : checked ? (

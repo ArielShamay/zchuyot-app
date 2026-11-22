@@ -1,11 +1,16 @@
-import { ClipboardList, PackageCheck } from "lucide-react";
+import { ClipboardList } from "lucide-react";
 import Link from "next/link";
-import { EmptyState, PageHeader, claimStatusLabel } from "@/components/shared";
-import { filterSummaryHe, matchesClaimFilters, parseClaimFilters } from "@/components/features/claims/filters";
-import { ClaimListRow } from "@/components/features/claims/claim-list-row";
+import { EmptyState, claimStatusLabel } from "@/components/shared";
 import {
-  CLAIM_SECTION_DESCRIPTION,
-  CLAIM_SECTION_TITLE,
+  filterSummaryHe,
+  matchesClaimFilters,
+  parseClaimFilters,
+} from "@/components/features/claims/filters";
+import { ClaimListRow } from "@/components/features/claims/claim-list-row";
+import { ClaimsGroup } from "@/components/features/claims/claims-group";
+import { ClaimsShell } from "@/components/features/claims/claims-shell";
+import {
+  CLAIM_SECTION_COLOR,
   CLAIM_SECTIONS,
   sectionOf,
 } from "@/components/features/claims/labels";
@@ -17,7 +22,12 @@ import { requireSession } from "@/server/session";
 export const metadata = { title: "בקשות" };
 export const dynamic = "force-dynamic";
 
-type SearchParams = Promise<{ provider?: string; year?: string; status?: string; gap?: string }>;
+type SearchParams = Promise<{
+  provider?: string;
+  year?: string;
+  status?: string;
+  gap?: string;
+}>;
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -26,78 +36,93 @@ function yearOf(c: { periodLabel: string | null; createdAt: Date }): number {
   return m ? Number(m[1]) : c.createdAt.getFullYear();
 }
 
-export default async function ClaimsPage({ searchParams }: { searchParams: SearchParams }) {
+export default async function ClaimsPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   const sp = await searchParams;
   const { tenant } = await requireSession();
-  const providerId = sp.provider && UUID.test(sp.provider) ? sp.provider : undefined;
+  const providerId =
+    sp.provider && UUID.test(sp.provider) ? sp.provider : undefined;
   const year = sp.year && /^\d{4}$/.test(sp.year) ? Number(sp.year) : undefined;
 
   const deep = parseClaimFilters(sp);
-  const [all, providers] = await Promise.all([listClaims(tenant, { limit: 500 }), listProviders(tenant)]);
+  const [all, providers] = await Promise.all([
+    listClaims(tenant, { limit: 500 }),
+    listProviders(tenant),
+  ]);
   const years = [...new Set(all.map(yearOf))].sort((a, b) => b - a);
-  const claims = all.filter((c) => (!providerId || c.providerId === providerId) && (!year || yearOf(c) === year) && matchesClaimFilters(c, deep));
+  const claims = all.filter(
+    (c) =>
+      (!providerId || c.providerId === providerId) &&
+      (!year || yearOf(c) === year) &&
+      matchesClaimFilters(c, deep),
+  );
   const deepActive = filterSummaryHe(deep, claimStatusLabel);
   const filtered = Boolean(providerId || year || deepActive.length > 0);
   const now = new Date();
 
-  return (
-    <>
-      <PageHeader
-        title="בקשות"
-        description="כל הבקשות להחזר, לפי מה שצריך ממך עכשיו."
-        actions={
-          <Button asChild variant="outline">
-            <Link href="/submissions">
-              <PackageCheck aria-hidden="true" />
-              סל הגשה חודשי
-            </Link>
+  const filterForm =
+    all.length > 0 ? (
+      <form
+        method="get"
+        className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+        aria-label="סינון בקשות"
+      >
+        {sp.gap === "unexplained" ? (
+          <input type="hidden" name="gap" value="unexplained" />
+        ) : null}
+        {sp.status ? (
+          <input type="hidden" name="status" value={sp.status} />
+        ) : null}
+        <label className="flex flex-col gap-1.5 text-base font-medium">
+          ספק
+          <NativeSelect name="provider" defaultValue={providerId ?? ""}>
+            <option value="">כל הספקים</option>
+            {providers.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </NativeSelect>
+        </label>
+        <label className="flex flex-col gap-1.5 text-base font-medium">
+          שנה
+          <NativeSelect name="year" defaultValue={year ? String(year) : ""}>
+            <option value="">כל השנים</option>
+            {years.map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
+            ))}
+          </NativeSelect>
+        </label>
+        <div className="flex gap-2">
+          <Button type="submit" variant="secondary">
+            סינון
           </Button>
-        }
-      />
-
-      {all.length > 0 ? (
-        <form method="get" className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end" aria-label="סינון בקשות">
-          {sp.gap === "unexplained" ? <input type="hidden" name="gap" value="unexplained" /> : null}
-          {sp.status ? <input type="hidden" name="status" value={sp.status} /> : null}
-          <label className="flex flex-col gap-1.5 text-base font-medium">
-            ספק
-            <NativeSelect name="provider" defaultValue={providerId ?? ""}>
-              <option value="">כל הספקים</option>
-              {providers.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </NativeSelect>
-          </label>
-          <label className="flex flex-col gap-1.5 text-base font-medium">
-            שנה
-            <NativeSelect name="year" defaultValue={year ? String(year) : ""}>
-              <option value="">כל השנים</option>
-              {years.map((y) => (
-                <option key={y} value={y}>
-                  {y}
-                </option>
-              ))}
-            </NativeSelect>
-          </label>
-          <div className="flex gap-2">
-            <Button type="submit" variant="secondary">
-              סינון
+          {filtered ? (
+            <Button asChild variant="ghost">
+              <Link href="/claims">ניקוי</Link>
             </Button>
-            {filtered ? (
-              <Button asChild variant="ghost">
-                <Link href="/claims">ניקוי</Link>
-              </Button>
-            ) : null}
-          </div>
-        </form>
-      ) : null}
+          ) : null}
+        </div>
+      </form>
+    ) : null;
 
+  return (
+    <ClaimsShell filterForm={filterForm} newClaimHref="/receipts/new">
       {deepActive.length > 0 ? (
-        <p className="mb-4 text-base text-muted-foreground" data-testid="claims-active-filter">
+        <p
+          className="mb-4 text-base text-muted-foreground"
+          data-testid="claims-active-filter"
+        >
           מוצגות רק: {deepActive.join(" · ")}.{" "}
-          <Link href="/claims" className="inline-flex min-h-12 items-center font-medium text-primary underline underline-offset-4">
+          <Link
+            href="/claims"
+            className="inline-flex min-h-12 items-center font-medium text-primary underline underline-offset-4"
+          >
             הצגת הכול
           </Link>
         </p>
@@ -129,39 +154,46 @@ export default async function ClaimsPage({ searchParams }: { searchParams: Searc
           {CLAIM_SECTIONS.map((section) => {
             const rows = claims.filter((c) => sectionOf(c.status) === section);
             if (rows.length === 0) return null;
+            const known = rows.filter((c) => c.expectedAgorot !== null);
             return (
-              <section key={section} aria-labelledby={`sec-${section}`} className="flex flex-col gap-2" data-section={section}>
-                <div className="px-1">
-                  <h2 id={`sec-${section}`} className="text-lg font-semibold">
-                    {CLAIM_SECTION_TITLE[section]}
-                    <span className="ms-2 text-base font-normal text-muted-foreground">({rows.length})</span>
-                  </h2>
-                  <p className="text-sm text-muted-foreground">{CLAIM_SECTION_DESCRIPTION[section]}</p>
-                </div>
-                <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
-                  {rows.map((c) => (
-                    <ClaimListRow
-                      key={c.id}
-                      now={now}
-                      claim={{
-                        id: c.id,
-                        providerName: c.providerName,
-                        periodLabel: c.periodLabel,
-                        status: c.status,
-                        requestedAgorot: c.requestedAgorot,
-                        expectedAgorot: c.expectedAgorot,
-                        receivedAgorot: c.receivedAgorot,
-                        expenseCount: c.expenseCount,
-                        submittedAt: c.submittedAt,
-                      }}
-                    />
-                  ))}
-                </ul>
-              </section>
+              <ClaimsGroup
+                key={section}
+                section={section}
+                count={rows.length}
+                totalPaidAgorot={rows.reduce(
+                  (t, c) => t + c.requestedAgorot,
+                  0,
+                )}
+                totalExpectedAgorot={known.reduce(
+                  (t, c) => t + (c.expectedAgorot ?? 0),
+                  0,
+                )}
+                unknownExpected={rows.length - known.length}
+                addHref="/receipts/new"
+              >
+                {rows.map((c) => (
+                  <ClaimListRow
+                    key={c.id}
+                    now={now}
+                    color={CLAIM_SECTION_COLOR[section].bar}
+                    claim={{
+                      id: c.id,
+                      providerName: c.providerName,
+                      periodLabel: c.periodLabel,
+                      status: c.status,
+                      requestedAgorot: c.requestedAgorot,
+                      expectedAgorot: c.expectedAgorot,
+                      receivedAgorot: c.receivedAgorot,
+                      expenseCount: c.expenseCount,
+                      submittedAt: c.submittedAt,
+                    }}
+                  />
+                ))}
+              </ClaimsGroup>
             );
           })}
         </div>
       )}
-    </>
+    </ClaimsShell>
   );
 }

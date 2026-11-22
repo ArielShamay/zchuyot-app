@@ -51,13 +51,13 @@ export function ApprovalsSection({ providerId, approvals, entitlements, members,
   return (
     <div className="flex flex-col gap-3">
       {approvals.length === 0 ? (
-        <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-foreground/10">
+        <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-border">
           עוד לא הוספת התחייבות לספק הזה. אם האגף אישר מספר טיפולים, כדאי להוסיף אותה כדי לעקוב אחרי המכסה.
         </p>
       ) : (
         <ul className="flex flex-col gap-3">
           {approvals.map((a) => (
-            <li key={a.id} className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+            <li key={a.id} className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-border">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <p className="text-base font-semibold">{a.entitlementName}</p>
@@ -256,7 +256,7 @@ function ApprovalForm({
         {(p) => <Textarea {...p} value={notes} maxLength={500} onChange={(e) => setNotes(e.target.value)} />}
       </FormField>
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
           {error}
         </p>
       ) : null}

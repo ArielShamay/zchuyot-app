@@ -23,9 +23,9 @@ export function ResetForm({ token }: { token: string }) {
 
   if (!token) {
     return (
-      <Card>
+      <Card className="[--card-spacing:--spacing(6)]">
         <CardHeader>
-          <CardTitle role="heading" aria-level={1} className="text-2xl">הקישור לא תקין</CardTitle>
+          <CardTitle role="heading" aria-level={1} className="text-2xl font-bold text-brand-ink">הקישור לא תקין</CardTitle>
           <CardDescription className="text-base">אפשר לבקש קישור חדש לאיפוס הסיסמה.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -51,14 +51,14 @@ export function ResetForm({ token }: { token: string }) {
   }
 
   return (
-    <Card>
+    <Card className="[--card-spacing:--spacing(6)]">
       <CardHeader>
-        <CardTitle role="heading" aria-level={1} className="text-2xl">בחירת סיסמה חדשה</CardTitle>
+        <CardTitle role="heading" aria-level={1} className="text-2xl font-bold text-brand-ink">בחירת סיסמה חדשה</CardTitle>
         <CardDescription className="text-base">לפחות 10 תווים.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         {error ? (
-          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention">
+          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
             {error}
           </p>
         ) : null}

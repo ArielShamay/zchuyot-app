@@ -1,6 +1,5 @@
+import { PageHeader, PageSection } from "@/components/shared";
 import Link from "next/link";
-import { PageHeader } from "@/components/shared/page-header";
-import { PageSection } from "@/components/shared/layout";
 import { formatDate } from "@/components/shared/format";
 import { Badge } from "@/components/ui/badge";
 import { ImportPanel, ResolveButton, SnapshotViewer, SourceCheckPanel } from "@/components/features/admin/source-panels";
@@ -53,7 +52,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
       <PageSection title="תור סקירה" description="שינויים וחדשים מהייבוא ומבדיקות המקורות.">
         {review.length === 0 ? (
-          <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-foreground/10">אין פריטים פתוחים. הכול טופל.</p>
+          <p className="rounded-[12px] bg-card p-4 text-base text-muted-foreground ring-1 ring-border">אין פריטים פתוחים. הכול טופל.</p>
         ) : (
           <ul className="flex flex-col gap-3" aria-label="פריטים פתוחים בתור הסקירה">
             {review.map((r) => {
@@ -61,9 +60,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               const url = r.sourceUrl ?? (typeof r.details.url === "string" ? r.details.url : null);
               const fields = Array.isArray(r.details.changedFields) ? (r.details.changedFields as string[]) : null;
               return (
-                <li key={r.id} className="flex flex-col gap-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:flex-row sm:items-center sm:justify-between">
+                <li key={r.id} className="flex flex-col gap-2 rounded-[12px] bg-card p-4 ring-1 ring-border sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0 text-base">
-                    <Badge className="bg-attention-soft text-attention">{he(REVIEW_KIND_HE, r.kind)}</Badge>{" "}
+                    <Badge className="bg-attention-soft text-attention-soft-foreground">{he(REVIEW_KIND_HE, r.kind)}</Badge>{" "}
                     {code ? (
                       <Link href={`/admin/catalog/${code}`} className="font-medium text-primary underline underline-offset-4">
                         {code}
@@ -88,18 +87,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
 
       <PageSection title="מקורות שמורים" description={`${sources.length} מקורות.`}>
         {sources.length === 0 ? (
-          <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-foreground/10">עוד אין מקורות. אחרי ייבוא הקטלוג הם יופיעו כאן.</p>
+          <p className="rounded-[12px] bg-card p-4 text-base text-muted-foreground ring-1 ring-border">עוד אין מקורות. אחרי ייבוא הקטלוג הם יופיעו כאן.</p>
         ) : (
-          <div tabIndex={0} role="region" aria-label="טבלה, אפשר לגלול הצידה" className="relative overflow-x-auto rounded-xl bg-card ring-1 ring-foreground/10">
+          <div tabIndex={0} role="region" aria-label="טבלה, אפשר לגלול הצידה" className="relative overflow-x-auto rounded-[12px] bg-card ring-1 ring-border">
             <table className="w-full min-w-[48rem] text-start text-base">
               <caption className="sr-only">מקורות רשמיים</caption>
-              <thead className="border-b text-sm text-muted-foreground">
+              <thead className="bg-muted text-[13px] text-muted-foreground">
                 <tr>
-                  <th scope="col" className="p-3 text-start font-medium">כותרת וכתובת</th>
-                  <th scope="col" className="p-3 text-start font-medium">נשמר ב</th>
-                  <th scope="col" className="p-3 text-start font-medium">טביעת אצבע</th>
-                  <th scope="col" className="p-3 text-start font-medium">זכויות מקושרות</th>
-                  <th scope="col" className="p-3 text-start font-medium"><span className="sr-only">טקסט</span></th>
+                  <th scope="col" className="p-3 text-start font-semibold">כותרת וכתובת</th>
+                  <th scope="col" className="p-3 text-start font-semibold">נשמר ב</th>
+                  <th scope="col" className="p-3 text-start font-semibold">טביעת אצבע</th>
+                  <th scope="col" className="p-3 text-start font-semibold">זכויות מקושרות</th>
+                  <th scope="col" className="p-3 text-start font-semibold"><span className="sr-only">טקסט</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -110,7 +109,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                       <a href={x.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="break-all text-start text-sm text-primary underline underline-offset-4">
                         {x.url}
                       </a>
-                      {x.snapshotChanged ? <div className="mt-1"><Badge className="bg-attention-soft text-attention">הדף השתנה מאז הייבוא</Badge></div> : null}
+                      {x.snapshotChanged ? <div className="mt-1"><Badge className="bg-attention-soft text-attention-soft-foreground">הדף השתנה מאז הייבוא</Badge></div> : null}
                     </td>
                     <td className="p-3">{x.fetchedAt ? formatDate(x.fetchedAt) : "לא ידוע"}</td>
                     <td className="p-3"><bdi className="font-mono text-xs">{x.contentSha256 ? x.contentSha256.slice(0, 10) : "-"}</bdi></td>

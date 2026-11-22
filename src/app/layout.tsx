@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Heebo } from "next/font/google";
+import { Open_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { ThemeProvider } from "@/components/shared/theme-provider";
 import { SwRegister } from "@/components/shared/sw-register";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-const heebo = Heebo({
-  variable: "--font-heebo",
+const openSans = Open_Sans({
+  variable: "--font-open-sans",
   subsets: ["hebrew", "latin"],
+  weight: ["300", "400", "600", "700"],
   display: "swap",
 });
 
@@ -23,22 +23,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#2a7a96" },
-    { media: "(prefers-color-scheme: dark)", color: "#1b2733" },
-  ],
+  themeColor: "#265EB4",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="he" dir="rtl" className={`${heebo.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="he" dir="rtl" className={`${openSans.variable} h-full antialiased`}>
       <body className="min-h-full">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <TooltipProvider>{children}</TooltipProvider>
-          <Toaster position="top-center" dir="rtl" />
-        </ThemeProvider>
+        <TooltipProvider>{children}</TooltipProvider>
+        <Toaster position="top-center" dir="rtl" />
         <SwRegister />
       </body>
     </html>

@@ -59,9 +59,9 @@ export function LearnedRateCard({ providerId, suggestion, currentAgorot, canWrit
         </div>
       ) : null}
       {currentAgorot !== null ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-card p-4 ring-1 ring-border">
           <p className="text-base">
-            התעריף שנלמד ליחידה: <Money agorot={currentAgorot} className="font-semibold" />
+            התעריף שנלמד ליחידה: <Money agorot={currentAgorot} className="font-bold text-brand-navy" />
           </p>
           {canWrite ? (
             <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => void apply(null)}>
@@ -70,7 +70,7 @@ export function LearnedRateCard({ providerId, suggestion, currentAgorot, canWrit
           ) : null}
         </div>
       ) : !suggestion ? (
-        <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-foreground/10">
+        <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-border">
           אחרי כמה תשלומים מהאגף נוכל להציע כאן את התעריף שבפועל מוחזר, ולדייק את הצפי.
         </p>
       ) : null}

@@ -56,7 +56,7 @@ export function SplitSection({ members, rows, onRowsChange, total, unitNoun, err
         <ul className="flex flex-col gap-2">
           {members.map((m) => (
             <li key={m.id}>
-              <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl bg-card px-4 py-2 ring-1 ring-foreground/10 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ring">
+              <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl bg-card px-4 py-2 ring-1 ring-border has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-ring">
                 <Checkbox checked={selected.has(m.id)} onCheckedChange={(c) => toggle(m.id, c === true)} className="size-6" />
                 <span className="flex flex-col">
                   <span className="text-base font-medium">{m.name}</span>
@@ -79,7 +79,7 @@ export function SplitSection({ members, rows, onRowsChange, total, unitNoun, err
           </div>
           <ul className="flex flex-col gap-3">
             {rows.map((r) => (
-              <li key={r.memberId} className="flex flex-col gap-2 rounded-lg bg-card p-3 ring-1 ring-foreground/10">
+              <li key={r.memberId} className="flex flex-col gap-2 rounded-lg bg-card p-3 ring-1 ring-border">
                 <p className="text-base font-medium">{nameOf(r.memberId)}</p>
                 <FormField label="סכום">
                   {(p) => <MoneyInput {...p} value={r.amountAgorot} onValueChange={(n) => update(r.memberId, { amountAgorot: n })} />}

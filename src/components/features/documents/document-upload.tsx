@@ -110,7 +110,7 @@ export function DocumentUploadButton({ label = "העלאת מסמך", defaultKin
           }}
         >
           {file ? (
-            <div className="flex items-center gap-3 rounded-xl bg-card p-3 ring-1 ring-foreground/10">
+            <div className="flex items-center gap-3 rounded-xl bg-card p-3 ring-1 ring-border">
               <FileUp className="size-6 shrink-0 text-primary" aria-hidden="true" />
               <p className="min-w-0 flex-1 truncate text-base font-medium">
                 {file.name} <span className="font-normal text-muted-foreground">· {formatFileSize(file.size)}</span>
@@ -165,7 +165,7 @@ export function DocumentUploadButton({ label = "העלאת מסמך", defaultKin
           ) : null}
 
           {error ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention">
+            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
               {error}
             </p>
           ) : null}

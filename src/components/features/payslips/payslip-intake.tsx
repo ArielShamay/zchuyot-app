@@ -53,11 +53,11 @@ export function PayslipIntake({ codes, existingMonths }: Props) {
   if (draft) return <ReviewForm draft={draft} setDraft={setDraft} codes={codes} existingMonths={existingMonths} notice={notice} onCancel={() => { setDraft(null); setNotice(null); }} />;
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10" data-testid="payslip-intake">
-      <h2 className="text-lg font-semibold">הוספת תלוש</h2>
+    <div className="flex flex-col gap-4 rounded-[12px] bg-card p-4 ring-1 ring-border" data-testid="payslip-intake">
+      <h2 className="text-lg font-bold text-brand-ink">הוספת תלוש</h2>
       <FileDrop onFiles={onFiles} accept="application/pdf" downscale={false} maxSizeMB={4} disabled={busy} title={busy ? "קורא את התלוש…" : "העלאת תלוש PDF"} hint="קובץ PDF של תלוש התגמולים, עד 4MB. נקרא אצלנו, ואת השורות תאשרו לפני שמירה." />
       {notice ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
           {notice}
         </p>
       ) : null}
@@ -66,7 +66,7 @@ export function PayslipIntake({ codes, existingMonths }: Props) {
         או
         <span className="h-px flex-1 bg-border" />
       </div>
-      <Button variant="secondary" size="lg" onClick={() => setDraft({ documentId: null, month: "", lines: [emptyLine()], total: null, parsed: false, confidence: null, source: null })} className="self-start">
+      <Button variant="outline" size="lg" onClick={() => setDraft({ documentId: null, month: "", lines: [emptyLine()], total: null, parsed: false, confidence: null, source: null })} className="self-start">
         <FileText aria-hidden="true" />
         הזנת שורות ידנית
       </Button>
@@ -126,11 +126,11 @@ function ReviewForm({ draft, setDraft, codes, existingMonths, notice, onCancel }
   return (
     <div className="flex flex-col gap-5" data-testid="payslip-review">
       <div>
-        <h2 className="text-xl font-semibold">בדיקת שורות התלוש</h2>
+        <h2 className="text-xl font-bold text-brand-ink">בדיקת שורות התלוש</h2>
         {confidenceText ? <p className="text-base text-muted-foreground">{confidenceText}{draft.source === "ai" ? " (נקרא בעזרת בינה מלאכותית)" : ""}</p> : <p className="text-base text-muted-foreground">מזינים את השורות כפי שהן מופיעות בתלוש.</p>}
         <p className="text-base text-muted-foreground">שום דבר לא נשמר עד שתאשרו.</p>
       </div>
-      {notice ? <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">{notice}</p> : null}
+      {notice ? <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">{notice}</p> : null}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="חודש התלוש" required>
@@ -146,9 +146,9 @@ function ReviewForm({ draft, setDraft, codes, existingMonths, notice, onCancel }
         {draft.lines.map((l, idx) => {
           const known = codes.some((c) => c.code === l.code);
           return (
-            <li key={l.key} className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10" data-testid="payslip-line-edit">
+            <li key={l.key} className="flex flex-col gap-3 rounded-[12px] bg-card p-4 ring-1 ring-border" data-testid="payslip-line-edit">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-base font-semibold">שורה {idx + 1}</h3>
+                <h3 className="text-base font-bold text-brand-ink">שורה {idx + 1}</h3>
                 {draft.lines.length > 1 ? (
                   <Button variant="ghost" size="sm" onClick={() => setDraft({ ...draft, lines: draft.lines.filter((x) => x.key !== l.key) })} aria-label={`הסרת שורה ${idx + 1}`}>
                     <Trash2 aria-hidden="true" />
@@ -165,7 +165,7 @@ function ReviewForm({ draft, setDraft, codes, existingMonths, notice, onCancel }
                       const c = codes.find((x) => x.code === e.target.value);
                       setLine(l.key, { code: e.target.value, label: l.label.trim() ? l.label : (c?.label ?? l.label) });
                     }}
-                    className="h-12 w-full rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="h-12 w-full rounded-xl border border-input bg-field px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                   >
                     <option value="">ללא קוד / אחר</option>
                     {l.code && !known ? <option value={l.code}>{l.code}</option> : null}
@@ -192,7 +192,7 @@ function ReviewForm({ draft, setDraft, codes, existingMonths, notice, onCancel }
           );
         })}
       </ol>
-      <Button variant="secondary" size="lg" className="self-start" onClick={() => setDraft({ ...draft, lines: [...draft.lines, emptyLine()] })}>
+      <Button variant="outline" size="lg" className="self-start" onClick={() => setDraft({ ...draft, lines: [...draft.lines, emptyLine()] })}>
         <Plus aria-hidden="true" />
         הוספת שורה
       </Button>
@@ -201,7 +201,7 @@ function ReviewForm({ draft, setDraft, codes, existingMonths, notice, onCancel }
         סך השוטף בשורות: <Money agorot={sumCurrent} />
       </p>
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
           {error}
         </p>
       ) : null}

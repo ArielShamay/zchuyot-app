@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { AuthFrame } from "@/components/features/auth/auth-frame";
 import { AcceptInvite } from "@/components/features/settings/accept-invite";
 import { getSession } from "@/server/session";
 
@@ -14,13 +15,10 @@ export default async function InvitePage({ searchParams }: { searchParams: Promi
   const session = valid ? await getSession() : null;
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-4 py-10">
-      <div className="text-center">
-        <p className="text-4xl font-bold text-primary">זכויות</p>
-      </div>
-      <Card>
+    <AuthFrame>
+      <Card className="[--card-spacing:--spacing(6)]">
         <CardHeader>
-          <CardTitle className="text-xl">הוזמנת להצטרף כמלווה</CardTitle>
+          <CardTitle role="heading" aria-level={1} className="text-xl font-bold text-brand-ink">הוזמנת להצטרף כמלווה</CardTitle>
           <CardDescription className="text-base">
             מישהו הזמין אותך לעזור במעקב אחרי בקשות החזר ותשלומים. תראה רק את משק הבית שהוזמנת אליו, בהרשאה שהוא קבע.
           </CardDescription>
@@ -48,6 +46,6 @@ export default async function InvitePage({ searchParams }: { searchParams: Promi
           )}
         </CardContent>
       </Card>
-    </main>
+    </AuthFrame>
   );
 }

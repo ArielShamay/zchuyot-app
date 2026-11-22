@@ -56,7 +56,7 @@ function UserRow({ u, isSelf }: { u: UserRowView; isSelf: boolean }) {
       <td className="p-3">{new Date(u.createdAt).toLocaleDateString("he-IL")}</td>
       <td className="p-3">{u.householdCount}</td>
       <td className="p-3">
-        {u.banned ? <Badge className="bg-attention-soft text-attention">חסום</Badge> : <Badge variant="outline">פעיל</Badge>}
+        {u.banned ? <Badge className="bg-attention-soft text-attention-soft-foreground">חסום</Badge> : <Badge variant="outline">פעיל</Badge>}
       </td>
       <td className="p-3">
         {u.banned ? (
@@ -79,17 +79,17 @@ function UserRow({ u, isSelf }: { u: UserRowView; isSelf: boolean }) {
 
 export function UsersTable({ users, selfId }: { users: UserRowView[]; selfId: string }) {
   return (
-    <div tabIndex={0} role="region" aria-label="טבלה, אפשר לגלול הצידה" className="relative overflow-x-auto rounded-xl bg-card ring-1 ring-foreground/10">
+    <div tabIndex={0} role="region" aria-label="טבלה, אפשר לגלול הצידה" className="relative overflow-x-auto rounded-[12px] bg-card ring-1 ring-border">
       <table className="w-full min-w-[48rem] text-start text-base">
         <caption className="sr-only">משתמשי המערכת</caption>
-        <thead className="border-b text-sm text-muted-foreground">
+        <thead className="bg-muted text-[13px] text-muted-foreground">
           <tr>
-            <th scope="col" className="p-3 text-start font-medium">משתמש</th>
-            <th scope="col" className="p-3 text-start font-medium">תפקיד</th>
-            <th scope="col" className="p-3 text-start font-medium">נרשם</th>
-            <th scope="col" className="p-3 text-start font-medium">משקי בית</th>
-            <th scope="col" className="p-3 text-start font-medium">מצב</th>
-            <th scope="col" className="p-3 text-start font-medium"><span className="sr-only">פעולות</span></th>
+            <th scope="col" className="p-3 text-start font-semibold">משתמש</th>
+            <th scope="col" className="p-3 text-start font-semibold">תפקיד</th>
+            <th scope="col" className="p-3 text-start font-semibold">נרשם</th>
+            <th scope="col" className="p-3 text-start font-semibold">משקי בית</th>
+            <th scope="col" className="p-3 text-start font-semibold">מצב</th>
+            <th scope="col" className="p-3 text-start font-semibold"><span className="sr-only">פעולות</span></th>
           </tr>
         </thead>
         <tbody>

@@ -48,8 +48,8 @@ export function SourceCheckPanel({ initial }: { initial: CheckStatus }) {
   const pct = status.progress && status.progress.total ? Math.round((status.progress.done / status.progress.total) * 100) : null;
 
   return (
-    <section aria-labelledby="check-h" className="mb-8 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
-      <h2 id="check-h" className="text-xl font-semibold">
+    <section aria-labelledby="check-h" className="mb-8 rounded-[12px] bg-card p-4 ring-1 ring-border">
+      <h2 id="check-h" className="text-xl font-bold text-brand-ink md:text-2xl">
         בדיקת שינויים במקורות
       </h2>
       <p className="mb-3 text-base text-muted-foreground">
@@ -73,7 +73,7 @@ export function SourceCheckPanel({ initial }: { initial: CheckStatus }) {
         בדיקת שינויים במקורות
       </Button>
       {error ? (
-        <p role="alert" className="mt-3 rounded-lg bg-attention-soft p-3 text-base font-medium text-attention">
+        <p role="alert" className="mt-3 rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
           {error}
         </p>
       ) : null}
@@ -117,8 +117,8 @@ export function ImportPanel() {
   const [out, setOut] = useState<{ report: ImportReport; text: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   return (
-    <section aria-labelledby="import-h" className="mb-8 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
-      <h2 id="import-h" className="text-xl font-semibold">
+    <section aria-labelledby="import-h" className="mb-8 rounded-[12px] bg-card p-4 ring-1 ring-border">
+      <h2 id="import-h" className="text-xl font-bold text-brand-ink md:text-2xl">
         ייבוא קטלוג מחדש
       </h2>
       <p className="mb-3 text-base text-muted-foreground">קורא את קבצי הקטלוג (catalog/data) ומעדכן את הזכויות, התעריפים והציטוטים. שינויים ידניים באותם שדות יידרסו, והאימות יתאפס.</p>
@@ -142,14 +142,14 @@ export function ImportPanel() {
         {pending ? "מייבא…" : "ייבוא קטלוג מחדש"}
       </Button>
       {error ? (
-        <p role="alert" className="mt-3 rounded-lg bg-attention-soft p-3 text-base font-medium text-attention">
+        <p role="alert" className="mt-3 rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
           {error}
         </p>
       ) : null}
       {out ? (
         <div className="mt-3" data-testid="import-report">
           {out.report.errors.length > 0 ? (
-            <p role="alert" className="mb-2 rounded-lg bg-attention-soft p-3 text-base text-attention">
+            <p role="alert" className="mb-2 rounded-lg bg-attention-soft p-3 text-base text-attention-soft-foreground">
               {out.report.errors.length} הערות בקבצים. פרטים בדוח.
             </p>
           ) : null}
@@ -227,7 +227,7 @@ export function SnapshotViewer({ text }: { text: string }) {
           </>
         ) : null}
       </div>
-      <div className="max-h-[32rem] overflow-auto whitespace-pre-wrap rounded-xl bg-card p-4 text-base leading-relaxed ring-1 ring-foreground/10" tabIndex={0} aria-label="טקסט המקור השמור">
+      <div className="max-h-[32rem] overflow-auto whitespace-pre-wrap rounded-[12px] bg-card p-4 text-base leading-relaxed ring-1 ring-border" tabIndex={0} aria-label="טקסט המקור השמור">
         {parts
           ? parts.map((p, i) => {
               if (!p.hit) return <span key={i}>{p.t}</span>;

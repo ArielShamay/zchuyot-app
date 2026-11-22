@@ -130,7 +130,7 @@ export function DeadlineChip({ date, now, prefix, className }: DeadlineChipProps
       suppressHydrationWarning
       className={cn(
         "inline-flex min-h-7 w-fit items-center gap-1.5 rounded-full px-3 py-0.5 text-sm font-medium whitespace-nowrap",
-        soon ? "bg-attention-soft text-attention ring-1 ring-attention/30" : "bg-muted text-foreground ring-1 ring-foreground/10",
+        soon ? "bg-attention-soft text-attention-soft-foreground ring-1 ring-attention/30" : "bg-muted text-foreground ring-1 ring-border",
         className,
       )}
     >

@@ -79,23 +79,23 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       />
 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
-        <section aria-label="סכומים" className="grid gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:grid-cols-2">
+        <section aria-label="סכומים" className="grid gap-3 rounded-xl bg-card p-5 ring-1 ring-border sm:grid-cols-2">
           <div>
             <p className="text-sm text-muted-foreground">שילמת</p>
-            <p className="text-2xl font-bold">
+            <p className="text-2xl font-bold text-brand-navy">
               <Money agorot={expense.amountPaidAgorot} />
             </p>
             <p className="text-sm text-muted-foreground">{expense.vatIncluded ? "כולל מע״מ" : "לא כולל מע״מ"}</p>
           </div>
           <div>
             <p className="text-sm text-muted-foreground">צפוי לחזור</p>
-            <p className="text-2xl font-bold">{expense.expectedRefundAgorot !== null ? <Money agorot={expense.expectedRefundAgorot} /> : <UnknownAmount className="text-base font-normal" />}</p>
+            <p className="text-2xl font-bold text-brand-navy">{expense.expectedRefundAgorot !== null ? <Money agorot={expense.expectedRefundAgorot} /> : <UnknownAmount className="text-base font-normal" />}</p>
           </div>
           {expense.expectedExplanationHe ? <p className="text-base text-muted-foreground sm:col-span-2">{expense.expectedExplanationHe}</p> : null}
         </section>
 
         <PageSection title="פרטים" className="mb-0">
-          <dl className="grid gap-x-6 gap-y-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:grid-cols-2">
+          <dl className="grid gap-x-6 gap-y-3 rounded-xl bg-card p-4 ring-1 ring-border sm:grid-cols-2">
             <Detail label="ספק" value={provider ? `${provider.name} · ${providerKindLabel(provider.kind)}` : "—"} href={provider ? `/providers/${provider.id}` : undefined} />
             <Detail label="עבור" value={member ? `${member.name}${relationLabel(member.relation) ? ` · ${relationLabel(member.relation)}` : ""}` : "—"} />
             <Detail label="סוג הזכות" value={entitlement?.nameHe ?? "—"} />
@@ -109,7 +109,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </PageSection>
 
         <PageSection title="בקשה להחזר" className="mb-0">
-          <div className="flex flex-col gap-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+          <div className="flex flex-col gap-2 rounded-xl bg-card p-4 ring-1 ring-border">
             {claim ? (
               <>
                 <div className="flex flex-wrap items-center gap-2">
@@ -139,13 +139,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
         <PageSection title="הקובץ" className="mb-0">
           {doc ? (
-            <div className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+            <div className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-border">
               {doc.mime.startsWith("image/") ? (
                 // eslint-disable-next-line @next/next/no-img-element -- authenticated same-origin file route
                 <img src={`/api/files/${doc.id}`} alt="הקבלה שהועלתה" className="max-h-[32rem] w-full rounded-lg bg-muted object-contain" />
               ) : (
                 <div className="flex items-center gap-3 text-base">
-                  <span className="flex size-14 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                  <span className="flex size-14 items-center justify-center rounded-xl bg-accent text-primary">
                     <FileText className="size-7" aria-hidden="true" />
                   </span>
                   <span>קובץ PDF{doc.originalName ? `: ${doc.originalName}` : ""}</span>
@@ -170,7 +170,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               </div>
             </div>
           ) : (
-            <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-foreground/10">לקבלה הזו אין קובץ מצורף. הוזנה ידנית.</p>
+            <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-border">לקבלה הזו אין קובץ מצורף. הוזנה ידנית.</p>
           )}
         </PageSection>
 

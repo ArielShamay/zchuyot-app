@@ -20,7 +20,7 @@ const STATUS_TEXT = {
 } as const;
 
 const BackLink = (
-  <Link href="/rights" className="inline-flex min-h-8 items-center gap-1 text-primary underline underline-offset-4">
+  <Link href="/rights" className="inline-flex min-h-11 items-center gap-1 text-primary underline underline-offset-4">
     <ArrowRight className="size-4 ltr:rotate-180" aria-hidden="true" />
     לכל הזכויות
   </Link>
@@ -69,12 +69,12 @@ export default async function Page({ params }: { params: Promise<{ code: string 
         description={`${areaLabel(e.area)} · ${paymentModelLabel(e.paymentModel)}`}
         actions={
           result ? (
-            <span className="inline-flex min-h-8 items-center rounded-full bg-secondary px-3 text-sm font-medium text-secondary-foreground">{STATUS_TEXT[result.status]}</span>
+            <span className="inline-flex min-h-11 items-center rounded-full bg-secondary px-3 text-sm font-medium text-secondary-foreground">{STATUS_TEXT[result.status]}</span>
           ) : null
         }
       />
 
-      <p className="mb-6 rounded-lg bg-attention-soft px-4 py-3 text-base text-attention" data-testid="rights-disclaimer">
+      <p className="mb-6 rounded-[12px] bg-attention-soft px-4 py-3 text-base text-attention-soft-foreground" data-testid="rights-disclaimer">
         המידע נאסף מאתר אגף השיקום{latestFetch ? ` ב-${formatDate(latestFetch)}` : ""}; יש לאמת מול האגף.
       </p>
 
@@ -86,7 +86,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
         </p>
         {result && result.reasonsHe.length > 0 ? (
           <div>
-            <h3 className="mb-1 text-base font-semibold">למה זה מוצג לך</h3>
+            <h3 className="mb-1 text-base font-bold text-brand-ink">למה זה מוצג לך</h3>
             <ul className="list-disc ps-5 text-base text-muted-foreground">
               {result.reasonsHe.map((r, i) => (
                 <li key={i}>{r}</li>
@@ -116,12 +116,12 @@ export default async function Page({ params }: { params: Promise<{ code: string 
             {rates.map((r) => {
               const current = rateInForce(r, today);
               return (
-                <li key={r.id} className={`flex flex-col gap-1 rounded-xl bg-card p-4 ring-1 ${current ? "ring-2 ring-success" : "ring-foreground/10"}`}>
+                <li key={r.id} className={`flex flex-col gap-1 rounded-[12px] bg-card p-4 ring-1 ${current ? "ring-2 ring-success" : "ring-border"}`}>
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-base font-medium">{r.labelHe}</p>
                     {current ? <span className="shrink-0 rounded-full bg-success-soft px-2.5 py-0.5 text-sm font-medium text-success">בתוקף כעת</span> : null}
                   </div>
-                  <p className="text-lg font-bold">
+                  <p className="text-lg font-bold text-brand-navy">
                     {r.amountAgorot === null ? <UnknownAmount /> : r.unit === "percent" ? <bdi>{percentText(r.amountAgorot)}</bdi> : <Money agorot={r.amountAgorot} />}{" "}
                     {r.unit !== "percent" ? <span className="text-base font-normal text-muted-foreground">{UNIT_LABELS[r.unit]}</span> : null}
                   </p>
@@ -183,7 +183,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
         ) : (
           <ul className="flex flex-col gap-4">
             {citations.map((c) => (
-              <li key={c.citationId} className="rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+              <li key={c.citationId} className="rounded-[12px] bg-card p-4 ring-1 ring-border">
                 <SourceCitation url={c.url} title={c.title ?? undefined} fetchedAt={c.fetchedAt ?? now} quote={c.quoteHe} />
               </li>
             ))}

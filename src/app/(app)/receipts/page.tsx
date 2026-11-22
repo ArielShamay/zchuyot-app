@@ -85,7 +85,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
         }
       />
 
-      <form method="get" role="search" aria-label="סינון וחיפוש קבלות" className="mb-6 grid grid-cols-1 gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
+      <form method="get" role="search" aria-label="סינון וחיפוש קבלות" className="mb-8 grid grid-cols-1 gap-4 rounded-xl bg-card p-4 sm:p-5 ring-1 ring-border sm:grid-cols-2 lg:grid-cols-3">
         <div className="flex flex-col gap-1.5 sm:col-span-2 lg:col-span-3">
           <label htmlFor="f-q" className="text-base font-medium">
             חיפוש
@@ -180,7 +180,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
                     }
                     trailing={
                       <span className="flex flex-col items-end gap-1 text-end">
-                        <Money agorot={e.amountPaidAgorot} className="font-semibold" />
+                        <Money agorot={e.amountPaidAgorot} className="font-bold text-brand-navy" />
                         <span className="text-sm text-muted-foreground">
                           צפוי: {e.expectedRefundAgorot !== null ? <Money agorot={e.expectedRefundAgorot} /> : <UnknownAmount reason="עוד לא ידוע" className="inline-flex" />}
                         </span>

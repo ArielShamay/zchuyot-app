@@ -1,5 +1,5 @@
+import { PageHeader } from "@/components/shared";
 import Link from "next/link";
-import { PageHeader } from "@/components/shared/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,7 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     <>
       <PageHeader title="קטלוג זכויות" description="כל הזכויות במערכת: חיפוש, סינון ועריכה." />
       <OfficialOnlyBanner />
-      <form method="get" className="mb-6 grid gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:grid-cols-2 lg:grid-cols-3" aria-label="סינון הקטלוג">
+      <form method="get" className="mb-6 grid gap-3 rounded-[12px] bg-card p-4 ring-1 ring-border sm:grid-cols-2 lg:grid-cols-3" aria-label="סינון הקטלוג">
         <label className="flex flex-col gap-1 text-base sm:col-span-2 lg:col-span-3">
           חיפוש
           <Input type="search" name="q" defaultValue={filters.q ?? ""} placeholder="שם, קוד או תקציר" />
@@ -91,19 +91,19 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         {rows.length} זכויות
       </p>
       {rows.length === 0 ? (
-        <p className="rounded-xl bg-card p-6 text-base text-muted-foreground ring-1 ring-foreground/10">לא נמצאו זכויות לפי הסינון. אפשר לנקות את הסינון או לייבא את הקטלוג מדף המקורות.</p>
+        <p className="rounded-[12px] bg-card p-6 text-base text-muted-foreground ring-1 ring-border">לא נמצאו זכויות לפי הסינון. אפשר לנקות את הסינון או לייבא את הקטלוג מדף המקורות.</p>
       ) : (
-        <div tabIndex={0} role="region" aria-label="טבלה, אפשר לגלול הצידה" className="relative overflow-x-auto rounded-xl bg-card ring-1 ring-foreground/10">
+        <div tabIndex={0} role="region" aria-label="טבלה, אפשר לגלול הצידה" className="relative overflow-x-auto rounded-[12px] bg-card ring-1 ring-border">
           <table className="w-full min-w-[44rem] text-start text-base">
             <caption className="sr-only">טבלת זכויות</caption>
-            <thead className="border-b text-sm text-muted-foreground">
+            <thead className="bg-muted text-[13px] text-muted-foreground">
               <tr>
-                <th scope="col" className="p-3 text-start font-medium">זכות</th>
-                <th scope="col" className="p-3 text-start font-medium">תחום</th>
-                <th scope="col" className="p-3 text-start font-medium">מודל תשלום</th>
-                <th scope="col" className="p-3 text-start font-medium">סכומים</th>
-                <th scope="col" className="p-3 text-start font-medium">סטטוס</th>
-                <th scope="col" className="p-3 text-start font-medium">אימות</th>
+                <th scope="col" className="p-3 text-start font-semibold">זכות</th>
+                <th scope="col" className="p-3 text-start font-semibold">תחום</th>
+                <th scope="col" className="p-3 text-start font-semibold">מודל תשלום</th>
+                <th scope="col" className="p-3 text-start font-semibold">סכומים</th>
+                <th scope="col" className="p-3 text-start font-semibold">סטטוס</th>
+                <th scope="col" className="p-3 text-start font-semibold">אימות</th>
               </tr>
             </thead>
             <tbody>
@@ -120,7 +120,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                   <td className="p-3">{e.amountsCount > 0 ? `${e.amountsCount} מתוך ${e.ratesCount}` : "אין סכומים"}</td>
                   <td className="p-3"><Badge variant={e.status === "published" ? "default" : "secondary"}>{he(STATUS_HE, e.status)}</Badge></td>
                   <td className="p-3">
-                    {e.verified ? <Badge variant="outline">מאומת</Badge> : <Badge className="bg-attention-soft text-attention">לא מאומת</Badge>}
+                    {e.verified ? <Badge variant="outline">מאומת</Badge> : <Badge className="bg-attention-soft text-attention-soft-foreground">לא מאומת</Badge>}
                   </td>
                 </tr>
               ))}

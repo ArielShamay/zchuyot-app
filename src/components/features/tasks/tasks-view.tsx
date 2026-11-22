@@ -92,13 +92,13 @@ export function TasksView({ tasks, claimOptions, today, canWrite }: Props) {
       ) : null}
       <Tabs defaultValue="open">
         <TabsList aria-label="סינון משימות" className="w-full sm:w-fit">
-          <TabsTrigger value="open" className="min-h-10 flex-1 px-4">
+          <TabsTrigger value="open" className="min-h-11 flex-1 px-4">
             פתוחות ({open.length})
           </TabsTrigger>
-          <TabsTrigger value="snoozed" className="min-h-10 flex-1 px-4">
+          <TabsTrigger value="snoozed" className="min-h-11 flex-1 px-4">
             נדחו ({snoozed.length})
           </TabsTrigger>
-          <TabsTrigger value="done" className="min-h-10 flex-1 px-4">
+          <TabsTrigger value="done" className="min-h-11 flex-1 px-4">
             בוצעו ({done.length})
           </TabsTrigger>
         </TabsList>
@@ -162,7 +162,7 @@ function TaskRow({ task, today, canWrite }: { task: TaskItem; today: string; can
       data-slot="task"
       data-source={task.source}
       data-status={task.status}
-      className="flex items-start gap-2 rounded-xl bg-card p-3 ring-1 ring-foreground/10"
+      className="flex min-h-16 items-start gap-2 rounded-[12px] bg-card p-3 ring-1 ring-border"
     >
       {canWrite ? (
         <button
@@ -180,16 +180,16 @@ function TaskRow({ task, today, canWrite }: { task: TaskItem; today: string; can
         </button>
       ) : null}
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 py-1">
-        <p className={isDone ? "text-base text-muted-foreground line-through" : "text-base font-medium"}>{task.title}</p>
+        <p className={isDone ? "text-base text-muted-foreground line-through" : "text-base font-semibold text-foreground"}>{task.title}</p>
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {task.source === "system" ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2.5 py-0.5 font-medium text-secondary-foreground">
+            <span className="inline-flex items-center gap-1 inline-flex min-h-7 items-center rounded-full bg-secondary px-3 font-medium text-secondary-foreground">
               <Sparkles className="size-3.5" aria-hidden="true" />
               משימה אוטומטית
             </span>
           ) : null}
           {task.priority === "high" && !isDone ? (
-            <span className="rounded-full bg-attention-soft px-2.5 py-0.5 font-medium text-attention">דחופה</span>
+            <span className="inline-flex min-h-7 items-center rounded-full bg-attention-soft px-3 font-medium text-attention-soft-foreground">דחופה</span>
           ) : null}
           {task.priority === "low" && !isDone ? <span className="text-muted-foreground">{PRIORITY_LABEL.low}</span> : null}
           {task.dueOn && !isDone ? (
@@ -203,7 +203,7 @@ function TaskRow({ task, today, canWrite }: { task: TaskItem; today: string; can
             )
           ) : null}
           {link ? (
-            <Link href={link.href} className="inline-flex min-h-8 items-center gap-1 font-medium text-primary underline underline-offset-4">
+            <Link href={link.href} className="inline-flex min-h-11 items-center gap-1 font-medium text-primary underline underline-offset-4">
               <Link2 className="size-3.5" aria-hidden="true" />
               {link.label}
             </Link>
@@ -342,7 +342,7 @@ function AddTaskDialog({ claimOptions, today }: { claimOptions: { id: string; la
             </FormField>
           ) : null}
           {error ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
               {error}
             </p>
           ) : null}

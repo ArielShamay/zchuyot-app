@@ -1,7 +1,6 @@
 import {
   CalendarClock,
   ChevronLeft,
-  Plus,
   Sparkles,
   Wallet,
 } from "lucide-react";
@@ -19,6 +18,7 @@ import {
   formatDate,
 } from "@/components/shared";
 import { Button } from "@/components/ui/button";
+import { HeroChip, HomeHero } from "@/components/features/home/home-hero";
 import { HomeActionCard } from "@/components/features/home/home-action-card";
 import {
   SNOOZE_COOKIE,
@@ -34,12 +34,27 @@ import { addDays, todayIso } from "@/lib/engines";
 import {
   getEligibilityProfile,
   getYearSummary,
+  listClaims,
   listExpenses,
   listPayments,
   listTasks,
 } from "@/server/dal";
 import { getWhatNeedsMeNow } from "@/server/services/home";
+import type { ClaimStatus } from "@/db/schema/domain-enums";
 import { requireSession } from "@/server/session";
+
+/** Every claim status except the finished ones (paid, closed). */
+const OPEN_CLAIM_STATUSES: ClaimStatus[] = [
+  "draft",
+  "ready",
+  "submitted",
+  "in_review",
+  "needs_completion",
+  "approved",
+  "partially_paid",
+  "rejected",
+  "appealed",
+];
 
 export const metadata = { title: "בית" };
 
@@ -73,6 +88,7 @@ export default async function HomePage() {
     summaryPrev,
     payments,
     tasks,
+    openClaims,
   ] = await Promise.all([
     getEligibilityProfile(tenant),
     listExpenses(tenant, { limit: 1 }),
@@ -85,6 +101,7 @@ export default async function HomePage() {
       dueOnOrBefore: addDays(today, 30),
       limit: 20,
     }),
+    listClaims(tenant, { status: OPEN_CLAIM_STATUSES, limit: 500 }),
   ]);
 
   const firstRun = !profile && anyExpense.length === 0;
@@ -126,66 +143,77 @@ export default async function HomePage() {
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, 4);
 
+  const hasDeadlines = deadlines.length > 0;
+  const soonLimit = addDays(today, 7);
+
   if (firstRun) {
     return (
       <>
-        <header className="mb-6">
-          <h1 className="text-2xl font-bold sm:text-3xl">
-            {greetingFor(israelHour(now), firstName)}
-          </h1>
-          <p className="mt-2 max-w-prose text-base text-muted-foreground">
+        <HomeHero greeting={greetingFor(israelHour(now), firstName)}>
+          <p className="mt-3 max-w-prose text-lg text-brand-ink/80">
             ברוכים הבאים. נכין יחד את הבסיס, ואחר כך המערכת תעבוד בשבילך.
           </p>
-        </header>
+        </HomeHero>
         <EmptyState
           icon={Sparkles}
           title="בואו נתחיל בכמה שאלות קצרות"
           description="לוקח כמה דקות. אפשר לדלג על כל שאלה ולחזור אליה אחר כך."
+          className="rounded-xl bg-card ring-1 ring-border"
           action={
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="rounded-full">
               <Link href="/onboarding">להתחלה</Link>
             </Button>
           }
         />
-        <div className="mt-6 flex justify-center">
-          <Button asChild variant="outline" size="lg">
-            <Link href="/receipts/new">
-              <Plus aria-hidden="true" />
-              הוספת קבלה
-            </Link>
-          </Button>
-        </div>
       </>
     );
   }
 
   return (
     <>
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold leading-tight sm:text-3xl">
-          {greetingFor(israelHour(now), firstName)}
-        </h1>
-        <p
-          className="mt-2 max-w-prose text-base text-muted-foreground"
-          data-testid="home-status"
-        >
+      <HomeHero
+        greeting={greetingFor(israelHour(now), firstName)}
+        chips={
+          <>
+            {inTransit > 0 ? (
+              <HeroChip dot="cyan">
+                <Money agorot={inTransit} /> בדרך אליך
+              </HeroChip>
+            ) : null}
+            {openClaims.length > 0 ? (
+              <HeroChip dot="green">
+                {openClaims.length === 1 ? "בקשה פתוחה אחת" : `${openClaims.length} בקשות פתוחות`}
+              </HeroChip>
+            ) : null}
+          </>
+        }
+      >
+        <p className="mt-3 max-w-prose text-lg text-brand-ink/80" data-testid="home-status">
           {homeStatusLine(actions.length)}
         </p>
-      </header>
+      </HomeHero>
 
-      <Button asChild size="lg" className="mb-8 w-full sm:w-auto">
-        <Link href="/receipts/new" data-testid="home-add-receipt">
-          <Plus aria-hidden="true" />
-          הוספת קבלה
-        </Link>
-      </Button>
-
-      <PageSection title="מה דורש אותי עכשיו" headingAs="h2">
+      <PageSection
+        title="מה דורש אותי עכשיו"
+        headingAs="h2"
+        className="mb-10"
+        action={
+          actions.length > shown.length ? (
+            <Link
+              href="/tasks"
+              className="inline-flex min-h-12 items-center text-[15px] font-semibold text-primary underline-offset-4 hover:underline"
+              data-testid="home-all-tasks"
+            >
+              לכל המשימות
+            </Link>
+          ) : null
+        }
+      >
         {shown.length === 0 && profile ? (
           <EmptyState
             title="אין משימות פתוחות ✓"
             description="אפשר להמשיך ליום שלך. נעדכן כשיהיה משהו."
-            className="rounded-xl bg-card ring-1 ring-foreground/10"
+            className="rounded-xl bg-card ring-1 ring-border"
           />
         ) : (
           <div className="flex flex-col gap-3">
@@ -193,7 +221,7 @@ export default async function HomePage() {
               <Link
                 href="/onboarding"
                 data-testid="home-onboarding-nudge"
-                className="flex min-h-12 items-center gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 transition-colors hover:bg-muted/50"
+                className="flex min-h-12 items-center gap-3 rounded-xl bg-card p-4 ring-1 ring-border transition-colors hover:bg-muted/50"
               >
                 <Sparkles
                   className="size-6 shrink-0 text-primary"
@@ -208,84 +236,111 @@ export default async function HomePage() {
                 />
               </Link>
             ) : null}
-            {shown.map((a) => (
-              <HomeActionCard
-                key={a.id}
-                id={a.id}
-                kind={a.kind}
-                title={a.titleHe}
-                detail={a.bodyHe}
-                link={a.link}
-                attention={a.priority === "high"}
-              />
-            ))}
-            {actions.length > shown.length ? (
-              <p className="px-1 text-base">
-                <Link
-                  href="/tasks"
-                  className="inline-flex min-h-12 items-center text-muted-foreground underline underline-offset-4"
-                  data-testid="home-all-tasks"
-                >
-                  לכל המשימות
-                </Link>
-              </p>
-            ) : null}
+            <div className="grid gap-3 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))] md:gap-5">
+              {shown.map((a, i) => (
+                <HomeActionCard
+                  key={a.id}
+                  id={a.id}
+                  kind={a.kind}
+                  title={a.titleHe}
+                  detail={a.bodyHe}
+                  link={a.link}
+                  attention={a.priority === "high"}
+                  primary={i === 0 || a.priority === "high"}
+                />
+              ))}
+            </div>
           </div>
         )}
       </PageSection>
 
-      <PageSection title="כסף" headingAs="h2">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <StatCard
-            icon={Wallet}
-            label="כסף בדרך"
-            href="/money"
-            value={
-              inTransit === 0 && inTransitUnknown > 0 ? (
-                <UnknownAmount reason="עדיין לא ידוע" />
-              ) : (
-                <Money agorot={inTransit} />
-              )
-            }
-            hint={
-              inTransitUnknown > 0
-                ? `ועוד ${inTransitUnknown} בקשות שעדיין אין להן הערכה`
-                : "מבקשות שהוגשו ועוד לא שולמו"
-            }
-          />
-          <StatCard
-            label="נכנס לאחרונה"
-            href="/money"
-            value={
-              lastPayment ? (
-                <Money agorot={lastPayment.amountAgorot} />
-              ) : (
-                "עדיין לא נכנס"
-              )
-            }
-            hint={
-              lastPayment
-                ? `ב־${formatDate(lastPayment.receivedOn)}${lastPayment.allocatedAgorot > 0 ? "" : " (עוד לא שויך)"}`
-                : "כשיגיע תשלום נציג אותו כאן"
-            }
-          />
-        </div>
-      </PageSection>
-
-      {deadlines.length > 0 ? (
-        <SectionList title="תאריכים קרובים" headingAs="h2" className="mb-8">
-          {deadlines.map((d) => (
-            <ListRow
-              key={d.id}
-              icon={CalendarClock}
-              title={d.title}
-              description={formatDate(d.date)}
-              href={d.href}
-              trailing={<DeadlineChip date={d.date} now={now} />}
+      <div
+        className={
+          hasDeadlines
+            ? "grid items-start gap-5 lg:grid-cols-[3fr_2fr]"
+            : "grid gap-5"
+        }
+      >
+        <PageSection title="כסף" headingAs="h2" className="mb-0">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-5">
+            <StatCard
+              tone="navy"
+              icon={Wallet}
+              label="כסף בדרך"
+              href="/money"
+              className="rounded-xl p-5"
+              valueClassName="text-[40px]"
+              value={
+                inTransit === 0 && inTransitUnknown > 0 ? (
+                  <UnknownAmount
+                    reason="עדיין לא ידוע"
+                    className="text-brand-navy-foreground"
+                  />
+                ) : (
+                  <Money agorot={inTransit} />
+                )
+              }
+              hint={
+                inTransitUnknown > 0
+                  ? `ועוד ${inTransitUnknown} בקשות שעדיין אין להן הערכה`
+                  : "מבקשות שהוגשו ועוד לא שולמו"
+              }
             />
-          ))}
-        </SectionList>
-      ) : null}
+            <StatCard
+              label="נכנס לאחרונה"
+              href="/money"
+              className="p-5 ring-border"
+              valueClassName="text-[32px] text-brand-navy"
+              value={
+                lastPayment ? (
+                  <Money agorot={lastPayment.amountAgorot} />
+                ) : (
+                  "עדיין לא נכנס"
+                )
+              }
+              hint={
+                lastPayment
+                  ? `ב־${formatDate(lastPayment.receivedOn)}${lastPayment.allocatedAgorot > 0 ? "" : " (עוד לא שויך)"}`
+                  : "כשיגיע תשלום נציג אותו כאן"
+              }
+            />
+          </div>
+        </PageSection>
+
+        {hasDeadlines ? (
+          <SectionList title="תאריכים קרובים" headingAs="h2" className="mb-8 gap-3">
+            {deadlines.map((d) => (
+              <ListRow
+                key={d.id}
+                title={<span className="font-semibold">{d.title}</span>}
+                description={
+                  <span className="text-[#727272]">
+                    {formatDate(d.date)}
+                  </span>
+                }
+                href={d.href}
+                className="min-h-16"
+                leading={
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-muted text-brand-navy">
+                    <CalendarClock className="size-5" aria-hidden="true" />
+                  </span>
+                }
+                trailing={
+                  <DeadlineChip
+                    date={d.date}
+                    now={now}
+                    className={
+                      d.date <= soonLimit
+                        ? "bg-accent text-accent-foreground ring-0"
+                        : "bg-muted text-muted-foreground ring-0"
+                    }
+                  />
+                }
+              />
+            ))}
+          </SectionList>
+        ) : null}
+      </div>
     </>
   );
 }

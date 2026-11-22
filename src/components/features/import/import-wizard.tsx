@@ -3,7 +3,7 @@
 import { ArrowRight, FileSpreadsheet, TriangleAlert, Upload } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useRef, useState, useTransition } from "react";
-import { Money, PageSection, ProgressSteps, formatDate, notify } from "@/components/shared";
+import { Money, ProgressSteps, formatDate, notify, PageSection } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { commitImportAction, parseImportFileAction, type ParsedSheet } from "@/server/actions/import";
@@ -119,7 +119,7 @@ export function ImportWizard({ entitlements, familyMembers, todayIso }: Props) {
     <div className="flex flex-col gap-6" data-testid="import-wizard">
       <ProgressSteps current={step - 1} total={4} labels={["קובץ", "עמודות", "בדיקה", "סיכום"]} />
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base text-attention-soft-foreground">
           {error}
         </p>
       ) : null}
@@ -175,7 +175,7 @@ export function ImportWizard({ entitlements, familyMembers, todayIso }: Props) {
 
           {statusTexts.length > 0 ? (
             <PageSection title="מה משמעות הסטטוסים?" description="בחרו לכל ניסוח איך להציג אותו אצלנו. ניחשנו לפי המילים.">
-              <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+              <ul className="divide-y overflow-hidden rounded-[12px] bg-card ring-1 ring-border">
                 {statusTexts.map((s) => (
                   <li key={s.key} className="flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:justify-between">
                     <span className="text-base">
@@ -242,7 +242,7 @@ export function ImportWizard({ entitlements, familyMembers, todayIso }: Props) {
       {step === 3 ? (
         <>
           <PageSection title="בדיקה לפני ייבוא" description="עברנו על השורות. אפשר לתקן תאריך או סכום, ולדלג על שורות. שום דבר לא נשמר עד שתאשרו.">
-            <p className="rounded-xl bg-card p-4 text-base ring-1 ring-foreground/10" data-testid="import-stats">
+            <p className="rounded-[12px] bg-card p-4 text-base ring-1 ring-border" data-testid="import-stats">
               {stats.importable} מתוך {stats.total} שורות מוכנות לייבוא, {stats.payments} תשלומים. {stats.attention > 0 ? `${stats.attention} שורות דורשות מבט.` : ""}
             </p>
             <label className="flex min-h-12 items-center gap-3 text-base">
@@ -254,7 +254,7 @@ export function ImportWizard({ entitlements, familyMembers, todayIso }: Props) {
                 const i = rows.indexOf(r);
                 const needsLook = r.issues.some((x) => x.level !== "info");
                 return (
-                  <li key={r.rowNumber} className={`flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ${needsLook ? "ring-attention/50" : "ring-foreground/10"}`} data-testid="import-row">
+                  <li key={r.rowNumber} className={`flex flex-col gap-3 rounded-[12px] bg-card p-4 ring-1 ${needsLook ? "ring-attention/50" : "ring-border"}`} data-testid="import-row">
                     <div className="flex items-start gap-3">
                       <input
                         type="checkbox"
@@ -340,7 +340,7 @@ export function ImportWizard({ entitlements, familyMembers, todayIso }: Props) {
 
       {step === 4 && summary ? (
         <PageSection title="הייבוא הסתיים" description="הנה מה שנוצר אצלכם.">
-          <ul className="divide-y overflow-hidden rounded-xl bg-card text-base ring-1 ring-foreground/10" data-testid="import-summary">
+          <ul className="divide-y overflow-hidden rounded-[12px] bg-card text-base ring-1 ring-border" data-testid="import-summary">
             {[
               ["הוצאות חדשות", summary.expensesCreated],
               ["בקשות חדשות", summary.claimsCreated],
@@ -356,7 +356,7 @@ export function ImportWizard({ entitlements, familyMembers, todayIso }: Props) {
             ))}
           </ul>
           {summary.errors.length > 0 ? (
-            <div className="rounded-xl bg-attention-soft p-4 text-base">
+            <div className="rounded-[12px] bg-attention-soft p-4 text-base">
               <p className="font-medium">לא הצלחנו לייבא {summary.errors.length} שורות:</p>
               <ul className="mt-1 list-disc ps-5">
                 {summary.errors.slice(0, 10).map((e) => (

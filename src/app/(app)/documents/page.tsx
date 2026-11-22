@@ -58,7 +58,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
         actions={write ? <DocumentUploadButton providers={providers.map((p) => ({ id: p.id, name: p.name }))} /> : null}
       />
 
-      <form method="get" role="search" aria-label="סינון וחיפוש מסמכים" className="mb-6 grid grid-cols-1 gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:grid-cols-[1fr_14rem_auto] sm:items-end">
+      <form method="get" role="search" aria-label="סינון וחיפוש מסמכים" className="mb-8 grid grid-cols-1 gap-4 rounded-xl bg-card p-4 sm:p-5 ring-1 ring-border sm:grid-cols-[1fr_14rem_auto] sm:items-end">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="d-q" className="text-base font-medium">
             חיפוש

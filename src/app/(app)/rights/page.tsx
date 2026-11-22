@@ -18,7 +18,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
         title="מפת הזכויות"
         description="הזכויות מתוך אתר אגף השיקום, מסודרות לפי מה שכבר מנוצל ומה שכנראה מתאים לך. זו הערכה לפי הפרופיל שלך, ויש לאמת מול האגף."
         actions={
-          <Button asChild variant="secondary">
+          <Button asChild variant="outline">
             <Link href="/settings/profile">עדכון הפרופיל</Link>
           </Button>
         }

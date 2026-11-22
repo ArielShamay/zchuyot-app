@@ -81,7 +81,7 @@ export function AllocationEditor({ totalAgorot, claims, grants, initial = [], on
                   const target = e.target.value;
                   update(r.key, { target, amount: r.amount ?? (left > 0 ? left : null) });
                 }}
-                className="h-12 w-full rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                className="h-12 w-full rounded-xl border border-input bg-field px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 <option value="">בחירת יעד</option>
                 {claims.length > 0 ? (
@@ -136,7 +136,7 @@ export function AllocationEditor({ totalAgorot, claims, grants, initial = [], on
       </p>
 
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
           {error}
         </p>
       ) : null}
@@ -145,7 +145,7 @@ export function AllocationEditor({ totalAgorot, claims, grants, initial = [], on
         <Button size="lg" onClick={submit} disabled={busy || pending || over}>
           {busy ? "שומר…" : submitLabel}
         </Button>
-        <Button variant="secondary" size="lg" onClick={addRow} disabled={busy || pending}>
+        <Button variant="outline" size="lg" onClick={addRow} disabled={busy || pending}>
           <Plus aria-hidden="true" />
           פיצול ליעד נוסף
         </Button>

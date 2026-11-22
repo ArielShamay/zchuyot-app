@@ -27,13 +27,13 @@ export function SectionList({
       {title || action ? (
         <div className="flex items-end justify-between gap-3 px-1">
           <div>
-            {title ? <Heading className="text-lg font-semibold">{title}</Heading> : null}
+            {title ? <Heading className="text-xl font-bold text-brand-ink sm:text-2xl">{title}</Heading> : null}
             {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
           </div>
           {action}
         </div>
       ) : null}
-      <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">{children}</ul>
+      <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-border">{children}</ul>
     </section>
   );
 }
@@ -73,12 +73,12 @@ export function ListRow({
   const inner = (
     <>
       {leading ?? (Icon ? (
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
-          <Icon className="size-5" aria-hidden="true" />
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
+          <Icon className="size-6" aria-hidden="true" />
         </span>
       ) : null)}
       <span className="flex min-w-0 flex-1 flex-col text-start">
-        <span className="text-base font-medium">{title}</span>
+        <span className="text-base font-semibold">{title}</span>
         {description ? <span className="text-sm text-muted-foreground">{description}</span> : null}
       </span>
       {trailing ? <span className="flex shrink-0 items-center gap-2 text-base">{trailing}</span> : null}
@@ -88,7 +88,7 @@ export function ListRow({
     </>
   );
   const rowClass = cn(
-    "flex min-h-14 w-full items-center gap-3 px-4 py-2.5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
+    "flex min-h-16 w-full items-center gap-3 px-4 py-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
     tappable && "transition-colors hover:bg-muted/60 active:bg-muted",
     className,
   );
@@ -146,14 +146,14 @@ export function Timeline({ events, className }: { events: TimelineEvent[]; class
                 "z-10 flex size-8 shrink-0 items-center justify-center rounded-full ring-4 ring-background",
                 state === "done" && "bg-success-soft text-success",
                 state === "current" && "bg-primary text-primary-foreground",
-                state === "attention" && "bg-attention-soft text-attention",
+                state === "attention" && "bg-attention-soft text-attention-soft-foreground",
                 state === "upcoming" && "border-2 border-dashed border-input bg-background text-muted-foreground",
               )}
             >
               {Icon ? <Icon className="size-4" /> : <span className="size-2 rounded-full bg-current" />}
             </span>
             <div className={cn("min-w-0 flex-1 pt-0.5", state === "upcoming" && "text-muted-foreground")}>
-              <p className="text-base font-medium">
+              <p className="text-base font-semibold">
                 {ev.title}
                 <span className="sr-only"> ({stateLabel[state]})</span>
               </p>

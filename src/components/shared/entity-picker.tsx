@@ -133,7 +133,7 @@ export function EntityPicker({
             close();
           }
         }}
-        className="h-12 w-full min-w-0 rounded-lg border border-input bg-transparent ps-3 pe-10 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-attention dark:bg-input/30"
+        className="h-12 w-full min-w-0 rounded-lg border border-input bg-transparent ps-3 pe-10 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-attention"
       />
       <ChevronsUpDown
         className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"

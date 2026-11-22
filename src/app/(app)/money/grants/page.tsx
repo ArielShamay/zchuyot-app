@@ -17,7 +17,7 @@ function StatusChip({ g }: { g: GrantCell }) {
     );
   if (g.status === "missing")
     return (
-      <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-attention-soft px-3 text-sm font-medium text-attention">
+      <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-attention-soft px-3 text-sm font-medium text-attention-soft-foreground">
         <CircleHelp className="size-4" aria-hidden="true" />
         לא הופיע
       </span>
@@ -50,7 +50,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
               key={y}
               href={`/money/grants?year=${y}`}
               aria-current={y === year ? "page" : undefined}
-              className={`inline-flex min-h-12 min-w-20 items-center justify-center rounded-lg px-4 text-base font-medium ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${y === year ? "bg-primary text-primary-foreground" : "bg-card hover:bg-muted"}`}
+              className={`inline-flex min-h-12 min-w-20 items-center justify-center rounded-full px-5 text-base font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${y === year ? "bg-brand-navy text-brand-navy-foreground" : "bg-card text-primary ring-1 ring-border hover:bg-secondary"}`}
             >
               {y}
             </Link>
@@ -71,8 +71,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
       ) : (
         <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-3" aria-label={`מענקים צפויים ב-${year}`} data-testid="grants-calendar">
           {months.map((m) => (
-            <li key={m.month} className="flex flex-col gap-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10" data-testid="grant-month">
-              <h2 className="text-lg font-semibold">{MONTH_NAMES_HE[m.monthNumber - 1]}</h2>
+            <li key={m.month} className="flex flex-col gap-2 rounded-[12px] bg-card p-4 ring-1 ring-border" data-testid="grant-month">
+              <h2 className="text-lg font-bold text-brand-ink">{MONTH_NAMES_HE[m.monthNumber - 1]}</h2>
               {m.grants.length === 0 ? (
                 <p className="text-base text-muted-foreground">אין מענק צפוי</p>
               ) : (
@@ -82,7 +82,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
                       <Link href={`/rights/${g.code}`} className="text-base font-medium text-primary underline underline-offset-4">
                         {g.name}
                       </Link>
-                      <p className="text-base">{g.expectedAgorot !== null ? <Money agorot={g.expectedAgorot} /> : <UnknownAmount />}</p>
+                      <p className="text-base font-bold text-brand-navy">{g.expectedAgorot !== null ? <Money agorot={g.expectedAgorot} /> : <UnknownAmount />}</p>
                       <StatusChip g={g} />
                       {g.unchecked ? <p className="text-sm text-muted-foreground">לא הוזן תלוש לחודש הזה, ולכן אי אפשר לדעת.</p> : null}
                       {g.status === "missing" ? (
@@ -103,7 +103,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
         <PageSection title="מקורות רשמיים" className="mt-8">
           <ul className="flex flex-col gap-4">
             {sources.map((s) => (
-              <li key={s.code} className="rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+              <li key={s.code} className="rounded-[12px] bg-card p-4 ring-1 ring-border">
                 <p className="mb-1 text-base font-medium">{s.name}</p>
                 <SourceCitation url={s.url} title={s.title ?? undefined} fetchedAt={s.fetchedAt ?? new Date()} quote={s.quote} />
               </li>

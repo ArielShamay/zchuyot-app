@@ -156,7 +156,7 @@ export function ProfileForm({ initial, submitLabel = "שמירה", onSaved }: Pr
       </FormField>
 
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
           {error}
         </p>
       ) : null}

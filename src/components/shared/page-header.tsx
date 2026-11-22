@@ -11,10 +11,10 @@ type Props = {
 /** Shared page header. Every page starts with this. */
 export function PageHeader({ title, description, actions, eyebrow }: Props) {
   return (
-    <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0">
         {eyebrow ? <div className="mb-1 text-sm text-muted-foreground">{eyebrow}</div> : null}
-        <h1 className="text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">{title}</h1>
+        <h1 className="text-[26px] font-light leading-tight text-brand-navy sm:text-[34px]">{title}</h1>
         {description ? (
           <p className="mt-2 max-w-prose text-base text-muted-foreground">{description}</p>
         ) : null}

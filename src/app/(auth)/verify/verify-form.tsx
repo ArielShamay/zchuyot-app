@@ -49,14 +49,14 @@ export function VerifyForm({ initialEmail, next = "/" }: { initialEmail: string;
   }
 
   return (
-    <Card>
+    <Card className="[--card-spacing:--spacing(6)]">
       <CardHeader>
-        <CardTitle role="heading" aria-level={1} className="text-2xl">אימות כתובת מייל</CardTitle>
+        <CardTitle role="heading" aria-level={1} className="text-2xl font-bold text-brand-ink">אימות כתובת מייל</CardTitle>
         <CardDescription className="text-base">הזינו את הקוד בן 6 הספרות ששלחנו אליכם.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         {error ? (
-          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention">
+          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
             {error}
           </p>
         ) : null}

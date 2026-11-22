@@ -1,4 +1,4 @@
-import { PageHeader, formatDate } from "@/components/shared";
+import { formatDate, PageHeader } from "@/components/shared";
 import { HelpersPanel } from "@/components/features/settings/helpers-panel";
 import { listInvitations, listMembers } from "@/server/dal";
 import { requireSession } from "@/server/session";

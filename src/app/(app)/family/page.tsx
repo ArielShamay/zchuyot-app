@@ -37,7 +37,7 @@ export default async function Page() {
       {members.length === 0 ? (
         <EmptyState icon={Users} title="עוד לא הוספת בני משפחה" description="אפשר להוסיף אותך ואת הילדים, וכך נתאים את הזכויות והקבלות." />
       ) : (
-        <ul className="flex flex-col gap-4">
+        <ul className="flex flex-col gap-4 lg:grid lg:grid-cols-2">
           {members.map((m) => {
             const age = m.birthDate ? ageYears(m.birthDate, today) : null;
             const grade = m.relation === "child" || m.schoolGradeOverride !== null ? gradeLabelHe(schoolGrade(m.birthDate, today, m.schoolGradeOverride)) : null;
@@ -45,10 +45,10 @@ export default async function Page() {
               .filter((e) => e.result.status !== "not_eligible" && e.result.matchingMembers.some((x) => x.memberId === m.id))
               .slice(0, 6);
             return (
-              <li key={m.id} className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10" aria-label={m.name}>
+              <li key={m.id} className="flex flex-col gap-4 rounded-xl bg-card p-5 ring-1 ring-border" aria-label={m.name}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h2 className="text-lg font-semibold">{m.name}</h2>
+                    <h2 className="text-lg font-bold text-brand-ink">{m.name}</h2>
                     <p className="text-base text-muted-foreground">
                       {[relationLabel(m.relation), age !== null ? `גיל ${age}` : null, grade].filter(Boolean).join(" · ")}
                     </p>
@@ -63,14 +63,14 @@ export default async function Page() {
                 </div>
                 {relevant.length > 0 ? (
                   <div>
-                    <h3 className="mb-1 text-base font-medium">זכויות שרלוונטיות</h3>
-                    <ul className="flex flex-col gap-1">
+                    <h3 className="mb-2 text-base font-bold text-brand-ink">זכויות שרלוונטיות</h3>
+                    <ul className="flex flex-col">
                       {relevant.map((e) => (
-                        <li key={e.entitlement.code} className="flex flex-wrap items-center justify-between gap-2 text-base">
+                        <li key={e.entitlement.code} className="flex min-h-11 flex-wrap items-center justify-between gap-2 border-t border-border text-base first:border-t-0">
                           <Link href={`/rights/${e.entitlement.code}`} className="text-primary underline underline-offset-4">
                             {e.entitlement.nameHe}
                           </Link>
-                          <span className="text-sm text-muted-foreground">{STATUS_TEXT[e.result.status]}</span>
+                          <span className="rounded-full bg-accent px-3 py-0.5 text-sm font-semibold text-accent-foreground">{STATUS_TEXT[e.result.status]}</span>
                         </li>
                       ))}
                     </ul>

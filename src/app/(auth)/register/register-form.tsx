@@ -44,14 +44,14 @@ export function RegisterForm({ next = "/" }: { next?: string }) {
   }
 
   return (
-    <Card>
+    <Card className="[--card-spacing:--spacing(6)]">
       <CardHeader>
-        <CardTitle role="heading" aria-level={1} className="text-2xl">הרשמה</CardTitle>
+        <CardTitle role="heading" aria-level={1} className="text-2xl font-bold text-brand-ink">הרשמה</CardTitle>
         <CardDescription className="text-base">כמה פרטים ואפשר להתחיל. נפתח לך משק בית אישי.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         {error ? (
-          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention">
+          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
             {error}
           </p>
         ) : null}

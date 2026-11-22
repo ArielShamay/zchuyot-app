@@ -104,7 +104,7 @@ export function MoneyTrio({
                 <span
                   className={cn(
                     "rounded-full px-2.5 py-0.5 font-medium",
-                    explained ? "bg-secondary text-secondary-foreground" : "bg-attention-soft text-attention",
+                    explained ? "bg-secondary text-secondary-foreground" : "bg-attention-soft text-attention-soft-foreground",
                   )}
                 >
                   {gapReason}

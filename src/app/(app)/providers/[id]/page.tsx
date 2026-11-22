@@ -99,7 +99,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-2">
         <PageSection title="פרטים">
-          <dl className="grid gap-x-6 gap-y-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:grid-cols-2">
+          <dl className="grid gap-x-6 gap-y-3 rounded-xl bg-card p-4 ring-1 ring-border sm:grid-cols-2">
             <Info label="סוג הזכות הרגיל" value={provider.entitlementId ? (entName.get(provider.entitlementId) ?? "—") : "לא נבחר"} />
             <Info label="מחיר רגיל ליחידה" value={provider.pricePerUnitAgorot !== null ? <Money agorot={provider.pricePerUnitAgorot} /> : "לא הוגדר"} />
             <Info label="גובה מע״מ" value={provider.chargesVat ? "כן" : "לא"} />
@@ -129,7 +129,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
         <PageSection title="קבלות אחרונות">
           {expenses.length === 0 ? (
-            <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-foreground/10">עוד אין קבלות מהספק הזה.</p>
+            <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-border">עוד אין קבלות מהספק הזה.</p>
           ) : (
             <SectionList>
               {expenses.slice(0, 10).map((e) => (
@@ -140,7 +140,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                   description={entName.get(e.entitlementId)}
                   trailing={
                     <span className="flex flex-col items-end gap-1">
-                      <Money agorot={e.amountPaidAgorot} className="font-semibold" />
+                      <Money agorot={e.amountPaidAgorot} className="font-bold text-brand-navy" />
                       <ExpenseStatusChip status={e.status} />
                     </span>
                   }
@@ -157,7 +157,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
         <PageSection title="בקשות">
           {claims.length === 0 ? (
-            <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-foreground/10">עוד לא הוגשו בקשות על הספק הזה.</p>
+            <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-border">עוד לא הוגשו בקשות על הספק הזה.</p>
           ) : (
             <SectionList>
               {claims.map((c) => (
@@ -179,7 +179,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
         <PageSection title="מסמכים של הספק" action={write ? <DocumentUploadButton entity={{ type: "provider", id: provider.id }} variant="outline" size="default" label="צירוף מסמך" /> : undefined}>
           {docs.length === 0 ? (
-            <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-foreground/10">אין מסמכים מקושרים לספק.</p>
+            <p className="rounded-xl bg-card p-4 text-base text-muted-foreground ring-1 ring-border">אין מסמכים מקושרים לספק.</p>
           ) : (
             <SectionList>
               {docs.map((d) => (

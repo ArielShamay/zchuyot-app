@@ -45,7 +45,7 @@ export function ActionCard({
     <article
       data-slot="action-card"
       className={cn(
-        "flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10",
+        "flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-border",
         tone === "attention" && "border-s-4 border-s-attention",
         className,
       )}
@@ -54,13 +54,13 @@ export function ActionCard({
         <span
           className={cn(
             "flex size-11 shrink-0 items-center justify-center rounded-full",
-            tone === "attention" ? "bg-attention-soft text-attention" : "bg-accent text-accent-foreground",
+            tone === "attention" ? "bg-attention-soft text-attention-soft-foreground" : "bg-accent text-accent-foreground",
           )}
         >
           <span aria-hidden="true" className="[&>svg]:size-6">{icon}</span>
         </span>
         <div className="min-w-0 flex-1">
-          <Heading className="text-lg leading-snug font-semibold">{title}</Heading>
+          <Heading className="text-lg leading-snug font-bold text-brand-ink">{title}</Heading>
           {detail ? <p className="mt-0.5 text-base text-muted-foreground">{detail}</p> : null}
         </div>
       </div>

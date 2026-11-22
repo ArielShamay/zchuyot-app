@@ -101,16 +101,16 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
   }
 
   return (
-    <Card>
+    <Card className="[--card-spacing:--spacing(6)]">
       <CardHeader>
-        <CardTitle role="heading" aria-level={1} className="text-2xl">כניסה</CardTitle>
+        <CardTitle role="heading" aria-level={1} className="text-2xl font-bold text-brand-ink">כניסה</CardTitle>
         <CardDescription className="text-base">
           {mode === "password" ? "ברוכים השבים. אפשר להיכנס עם מייל וסיסמה." : "נכניס אותך עם קוד חד-פעמי שנשלח למייל."}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         {error ? (
-          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention">
+          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
             {error}
           </p>
         ) : null}
@@ -219,7 +219,7 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
 
         {showDevAdmin ? (
           <div className="rounded-lg border-2 border-dashed border-attention/60 bg-attention-soft p-3">
-            <p className="mb-2 flex items-center gap-2 text-sm font-medium text-attention">
+            <p className="mb-2 flex items-center gap-2 text-sm font-medium text-attention-soft-foreground">
               <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
               זמני, לפיתוח בלבד. לא קיים בסביבת ייצור.
             </p>

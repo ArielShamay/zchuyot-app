@@ -32,9 +32,9 @@ export function ForgotForm() {
   }
 
   return (
-    <Card>
+    <Card className="[--card-spacing:--spacing(6)]">
       <CardHeader>
-        <CardTitle role="heading" aria-level={1} className="text-2xl">שכחתי סיסמה</CardTitle>
+        <CardTitle role="heading" aria-level={1} className="text-2xl font-bold text-brand-ink">שכחתי סיסמה</CardTitle>
         <CardDescription className="text-base">נשלח למייל קישור לבחירת סיסמה חדשה.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
@@ -45,7 +45,7 @@ export function ForgotForm() {
         ) : (
           <>
             {error ? (
-              <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention">
+              <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
                 {error}
               </p>
             ) : null}

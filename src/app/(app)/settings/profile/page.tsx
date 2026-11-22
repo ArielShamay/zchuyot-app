@@ -1,6 +1,7 @@
+import { PageHeader } from "@/components/shared";
 import { ProfileForm } from "@/components/features/onboarding/profile-form";
 import { loadProfileInitial } from "@/components/features/onboarding/load-profile";
-import { PageHeader } from "@/components/shared";
+
 import { requireSession } from "@/server/session";
 
 export const metadata = { title: "הפרופיל שלי" };

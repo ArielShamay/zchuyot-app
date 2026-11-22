@@ -1,5 +1,5 @@
+import { PageHeader } from "@/components/shared";
 import { redirect } from "next/navigation";
-import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UsersTable } from "@/components/features/admin/users-table";

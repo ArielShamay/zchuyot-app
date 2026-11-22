@@ -149,7 +149,7 @@ export function ProviderForm({ initial, entitlements, compact = false, submitLab
         </FormField>
       ) : null}
 
-      <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card px-4 py-2 ring-1 ring-foreground/10">
+      <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl bg-card px-4 py-2 ring-1 ring-border">
         <label htmlFor="provider-vat" className="flex-1 text-base">
           <span className="font-medium">הספק גובה מע״מ</span>
           <span className="block text-sm text-muted-foreground">עוסק מורשה שמוציא חשבונית מס.</span>
@@ -181,7 +181,7 @@ export function ProviderForm({ initial, entitlements, compact = false, submitLab
       ) : null}
 
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
           {error}
         </p>
       ) : null}

@@ -3,7 +3,7 @@
 import { LogOut, Monitor } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, useTransition } from "react";
-import { FormField, PageSection, notify } from "@/components/shared";
+import { FormField, notify, PageSection } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { authClient, heAuthError } from "@/lib/auth-client";
@@ -39,7 +39,7 @@ function PasswordForm() {
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10" aria-label="שינוי סיסמה">
+    <form onSubmit={submit} className="flex flex-col gap-4 rounded-[12px] bg-card p-4 ring-1 ring-border" aria-label="שינוי סיסמה">
       <FormField label="הסיסמה הנוכחית" required>
         {(p) => <Input {...p} type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} className="h-12" />}
       </FormField>
@@ -83,7 +83,7 @@ function Sessions() {
           טוען…
         </p>
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10" data-testid="session-list">
+        <ul className="divide-y overflow-hidden rounded-[12px] bg-card ring-1 ring-border" data-testid="session-list">
           {rows.map((s) => (
             <li key={s.id} className="flex items-center gap-3 p-4">
               <Monitor className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -129,7 +129,7 @@ export function SecurityPanel({ email, canDeleteAccount }: { email: string; canD
       </PageSection>
 
       <PageSection title="כניסה בקוד במייל">
-        <p className="rounded-xl bg-card p-4 text-base ring-1 ring-foreground/10">
+        <p className="rounded-[12px] bg-card p-4 text-base ring-1 ring-border">
           אפשר להיכנס גם בלי סיסמה: במסך הכניסה בוחרים ב״קוד במייל״ ומקבלים קוד אל <bdi dir="ltr" className="font-medium">{email}</bdi>. מי שיש לו גישה למייל שלכם יכול להיכנס, אז כדאי לשמור גם עליו.
         </p>
       </PageSection>

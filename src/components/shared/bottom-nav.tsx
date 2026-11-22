@@ -13,36 +13,36 @@ export function BottomNav() {
   return (
     <nav
       aria-label="ניווט ראשי"
-      className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur md:hidden"
+      className="pb-safe fixed inset-x-0 bottom-0 z-40 bg-card shadow-bottom-nav md:hidden"
     >
-      <ul className="mx-auto flex max-w-xl items-end justify-around px-1">
+      <ul className="mx-auto grid h-[84px] max-w-xl grid-cols-5 items-center px-1.5 pb-2.5">
         {primaryNav.map((item) => {
           const Icon = item.icon;
           if (item.kind === "add") {
             return (
-              <li key={item.href} className="flex flex-1 justify-center">
+              <li key={item.href} className="flex justify-center">
                 <Link
                   href={item.href}
                   aria-label={item.label}
-                  className="-mt-6 flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-background transition-transform active:scale-95"
+                  className="-mt-[26px] flex size-[60px] items-center justify-center rounded-full bg-primary text-primary-foreground shadow-fab transition-transform active:scale-95"
                 >
-                  <Icon className="size-8" aria-hidden="true" />
+                  <Icon className="size-7" strokeWidth={2.2} aria-hidden="true" />
                 </Link>
               </li>
             );
           }
           const isActive = active === item.href;
           return (
-            <li key={item.href} className="flex-1">
+            <li key={item.href}>
               <Link
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex min-h-16 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-2 text-sm font-medium",
-                  isActive ? "text-primary" : "text-muted-foreground",
+                  "flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-xs",
+                  isActive ? "font-bold text-brand-navy" : "font-semibold text-muted-foreground",
                 )}
               >
-                <Icon className="size-6" aria-hidden="true" />
+                <Icon className="size-6" strokeWidth={1.8} aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
             </li>

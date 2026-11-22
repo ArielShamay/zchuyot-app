@@ -11,7 +11,7 @@ export function NativeSelect({ className, children, ...props }: ComponentProps<"
     <select
       {...props}
       className={cn(
-        "h-12 w-full min-w-0 rounded-lg border border-input bg-transparent px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-attention dark:bg-input/30",
+        "h-12 w-full min-w-0 rounded-xl border border-input bg-field px-3.5 text-base transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-attention",
         className,
       )}
     >
@@ -94,7 +94,7 @@ export function Stepper({ value, onValueChange, min = 1, max = 500, id, label, .
           if (digits === "") return onValueChange(min);
           set(Number(digits));
         }}
-        className="h-12 w-20 rounded-lg border border-input bg-transparent text-center text-lg tabular-nums outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
+        className="h-12 w-20 rounded-xl border border-input bg-field text-center text-lg tabular-nums outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
       />
       <Button type="button" variant="outline" size="icon" aria-label={`עוד: ${label}`} disabled={value >= max} onClick={() => set(value + 1)}>
         <Plus aria-hidden="true" />

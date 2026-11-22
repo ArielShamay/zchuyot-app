@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { AuthFrame } from "@/components/features/auth/auth-frame";
 import { SignOutButton } from "@/components/shared/sign-out-button";
 import { getPrimaryMembership } from "@/server/auth";
 import { getSession } from "@/server/session";
@@ -15,11 +16,10 @@ export default async function NoHouseholdPage() {
   if (!session) redirect("/login");
   if (await getPrimaryMembership(session.user.id)) redirect("/");
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-4 py-10">
-      <p className="text-center text-4xl font-bold text-primary">זכויות</p>
-      <Card>
+    <AuthFrame>
+      <Card className="[--card-spacing:--spacing(6)]">
         <CardHeader>
-          <CardTitle role="heading" aria-level={1} className="text-xl">החשבון לא מחובר למשק בית</CardTitle>
+          <CardTitle role="heading" aria-level={1} className="text-xl font-bold text-brand-ink">החשבון לא מחובר למשק בית</CardTitle>
           <CardDescription className="text-base">
             ייתכן שההרשאה שלך הוסרה. אפשר לבקש מהמזמין הזמנה חדשה, או להתנתק ולהיכנס עם חשבון אחר.
           </CardDescription>
@@ -31,6 +31,6 @@ export default async function NoHouseholdPage() {
           </Button>
         </CardContent>
       </Card>
-    </main>
+    </AuthFrame>
   );
 }

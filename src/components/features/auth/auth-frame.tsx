@@ -1,0 +1,33 @@
+import type { ReactNode } from "react";
+import { ShieldCheck } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+/** Brand lockup: small navy square + the app name. Decorative icon only. */
+export function BrandMark({ className }: { className?: string }) {
+  return (
+    <p className={cn("flex items-center justify-center gap-3", className)}>
+      <span className="flex size-11 items-center justify-center rounded-[12px] bg-brand-navy text-brand-navy-foreground">
+        <ShieldCheck className="size-6" strokeWidth={1.8} aria-hidden="true" />
+      </span>
+      <span className="text-2xl font-bold tracking-wide text-brand-ink">זכויות</span>
+    </p>
+  );
+}
+
+/** Calm centered frame for auth-style pages (the single <main> of the page). */
+export function AuthFrame({ children, tagline }: { children: ReactNode; tagline?: string }) {
+  return (
+    <main
+      id="main"
+      className="flex min-h-dvh w-full flex-col items-center justify-center bg-hero px-4 py-10"
+    >
+      <div className="flex w-full max-w-md flex-col gap-6">
+        <div className="text-center">
+          <BrandMark />
+          {tagline ? <p className="mt-3 text-base text-muted-foreground">{tagline}</p> : null}
+        </div>
+        {children}
+      </div>
+    </main>
+  );
+}

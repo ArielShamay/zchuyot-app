@@ -3,7 +3,7 @@
 import { Mail, UserMinus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { ConfirmDialog, FormField, PageSection, notify } from "@/components/shared";
+import { ConfirmDialog, FormField, notify, PageSection } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { changeMemberRoleAction, inviteHelperAction, removeMemberAction, revokeInvitationAction } from "@/server/actions/helpers";
@@ -47,7 +47,7 @@ function InviteForm() {
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10" aria-label="הזמנת מלווה">
+    <form onSubmit={submit} className="flex flex-col gap-4 rounded-[12px] bg-card p-4 ring-1 ring-border" aria-label="הזמנת מלווה">
       <FormField label="כתובת מייל של המלווה" error={error} required>
         {(p) => <Input {...p} type="email" inputMode="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} className="h-12" dir="ltr" />}
       </FormField>
@@ -181,7 +181,7 @@ export function HelpersPanel({ members, invitations, isOwner }: { members: Membe
   return (
     <div className="flex flex-col">
       <PageSection title="מי רואה את הנתונים" description="כל מלווה רואה רק את משק הבית הזה, ואתם קובעים מה מותר לו לעשות.">
-        <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+        <ul className="divide-y overflow-hidden rounded-[12px] bg-card ring-1 ring-border">
           {members.map((m) => (
             <MemberRow key={m.membershipId} m={m} canManage={isOwner} />
           ))}
@@ -190,7 +190,7 @@ export function HelpersPanel({ members, invitations, isOwner }: { members: Membe
 
       {isOwner && invitations.length > 0 ? (
         <PageSection title="הזמנות שממתינות">
-          <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+          <ul className="divide-y overflow-hidden rounded-[12px] bg-card ring-1 ring-border">
             {invitations.map((i) => (
               <InvitationRow key={i.id} inv={i} />
             ))}

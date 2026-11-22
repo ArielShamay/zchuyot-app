@@ -19,6 +19,7 @@ export function Breakdown({ byProvider, byBeneficiary, year }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <SegmentedChoice
+        variant="pill"
         aria-label="חלוקה לפי"
         value={by}
         onValueChange={setBy}
@@ -31,7 +32,7 @@ export function Breakdown({ byProvider, byBeneficiary, year }: Props) {
         <EmptyState title={`אין הוצאות ב-${year}`} description="כשיתווספו קבלות הן יופיעו כאן." />
       ) : (
         <>
-          <div role="img" aria-label={`תרשים עמודות של שולם מול החזר צפוי. הנתונים המלאים בטבלה שמתחת. ${summaryText}`} className="rounded-xl bg-card p-3 ring-1 ring-foreground/10" style={{ height }}>
+          <div role="img" aria-label={`תרשים עמודות של שולם מול החזר צפוי. הנתונים המלאים בטבלה שמתחת. ${summaryText}`} className="rounded-[12px] bg-card p-3 ring-1 ring-border" style={{ height }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} layout="vertical" margin={{ top: 8, right: 8, bottom: 8, left: 8 }} barGap={4}>
                 <CartesianGrid horizontal={false} stroke="var(--border)" />
@@ -44,27 +45,27 @@ export function Breakdown({ byProvider, byBeneficiary, year }: Props) {
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div tabIndex={0} role="region" aria-label="טבלה, אפשר לגלול הצידה" className="relative overflow-x-auto rounded-xl bg-card ring-1 ring-foreground/10">
+          <div tabIndex={0} role="region" aria-label="טבלה, אפשר לגלול הצידה" className="relative overflow-x-auto rounded-[12px] bg-card ring-1 ring-border">
             <table className="w-full min-w-[32rem] text-start text-base" data-testid="breakdown-table">
               <caption className="sr-only">פירוט לפי {by === "provider" ? "ספק" : "מוטב"} ב-{year}</caption>
               <thead>
-                <tr className="border-b text-sm text-muted-foreground">
-                  <th scope="col" className="px-4 py-2 text-start font-medium">{by === "provider" ? "ספק" : "מוטב"}</th>
-                  <th scope="col" className="px-4 py-2 text-start font-medium">קבלות</th>
-                  <th scope="col" className="px-4 py-2 text-start font-medium">שולם</th>
-                  <th scope="col" className="px-4 py-2 text-start font-medium">החזר צפוי</th>
-                  <th scope="col" className="px-4 py-2 text-start font-medium">השתתפות עצמית</th>
+                <tr className="border-b bg-muted text-[13px] font-semibold text-muted-foreground">
+                  <th scope="col" className="px-4 py-3 text-start font-semibold">{by === "provider" ? "ספק" : "מוטב"}</th>
+                  <th scope="col" className="px-4 py-3 text-start font-semibold">קבלות</th>
+                  <th scope="col" className="px-4 py-3 text-start font-semibold">שולם</th>
+                  <th scope="col" className="px-4 py-3 text-start font-semibold">החזר צפוי</th>
+                  <th scope="col" className="px-4 py-3 text-start font-semibold">השתתפות עצמית</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
-                  <tr key={r.key} className="border-b last:border-0">
+                  <tr key={r.key} className="h-14 border-b last:border-0">
                     <th scope="row" className="px-4 py-3 text-start font-medium">{r.name}</th>
                     <td className="px-4 py-3">{r.count}</td>
-                    <td className="px-4 py-3"><Money agorot={r.paidAgorot} /></td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3 font-bold text-brand-navy"><Money agorot={r.paidAgorot} /></td>
+                    <td className="px-4 py-3 font-bold text-brand-navy">
                       <Money agorot={r.expectedAgorot} />
-                      {r.unknownCount > 0 ? <span className="block text-sm text-muted-foreground">ועוד {r.unknownCount} ללא סכום ידוע</span> : null}
+                      {r.unknownCount > 0 ? <span className="block text-sm font-normal text-muted-foreground">ועוד {r.unknownCount} ללא סכום ידוע</span> : null}
                     </td>
                     <td className="px-4 py-3">{r.expectedAgorot === 0 && r.unknownCount === r.count ? <UnknownAmount reason="עוד לא ידוע" /> : <Money agorot={r.selfParticipationAgorot} />}</td>
                   </tr>

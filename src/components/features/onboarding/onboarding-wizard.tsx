@@ -54,13 +54,13 @@ export function OnboardingWizard({ profile, members: initialMembers, providers: 
   }
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-6" data-testid="onboarding-wizard">
+    <div className="mx-auto flex max-w-xl flex-col gap-8" data-testid="onboarding-wizard">
       <ProgressSteps current={step} total={4} labels={STEP_LABELS} />
 
       {step === 1 ? (
-        <section aria-labelledby="ob-h" className="flex flex-col gap-4">
+        <section aria-labelledby="ob-h" className="flex flex-col gap-5">
           <div>
-            <h2 id="ob-h" className="text-xl font-semibold">
+            <h2 id="ob-h" className="text-xl font-bold text-brand-ink md:text-2xl">
               כמה פרטים עליי
             </h2>
             <p className="text-base text-muted-foreground">הפרטים עוזרים לנו להציג את הזכויות שכנראה רלוונטיות אליך. הכול אופציונלי, ואפשר לשנות בכל שלב.</p>
@@ -73,9 +73,9 @@ export function OnboardingWizard({ profile, members: initialMembers, providers: 
       ) : null}
 
       {step === 2 ? (
-        <section aria-labelledby="ob-h" className="flex flex-col gap-4">
+        <section aria-labelledby="ob-h" className="flex flex-col gap-5">
           <div>
-            <h2 id="ob-h" className="text-xl font-semibold">
+            <h2 id="ob-h" className="text-xl font-bold text-brand-ink md:text-2xl">
               מי עוד במשפחה
             </h2>
             <p className="text-base text-muted-foreground">ילדים ובן/בת זוג, כדי שנדע לאיזה גיל ולאיזו כיתה מתאימות זכויות. כל אדם נשמר ברגע שמוסיפים אותו.</p>
@@ -86,9 +86,9 @@ export function OnboardingWizard({ profile, members: initialMembers, providers: 
       ) : null}
 
       {step === 3 ? (
-        <section aria-labelledby="ob-h" className="flex flex-col gap-4">
+        <section aria-labelledby="ob-h" className="flex flex-col gap-5">
           <div>
-            <h2 id="ob-h" className="text-xl font-semibold">
+            <h2 id="ob-h" className="text-xl font-bold text-brand-ink md:text-2xl">
               ספקים שאתם משלמים להם בקביעות
             </h2>
             <p className="text-base text-muted-foreground">מטפלים, צהרון, קייטנה ועוד. מספיק שם וסוג. את השאר אפשר להשלים בעת הוספת קבלה.</p>
@@ -99,8 +99,8 @@ export function OnboardingWizard({ profile, members: initialMembers, providers: 
       ) : null}
 
       {step === 4 ? (
-        <section aria-labelledby="ob-h" className="flex flex-col items-center gap-4 rounded-xl bg-card p-6 text-center ring-1 ring-foreground/10">
-          <h2 id="ob-h" className="text-xl font-semibold">
+        <section aria-labelledby="ob-h" className="flex flex-col items-center gap-4 rounded-[12px] bg-card p-8 text-center ring-1 ring-border">
+          <h2 id="ob-h" className="text-xl font-bold text-brand-ink md:text-2xl">
             מוכנים
           </h2>
           {count !== null && count > 0 ? (
@@ -176,7 +176,7 @@ function FamilyStep({ members, setMembers }: { members: OnboardingMember[]; setM
   return (
     <div className="flex flex-col gap-4">
       {members.length > 0 ? (
-        <ul className="divide-y rounded-xl bg-card ring-1 ring-foreground/10" aria-label="בני משפחה שנוספו">
+        <ul className="divide-y rounded-[12px] bg-card ring-1 ring-border" aria-label="בני משפחה שנוספו">
           {members.map((m) => (
             <li key={m.id} className="flex min-h-14 items-center gap-3 px-4 py-2">
               <span className="flex-1">
@@ -193,7 +193,7 @@ function FamilyStep({ members, setMembers }: { members: OnboardingMember[]; setM
           ))}
         </ul>
       ) : null}
-      <div className="flex flex-col gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+      <div className="flex flex-col gap-4 rounded-[12px] bg-card p-5 ring-1 ring-border">
         <FormField label="קרבה" group>
           <SegmentedChoice
             aria-label="קרבה"
@@ -258,7 +258,7 @@ function ProvidersStep({ providers, setProviders }: { providers: OnboardingProvi
   return (
     <div className="flex flex-col gap-4">
       {providers.length > 0 ? (
-        <ul className="divide-y rounded-xl bg-card ring-1 ring-foreground/10" aria-label="ספקים שנוספו">
+        <ul className="divide-y rounded-[12px] bg-card ring-1 ring-border" aria-label="ספקים שנוספו">
           {providers.map((p) => (
             <li key={p.id} className="flex min-h-14 items-center gap-3 px-4 py-2">
               <span className="flex-1">
@@ -272,7 +272,7 @@ function ProvidersStep({ providers, setProviders }: { providers: OnboardingProvi
           ))}
         </ul>
       ) : null}
-      <div className="flex flex-col gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+      <div className="flex flex-col gap-4 rounded-[12px] bg-card p-5 ring-1 ring-border">
         <FormField label="שם הספק" required>
           {(p) => <Input {...p} autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />}
         </FormField>

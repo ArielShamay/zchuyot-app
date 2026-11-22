@@ -11,7 +11,7 @@ import { requireSession } from "@/server/session";
 export const metadata = { title: "פרטי תלוש" };
 
 const BackLink = (
-  <Link href="/money/payslips" className="inline-flex min-h-8 items-center gap-1 text-primary underline underline-offset-4">
+  <Link href="/money/payslips" className="inline-flex min-h-11 items-center gap-1 text-primary underline underline-offset-4">
     <ArrowRight className="size-4 ltr:rotate-180" aria-hidden="true" />
     לכל התלושים
   </Link>
@@ -43,14 +43,14 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <>
       <PageHeader title={`תלוש ${formatMonth(payslip.month)}`} eyebrow={BackLink} description="לכל שורה אפשר לאשר התאמה מוצעת, לשייך ידנית (גם בפיצול), או לסמן שהיא לא קשורה להחזר." />
 
-      <section aria-labelledby="ps-summary" className="mb-6 flex flex-col gap-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10" data-testid="payslip-summary">
-        <h2 id="ps-summary" className="text-lg font-semibold">
+      <section aria-labelledby="ps-summary" className="mb-6 flex flex-col gap-2 rounded-[12px] bg-card p-4 ring-1 ring-border" data-testid="payslip-summary">
+        <h2 id="ps-summary" className="text-lg font-bold text-brand-ink">
           סיכום החודש
         </h2>
         <p className="text-base">
           {summary.receivedAgorot > 0 ? (
             <>
-              החודש נכנסו <Money agorot={summary.receivedAgorot} className="font-bold" /> בהחזרים
+              החודש נכנסו <Money agorot={summary.receivedAgorot} className="font-bold text-brand-navy" /> בהחזרים
             </>
           ) : (
             "עוד לא שויך כסף להחזרים בחודש הזה"
@@ -58,7 +58,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           {summary.closedClaims > 0 ? <>, {summary.closedClaims === 1 ? "בקשה אחת נסגרה" : `${summary.closedClaims} בקשות נסגרו`}</> : null}.
         </p>
         {summary.missingGrants.map((g) => (
-          <p key={g.code} className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+          <p key={g.code} className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
             מענק {g.name}
             {g.expectedAgorot !== null ? (
               <>

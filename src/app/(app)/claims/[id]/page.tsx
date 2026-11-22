@@ -191,7 +191,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
     <>
       <PageHeader
         eyebrow={
-          <Link href="/claims" className="inline-flex min-h-8 items-center gap-1 font-medium text-primary underline underline-offset-4">
+          <Link href="/claims" className="inline-flex min-h-11 items-center gap-1 font-medium text-primary underline underline-offset-4">
             <ChevronRight className="size-4 rtl:rotate-0 ltr:rotate-180" aria-hidden="true" />
             כל הבקשות
           </Link>
@@ -200,19 +200,19 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
         description={entitlement?.nameHe}
       />
 
-      <div className="mb-8 flex flex-col gap-3">
+      <div className="mb-8 flex flex-col gap-3 rounded-[12px] bg-card p-4 ring-1 ring-border">
         <div className="flex flex-wrap items-center gap-2">
-          <ClaimStatusBadge status={status} />
+          <ClaimStatusBadge status={status} variant="cell" className="w-auto min-w-44 px-5 text-base" />
           {appealBy ? <DeadlineChip date={appealBy} now={today} prefix="אפשר לערער עד" /> : null}
         </div>
         <NextStepHint status={status} />
         {status === "needs_completion" && lastCompletion?.note ? (
-          <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+          <p className="rounded-[12px] bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
             מה האגף ביקש: {lastCompletion.note}
           </p>
         ) : null}
         {status === "rejected" && lastReject?.note ? (
-          <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">סיבת הדחייה: {lastReject.note}</p>
+          <p className="rounded-[12px] bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">סיבת הדחייה: {lastReject.note}</p>
         ) : null}
       </div>
 
@@ -275,24 +275,26 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
       </PageSection>
 
       <PageSection title="מה קרה עד עכשיו">
-        <Timeline events={timeline} />
+        <div className="rounded-[12px] bg-card p-4 ring-1 ring-border">
+          <Timeline events={timeline} />
+        </div>
       </PageSection>
 
       <PageSection title="פרטי ההגשה">
-        <dl className="grid grid-cols-1 gap-x-6 gap-y-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-x-6 gap-y-3 rounded-[12px] bg-card p-4 ring-1 ring-border sm:grid-cols-3">
           <div>
             <dt className="text-sm text-muted-foreground">ערוץ הגשה</dt>
-            <dd className="text-base font-medium">{channel ? CLAIM_CHANNEL_LABEL[channel] : "לא צוין"}</dd>
+            <dd className="text-base font-semibold text-brand-ink">{channel ? CLAIM_CHANNEL_LABEL[channel] : "לא צוין"}</dd>
           </div>
           <div>
             <dt className="text-sm text-muted-foreground">מספר פנייה</dt>
-            <dd className="text-base font-medium" dir="ltr" style={{ textAlign: "start" }}>
+            <dd className="text-base font-semibold text-brand-ink" dir="ltr" style={{ textAlign: "start" }}>
               {claim.modReferenceNumber ?? "עוד אין"}
             </dd>
           </div>
           <div>
             <dt className="text-sm text-muted-foreground">תאריך הגשה</dt>
-            <dd className="text-base font-medium">{claim.submittedAt ? formatDate(claim.submittedAt) : "עוד לא הוגשה"}</dd>
+            <dd className="text-base font-semibold text-brand-ink">{claim.submittedAt ? formatDate(claim.submittedAt) : "עוד לא הוגשה"}</dd>
           </div>
         </dl>
         {write ? (
@@ -306,7 +308,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
         title="פרטים לשיחה עם המוקד"
         description="הכול במקום אחד, כדי שלא תצטרכו לחפש באמצע השיחה."
       >
-        <div className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10" data-slot="call-card">
+        <div className="flex flex-col gap-3 rounded-[12px] bg-card p-4 ring-1 ring-border" data-slot="call-card">
           <pre dir="rtl" className="font-sans text-base whitespace-pre-wrap">
             {callText}
           </pre>
@@ -362,15 +364,15 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
 
       {tasks.length > 0 ? (
         <PageSection title="משימות של הבקשה">
-          <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
+          <ul className="divide-y overflow-hidden rounded-[12px] bg-card ring-1 ring-border">
             {tasks.map((t) => (
-              <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-                <span className="text-base">{t.title}</span>
+              <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 min-h-14">
+                <span className="text-base font-medium">{t.title}</span>
                 {t.dueOn ? <DeadlineChip date={t.dueOn} now={today} /> : null}
               </li>
             ))}
           </ul>
-          <Link href="/tasks" className="inline-flex min-h-10 items-center text-base font-medium text-primary underline underline-offset-4">
+          <Link href="/tasks" className="inline-flex min-h-11 items-center text-base font-medium text-primary underline underline-offset-4">
             לכל המשימות
           </Link>
         </PageSection>

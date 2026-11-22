@@ -24,7 +24,7 @@ export function PaymentsPanel({ payments, claims, grants, year, canWrite }: Prop
         adding ? (
           <AddPaymentForm year={year} onDone={() => setAdding(false)} />
         ) : (
-          <Button variant="secondary" size="lg" className="self-start" onClick={() => setAdding(true)}>
+          <Button variant="outline" size="lg" className="self-start" onClick={() => setAdding(true)}>
             <Plus aria-hidden="true" />
             הוספת תשלום ידנית
           </Button>
@@ -34,7 +34,7 @@ export function PaymentsPanel({ payments, claims, grants, year, canWrite }: Prop
       {payments.length === 0 ? (
         <EmptyState title={`אין עדיין תשלומים ב-${year}`} description="תשלומים נכנסים מהתאמת תלוש, או אפשר להוסיף ידנית." />
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10" data-testid="payments-list">
+        <ul className="divide-y overflow-hidden rounded-[12px] bg-card ring-1 ring-border" data-testid="payments-list">
           {payments.map((p) => (
             <PaymentRow key={p.id} p={p} claims={claims} grants={grants} open={openId === p.id} onToggle={() => setOpenId(openId === p.id ? null : p.id)} canWrite={canWrite} />
           ))}
@@ -62,11 +62,11 @@ function PaymentRow({ p, claims, grants, open, onToggle, canWrite }: { p: Paymen
   }
 
   return (
-    <li className="flex flex-col gap-3 px-4 py-3" data-testid="payment-row">
+    <li className="flex min-h-16 flex-col gap-3 px-4 py-3.5" data-testid="payment-row">
       <div className="flex flex-wrap items-start gap-x-4 gap-y-1">
         <div className="min-w-0 flex-1">
           <p className="text-base font-medium">
-            <Money agorot={p.amountAgorot} /> · {SOURCE_LABELS[p.source] ?? p.source}
+            <Money agorot={p.amountAgorot} className="font-bold text-brand-navy" /> · {SOURCE_LABELS[p.source] ?? p.source}
           </p>
           <p className="text-sm text-muted-foreground">
             התקבל {formatDate(p.receivedOn)}
@@ -80,7 +80,7 @@ function PaymentRow({ p, claims, grants, open, onToggle, canWrite }: { p: Paymen
             שויך במלואו
           </span>
         ) : (
-          <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-attention-soft px-3 text-sm font-medium text-attention">
+          <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-attention-soft px-3 text-sm font-medium text-attention-soft-foreground">
             <CircleDashed className="size-4" aria-hidden="true" />
             {none ? "טרם שויך" : "שויך חלקית"}
             <span className="sr-only">, נותר </span>
@@ -90,7 +90,7 @@ function PaymentRow({ p, claims, grants, open, onToggle, canWrite }: { p: Paymen
       </div>
       {canWrite ? (
         <div className="flex flex-wrap gap-2">
-          <Button variant={full ? "ghost" : "secondary"} onClick={onToggle} aria-expanded={open} aria-controls={panelId}>
+          <Button variant={full ? "ghost" : "outline"} onClick={onToggle} aria-expanded={open} aria-controls={panelId}>
             {open ? "סגירה" : full ? "עריכת השיוך" : "שיוך לבקשה או למענק"}
           </Button>
           <ConfirmDialog
@@ -157,8 +157,8 @@ function AddPaymentForm({ year, onDone }: { year: number; onDone: () => void }) 
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10" noValidate data-testid="add-payment-form">
-      <h3 className="text-lg font-semibold">תשלום חדש</h3>
+    <form onSubmit={submit} className="flex flex-col gap-4 rounded-[12px] bg-card p-4 ring-1 ring-border" noValidate data-testid="add-payment-form">
+      <h3 className="text-lg font-bold text-brand-ink">תשלום חדש</h3>
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="תאריך קבלה" required>
           {(p) => <DateInput {...p} value={date} onValueChange={setDate} max={`${year + 1}-12-31`} />}
@@ -175,7 +175,7 @@ function AddPaymentForm({ year, onDone }: { year: number; onDone: () => void }) 
               {...p}
               value={source}
               onChange={(e) => setSource(e.target.value)}
-              className="h-12 w-full rounded-lg border border-input bg-background px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="h-12 w-full rounded-xl border border-input bg-field px-3 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {Object.entries(SOURCE_LABELS).map(([v, l]) => (
                 <option key={v} value={v}>
@@ -190,7 +190,7 @@ function AddPaymentForm({ year, onDone }: { year: number; onDone: () => void }) 
         {(p) => <Input {...p} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />}
       </FormField>
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
           {error}
         </p>
       ) : null}

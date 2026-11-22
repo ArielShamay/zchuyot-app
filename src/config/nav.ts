@@ -59,6 +59,28 @@ export const adminNav: NavItem[] = [
   { href: "/admin/users", label: "משתמשים", icon: Users },
 ];
 
+const navByHref = (href: string): NavItem => {
+  const item = [...primaryNav, ...secondaryNav].find((i) => i.href === href);
+  if (!item) throw new Error(`nav item not found: ${href}`);
+  return item;
+};
+
+/** Desktop rail (112px icon-above-label bar), in display order. Reuses the items above, so labels never drift. */
+export const railNav: NavItem[] = [
+  "/",
+  "/claims",
+  "/receipts",
+  "/money",
+  "/rights",
+  "/documents",
+  "/tasks",
+  "/family",
+  "/settings",
+].map(navByHref);
+
+/** Desktop top-bar shortcut links: the secondary destinations that are not in the rail. */
+export const topLinks: NavItem[] = ["/submissions", "/money/payslips", "/providers", "/inquiries"].map(navByHref);
+
 /** Items shown on the mobile /more page (everything not in the bottom bar). */
 export const moreNav: NavItem[] = secondaryNav;
 

@@ -51,7 +51,7 @@ export function AddRateForm({ code, sources, labels }: { code: string; sources: 
   }
 
   return (
-    <details className="rounded-xl border p-4">
+    <details className="rounded-[12px] border p-4">
       <summary className="min-h-12 cursor-pointer text-base font-semibold">הוספת גרסת תעריף</summary>
       <form onSubmit={submit} className="mt-4 flex flex-col gap-4" aria-label="הוספת גרסת תעריף">
         <p className="text-sm text-muted-foreground">
@@ -115,7 +115,7 @@ export function AddRateForm({ code, sources, labels }: { code: string; sources: 
           <Textarea value={f.quote} onChange={(e) => set("quote", e.target.value)} required />
         </label>
         {error ? (
-          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention">
+          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
             {error}
           </p>
         ) : null}

@@ -1,5 +1,5 @@
+import { PageHeader, ListRow, SectionList } from "@/components/shared";
 import { Bell, Database, KeyRound, UserRound, Users } from "lucide-react";
-import { ListRow, PageHeader, SectionList } from "@/components/shared";
 import { RunJobsButton } from "@/components/features/settings/run-jobs-button";
 import { requireSession } from "@/server/session";
 
@@ -20,7 +20,7 @@ export default async function SettingsPage() {
       </SectionList>
       {showDevTools ? (
         <section className="mt-8 rounded-xl bg-card p-4 ring-1 ring-foreground/10" aria-labelledby="dev-tools">
-          <h2 id="dev-tools" className="text-lg font-semibold">
+          <h2 id="dev-tools" className="text-lg font-bold text-brand-ink">
             כלי פיתוח (מנהלים בלבד)
           </h2>
           <p className="mb-3 text-base text-muted-foreground">מריץ עכשיו את מה שהמתזמן מריץ כל בוקר ב־07:00: חישוב התראות, משימות ושליחה.</p>

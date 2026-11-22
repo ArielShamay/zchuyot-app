@@ -83,10 +83,10 @@ export function BasketCard({ basket, today }: { basket: BasketView; today: strin
       aria-labelledby={headingId}
       data-slot="basket-card"
       data-basket={basket.key}
-      className="flex flex-col gap-5 rounded-xl bg-card p-4 ring-1 ring-foreground/10"
+      className="flex flex-col gap-5 rounded-xl bg-card p-4 ring-1 ring-border"
     >
       <header className="flex flex-col gap-1">
-        <h2 id={headingId} className="text-xl font-semibold">
+        <h2 id={headingId} className="text-xl font-bold text-brand-ink">
           {basket.providerName}
         </h2>
         <p className="text-base text-muted-foreground">
@@ -94,16 +94,16 @@ export function BasketCard({ basket, today }: { basket: BasketView; today: strin
         </p>
       </header>
 
-      <dl className="grid grid-cols-2 gap-3 rounded-lg bg-muted/50 p-3 text-center">
+      <dl className="grid grid-cols-2 gap-3 rounded-xl bg-muted p-3 text-center">
         <div className="flex flex-col gap-1">
           <dt className="text-sm text-muted-foreground">סכום הבקשה</dt>
-          <dd className="text-xl font-bold">
+          <dd className="text-xl font-bold text-brand-navy">
             <Money agorot={basket.requestedAgorot} />
           </dd>
         </div>
         <div className="flex flex-col gap-1">
           <dt className="text-sm text-muted-foreground">החזר צפוי</dt>
-          <dd className="text-xl font-bold">
+          <dd className="text-xl font-bold text-brand-navy">
             {basket.expectedAgorot === null ? <UnknownAmount reason="עוד לא ידוע" className="text-base font-normal" /> : <Money agorot={basket.expectedAgorot} />}
           </dd>
         </div>
@@ -116,8 +116,8 @@ export function BasketCard({ basket, today }: { basket: BasketView; today: strin
 
       {/* Receipts */}
       <section aria-label="הקבלות בסל" className="flex flex-col gap-2">
-        <h3 className="text-base font-semibold">הקבלות בסל</h3>
-        <ul className="divide-y overflow-hidden rounded-lg ring-1 ring-foreground/10">
+        <h3 className="text-base font-bold text-brand-ink">הקבלות בסל</h3>
+        <ul className="divide-y overflow-hidden rounded-lg ring-1 ring-border">
           {basket.receipts.map((r) => (
             <li key={r.id} data-slot="basket-receipt" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2.5">
               <span className="flex flex-col">
@@ -137,12 +137,12 @@ export function BasketCard({ basket, today }: { basket: BasketView; today: strin
                   </span>
                 ) : null}
               </span>
-              <Money agorot={r.amountAgorot} className="text-base font-semibold" />
+              <Money agorot={r.amountAgorot} className="text-base font-bold text-brand-navy" />
             </li>
           ))}
         </ul>
         {missingFiles > 0 ? (
-          <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+          <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
             {missingFiles === 1 ? "לקבלה אחת" : `ל-${missingFiles} קבלות`} אין קובץ מצורף. כדאי לצלם או להעלות אותן לפני ההגשה, אפשר מעמוד הקבלה.
           </p>
         ) : null}
@@ -152,7 +152,7 @@ export function BasketCard({ basket, today }: { basket: BasketView; today: strin
       {basket.checklist.length > 0 ? (
         <section aria-labelledby={`${headingId}-check`} className="flex flex-col gap-1">
           <div className="flex items-baseline justify-between gap-3">
-            <h3 id={`${headingId}-check`} className="text-base font-semibold">
+            <h3 id={`${headingId}-check`} className="text-base font-bold text-brand-ink">
               מסמכים להכין
             </h3>
             <p className="text-sm text-muted-foreground" aria-live="polite">
@@ -221,7 +221,7 @@ export function BasketCard({ basket, today }: { basket: BasketView; today: strin
 
       {/* Copy text */}
       <section aria-labelledby={`${headingId}-copy`} className="flex flex-col gap-2">
-        <h3 id={`${headingId}-copy`} className="text-base font-semibold">
+        <h3 id={`${headingId}-copy`} className="text-base font-bold text-brand-ink">
           טקסט מוכן לשדה התיאור
         </h3>
         <pre dir="rtl" className="rounded-lg bg-muted/50 p-3 font-sans text-base whitespace-pre-wrap">
@@ -232,7 +232,7 @@ export function BasketCard({ basket, today }: { basket: BasketView; today: strin
 
       {/* PDF */}
       <section aria-labelledby={`${headingId}-pdf`} className="flex flex-col gap-2">
-        <h3 id={`${headingId}-pdf`} className="text-base font-semibold">
+        <h3 id={`${headingId}-pdf`} className="text-base font-bold text-brand-ink">
           קובץ אחד להעלאה
         </h3>
         {mergeable > 0 ? (
@@ -308,7 +308,7 @@ function SubmittedDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-lg">הגשת את הבקשה?</DialogTitle>
+          <DialogTitle className="text-lg font-bold text-brand-ink">הגשת את הבקשה?</DialogTitle>
           <DialogDescription className="text-base">
             {basket.providerName}, {periodText(basket.month)}. נתחיל לעקוב אחרי הבקשה ונזכיר לך אם היא מתעכבת.
           </DialogDescription>
@@ -338,12 +338,12 @@ function SubmittedDialog({
             {(p) => <Input {...p} value={reference} onChange={(e) => setReference(e.target.value)} maxLength={60} inputMode="text" dir="ltr" className="text-start" />}
           </FormField>
           {missingFiles > 0 ? (
-            <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+            <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
               שימו לב: {missingFiles === 1 ? "לקבלה אחת" : `ל-${missingFiles} קבלות`} אין קובץ מצורף. אפשר להמשיך, וגם להשלים אחר כך.
             </p>
           ) : null}
           {error ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention">
+            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
               {error}
             </p>
           ) : null}

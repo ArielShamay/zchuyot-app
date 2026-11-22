@@ -24,6 +24,8 @@ type Props<T extends string> = {
   /** 1 = stacked big rows (default for long labels), 2 = two columns. Default: auto from option count. */
   columns?: 1 | 2;
   className?: string;
+  /** "cards" (default): big radio rows. "pill": compact pill toggle (label + optional icon only). */
+  variant?: "cards" | "pill";
 };
 
 /**
@@ -37,8 +39,10 @@ export function SegmentedChoice<T extends string>({
   name,
   columns,
   className,
+  variant = "cards",
   ...aria
 }: Props<T>) {
+  const pill = variant === "pill";
   const autoName = useId();
   const groupName = name ?? autoName;
   const cols = columns ?? (options.length === 2 ? 2 : 1);
@@ -49,7 +53,12 @@ export function SegmentedChoice<T extends string>({
       aria-describedby={aria["aria-describedby"]}
       aria-invalid={aria["aria-invalid"]}
       data-slot="segmented-choice"
-      className={cn("grid gap-2", cols === 2 ? "grid-cols-2" : "grid-cols-1", className)}
+      className={cn(
+        pill
+          ? "inline-flex w-fit gap-1 rounded-full bg-muted p-1"
+          : cn("grid gap-2", cols === 2 ? "grid-cols-2" : "grid-cols-1"),
+        className,
+      )}
     >
       {options.map((opt) => {
         const Icon = opt.icon;
@@ -58,9 +67,18 @@ export function SegmentedChoice<T extends string>({
           <label
             key={opt.value}
             className={cn(
-              "relative flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border-2 bg-card px-4 py-3 text-base transition-colors",
+              "relative flex cursor-pointer items-center text-base transition-colors",
               "has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
-              checked ? "border-primary bg-accent text-accent-foreground" : "border-input hover:bg-muted/60",
+              pill
+                ? "min-h-11 justify-center gap-2 rounded-full border border-transparent px-4 py-2"
+                : "min-h-14 gap-3 rounded-2xl border-2 bg-card px-4 py-3",
+              pill
+                ? checked
+                  ? "bg-hero font-bold text-brand-navy ring-1 ring-brand-navy/20"
+                  : "text-muted-foreground hover:text-foreground"
+                : checked
+                  ? "border-primary bg-hero text-brand-navy"
+                  : "border-input hover:bg-muted/60",
               opt.disabled && "cursor-not-allowed opacity-50",
             )}
           >
@@ -73,20 +91,32 @@ export function SegmentedChoice<T extends string>({
               onChange={() => onValueChange(opt.value)}
               className="peer sr-only"
             />
-            {Icon ? <Icon className="size-5 shrink-0" aria-hidden="true" /> : null}
+            {Icon ? (
+              <Icon className="size-5 shrink-0" aria-hidden="true" />
+            ) : null}
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="font-medium">{opt.label}</span>
-              {opt.description ? <span className="text-sm text-muted-foreground">{opt.description}</span> : null}
+              <span className={checked ? "font-bold" : "font-medium"}>
+                {opt.label}
+              </span>
+              {opt.description ? (
+                <span className="text-sm text-muted-foreground">
+                  {opt.description}
+                </span>
+              ) : null}
             </span>
-            <span
-              aria-hidden="true"
-              className={cn(
-                "flex size-6 shrink-0 items-center justify-center rounded-full border-2",
-                checked ? "border-primary bg-primary text-primary-foreground" : "border-input",
-              )}
-            >
-              {checked ? <Check className="size-4" /> : null}
-            </span>
+            {pill ? null : (
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "flex size-6 shrink-0 items-center justify-center rounded-full border-2",
+                  checked
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-input",
+                )}
+              >
+                {checked ? <Check className="size-4" /> : null}
+              </span>
+            )}
           </label>
         );
       })}

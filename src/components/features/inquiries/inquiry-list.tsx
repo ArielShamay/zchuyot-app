@@ -31,20 +31,20 @@ export function InquiryList({ items, today, claimId, claimOptions }: Props) {
             key={q.id}
             data-slot="inquiry"
             data-followup-due={due || undefined}
-            className="flex flex-col gap-2 rounded-xl bg-card p-4 ring-1 ring-foreground/10"
+            className="flex flex-col gap-2 rounded-[12px] bg-card p-4 ring-1 ring-border"
           >
             <div className="flex items-start gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
                 <MessageSquareText className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
-                <h3 className="text-base font-semibold">{q.topic}</h3>
+                <h3 className="text-base font-bold text-brand-ink">{q.topic}</h3>
                 <p className="text-sm text-muted-foreground">
                   {formatDate(q.occurredOn)} · {INQUIRY_CHANNEL_LABEL[q.channel]}
                   {q.contactName ? ` · ${q.contactName}` : ""}
                 </p>
                 {q.claimLabel && claimId === undefined && q.claimId ? (
-                  <Link href={`/claims/${q.claimId}`} className="inline-flex min-h-8 items-center text-sm font-medium text-primary underline underline-offset-4">
+                  <Link href={`/claims/${q.claimId}`} className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4">
                     {q.claimLabel}
                   </Link>
                 ) : null}
@@ -55,7 +55,7 @@ export function InquiryList({ items, today, claimId, claimOptions }: Props) {
               <p
                 className={
                   due
-                    ? "inline-flex w-fit items-center gap-1.5 rounded-full bg-attention-soft px-3 py-1 text-sm font-medium text-attention ring-1 ring-attention/30"
+                    ? "inline-flex w-fit items-center gap-1.5 rounded-full bg-attention-soft px-3 py-1 text-sm font-medium text-attention-soft-foreground ring-1 ring-attention/30"
                     : "inline-flex w-fit items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-sm font-medium"
                 }
               >

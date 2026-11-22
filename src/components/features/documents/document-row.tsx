@@ -32,9 +32,9 @@ export function DocumentRow({ doc, canWrite, trailing }: { doc: DocumentItem; ca
   const title = doc.name ?? `${documentKindLabel(doc.kind)} ללא שם`;
 
   return (
-    <li data-slot="document-row" className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center">
+    <li data-slot="document-row" className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
           <Icon className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ export function DocumentRow({ doc, canWrite, trailing }: { doc: DocumentItem; ca
       <Dialog open={preview} onOpenChange={setPreview}>
         <DialogContent className="max-h-[92dvh] gap-3 overflow-y-auto p-4 sm:max-w-2xl">
           <DialogHeader>
-            <DialogTitle className="text-lg font-semibold">{title}</DialogTitle>
+            <DialogTitle className="text-lg font-bold text-brand-ink">{title}</DialogTitle>
             <DialogDescription>{documentKindLabel(doc.kind)}</DialogDescription>
           </DialogHeader>
           {/* eslint-disable-next-line @next/next/no-img-element -- authenticated same-origin file route */}

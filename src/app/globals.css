@@ -2,16 +2,28 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
-    --font-heading: var(--font-heebo), ui-sans-serif, system-ui, sans-serif;
-    --font-sans: var(--font-heebo), ui-sans-serif, system-ui, sans-serif;
+    --font-heading: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
     --color-attention: var(--attention);
     --color-attention-foreground: var(--attention-foreground);
     --color-attention-soft: var(--attention-soft);
+    --color-attention-soft-foreground: var(--attention-soft-foreground);
     --color-success: var(--success);
     --color-success-soft: var(--success-soft);
+    --color-brand-navy: var(--brand-navy);
+    --color-brand-navy-foreground: var(--brand-navy-foreground);
+    --color-brand-ink: var(--brand-ink);
+    --color-brand-cyan: var(--brand-cyan);
+    --color-hero: var(--hero);
+    --color-primary-hover: var(--primary-hover);
+    --color-field: var(--input-background);
+    --color-rail-from: var(--rail-from);
+    --color-rail-to: var(--rail-to);
+    --color-rail-foreground: var(--rail-foreground);
+    --shadow-hero: 0 6px 20px rgba(38, 94, 180, 0.12);
+    --shadow-fab: 0 8px 20px rgba(38, 94, 180, 0.35);
+    --shadow-bottom-nav: 0 -6px 20px rgba(16, 44, 104, 0.1);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,88 +65,60 @@
 }
 
 /*
- * Design tokens: calm, trustworthy soft blue/teal. NO alarming red:
+ * Design tokens (redesign): soft blues, navy rail, white content. NO alarming red:
  *  - amber (--attention) marks things that need attention
  *  - --destructive is reserved for destructive confirmations (delete) only
  * All text/background pairs meet WCAG AA (4.5:1).
  */
 :root {
-    --background: oklch(0.985 0.006 215);
-    --foreground: oklch(0.24 0.035 245);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.24 0.035 245);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.24 0.035 245);
-    --primary: oklch(0.49 0.095 215);
-    --primary-foreground: oklch(0.99 0.005 215);
-    --secondary: oklch(0.94 0.025 215);
-    --secondary-foreground: oklch(0.3 0.06 230);
-    --muted: oklch(0.955 0.012 215);
-    --muted-foreground: oklch(0.46 0.03 240);
-    --accent: oklch(0.93 0.035 195);
-    --accent-foreground: oklch(0.28 0.06 215);
+    --background: #ffffff;
+    --foreground: #303030;
+    --card: #ffffff;
+    --card-foreground: #303030;
+    --popover: #ffffff;
+    --popover-foreground: #303030;
+    --primary: #265eb4;
+    --primary-foreground: #ffffff;
+    --secondary: #eaf6fc;
+    --secondary-foreground: #283194;
+    --muted: #f5f5f5;
+    --muted-foreground: #505050;
+    --accent: #ddf2fb;
+    --accent-foreground: #1e4a7d;
     --destructive: oklch(0.5 0.19 27);
-    --border: oklch(0.89 0.015 225);
-    --input: oklch(0.8 0.02 230);
-    --ring: oklch(0.55 0.12 215);
-    --attention: oklch(0.42 0.09 65);
-    --attention-foreground: oklch(0.99 0.01 85);
-    --attention-soft: oklch(0.96 0.06 88);
-    --success: oklch(0.4 0.09 160);
-    --success-soft: oklch(0.95 0.04 160);
+    --border: #e2e2e2;
+    --input: #d1d0d0;
+    --ring: #265eb4;
+    --attention: #95590d;
+    --attention-foreground: #ffffff;
+    --attention-soft: #fff3dc;
+    --attention-soft-foreground: #7a4b0c;
+    --success: #1f6b49;
+    --success-soft: #e3f6ec;
+    --brand-navy: #283194; /* big headings, "money on the way" card, avatar */
+    --brand-navy-foreground: #ffffff; /* text on filled brand-navy surfaces */
+    --brand-ink: #0b1155; /* H2/H3 and values */
+    --brand-cyan: #00aae0; /* decorative only (logo, dots), never behind text */
+    --hero: #eaf6fc;
+    --primary-hover: #1e4a9a;
+    --input-background: #fbfbfb;
+    --rail-from: #102c68;
+    --rail-to: #1c4381;
+    --rail-foreground: #d6dbff;
     --chart-1: oklch(0.55 0.1 215);
     --chart-2: oklch(0.62 0.1 185);
     --chart-3: oklch(0.7 0.12 85);
     --chart-4: oklch(0.5 0.08 260);
     --chart-5: oklch(0.66 0.07 150);
     --radius: 0.75rem;
-    --sidebar: oklch(0.97 0.012 215);
-    --sidebar-foreground: oklch(0.24 0.035 245);
-    --sidebar-primary: oklch(0.49 0.095 215);
-    --sidebar-primary-foreground: oklch(0.99 0.005 215);
-    --sidebar-accent: oklch(0.92 0.03 205);
-    --sidebar-accent-foreground: oklch(0.28 0.06 215);
-    --sidebar-border: oklch(0.89 0.015 225);
-    --sidebar-ring: oklch(0.55 0.12 215);
-}
-
-.dark {
-    --background: oklch(0.2 0.02 245);
-    --foreground: oklch(0.95 0.01 215);
-    --card: oklch(0.25 0.025 245);
-    --card-foreground: oklch(0.95 0.01 215);
-    --popover: oklch(0.25 0.025 245);
-    --popover-foreground: oklch(0.95 0.01 215);
-    --primary: oklch(0.78 0.1 205);
-    --primary-foreground: oklch(0.2 0.03 235);
-    --secondary: oklch(0.31 0.03 240);
-    --secondary-foreground: oklch(0.93 0.015 215);
-    --muted: oklch(0.29 0.025 245);
-    --muted-foreground: oklch(0.75 0.02 225);
-    --accent: oklch(0.33 0.04 205);
-    --accent-foreground: oklch(0.95 0.01 215);
-    --destructive: oklch(0.72 0.17 22);
-    --border: oklch(1 0 0 / 14%);
-    --input: oklch(1 0 0 / 28%);
-    --ring: oklch(0.75 0.11 210);
-    --attention: oklch(0.86 0.12 85);
-    --attention-foreground: oklch(0.25 0.05 70);
-    --attention-soft: oklch(0.32 0.05 80);
-    --success: oklch(0.82 0.11 160);
-    --success-soft: oklch(0.3 0.05 160);
-    --chart-1: oklch(0.75 0.1 210);
-    --chart-2: oklch(0.75 0.1 185);
-    --chart-3: oklch(0.82 0.12 88);
-    --chart-4: oklch(0.7 0.09 265);
-    --chart-5: oklch(0.76 0.08 150);
-    --sidebar: oklch(0.23 0.025 245);
-    --sidebar-foreground: oklch(0.95 0.01 215);
-    --sidebar-primary: oklch(0.78 0.1 205);
-    --sidebar-primary-foreground: oklch(0.2 0.03 235);
-    --sidebar-accent: oklch(0.32 0.04 210);
-    --sidebar-accent-foreground: oklch(0.95 0.01 215);
-    --sidebar-border: oklch(1 0 0 / 14%);
-    --sidebar-ring: oklch(0.75 0.11 210);
+    --sidebar: #102c68;
+    --sidebar-foreground: #d6dbff;
+    --sidebar-primary: #00aae0;
+    --sidebar-primary-foreground: #0b1155;
+    --sidebar-accent: rgba(255, 255, 255, 0.14);
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgba(255, 255, 255, 0.16);
+    --sidebar-ring: #ffffff;
 }
 
 @layer base {

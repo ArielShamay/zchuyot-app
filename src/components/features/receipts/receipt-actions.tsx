@@ -168,7 +168,7 @@ function EditForm({
         onAddPerson={(typed) => setAddPerson({ open: true, typed })}
       />
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention">
+        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
           {error}
         </p>
       ) : null}
