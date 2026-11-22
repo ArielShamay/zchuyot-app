@@ -6,7 +6,7 @@ import { asc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { platformRoles, ac } from "@/lib/auth-access";
 import { passwordPolicyHook } from "@/server/password-hook";
-import { sendMail } from "@/server/email";
+import { sendAuthMail } from "@/server/email/auth-mail";
 import { otpMail, resetPasswordMail } from "@/server/email/templates";
 
 const isProd = process.env.NODE_ENV === "production";
@@ -25,7 +25,8 @@ export const auth = betterAuth({
     // Verification is optional in dev, required in production.
     requireEmailVerification: isProd,
     sendResetPassword: async ({ user, url }) => {
-      void sendMail({ to: user.email, ...resetPasswordMail(url) });
+      // Awaited: serverless freezes after the response. Errors are swallowed (no account enumeration).
+      await sendAuthMail({ to: user.email, ...resetPasswordMail(url) }, { label: "reset-password" });
     },
   },
   session: {
@@ -71,7 +72,8 @@ export const auth = betterAuth({
       otpLength: 6,
       expiresIn: 600,
       sendVerificationOTP: async ({ email, otp, type }) => {
-        void sendMail({ to: email, ...otpMail(otp, type) });
+        // Awaited: serverless freezes after the response, an un-awaited send is delayed or lost.
+        await sendAuthMail({ to: email, ...otpMail(otp, type) }, { label: `otp:${type}`, rethrow: true });
       },
       sendVerificationOnSignUp: true,
       overrideDefaultEmailVerification: true,

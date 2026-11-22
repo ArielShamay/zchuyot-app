@@ -7,7 +7,7 @@ export type MailMessage = { to: string; subject: string; text: string; html?: st
  * Email sender abstraction.
  * - dev/test: logs to the server console AND appends to ./data/dev-mail.log (console only on Vercel)
  * - production: SMTP via nodemailer (SMTP_* env vars)
- * Never await this inside auth callbacks (timing attacks) - use `void sendMail(...)`.
+ * Always await it (serverless freezes after the response; un-awaited sends are lost). Auth callbacks use `sendAuthMail`.
  */
 export async function sendMail(msg: MailMessage): Promise<void> {
   if (process.env.NODE_ENV === "production") {
@@ -43,6 +43,10 @@ async function sendSmtp(msg: MailMessage): Promise<void> {
     host,
     port: Number(process.env.SMTP_PORT ?? 587),
     secure: Number(process.env.SMTP_PORT ?? 587) === 465,
+    // Bounded so a stuck SMTP connection can't hold the function until its timeout.
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
     auth: process.env.SMTP_USER
       ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
       : undefined,

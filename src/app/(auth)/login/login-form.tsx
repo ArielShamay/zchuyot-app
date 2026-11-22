@@ -66,7 +66,7 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
     const res = await authClient.emailOtp.sendVerificationOtp({ email: v.email, type: "sign-in" });
     setBusy(false);
     if (res.error) {
-      setError(heAuthError(res.error));
+      setError(heAuthError(res.error, "otp"));
       return;
     }
     otp.setValue("email", v.email);

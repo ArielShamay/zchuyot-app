@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,6 +11,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/shared/field";
 import { authClient, heAuthError } from "@/lib/auth-client";
+import { OTP_RESEND_COOLDOWN_SECONDS } from "@/lib/auth-errors";
 
 const schema = z.object({
   email: z.string().trim().email("כתובת המייל לא נראית תקינה"),
@@ -21,8 +22,15 @@ export function VerifyForm({ initialEmail, next = "/" }: { initialEmail: string;
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
   const form = useForm({ resolver: zodResolver(schema), defaultValues: { email: initialEmail, otp: "" } });
   const errors = form.formState.errors;
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const t = setTimeout(() => setCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [cooldown]);
 
   async function onSubmit(v: z.infer<typeof schema>) {
     setError(null);
@@ -43,9 +51,15 @@ export function VerifyForm({ initialEmail, next = "/" }: { initialEmail: string;
       form.setError("email", { message: "כתובת המייל לא נראית תקינה" });
       return;
     }
+    setError(null);
     const res = await authClient.emailOtp.sendVerificationOtp({ email, type: "email-verification" });
-    if (res.error) setError(heAuthError(res.error));
-    else toast.success("שלחנו קוד חדש למייל.");
+    if (res.error) {
+      setError(heAuthError(res.error, "otp"));
+      if (res.error.status === 429) setCooldown(60);
+    } else {
+      toast.success("שלחנו קוד חדש למייל.");
+      setCooldown(OTP_RESEND_COOLDOWN_SECONDS);
+    }
   }
 
   return (
@@ -88,8 +102,8 @@ export function VerifyForm({ initialEmail, next = "/" }: { initialEmail: string;
           <Button type="submit" size="lg" disabled={busy}>
             אימות
           </Button>
-          <Button type="button" variant="ghost" onClick={resend}>
-            שליחת קוד חדש
+          <Button type="button" variant="ghost" onClick={resend} disabled={cooldown > 0}>
+            {cooldown > 0 ? `שליחת קוד חדש (${cooldown})` : "שליחת קוד חדש"}
           </Button>
         </form>
       </CardContent>
