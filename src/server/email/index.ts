@@ -7,7 +7,7 @@ export type MailMessage = { to: string; subject: string; text: string; html?: st
  * Email sender abstraction.
  * - dev/test: logs to the server console AND appends to ./data/dev-mail.log (console only on Vercel)
  * - production: SMTP via nodemailer (SMTP_* env vars)
- * Always await it (serverless freezes after the response; un-awaited sends are lost). Auth callbacks use `sendAuthMail`.
+ * Await it in handlers/cron (serverless freezes after the response). Auth callbacks use `sendAuthMail` (after-response, no timing/error oracle).
  */
 export async function sendMail(msg: MailMessage): Promise<void> {
   if (process.env.NODE_ENV === "production") {

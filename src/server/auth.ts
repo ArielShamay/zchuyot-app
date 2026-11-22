@@ -25,8 +25,8 @@ export const auth = betterAuth({
     // Verification is optional in dev, required in production.
     requireEmailVerification: isProd,
     sendResetPassword: async ({ user, url }) => {
-      // Awaited: serverless freezes after the response. Errors are swallowed (no account enumeration).
-      await sendAuthMail({ to: user.email, ...resetPasswordMail(url) }, { label: "reset-password" });
+      // Sent after the response via after()/waitUntil: same timing for every account, and not lost on serverless.
+      sendAuthMail({ to: user.email, ...resetPasswordMail(url) }, { label: "reset-password" });
     },
   },
   session: {
@@ -72,8 +72,8 @@ export const auth = betterAuth({
       otpLength: 6,
       expiresIn: 600,
       sendVerificationOTP: async ({ email, otp, type }) => {
-        // Awaited: serverless freezes after the response, an un-awaited send is delayed or lost.
-        await sendAuthMail({ to: email, ...otpMail(otp, type) }, { label: `otp:${type}`, rethrow: true });
+        // Sent after the response via after()/waitUntil: same timing and status for every account, not lost on serverless.
+        sendAuthMail({ to: email, ...otpMail(otp, type) }, { label: `otp:${type}` });
       },
       sendVerificationOnSignUp: true,
       overrideDefaultEmailVerification: true,

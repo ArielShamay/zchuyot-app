@@ -1,21 +1,32 @@
+import { after } from "next/server";
 import { sendMail, type MailMessage } from "./index";
 
 /**
- * Sends an auth email (OTP / reset link) and resolves only once the SMTP send finished.
+ * Queues an auth email (OTP / reset link) to be sent AFTER the response, without blocking it.
  *
- * On Vercel the function is frozen right after the response, so a fire-and-forget send is suspended or lost. Auth
- * callbacks therefore always `await` this. Failures are logged WITHOUT the recipient, OTP or token (SMTP errors can
- * contain the address) and never escape as an unhandled rejection.
+ * Why not await inline: the SMTP round trip would make the response slower for existing accounts than for unknown ones
+ * (a timing side channel). Why not a bare `void`: on Vercel the function is frozen once the response is sent, so the send
+ * would be delayed or lost. Next's `after()` is backed by Vercel's `waitUntil`, which keeps the function alive until the
+ * promise settles.
  *
- * - `rethrow: false` (reset password): swallow, so the response never reveals whether the account exists.
- * - `rethrow: true` (OTP): the caller gets a generic failure instead of silently waiting for a code that never comes.
+ * Outside a Next request scope (local scripts, tests) `after()` throws; we then fall back to a plain promise, which is fine
+ * on a long-lived server.
+ *
+ * Failures are ALWAYS logged and swallowed (no error oracle, same status and timing for every account), and the log never
+ * contains the address, OTP or token (SMTP errors can include them).
  */
-export async function sendAuthMail(msg: MailMessage, opts: { label: string; rethrow?: boolean }): Promise<void> {
+export function sendAuthMail(msg: MailMessage, opts: { label: string }): void {
+  const task = async () => {
+    try {
+      await sendMail(msg);
+    } catch (e) {
+      const code = e && typeof e === "object" && "code" in e ? String((e as { code: unknown }).code) : "unknown";
+      console.error(`[auth-mail] ${opts.label} send failed (code: ${code})`);
+    }
+  };
   try {
-    await sendMail(msg);
-  } catch (e) {
-    const code = e && typeof e === "object" && "code" in e ? String((e as { code: unknown }).code) : "unknown";
-    console.error(`[auth-mail] ${opts.label} send failed (code: ${code})`);
-    if (opts.rethrow) throw new Error("AUTH_MAIL_SEND_FAILED");
+    after(task);
+  } catch {
+    void task();
   }
 }
