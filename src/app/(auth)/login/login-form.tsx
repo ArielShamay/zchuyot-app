@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Field } from "@/components/shared/field";
 import { safeNext } from "@/lib/safe-next";
 import { authClient, heAuthError } from "@/lib/auth-client";
+import { GoogleSignIn, googleErrorMessage } from "@/components/features/auth/google-sign-in";
 
 const passwordSchema = z.object({
   email: z.string().trim().email("כתובת המייל לא נראית תקינה"),
@@ -26,12 +27,13 @@ const otpSchema = z.object({
 
 type Mode = "password" | "otp-email" | "otp-code";
 
-export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
+export function LoginForm({ showDevAdmin, showGoogle = false }: { showDevAdmin: boolean; showGoogle?: boolean }) {
   const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
   const [mode, setMode] = useState<Mode>("password");
-  const [error, setError] = useState<string | null>(null);
+  // Better Auth returns here with ?error=... when the Google flow fails.
+  const [error, setError] = useState<string | null>(() => googleErrorMessage(params.get("error")));
   const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -119,6 +121,8 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
             {info}
           </p>
         ) : null}
+
+        {showGoogle && mode !== "otp-code" ? <GoogleSignIn next={next} errorPage="/login" onError={setError} /> : null}
 
         {mode === "password" ? (
           <form onSubmit={pw.handleSubmit(onPassword)} className="flex flex-col gap-4" noValidate>

@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Field } from "@/components/shared/field";
 import { PASSWORD_HINT, passwordSchema } from "@/lib/password-policy";
 import { authClient, heAuthError } from "@/lib/auth-client";
+import { GoogleSignIn, googleErrorMessage } from "@/components/features/auth/google-sign-in";
 
 const schema = z.object({
   name: z.string().trim().min(2, "איך לקרוא לך? לפחות 2 אותיות"),
@@ -19,9 +20,18 @@ const schema = z.object({
   password: passwordSchema,
 });
 
-export function RegisterForm({ next = "/" }: { next?: string }) {
+export function RegisterForm({
+  next = "/",
+  showGoogle = false,
+  oauthError,
+}: {
+  next?: string;
+  showGoogle?: boolean;
+  /** `?error=` Better Auth appends when the Google flow fails. */
+  oauthError?: string;
+}) {
   const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(() => googleErrorMessage(oauthError));
   const [busy, setBusy] = useState(false);
   const form = useForm({ resolver: zodResolver(schema), defaultValues: { name: "", email: "", password: "" } });
   const errors = form.formState.errors;
@@ -56,6 +66,7 @@ export function RegisterForm({ next = "/" }: { next?: string }) {
             {error}
           </p>
         ) : null}
+        {showGoogle ? <GoogleSignIn next={next} errorPage="/register" onError={setError} /> : null}
         <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
           <Field id="name" label="שם" error={errors.name?.message}>
             <Input id="name" autoComplete="name" aria-invalid={!!errors.name} {...form.register("name")} />

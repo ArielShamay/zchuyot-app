@@ -12,13 +12,22 @@ import { Input } from "@/components/ui/input";
 import { Field } from "@/components/shared/field";
 import { authClient, heAuthError } from "@/lib/auth-client";
 import { OTP_RESEND_COOLDOWN_SECONDS } from "@/lib/auth-errors";
+import { GoogleSignInHint } from "@/components/features/auth/google-sign-in";
 
 const schema = z.object({
   email: z.string().trim().email("כתובת המייל לא נראית תקינה"),
   otp: z.string().trim().regex(/^\d{6}$/, "הקוד הוא 6 ספרות"),
 });
 
-export function VerifyForm({ initialEmail, next = "/" }: { initialEmail: string; next?: string }) {
+export function VerifyForm({
+  initialEmail,
+  next = "/",
+  showGoogle = false,
+}: {
+  initialEmail: string;
+  next?: string;
+  showGoogle?: boolean;
+}) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -106,6 +115,7 @@ export function VerifyForm({ initialEmail, next = "/" }: { initialEmail: string;
             {cooldown > 0 ? `שליחת קוד חדש (${cooldown})` : "שליחת קוד חדש"}
           </Button>
         </form>
+        {showGoogle ? <GoogleSignInHint next={next} onError={setError} /> : null}
       </CardContent>
     </Card>
   );

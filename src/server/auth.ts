@@ -2,10 +2,11 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { admin, emailOTP } from "better-auth/plugins";
-import { asc, eq, sql } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { platformRoles, ac } from "@/lib/auth-access";
 import { passwordPolicyHook } from "@/server/password-hook";
+import { accountLinking, blockUnverifiedCredentialLink, buildSocialProviders } from "@/server/google-auth";
 import { sendAuthMail } from "@/server/email/auth-mail";
 import { otpMail, resetPasswordMail } from "@/server/email/templates";
 
@@ -18,6 +19,11 @@ export const auth = betterAuth({
   trustedOrigins: [baseURL],
   database: drizzleAdapter(db, { provider: "pg", schema }),
   hooks: { before: passwordPolicyHook },
+  // OAuth errors that happen before the per-request errorCallbackURL is known land on /login?error=... too.
+  onAPIError: { errorURL: "/login" },
+  // "Sign in with Google": registered only when GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are both set.
+  socialProviders: buildSocialProviders(),
+  account: { accountLinking },
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
@@ -52,9 +58,36 @@ export const auth = betterAuth({
     },
   },
   databaseHooks: {
+    account: {
+      create: {
+        // Never attach a Google account to an unverified email+password user (pre-registration takeover guard).
+        // Returning false makes Better Auth abort the link and redirect with ?error=unable_to_link_account.
+        before: async (acc) => {
+          const blocked = await blockUnverifiedCredentialLink(acc, {
+            findUser: async (id) => {
+              const rows = await db
+                .select({ emailVerified: schema.user.emailVerified })
+                .from(schema.user)
+                .where(eq(schema.user.id, id))
+                .limit(1);
+              return rows[0] ?? null;
+            },
+            hasCredentialAccount: async (id) => {
+              const rows = await db
+                .select({ id: schema.account.id })
+                .from(schema.account)
+                .where(and(eq(schema.account.userId, id), eq(schema.account.providerId, "credential")))
+                .limit(1);
+              return rows.length > 0;
+            },
+          });
+          return blocked ? false : undefined;
+        },
+      },
+    },
     user: {
       create: {
-        // First sign-up (any method) automatically creates a household owned by the user.
+        // First sign-up (any method: email, email OTP, Google) automatically creates a household owned by the user.
         after: async (u) => {
           const [h] = await db
             .insert(schema.households)

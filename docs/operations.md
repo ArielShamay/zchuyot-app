@@ -104,11 +104,33 @@ docker compose start app
 | `BLOB_READ_WRITE_TOKEN` | נוסף אוטומטית כשמחברים Blob store (גישה `private`) לפרויקט. בוחר אוטומטית את אחסון ה-Blob. |
 | `CRON_SECRET` | 24+ תווים. Vercel שולח אותו ב-`Authorization: Bearer` לכל קריאת cron. |
 | `SMTP_*`, `VAPID_*`, `ANTHROPIC_API_KEY` | כמו בכל פרודקשן (ראו `.env.example`). |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | אופציונלי: "כניסה עם Google". הכפתור מופיע רק כששניהם מוגדרים. ראו "כניסה עם Google" למטה. |
 
 - `VERCEL` מוגדר אוטומטית על ידי Vercel: המתזמן הפנימי (node-cron) לא עולה, בדיקת המקורות מושבתת ויומן הדוא"ל של פיתוח נכתב לקונסול בלבד.
 - `STORAGE_DRIVER` לא נדרש ב-Vercel (הטוקן בוחר Blob). `STORAGE_DRIVER=local` נדחה ב-Vercel עם הודעת שגיאה ברורה, וכך גם פרודקשן בלי אחסון מוגדר: קבצים לעולם לא נכתבים בשקט לדיסק זמני.
 - אחסון: כל קובץ מוצפן (AES-256-GCM, `FILE_ENCRYPTION_KEY`) לפני ההעלאה ונשמר כ-`uploads/<xx>/<id>.enc` עם גישה פרטית. כתובות Blob לא נחשפות ללקוח; ההורדה עוברת תמיד דרך `/api/files/[id]` המאומת.
 - מסד: ב-Vercel כל מופע מחזיק pool קטן (`max: 5`, ניתוק חיבור סרק אחרי 10 שניות); ה-pooler של Neon מרכז אותם. PGlite לא נטען ולא נארז בפריסה.
+
+### כניסה עם Google (אופציונלי)
+
+חלופה חינמית לאימות במייל: Google כבר אימתה את כתובת המייל, ולכן משתמש שנכנס עם Google נחשב מאומת (לפי `email_verified` של Google). הכניסה במייל+סיסמה ובקוד חד-פעמי נשארת כמו שהיא.
+
+1. ב-[Google Cloud Console](https://console.cloud.google.com/) בוחרים (או יוצרים) פרויקט.
+2. **APIs & Services → OAuth consent screen**: סוג External, שם האפליקציה, מייל תמיכה, דומיין `zchuyot-app.vercel.app`. ההרשאות (scopes) הנדרשות הן רק `openid`, `email`, `profile`. כל עוד המסך במצב Testing רק משתמשי בדיקה שהוגדרו שם יכולים להיכנס; כדי לפתוח לכולם לוחצים **Publish app**.
+3. **APIs & Services → Credentials → Create credentials → OAuth client ID**, סוג **Web application**.
+   - **Authorized JavaScript origins**: `https://zchuyot-app.vercel.app`, `http://localhost:3000`
+   - **Authorized redirect URIs** (בדיוק כך):
+     - `https://zchuyot-app.vercel.app/api/auth/callback/google`
+     - `http://localhost:3000/api/auth/callback/google`
+   - דומיין נוסף (למשל דומיין מותאם או Preview קבוע) צריך גם הוא `<BETTER_AUTH_URL>/api/auth/callback/google`. כתובת ה-callback נבנית מ-`BETTER_AUTH_URL`, ולכן היא חייבת להתאים לו.
+4. מעתיקים את ה-Client ID וה-Client secret ל-`GOOGLE_CLIENT_ID` ו-`GOOGLE_CLIENT_SECRET` (ב-Vercel: Project Settings → Environment Variables, ואז Redeploy; מקומית: `.env.local`). הסוד נשאר בשרת בלבד; הדפים מקבלים רק "מוגדר/לא מוגדר".
+
+התנהגות:
+- משתמש חדש מקבל משק בית אישי באותו hook כמו הרשמה במייל (`databaseHooks.user.create` ב-`src/server/auth.ts`) ומגיע ל-`/onboarding`, או ל-`next` (למשל הזמנה ב-`/invite`).
+- משתמש קיים שנרשם במייל+סיסמה **ואימת את המייל**, ונכנס עם Google עם אותו מייל, מחובר לאותו חשבון (account linking, בלי `trustedProviders`: החיבור מסתמך על `email_verified` של Google).
+- אם החשבון הקיים עם סיסמה **לא אומת**, החיבור נדחה (הגנה מפני השתלטות: מישהו שנרשם מראש עם המייל של אדם אחר והסיסמה שלו הייתה ממשיכה לעבוד). שתי שכבות: השער המובנה של Better Auth (`requireLocalEmailVerified`, ברירת מחדל ב-1.7) וה-hook `databaseHooks.account.create.before` (`blockUnverifiedCredentialLink` ב-`src/server/google-auth.ts`). המשתמש חוזר ל-`/login` עם ההודעה "כבר קיים חשבון עם המייל הזה שלא אומת. אפשר להיכנס עם מייל וסיסמה." ויכול לאמת את המייל בקוד (או בכניסה עם קוד חד-פעמי, שמאמתת אותו) ואז להיכנס גם עם Google.
+- כשהזרימה נכשלת (ביטול, שגיאה) חוזרים ל-`/login` או ל-`/register` עם `?error=...` ומוצגת הודעה בעברית.
+- בלי שני המשתנים הספק לא נרשם והכפתורים לא מוצגים (כך רצות גם בדיקות ה-e2e).
 
 ### מיגרציות וייבוא קטלוג (מהמחשב המקומי)
 
