@@ -1,4 +1,4 @@
-import { and, eq, ne, sql } from "drizzle-orm";
+import { and, eq, like, lt, ne, sql } from "drizzle-orm";
 import { hashPassword } from "better-auth/crypto";
 import { db, schema } from "@/db";
 import type { TenantContext } from "@/lib/tenant";
@@ -8,6 +8,7 @@ import {
   DEMO_EMAIL,
   DEMO_HOUSEHOLD_ID,
   DEMO_HOUSEHOLD_PENDING_NAME,
+  DEMO_LOGIN_GLOBAL_LIMIT,
   DEMO_LOGIN_LIMIT,
   DEMO_NAME,
   DEMO_USER_ID,
@@ -159,11 +160,9 @@ async function deleteFiles(keys: string[]): Promise<number> {
 
 /**
  * Fixed-window counter per key in the rate_limit table (row id = key, so it never collides with Better Auth's own
- * rows). One atomic upsert; returns whether this request is allowed.
+ * rows, which are not prefixed "demo-login:"). One atomic upsert; returns the new count and the window start.
  */
-export async function consumeDemoLoginRate(ip: string, now = Date.now()): Promise<{ allowed: boolean; retryAfter: number }> {
-  const key = `demo-login:${ip}`;
-  const windowMs = DEMO_LOGIN_LIMIT.window * 1000;
+async function bump(key: string, windowMs: number, now: number) {
   const R = schema.rateLimit;
   const [row] = await db
     .insert(R)
@@ -176,7 +175,26 @@ export async function consumeDemoLoginRate(ip: string, now = Date.now()): Promis
       },
     })
     .returning({ count: R.count, lastRequest: R.lastRequest });
-  const allowed = (row?.count ?? 1) <= DEMO_LOGIN_LIMIT.max;
-  const retryAfter = allowed ? 0 : Math.max(1, Math.ceil((Number(row.lastRequest) + windowMs - now) / 1000));
-  return { allowed, retryAfter };
+  return { count: row?.count ?? 1, retryAfter: Math.max(1, Math.ceil((Number(row?.lastRequest ?? now) + windowMs - now) / 1000)) };
+}
+
+/** Drops expired demo-login rows so the table stays bounded (one row per active IP per window at most). */
+async function pruneDemoLoginRows(windowMs: number, now: number) {
+  const R = schema.rateLimit;
+  await db.delete(R).where(and(like(R.id, "demo-login:%"), lt(R.lastRequest, now - windowMs)));
+}
+
+/** Per-IP limit first (a blocked IP does not burn the global budget), then the global cap across all IPs. */
+export async function consumeDemoLoginRate(ip: string, now = Date.now()): Promise<{ allowed: boolean; retryAfter: number }> {
+  const windowMs = Math.max(DEMO_LOGIN_LIMIT.window, DEMO_LOGIN_GLOBAL_LIMIT.window) * 1000;
+  try {
+    await pruneDemoLoginRows(windowMs, now);
+  } catch {
+    // best effort
+  }
+  const perIp = await bump(`demo-login:ip:${ip}`, DEMO_LOGIN_LIMIT.window * 1000, now);
+  if (perIp.count > DEMO_LOGIN_LIMIT.max) return { allowed: false, retryAfter: perIp.retryAfter };
+  const global = await bump("demo-login:global", DEMO_LOGIN_GLOBAL_LIMIT.window * 1000, now);
+  if (global.count > DEMO_LOGIN_GLOBAL_LIMIT.max) return { allowed: false, retryAfter: global.retryAfter };
+  return { allowed: true, retryAfter: 0 };
 }

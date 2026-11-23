@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { and, eq } from "drizzle-orm";
 import { schema } from "@/db";
 import type { TenantContext } from "@/lib/tenant";
@@ -7,7 +7,7 @@ import { createTask } from "@/server/dal/tasks";
 import { DomainError } from "@/server/dal/errors";
 import { changeUserRole, getUserLabels, listUsers } from "@/server/admin/users";
 import { markVerified } from "@/server/admin/catalog-admin";
-import { DEMO_ADMIN_READ_ONLY, DEMO_EMAIL, DEMO_LOGIN_LIMIT, DEMO_USER_ID } from "./demo";
+import { DEMO_ADMIN_READ_ONLY, DEMO_EMAIL, DEMO_LOGIN_GLOBAL_LIMIT, DEMO_LOGIN_LIMIT, DEMO_USER_ID } from "./demo";
 import { consumeDemoLoginRate, ensureDemoUser, resetDemoHousehold } from "./demo-user";
 
 let t: TestDb;
@@ -104,6 +104,10 @@ describe("resetDemoHousehold", () => {
 });
 
 describe("demo login rate limit", () => {
+  beforeEach(async () => {
+    await t.db.delete(schema.rateLimit);
+  });
+
   it("allows a fixed number per window per ip", async () => {
     const now = 1_700_000_000_000;
     for (let i = 0; i < DEMO_LOGIN_LIMIT.max; i++) expect((await consumeDemoLoginRate("9.9.9.9", now + i)).allowed).toBe(true);
@@ -112,5 +116,23 @@ describe("demo login rate limit", () => {
     expect(blocked.retryAfter).toBeGreaterThan(0);
     expect((await consumeDemoLoginRate("8.8.8.8", now + 100)).allowed).toBe(true);
     expect((await consumeDemoLoginRate("9.9.9.9", now + DEMO_LOGIN_LIMIT.window * 1000 + 1)).allowed).toBe(true);
+  });
+
+  it("enforces a global cap across all ips", async () => {
+    const now = 1_700_000_000_000;
+    for (let i = 0; i < DEMO_LOGIN_GLOBAL_LIMIT.max; i++) expect((await consumeDemoLoginRate(`10.0.${Math.floor(i / 200)}.${i % 200}`, now + i)).allowed).toBe(true);
+    const blocked = await consumeDemoLoginRate("10.9.9.9", now + 1000);
+    expect(blocked.allowed).toBe(false);
+    expect(blocked.retryAfter).toBeGreaterThan(0);
+    expect((await consumeDemoLoginRate("10.9.9.9", now + DEMO_LOGIN_GLOBAL_LIMIT.window * 1000 + 1000)).allowed).toBe(true);
+  });
+
+  it("expires old demo-login rows but keeps other rows", async () => {
+    const now = 1_700_000_000_000;
+    await consumeDemoLoginRate("7.7.7.7", now);
+    await t.db.insert(schema.rateLimit).values({ id: "/sign-in/email|1.1.1.1", key: "/sign-in/email|1.1.1.1", count: 1, lastRequest: now - 10_000_000 });
+    await consumeDemoLoginRate("6.6.6.6", now + 120_000);
+    const ids = (await t.db.select().from(schema.rateLimit)).map((r) => r.id).sort();
+    expect(ids).toEqual(["/sign-in/email|1.1.1.1", "demo-login:global", "demo-login:ip:6.6.6.6"]);
   });
 });

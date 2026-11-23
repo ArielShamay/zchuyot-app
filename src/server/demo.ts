@@ -20,8 +20,9 @@ export const DEMO_ACCOUNT_LOCKED = "בחשבון הדמו אי אפשר לשנו
 export const DEMO_FEATURE_LOCKED = "הפעולה הזו לא זמינה בחשבון הדמו.";
 export const REGISTRATION_CLOSED = "ההרשמה סגורה כרגע. אפשר להיכנס לדמו.";
 
-/** Demo login rate limit: per IP. */
+/** Demo login rate limit: per IP, plus a global cap across all IPs. */
 export const DEMO_LOGIN_LIMIT = { window: 60, max: 10 } as const;
+export const DEMO_LOGIN_GLOBAL_LIMIT = { window: 60, max: 120 } as const;
 
 /** Read from process.env directly (not the validated env proxy) so it is cheap and safe in every runtime. */
 export function isDemoModeEnabled(): boolean {
@@ -110,8 +111,14 @@ export function demoAuthViolation(i: { path: string; body: unknown; demoMode: bo
   return null;
 }
 
-/** Client IP for rate limiting (Vercel sets x-vercel-forwarded-for / x-real-ip; first x-forwarded-for hop otherwise). */
-export function clientIp(h: Headers): string {
+/**
+ * Client IP for rate limiting. Only headers the platform overwrites are trusted; x-forwarded-for is never read
+ * (a client can set it). On Vercel: x-vercel-forwarded-for only. Elsewhere: x-real-ip only when TRUST_PROXY=true
+ * (a reverse proxy we control sets it); otherwise one shared key, so the per-IP limit degrades to a global one.
+ */
+export function clientIp(h: Headers, env: Record<string, string | undefined> = process.env): string {
   const first = (v: string | null) => v?.split(",")[0]?.trim() || null;
-  return first(h.get("x-vercel-forwarded-for")) ?? first(h.get("x-real-ip")) ?? first(h.get("x-forwarded-for")) ?? "unknown";
+  if (env.VERCEL) return first(h.get("x-vercel-forwarded-for")) ?? "shared";
+  if (env.TRUST_PROXY === "true") return first(h.get("x-real-ip")) ?? "shared";
+  return "shared";
 }

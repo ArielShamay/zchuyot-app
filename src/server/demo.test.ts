@@ -61,10 +61,17 @@ describe("demo flag and identity", () => {
     expect(p).toMatch(/[A-Z]/);
     expect(p).toMatch(/[a-z]/);
   });
-  it("reads the client ip from the proxy headers", () => {
-    expect(clientIp(new Headers({ "x-forwarded-for": "1.2.3.4, 10.0.0.1" }))).toBe("1.2.3.4");
-    expect(clientIp(new Headers({ "x-vercel-forwarded-for": "5.6.7.8", "x-forwarded-for": "1.2.3.4" }))).toBe("5.6.7.8");
-    expect(clientIp(new Headers())).toBe("unknown");
+  it("on Vercel trusts only x-vercel-forwarded-for", () => {
+    const env = { VERCEL: "1" };
+    expect(clientIp(new Headers({ "x-vercel-forwarded-for": "5.6.7.8", "x-real-ip": "9.9.9.9", "x-forwarded-for": "1.2.3.4" }), env)).toBe("5.6.7.8");
+    expect(clientIp(new Headers({ "x-real-ip": "9.9.9.9", "x-forwarded-for": "1.2.3.4" }), env)).toBe("shared");
+  });
+  it("off Vercel uses x-real-ip only with TRUST_PROXY=true, never x-forwarded-for", () => {
+    const h = new Headers({ "x-real-ip": "9.9.9.9", "x-forwarded-for": "1.2.3.4", "x-vercel-forwarded-for": "5.6.7.8" });
+    expect(clientIp(h, { TRUST_PROXY: "true" })).toBe("9.9.9.9");
+    expect(clientIp(new Headers({ "x-forwarded-for": "1.2.3.4" }), { TRUST_PROXY: "true" })).toBe("shared");
+    expect(clientIp(h, {})).toBe("shared");
+    expect(clientIp(h, { TRUST_PROXY: "1" })).toBe("shared");
   });
 });
 
