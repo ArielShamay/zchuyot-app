@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AuthFrame } from "@/components/features/auth/auth-frame";
 import { AcceptInvite } from "@/components/features/settings/accept-invite";
 import { getSession } from "@/server/session";
+import { isDemoModeEnabled } from "@/server/demo";
 
 export const metadata = { title: "הזמנה להצטרפות" };
 export const dynamic = "force-dynamic";
@@ -13,6 +14,7 @@ export default async function InvitePage({ searchParams }: { searchParams: Promi
   const token = typeof raw === "string" ? raw : "";
   const valid = /^[0-9a-f]{64}$/.test(token);
   const session = valid ? await getSession() : null;
+  const canRegister = !isDemoModeEnabled();
 
   return (
     <AuthFrame>
@@ -38,9 +40,11 @@ export default async function InvitePage({ searchParams }: { searchParams: Promi
               <Button asChild size="lg">
                 <Link href={`/login?next=${encodeURIComponent(`/invite?token=${token}`)}`}>כניסה לחשבון קיים</Link>
               </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href={`/register?next=${encodeURIComponent(`/invite?token=${token}`)}`}>יצירת חשבון חדש</Link>
-              </Button>
+              {canRegister ? (
+                <Button asChild size="lg" variant="outline">
+                  <Link href={`/register?next=${encodeURIComponent(`/invite?token=${token}`)}`}>יצירת חשבון חדש</Link>
+                </Button>
+              ) : null}
               <p className="text-sm text-muted-foreground">אחרי שיצרת חשבון ואימתת את המייל, אפשר לחזור ללחוץ על הקישור מהמייל ולאשר.</p>
             </>
           )}

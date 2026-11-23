@@ -12,7 +12,7 @@ import { OfficialOnlyBanner } from "@/components/features/admin/ui";
 import { getAdminEntitlement } from "@/server/admin/catalog-admin";
 import { listOfficialSourceChoices } from "@/server/admin/sources";
 import { getUserLabels } from "@/server/admin/users";
-import { requireAdmin } from "@/server/session";
+import { platformActor, requireAdmin } from "@/server/session";
 
 export const metadata = { title: "עריכת זכות" };
 export const dynamic = "force-dynamic";
@@ -39,7 +39,7 @@ function rateAmount(amountAgorot: number | null, unit: string) {
 
 export default async function Page({ params }: { params: Promise<{ code: string }> }) {
   const s = await requireAdmin();
-  const actor = { userId: s.user.id, platformRole: s.user.role as string };
+  const actor = platformActor(s);
   const { code } = await params;
   const data = await getAdminEntitlement(actor, code);
   if (!data) notFound();

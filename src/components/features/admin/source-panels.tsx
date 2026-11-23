@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminReadOnly } from "./read-only";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { notify } from "@/components/shared/toast";
@@ -17,6 +18,7 @@ export function SourceCheckPanel({ initial }: { initial: CheckStatus }) {
   const [log, setLog] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const readOnly = useAdminReadOnly();
   const wasRunning = useRef(initial.state === "running");
 
   const poll = useCallback(async () => {
@@ -56,7 +58,7 @@ export function SourceCheckPanel({ initial }: { initial: CheckStatus }) {
         טוענת מחדש רק את שתי רשימות הכתובות הסגורות באתר האגף, כתובת אחת כל 3 שניות. זה יכול לקחת כמה דקות.
       </p>
       <Button
-        disabled={running || pending}
+        disabled={readOnly || running || pending}
         onClick={() =>
           start(async () => {
             setError(null);
@@ -114,6 +116,7 @@ export function SourceCheckPanel({ initial }: { initial: CheckStatus }) {
 export function ImportPanel() {
   const router = useRouter();
   const [pending, start] = useTransition();
+  const readOnly = useAdminReadOnly();
   const [out, setOut] = useState<{ report: ImportReport; text: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   return (
@@ -124,7 +127,7 @@ export function ImportPanel() {
       <p className="mb-3 text-base text-muted-foreground">קורא את קבצי הקטלוג (catalog/data) ומעדכן את הזכויות, התעריפים והציטוטים. שינויים ידניים באותם שדות יידרסו, והאימות יתאפס.</p>
       <Button
         variant="secondary"
-        disabled={pending}
+        disabled={readOnly || pending}
         onClick={() =>
           start(async () => {
             setError(null);
@@ -165,11 +168,12 @@ export function ImportPanel() {
 export function ResolveButton({ id }: { id: string }) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  const readOnly = useAdminReadOnly();
   return (
     <Button
       variant="outline"
       size="sm"
-      disabled={pending}
+      disabled={readOnly || pending}
       onClick={() =>
         start(async () => {
           const res = await resolveReviewAction(id);

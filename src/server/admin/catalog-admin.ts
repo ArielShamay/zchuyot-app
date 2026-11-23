@@ -9,7 +9,7 @@ import { conflict, invalid, notFound } from "@/server/dal/errors";
 import { CHANNELS, deadlineRuleSchema, eligibilityRulesSchema } from "@/server/services/catalog-schema";
 import { appendAdminAudit, readAdminAudit } from "./audit";
 import { normWs, verifyCitation } from "./citation";
-import { assertEditor, type PlatformActor } from "./guards";
+import { assertEditor, assertEditorWrite, type PlatformActor } from "./guards";
 import { readSnapshotText } from "./sources";
 
 export type AdminEntitlementFilters = {
@@ -105,7 +105,7 @@ export const sameValue = (a: unknown, b: unknown) => JSON.stringify(stable(a)) =
 
 /** Edits official-text fields. Any change resets `verified` (a human must re-check against the source). */
 export async function updateEntitlementContent(actor: PlatformActor, code: string, input: unknown) {
-  assertEditor(actor);
+  assertEditorWrite(actor);
   const parsed = entitlementPatchSchema.safeParse(input);
   if (!parsed.success) throw invalid(parsed.error.issues[0]?.message ?? "הנתונים שהוזנו לא תקינים.");
   const patch = parsed.data;
@@ -133,7 +133,7 @@ export async function updateEntitlementContent(actor: PlatformActor, code: strin
 // ---------------------------------------------------------------- review / publish
 
 export async function markVerified(actor: PlatformActor, code: string, verified: boolean) {
-  assertEditor(actor);
+  assertEditorWrite(actor);
   if (verified) {
     const res = await getEntitlementByCode(code);
     if (!res) throw notFound("הזכות");
@@ -157,7 +157,7 @@ export async function markVerified(actor: PlatformActor, code: string, verified:
 }
 
 export async function setEntitlementStatus(actor: PlatformActor, code: string, status: EntitlementRow["status"]) {
-  assertEditor(actor);
+  assertEditorWrite(actor);
   if (!CATALOG_STATUSES.includes(status)) throw invalid("סטטוס לא מוכר.");
   const before = await getEntitlementByCode(code);
   if (!before) throw notFound("הזכות");
@@ -200,7 +200,7 @@ const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
  * (label + subcategory + unit) is closed the day before `validFrom`.
  */
 export async function addRateVersion(actor: PlatformActor, code: string, input: unknown) {
-  assertEditor(actor);
+  assertEditorWrite(actor);
   const parsed = rateInputSchema.safeParse(input);
   if (!parsed.success) throw invalid(parsed.error.issues[0]?.message ?? "הנתונים שהוזנו לא תקינים.");
   const r = parsed.data;
@@ -280,7 +280,7 @@ export async function addRateVersion(actor: PlatformActor, code: string, input: 
 }
 
 export async function closeRateVersion(actor: PlatformActor, code: string, rateId: string, validTo: string) {
-  assertEditor(actor);
+  assertEditorWrite(actor);
   if (!isIsoDate(validTo)) throw invalid("תאריך סיום לא תקין.");
   const [ent] = await db.select({ id: schema.entitlements.id }).from(schema.entitlements).where(eq(schema.entitlements.code, code)).limit(1);
   if (!ent) throw notFound("הזכות");

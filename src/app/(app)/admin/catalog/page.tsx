@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { AREA_HE, PAYMENT_MODEL_HE, STATUS_HE, he } from "@/components/features/admin/labels";
 import { NativeSelect, OfficialOnlyBanner } from "@/components/features/admin/ui";
 import { listAdminEntitlements, type AdminEntitlementFilters } from "@/server/admin/catalog-admin";
-import { requireAdmin } from "@/server/session";
+import { platformActor, requireAdmin } from "@/server/session";
 
 export const metadata = { title: "קטלוג זכויות" };
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
     verified: yn(one(sp.verified)),
     hasAmounts: yn(one(sp.hasAmounts)),
   };
-  const rows = await listAdminEntitlements({ userId: s.user.id, platformRole: s.user.role }, filters);
+  const rows = await listAdminEntitlements(platformActor(s), filters);
   return (
     <>
       <PageHeader title="קטלוג זכויות" description="כל הזכויות במערכת: חיפוש, סינון ועריכה." />

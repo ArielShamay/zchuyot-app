@@ -1,25 +1,36 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
+import { createAuthMiddleware } from "better-auth/api";
 import { admin, emailOTP } from "better-auth/plugins";
 import { asc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { platformRoles, ac } from "@/lib/auth-access";
-import { passwordPolicyHook } from "@/server/password-hook";
+import { assertPasswordPolicy } from "@/server/password-hook";
+import { demoGuard } from "@/server/demo-auth-hook";
+import { isDemoModeEnabled } from "@/server/demo";
 import { sendAuthMail } from "@/server/email/auth-mail";
 import { otpMail, resetPasswordMail } from "@/server/email/templates";
 
 const isProd = process.env.NODE_ENV === "production";
 const baseURL = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
+/** DEMO_MODE=true: public registration closed (the demo account is created directly in the DB by src/server/demo-user.ts). */
+const demoMode = isDemoModeEnabled();
 
 export const auth = betterAuth({
   baseURL,
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: [baseURL],
   database: drizzleAdapter(db, { provider: "pg", schema }),
-  hooks: { before: passwordPolicyHook },
+  hooks: {
+    before: createAuthMiddleware(async (ctx) => {
+      await demoGuard(ctx);
+      assertPasswordPolicy(ctx.path, ctx.body);
+    }),
+  },
   emailAndPassword: {
     enabled: true,
+    disableSignUp: demoMode,
     minPasswordLength: 6,
     maxPasswordLength: 128,
     // Verification is optional in dev, required in production.
@@ -76,6 +87,8 @@ export const auth = betterAuth({
         sendAuthMail({ to: email, ...otpMail(otp, type) }, { label: `otp:${type}` });
       },
       sendVerificationOnSignUp: true,
+      // OTP sign-in would otherwise create accounts for unknown e-mails.
+      disableSignUp: demoMode,
       overrideDefaultEmailVerification: true,
     }),
     admin({ ac, roles: platformRoles, defaultRole: "user", adminRoles: ["admin"] }),

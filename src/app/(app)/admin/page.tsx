@@ -7,7 +7,7 @@ import { AREA_HE, PAYMENT_MODEL_HE, STATUS_HE, he } from "@/components/features/
 import { getCatalogStats } from "@/server/admin/catalog-admin";
 import { getSourceCheckStatus } from "@/server/admin/source-check";
 import { getUserAggregates } from "@/server/admin/users";
-import { requireAdmin } from "@/server/session";
+import { platformActor, requireAdmin } from "@/server/session";
 
 export const metadata = { title: "ניהול" };
 export const dynamic = "force-dynamic";
@@ -37,7 +37,7 @@ function Breakdown({ title, data, labels }: { title: string; data: Record<string
 
 export default async function Page() {
   const s = await requireAdmin();
-  const actor = { userId: s.user.id, platformRole: s.user.role as string };
+  const actor = platformActor(s);
   const [stats, users] = await Promise.all([getCatalogStats(actor), getUserAggregates(actor)]);
   const check = getSourceCheckStatus();
   const checked = check.finishedAt ?? null;

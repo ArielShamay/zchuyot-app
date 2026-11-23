@@ -5,7 +5,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { conflict, invalid } from "@/server/dal/errors";
 import { adminDataDir, appendAdminAudit } from "./audit";
-import { assertEditor, type PlatformActor } from "./guards";
+import { assertEditorWrite, type PlatformActor } from "./guards";
 import { sourcesDir } from "./sources";
 
 /**
@@ -223,7 +223,7 @@ async function runSequence(initial: CheckStatus, opts: Required<Pick<RunnerOptio
  * `await: true` (tests) resolves when the whole run has finished.
  */
 export async function startSourceCheck(actor: PlatformActor, opts: RunnerOptions & { await?: boolean } = {}): Promise<CheckStatus> {
-  assertEditor(actor);
+  assertEditorWrite(actor);
   // Serverless (Vercel): no child processes, no crawler files, no persistent disk for the status/lock/log files.
   if (process.env.VERCEL) throw invalid(SOURCE_CHECK_LOCAL_ONLY);
   reapStale(readRaw());

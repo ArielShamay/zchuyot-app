@@ -4,7 +4,8 @@ import { db, schema } from "@/db";
 import { auth } from "@/server/auth";
 import { invalid, notFound } from "@/server/dal/errors";
 import { appendAdminAudit } from "./audit";
-import { assertAdminOnly, type PlatformActor } from "./guards";
+import { maskEmail, maskName } from "@/server/demo";
+import { assertAdminOnly, assertAdminOnlyWrite, isReadOnlyActor, type PlatformActor } from "./guards";
 import { checkBanChange, checkRoleChange, PLATFORM_ROLES, type PlatformRoleValue } from "./users-logic";
 
 export type AdminUserRow = {
@@ -33,8 +34,10 @@ export async function listUsers(actor: PlatformActor, f: { q?: string } = {}): P
     })
     .from(U)
     .orderBy(desc(U.createdAt));
+  // The demo account sees other people only masked ("a***@gmail.com", initials); search runs on the masked values.
+  const visible = isReadOnlyActor(actor) ? rows.map((r) => (r.id === actor.userId ? r : { ...r, name: maskName(r.name), email: maskEmail(r.email) })) : rows;
   const q = f.q?.trim().toLowerCase();
-  return q ? rows.filter((r) => `${r.email} ${r.name}`.toLowerCase().includes(q)) : rows;
+  return q ? visible.filter((r) => `${r.email} ${r.name}`.toLowerCase().includes(q)) : visible;
 }
 
 /** Anonymous aggregate only: no emails, no ids. */
@@ -58,7 +61,8 @@ export async function getUserLabels(actor: PlatformActor, ids: string[]): Promis
   const uniq = [...new Set(ids)].filter(Boolean);
   if (uniq.length === 0) return {};
   const rows = await db.select({ id: schema.user.id, name: schema.user.name }).from(schema.user).where(inArray(schema.user.id, uniq));
-  return Object.fromEntries(rows.map((r) => [r.id, r.name]));
+  const masked = isReadOnlyActor(actor);
+  return Object.fromEntries(rows.map((r) => [r.id, masked && r.id !== actor.userId ? maskName(r.name) : r.name]));
 }
 
 async function activeAdminCount(): Promise<number> {
@@ -75,7 +79,7 @@ async function loadTarget(userId: string) {
 
 /** Changes the platform role through the Better Auth admin plugin API (uses the caller's session headers). */
 export async function changeUserRole(actor: PlatformActor, userId: string, role: string) {
-  assertAdminOnly(actor);
+  assertAdminOnlyWrite(actor);
   if (!(PLATFORM_ROLES as readonly string[]).includes(role)) throw invalid("תפקיד לא מוכר.");
   const target = await loadTarget(userId);
   const verdict = checkRoleChange({ actorId: actor.userId, targetId: userId, targetRole: target.role, targetBanned: target.banned, newRole: role as PlatformRoleValue, activeAdmins: await activeAdminCount() });
@@ -85,7 +89,7 @@ export async function changeUserRole(actor: PlatformActor, userId: string, role:
 }
 
 export async function setUserBan(actor: PlatformActor, userId: string, banned: boolean, reason?: string) {
-  assertAdminOnly(actor);
+  assertAdminOnlyWrite(actor);
   const target = await loadTarget(userId);
   const verdict = checkBanChange({ actorId: actor.userId, targetId: userId, targetRole: target.role, targetBanned: target.banned, ban: banned, activeAdmins: await activeAdminCount() });
   if (!verdict.ok) throw invalid(verdict.error);

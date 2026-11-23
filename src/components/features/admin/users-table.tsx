@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminReadOnly } from "./read-only";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { ConfirmDialog } from "@/components/shared/dialogs";
@@ -15,6 +16,7 @@ export type UserRowView = { id: string; name: string; email: string; role: strin
 function UserRow({ u, isSelf }: { u: UserRowView; isSelf: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  const readOnly = useAdminReadOnly();
   const [role, setRole] = useState(u.role);
 
   const done = (res: { ok: boolean; error?: string }, msg: string) => {
@@ -40,7 +42,7 @@ function UserRow({ u, isSelf }: { u: UserRowView; isSelf: boolean }) {
         <NativeSelect
           id={`role-${u.id}`}
           value={role}
-          disabled={pending}
+          disabled={readOnly || pending}
           className="w-40"
           onChange={(e) => {
             const next = e.target.value;
@@ -60,7 +62,7 @@ function UserRow({ u, isSelf }: { u: UserRowView; isSelf: boolean }) {
       </td>
       <td className="p-3">
         {u.banned ? (
-          <Button variant="outline" disabled={pending} onClick={() => start(async () => done(await setBanAction(u.id, false), "החסימה הוסרה."))}>
+          <Button variant="outline" disabled={readOnly || pending} onClick={() => start(async () => done(await setBanAction(u.id, false), "החסימה הוסרה."))}>
             הסרת חסימה
           </Button>
         ) : (
@@ -69,7 +71,7 @@ function UserRow({ u, isSelf }: { u: UserRowView; isSelf: boolean }) {
             description="המשתמש ינותק ולא יוכל להיכנס עד שתסירו את החסימה. הנתונים שלו נשמרים."
             confirmLabel="חסימה"
             onConfirm={async () => done(await setBanAction(u.id, true, "נחסם על ידי מנהל"), "המשתמש נחסם.")}
-            trigger={<Button variant="outline" disabled={pending || isSelf}>חסימה</Button>}
+            trigger={<Button variant="outline" disabled={readOnly || pending || isSelf}>חסימה</Button>}
           />
         )}
       </td>

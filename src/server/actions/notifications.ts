@@ -15,6 +15,7 @@ import {
 import { isAllowedPushEndpoint } from "@/server/notify/push-endpoint";
 import { runAction } from "@/server/dal/errors";
 import { requireSession } from "@/server/session";
+import { DEMO_FEATURE_LOCKED } from "@/server/demo";
 
 function refresh() {
   revalidatePath("/notifications");
@@ -58,7 +59,8 @@ const subSchema = z.object({
 export async function subscribePushAction(input: z.input<typeof subSchema>): Promise<ActionResult> {
   const parsed = subSchema.safeParse(input);
   if (!parsed.success) return fail("לא הצלחנו לרשום את המכשיר להתראות. אפשר לנסות שוב.");
-  const { tenant } = await requireSession();
+  const { tenant, isDemo } = await requireSession();
+  if (isDemo) return fail(DEMO_FEATURE_LOCKED);
   return runAction(async () => {
     await addPushSubscription(tenant, { ...parsed.data, userAgent: parsed.data.userAgent ?? null });
     return ok();

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getPrimaryMembership } from "@/server/auth";
 import { exportHouseholdData } from "@/server/dal/export";
 import { getSession } from "@/server/session";
+import { DEMO_FEATURE_LOCKED, isDemoUser } from "@/server/demo";
 import { getStorage } from "@/server/storage";
 import type { TenantContext } from "@/lib/tenant";
 import { createZip, type ZipEntry } from "./zip";
@@ -26,6 +27,8 @@ function disposition(name: string): string {
 export async function GET(req: NextRequest) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: HEADERS });
+  // The shared demo account cannot export (calm Hebrew message for the browser download).
+  if (isDemoUser(session.user)) return NextResponse.json({ error: "demo", message: DEMO_FEATURE_LOCKED }, { status: 403, headers: HEADERS });
   const membership = await getPrimaryMembership(session.user.id);
   if (!membership) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: HEADERS });
   const tenant: TenantContext = { userId: session.user.id, householdId: membership.householdId, role: membership.role };

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UsersTable } from "@/components/features/admin/users-table";
 import { listUsers } from "@/server/admin/users";
-import { requireAdmin } from "@/server/session";
+import { platformActor, requireAdmin } from "@/server/session";
 
 export const metadata = { title: "משתמשים" };
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   if (s.user.role !== "admin") redirect("/admin");
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q : "";
-  const users = await listUsers({ userId: s.user.id, platformRole: s.user.role }, { q });
+  const users = await listUsers(platformActor(s), { q });
   return (
     <>
       <PageHeader title="משתמשים" description="תפקידים וחסימות. כאן אין גישה לנתוני משק הבית." />

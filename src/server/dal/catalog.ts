@@ -2,6 +2,7 @@ import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import type { CatalogEntitlement, RateInput } from "@/lib/engines";
 import { db, schema } from "./_shared";
 import { forbidden, notFound } from "./errors";
+import { DEMO_ADMIN_READ_ONLY, DEMO_USER_ID } from "@/server/demo";
 
 /**
  * GLOBAL catalog reads (no tenant data). Every household sees the same official catalog, so these
@@ -91,9 +92,14 @@ export async function listOfficialContacts() {
 
 // ---------------- admin (platform role content_editor | admin) ----------------
 
-export type PlatformActor = { userId: string; platformRole: string };
+/** `readOnly`: the shared demo account (also detected by its fixed user id): may read admin screens, never change them. */
+export type PlatformActor = { userId: string; platformRole: string; readOnly?: boolean };
 function assertContentEditor(a: PlatformActor) {
   if (a.platformRole !== "admin" && a.platformRole !== "content_editor") throw forbidden("הפעולה זמינה למנהלי תוכן בלבד.");
+}
+function assertContentEditorWrite(a: PlatformActor) {
+  assertContentEditor(a);
+  if (a.readOnly === true || a.userId === DEMO_USER_ID) throw forbidden(DEMO_ADMIN_READ_ONLY);
 }
 
 export async function listReviewQueue(actor: PlatformActor, status: "open" | "resolved" = "open") {
@@ -102,7 +108,7 @@ export async function listReviewQueue(actor: PlatformActor, status: "open" | "re
 }
 
 export async function resolveReviewItem(actor: PlatformActor, id: string, now: Date = new Date()) {
-  assertContentEditor(actor);
+  assertContentEditorWrite(actor);
   const [row] = await db
     .update(schema.catalogReviewQueue)
     .set({ status: "resolved", resolvedBy: actor.userId, resolvedAt: now })
@@ -114,7 +120,7 @@ export async function resolveReviewItem(actor: PlatformActor, id: string, now: D
 
 /** Human review: flips `verified` (and optionally publishes / archives). */
 export async function setEntitlementReview(actor: PlatformActor, code: string, patch: { verified?: boolean; status?: EntitlementRow["status"] }) {
-  assertContentEditor(actor);
+  assertContentEditorWrite(actor);
   const [row] = await db.update(EN).set({ ...patch, updatedAt: new Date() }).where(eq(EN.code, code)).returning();
   if (!row) throw notFound("הזכות");
   return row;

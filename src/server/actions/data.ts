@@ -7,6 +7,7 @@ import { deleteAccount, deleteHousehold } from "@/server/dal/household-delete";
 import { getStorage } from "@/server/storage";
 import { hasPassword, sendReauthOtp, verifyReauth } from "@/server/services/reauth";
 import { requireSession } from "@/server/session";
+import { DEMO_ACCOUNT_LOCKED } from "@/server/demo";
 import { DELETE_CONFIRM_WORD } from "@/components/features/settings/constants";
 
 /** `confirm` = the typed word. `password` (users with a password) or `otp` (passwordless users, see sendReauthOtpAction) = re-authentication. */
@@ -34,7 +35,8 @@ export async function getReauthMethodAction(): Promise<ActionResult<{ method: "p
 
 /** Sends a fresh e-mail code to the signed-in user (only needed by passwordless users). One per minute. */
 export async function sendReauthOtpAction(): Promise<ActionResult> {
-  const { user } = await requireSession();
+  const { user, isDemo } = await requireSession();
+  if (isDemo) return fail(DEMO_ACCOUNT_LOCKED);
   const now = Date.now();
   if (now - (lastOtpSentAt.get(user.id) ?? 0) < 60_000) return fail("שלחנו קוד לפני רגע. אפשר לבקש קוד חדש בעוד דקה.");
   lastOtpSentAt.set(user.id, now);
@@ -61,7 +63,8 @@ async function removeFiles(keys: string[]) {
 export async function deleteHouseholdAction(input: z.input<typeof confirmSchema>): Promise<ActionResult> {
   const parsed = confirmSchema.safeParse(input);
   if (!parsed.success || parsed.data.confirm.trim() !== DELETE_CONFIRM_WORD) return fail(`כדי למחוק צריך להקליד בדיוק: ${DELETE_CONFIRM_WORD}`);
-  const { tenant, user, isDevAdmin } = await requireSession();
+  const { tenant, user, isDevAdmin, isDemo } = await requireSession();
+  if (isDemo) return fail(DEMO_ACCOUNT_LOCKED);
   if (!isDevAdmin) {
     // the dev admin (non-production only) has no real credentials; every other user must re-authenticate
     const bad = await reauthFailure(user, parsed.data);
@@ -83,7 +86,8 @@ export async function deleteHouseholdAction(input: z.input<typeof confirmSchema>
 export async function deleteAccountAction(input: z.input<typeof confirmSchema>): Promise<ActionResult> {
   const parsed = confirmSchema.safeParse(input);
   if (!parsed.success || parsed.data.confirm.trim() !== DELETE_CONFIRM_WORD) return fail(`כדי למחוק צריך להקליד בדיוק: ${DELETE_CONFIRM_WORD}`);
-  const { tenant, user, isDevAdmin } = await requireSession();
+  const { tenant, user, isDevAdmin, isDemo } = await requireSession();
+  if (isDemo) return fail(DEMO_ACCOUNT_LOCKED);
   if (isDevAdmin) return fail("אי אפשר למחוק את חשבון המנהל הזמני של סביבת הפיתוח.");
   const bad = await reauthFailure(user, parsed.data);
   if (bad) return fail(bad);

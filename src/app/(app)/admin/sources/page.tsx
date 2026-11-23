@@ -6,7 +6,7 @@ import { ImportPanel, ResolveButton, SnapshotViewer, SourceCheckPanel } from "@/
 import { REVIEW_KIND_HE, he } from "@/components/features/admin/labels";
 import { getSnapshot, listReviewItems, listSources } from "@/server/admin/sources";
 import { getSourceCheckStatus } from "@/server/admin/source-check";
-import { requireAdmin } from "@/server/session";
+import { platformActor, requireAdmin } from "@/server/session";
 
 export const metadata = { title: "מקורות רשמיים" };
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ const MAX_TEXT = 300_000;
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const s = await requireAdmin();
-  const actor = { userId: s.user.id, platformRole: s.user.role as string };
+  const actor = platformActor(s);
   const sp = await searchParams;
   const viewId = typeof sp.source === "string" && /^[0-9a-f-]{36}$/i.test(sp.source) ? sp.source : null;
 

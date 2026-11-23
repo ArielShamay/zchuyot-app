@@ -11,12 +11,22 @@ import { resolveReview } from "@/server/admin/sources";
 import { getSourceCheckStatus, readLogTail, startSourceCheck, type CheckStatus } from "@/server/admin/source-check";
 import { changeUserRole, setUserBan } from "@/server/admin/users";
 import { formatImportReport, importCatalog, type ImportReport } from "@/server/services/catalog-import";
-import { requireAdmin } from "@/server/session";
+import { assertAdminWritable } from "@/server/admin/guards";
+import { platformActor, requireAdmin } from "@/server/session";
 
-/** Every action: authenticate (admin | content_editor, redirects otherwise), then the module re-checks the platform role. */
+/** Read-only actions: authenticate (admin | content_editor, redirects otherwise), then the module re-checks the platform role. */
 async function actor() {
-  const s = await requireAdmin();
-  return { userId: s.user.id, platformRole: s.user.role as string };
+  return platformActor(await requireAdmin());
+}
+
+/**
+ * Every MUTATING admin action goes through here: same as actor(), plus the central read-only guard (the public demo
+ * account may look at the admin screens but never change anything). The modules re-check it too.
+ */
+async function writer() {
+  const a = await actor();
+  assertAdminWritable(a);
+  return a;
 }
 
 const codeSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
@@ -31,7 +41,7 @@ function bad<T>(): ActionResult<T> {
 export async function saveEntitlementAction(code: string, input: unknown): Promise<ActionResult<{ changed: string[] }>> {
   if (!codeSchema.safeParse(code).success) return bad();
   return runAction(async () => {
-    const a = await actor();
+    const a = await writer();
     const r = await updateEntitlementContent(a, code, input);
     revalidatePath("/admin/catalog");
     revalidatePath(`/admin/catalog/${code}`);
@@ -42,7 +52,7 @@ export async function saveEntitlementAction(code: string, input: unknown): Promi
 export async function addRateAction(code: string, input: unknown): Promise<ActionResult> {
   if (!codeSchema.safeParse(code).success) return bad();
   return runAction(async () => {
-    await addRateVersion(await actor(), code, input);
+    await addRateVersion(await writer(), code, input);
     revalidatePath(`/admin/catalog/${code}`);
     return ok();
   });
@@ -51,7 +61,7 @@ export async function addRateAction(code: string, input: unknown): Promise<Actio
 export async function closeRateAction(code: string, rateId: string, validTo: string): Promise<ActionResult> {
   if (!codeSchema.safeParse(code).success || !idSchema.safeParse(rateId).success) return bad();
   return runAction(async () => {
-    await closeRateVersion(await actor(), code, rateId, validTo);
+    await closeRateVersion(await writer(), code, rateId, validTo);
     revalidatePath(`/admin/catalog/${code}`);
     return ok();
   });
@@ -60,7 +70,7 @@ export async function closeRateAction(code: string, rateId: string, validTo: str
 export async function setVerifiedAction(code: string, verified: boolean): Promise<ActionResult> {
   if (!codeSchema.safeParse(code).success) return bad();
   return runAction(async () => {
-    await markVerified(await actor(), code, verified === true);
+    await markVerified(await writer(), code, verified === true);
     revalidatePath("/admin/catalog");
     revalidatePath(`/admin/catalog/${code}`);
     return ok();
@@ -71,7 +81,7 @@ export async function setStatusAction(code: string, status: string): Promise<Act
   const st = z.enum(CATALOG_STATUSES).safeParse(status);
   if (!codeSchema.safeParse(code).success || !st.success) return bad();
   return runAction(async () => {
-    await setEntitlementStatus(await actor(), code, st.data);
+    await setEntitlementStatus(await writer(), code, st.data);
     revalidatePath("/admin/catalog");
     revalidatePath(`/admin/catalog/${code}`);
     return ok();
@@ -83,7 +93,7 @@ export async function setStatusAction(code: string, status: string): Promise<Act
 export async function resolveReviewAction(id: string): Promise<ActionResult> {
   if (!idSchema.safeParse(id).success) return bad();
   return runAction(async () => {
-    await resolveReview(await actor(), id);
+    await resolveReview(await writer(), id);
     revalidatePath("/admin/sources");
     revalidatePath("/admin");
     return ok();
@@ -92,7 +102,7 @@ export async function resolveReviewAction(id: string): Promise<ActionResult> {
 
 export async function startSourceCheckAction(): Promise<ActionResult<CheckStatus>> {
   return runAction(async () => {
-    const st = await startSourceCheck(await actor());
+    const st = await startSourceCheck(await writer());
     return ok(st);
   });
 }
@@ -113,7 +123,7 @@ let importing = false;
 
 export async function runCatalogImportAction(): Promise<ActionResult<{ report: ImportReport; text: string }>> {
   return runAction(async () => {
-    const a = await actor();
+    const a = await writer();
     if (importing) return fail("ייבוא כבר רץ כרגע. אפשר לחכות שיסתיים.");
     importing = true;
     try {
@@ -139,7 +149,7 @@ export async function runCatalogImportAction(): Promise<ActionResult<{ report: I
 export async function changeRoleAction(userId: string, role: string): Promise<ActionResult> {
   if (typeof userId !== "string" || userId.length === 0 || typeof role !== "string") return bad();
   return runAction(async () => {
-    await changeUserRole(await actor(), userId, role);
+    await changeUserRole(await writer(), userId, role);
     revalidatePath("/admin/users");
     return ok();
   });
@@ -148,7 +158,7 @@ export async function changeRoleAction(userId: string, role: string): Promise<Ac
 export async function setBanAction(userId: string, banned: boolean, reason?: string): Promise<ActionResult> {
   if (typeof userId !== "string" || userId.length === 0) return bad();
   return runAction(async () => {
-    await setUserBan(await actor(), userId, banned === true, typeof reason === "string" ? reason.slice(0, 200) : undefined);
+    await setUserBan(await writer(), userId, banned === true, typeof reason === "string" ? reason.slice(0, 200) : undefined);
     revalidatePath("/admin/users");
     return ok();
   });

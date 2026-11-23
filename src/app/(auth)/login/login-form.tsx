@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Mail, TriangleAlert } from "lucide-react";
+import { Mail, PlayCircle, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -26,7 +26,7 @@ const otpSchema = z.object({
 
 type Mode = "password" | "otp-email" | "otp-code";
 
-export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
+export function LoginForm({ showDevAdmin, demoMode = false }: { showDevAdmin: boolean; demoMode?: boolean }) {
   const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
@@ -34,6 +34,8 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Demo mode: the personal (email) login is revealed by a small link under the demo button.
+  const [showPersonal, setShowPersonal] = useState(!demoMode);
 
   const pw = useForm({ resolver: zodResolver(passwordSchema), defaultValues: { email: "", password: "" } });
   const otpEmail = useForm({ resolver: zodResolver(emailSchema), defaultValues: { email: "" } });
@@ -86,6 +88,24 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
     done();
   }
 
+  async function onDemo() {
+    setError(null);
+    setBusy(true);
+    try {
+      const r = await fetch("/api/demo-login", { method: "POST" });
+      if (!r.ok) {
+        const body = (await r.json().catch(() => null)) as { message?: string } | null;
+        setError(body?.message ?? "כניסת הדמו לא זמינה כרגע. אפשר לנסות שוב בעוד רגע.");
+        return;
+      }
+      done();
+    } catch {
+      setError("כניסת הדמו לא זמינה כרגע. אפשר לנסות שוב בעוד רגע.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function onDevAdmin() {
     setError(null);
     setBusy(true);
@@ -105,7 +125,11 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
       <CardHeader>
         <CardTitle role="heading" aria-level={1} className="text-2xl font-bold text-brand-ink">כניסה</CardTitle>
         <CardDescription className="text-base">
-          {mode === "password" ? "ברוכים השבים. אפשר להיכנס עם מייל וסיסמה." : "נכניס אותך עם קוד חד-פעמי שנשלח למייל."}
+          {demoMode && !showPersonal
+            ? "אפשר להיכנס לחשבון דמו עם נתונים לדוגמה, בלי מייל וסיסמה."
+            : mode === "password"
+              ? "ברוכים השבים. אפשר להיכנס עם מייל וסיסמה."
+              : "נכניס אותך עם קוד חד-פעמי שנשלח למייל."}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
@@ -120,7 +144,32 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
           </p>
         ) : null}
 
-        {mode === "password" ? (
+        {demoMode ? (
+          <div className="flex flex-col gap-3">
+            <Button type="button" size="lg" className="w-full" onClick={onDemo} disabled={busy} data-testid="demo-login">
+              <PlayCircle aria-hidden="true" />
+              כניסת דמו
+            </Button>
+            <p className="text-center text-sm text-muted-foreground">הנתונים בדמו בדיוניים ומתאפסים פעם ביום.</p>
+            {!showPersonal ? (
+              <button
+                type="button"
+                className="mx-auto min-h-12 text-base text-primary underline-offset-4 hover:underline"
+                onClick={() => setShowPersonal(true)}
+                aria-expanded={false}
+              >
+                כניסה עם חשבון אישי
+              </button>
+            ) : (
+              <div className="relative text-center text-sm text-muted-foreground">
+                <hr className="absolute inset-x-0 top-1/2 border-border" />
+                <span className="relative bg-card px-3">כניסה עם חשבון אישי</span>
+              </div>
+            )}
+          </div>
+        ) : null}
+
+        {showPersonal && mode === "password" ? (
           <form onSubmit={pw.handleSubmit(onPassword)} className="flex flex-col gap-4" noValidate>
             <Field id="email" label="מייל" error={pw.formState.errors.email?.message}>
               <Input
@@ -164,7 +213,7 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
           </form>
         ) : null}
 
-        {mode === "otp-email" ? (
+        {showPersonal && mode === "otp-email" ? (
           <form onSubmit={otpEmail.handleSubmit(onSendOtp)} className="flex flex-col gap-4" noValidate>
             <Field id="otp-email" label="מייל" error={otpEmail.formState.errors.email?.message}>
               <Input
@@ -187,7 +236,7 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
           </form>
         ) : null}
 
-        {mode === "otp-code" ? (
+        {showPersonal && mode === "otp-code" ? (
           <form onSubmit={otp.handleSubmit(onVerifyOtp)} className="flex flex-col gap-4" noValidate>
             <Field id="otp-code" label="קוד מהמייל" error={otp.formState.errors.otp?.message}>
               <Input
@@ -210,12 +259,14 @@ export function LoginForm({ showDevAdmin }: { showDevAdmin: boolean }) {
           </form>
         ) : null}
 
+        {demoMode ? null : (
         <p className="text-center text-base">
           עדיין אין לך חשבון?{" "}
           <Link href={next === "/" ? "/register" : `/register?next=${encodeURIComponent(next)}`} className="font-medium text-primary underline underline-offset-4">
             הרשמה
           </Link>
         </p>
+        )}
 
         {showDevAdmin ? (
           <div className="rounded-lg border-2 border-dashed border-attention/60 bg-attention-soft p-3">

@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminReadOnly } from "./read-only";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { notify } from "@/components/shared/toast";
@@ -82,6 +83,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 export function EntitlementEditor({ code, initial }: { code: string; initial: EditorInitial }) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  const readOnly = useAdminReadOnly();
   const [v, setV] = useState(initial);
   const [rules, setRules] = useState<Rules>(() => rulesFromObject(initial.eligibilityRules));
   const [rawMode, setRawMode] = useState(false);
@@ -274,7 +276,7 @@ export function EntitlementEditor({ code, initial }: { code: string; initial: Ed
         </p>
       ) : null}
       <div>
-        <Button type="submit" size="lg" disabled={pending}>
+        <Button type="submit" size="lg" disabled={readOnly || pending}>
           {pending ? "שומר…" : "שמירת שינויים"}
         </Button>
       </div>

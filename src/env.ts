@@ -16,6 +16,8 @@ const schema = z.object({
   BETTER_AUTH_SECRET: z.string().min(32, "BETTER_AUTH_SECRET must be at least 32 characters"),
   BETTER_AUTH_URL: z.string().url().default("http://localhost:3000"),
   DEV_ADMIN_LOGIN: bool,
+  /** Public demo: registration closed, one-click "כניסת דמו" on /login (read-only admin), daily demo reset. Default false. */
+  DEMO_MODE: bool,
   FILE_ENCRYPTION_KEY: z
     .string()
     .regex(/^[0-9a-fA-F]{64}$/, "FILE_ENCRYPTION_KEY must be 64 hex chars (32 bytes)")

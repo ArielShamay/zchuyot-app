@@ -8,6 +8,7 @@ import { discardPristineHouseholds } from "@/server/dal/household-delete";
 import { runAction } from "@/server/dal/errors";
 import { sendEmail } from "@/server/notify";
 import { getSession, requireSession } from "@/server/session";
+import { DEMO_FEATURE_LOCKED, isDemoUser } from "@/server/demo";
 
 const BAD = "משהו בפרטים לא תקין. אפשר לבדוק ולנסות שוב.";
 
@@ -29,7 +30,8 @@ const inviteSchema = z.object({
 export async function inviteHelperAction(input: z.input<typeof inviteSchema>): Promise<ActionResult<{ emailSent: boolean; link?: string }>> {
   const parsed = inviteSchema.safeParse(input);
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? BAD);
-  const { tenant, user } = await requireSession();
+  const { tenant, user, isDemo } = await requireSession();
+  if (isDemo) return fail(DEMO_FEATURE_LOCKED);
   return runAction(async () => {
     const { invitation, token } = await createInvitation(tenant, parsed.data);
     const baseUrl = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
@@ -91,6 +93,7 @@ export async function acceptInvitationAction(token: string): Promise<ActionResul
   if (!/^[0-9a-f]{64}$/.test(token)) return fail("הקישור להזמנה לא תקין. אפשר לבקש הזמנה חדשה.");
   const session = await getSession();
   if (!session) return fail("צריך להתחבר כדי לקבל את ההזמנה.");
+  if (isDemoUser(session.user)) return fail(DEMO_FEATURE_LOCKED);
   return runAction(async () => {
     const membership = await acceptInvitation({ id: session.user.id, email: session.user.email }, token);
     await discardPristineHouseholds(session.user.id, membership.householdId);

@@ -1,5 +1,6 @@
 "use client";
 
+import { useAdminReadOnly } from "./read-only";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { notify } from "@/components/shared/toast";
@@ -15,6 +16,7 @@ type SourceChoice = { id: string; url: string; title: string | null };
 export function AddRateForm({ code, sources, labels }: { code: string; sources: SourceChoice[]; labels: string[] }) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  const readOnly = useAdminReadOnly();
   const [error, setError] = useState<string | null>(null);
   const [f, setF] = useState({ labelHe: "", amount: "", unit: "per_session", vat: "unknown", subcategory: "", validFrom: "", sourceId: "", quote: "" });
   const set = (k: keyof typeof f, v: string) => setF((p) => ({ ...p, [k]: v }));
@@ -120,7 +122,7 @@ export function AddRateForm({ code, sources, labels }: { code: string; sources: 
           </p>
         ) : null}
         <div>
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" disabled={readOnly || pending}>
             {pending ? "בודק ושומר…" : "הוספה"}
           </Button>
         </div>
@@ -132,6 +134,7 @@ export function AddRateForm({ code, sources, labels }: { code: string; sources: 
 export function CloseRateButton({ code, rateId, minDate }: { code: string; rateId: string; minDate: string | null }) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  const readOnly = useAdminReadOnly();
   const [date, setDate] = useState("");
   return (
     <form
@@ -150,7 +153,7 @@ export function CloseRateButton({ code, rateId, minDate }: { code: string; rateI
     >
       <label className="sr-only" htmlFor={`close-${rateId}`}>תאריך סיום</label>
       <Input id={`close-${rateId}`} type="date" min={minDate ?? undefined} value={date} onChange={(e) => setDate(e.target.value)} className="h-12 w-44" required />
-      <Button type="submit" variant="outline" disabled={pending || !date}>
+      <Button type="submit" variant="outline" disabled={readOnly || pending || !date}>
         סגירת גרסה
       </Button>
     </form>

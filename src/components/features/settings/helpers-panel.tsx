@@ -177,7 +177,18 @@ function InvitationRow({ inv }: { inv: InvitationView }) {
   );
 }
 
-export function HelpersPanel({ members, invitations, isOwner }: { members: MemberView[]; invitations: InvitationView[]; isOwner: boolean }) {
+export function HelpersPanel({
+  members,
+  invitations,
+  isOwner,
+  inviteLockedMessage,
+}: {
+  members: MemberView[];
+  invitations: InvitationView[];
+  isOwner: boolean;
+  /** Set for the shared demo account: no invitations (the server refuses them too). */
+  inviteLockedMessage?: string;
+}) {
   return (
     <div className="flex flex-col">
       <PageSection title="מי רואה את הנתונים" description="כל מלווה רואה רק את משק הבית הזה, ואתם קובעים מה מותר לו לעשות.">
@@ -200,7 +211,7 @@ export function HelpersPanel({ members, invitations, isOwner }: { members: Membe
 
       {isOwner ? (
         <PageSection title="הזמנת מלווה" description="בן/בת זוג, הורה או חבר שעוזר לכם עם הניירת.">
-          <InviteForm />
+          {inviteLockedMessage ? <p className="text-base text-muted-foreground">{inviteLockedMessage}</p> : <InviteForm />}
         </PageSection>
       ) : (
         <p className="text-base text-muted-foreground">רק בעלים של משק הבית יכולים להזמין מלווים.</p>

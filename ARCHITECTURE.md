@@ -78,6 +78,13 @@ Scripts: `npm run db:generate | db:migrate | db:studio | db:seed | db:reset`.
 - Env validated with zod in `src/env.ts`.
 - Dev admin login: only when `DEV_ADMIN_LOGIN=true` AND `NODE_ENV!=="production"`; guarded again server-side in the route.
   To remove it: delete `src/app/api/dev-admin`, `src/server/dev-admin.ts` and the login button.
+- Public demo (`DEMO_MODE=true`, works in production): registration closed (`/register` notice, Better Auth `disableSignUp`
+  + before-hook), `/login` shows "כניסת דמו" -> `POST /api/demo-login` (404 when off, same-origin, 10/min per IP in
+  `rate_limit`) which lazily creates `demo@zchuyot.app` (fixed ids, `src/server/demo-user.ts`) and signs in via
+  `auth.api.signInEmail`. The demo user is admin but read-only in admin (`assertAdminWritable` in
+  `src/server/admin/guards.ts`, every admin action goes through `writer()`; Better Auth `/admin/*` refused by
+  `src/server/demo-auth-hook.ts`), sees other users masked, and cannot change e-mail/password, delete, export, invite or
+  subscribe to push. `/api/cron/daily` resets its household daily; manual: `npm run db:reset-demo`.
 
 ## PWA
 
