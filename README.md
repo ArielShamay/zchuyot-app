@@ -4,11 +4,27 @@
 
 Stack: Next.js 16 (App Router) · TypeScript · Tailwind v4 + shadcn/ui · Drizzle ORM · Better Auth · Serwist (PWA) · Vitest + Playwright. Node 24, npm.
 
+> **מסמך מערכת מלא בעברית** (תקציר מנהלים, ארכיטקטורה, מה ניסינו בהתחברות, מה קיים ומה נשאר): [docs/SYSTEM-OVERVIEW.he.md](docs/SYSTEM-OVERVIEW.he.md)
+
+## סטטוס נוכחי
+
+- **אתר חי (מצב דמו):** https://zchuyot-app.vercel.app. כפתור "כניסת דמו" מכניס בלחיצה אחת למשק הבית "משפחת כהן (דמו)". ההרשמה סגורה, ואזור הניהול פתוח לצפייה בלבד.
+- **תשתית:**
+  - Vercel (fra1, Node 24);
+  - Neon PostgreSQL 17 (aws-eu-central-1);
+  - Vercel Blob פרטי לקבצים מוצפנים;
+  - Vercel Cron יומי.
+- **עיצוב:** לפי `docs/design/redesign-spec.md`, מצב בהיר בלבד. מצב כהה הוסר.
+- **בהמתנה:**
+  - שליחת מיילים: מוגדר Gmail SMTP, ממתין לסיסמת אפליקציה ב-`SMTP_PASS`.
+  - כניסה עם Google: ענף `feature/google-sign-in`, לא מוזג.
+
 ## יכולות עיקריות
 
 - קטלוג זכויות רשמי עם סכומים, תנאי זכאות, מסמכים נדרשים ומועדי הגשה (כל נתון מצוטט מהאתר הרשמי).
 - מעקב אחר תביעות להחזר, מכונת מצבים לתביעה וחישוב החזר צפוי.
-- העלאת קבלות ומסמכים (מוצפנים בדיסק, AES-256-GCM), OCR אופציונלי של קבלות.
+- העלאת קבלות ומסמכים (מוצפנים ב-AES-256-GCM; בדיסק מקומי או ב-Vercel Blob), OCR אופציונלי של קבלות.
+- מצב דמו (`DEMO_MODE=true`): כניסת דמו בלחיצה אחת, הרשמה סגורה, ניהול לקריאה בלבד, איפוס יומי.
 - ניתוח תלוש גמלאות והתאמת תשלומים לתביעות.
 - משק בית: בעלים ועוזרים (עריכה / צפייה בלבד), בידוד מלא בין משקי בית.
 - התראות (פוש, דוא"ל) ותזכורות למועדים; משימות יומיות.
@@ -46,6 +62,11 @@ npm run dev       # http://localhost:3000
 | `DISABLE_SCHEDULER=true` | מכבה את המתזמן הפנימי (node-cron) כשמפעילים cron חיצוני. |
 | `FILE_ENCRYPTION_KEY` | 64 תווי hex להצפנת קבצים. **חובה בפרודקשן.** |
 | `IMPORT_CATALOG=true` | (ב-Docker) ה-entrypoint מריץ `npm run catalog:import` בכל עלייה. ברירת מחדל ב-compose: `true`. |
+| `BLOB_READ_WRITE_TOKEN` / `STORAGE_DRIVER` | אחסון קבצים ב-Vercel Blob. ב-Vercel הדיסק המקומי חסום. ב-Docker מוגדר `STORAGE_DRIVER=local`. |
+| `DEMO_MODE=true` | מצב דמו: כניסת דמו, הרשמה סגורה, ניהול לקריאה בלבד לחשבון הדמו. דורש פריסה מחדש אחרי שינוי. |
+| `TRUST_PROXY=true` | מחוץ ל-Vercel: אמון בכותרת `x-real-ip` למגבלת הקצב (רק מאחורי פרוקסי שדורס אותה). |
+
+מדיניות סיסמה: לפחות 6 תווים, עם אות גדולה ואות קטנה באנגלית. נאכפת בממשק ובשרת. מומלץ להעלות ל-8 לפני משתמשים אמיתיים.
 
 המתזמן הפנימי רץ בתהליך האפליקציה (Asia/Jerusalem): משימות יומיות ב-07:00, שליחת התראות כל 15 דקות. הוא מיועד למופע יחיד; בהרצה של כמה מופעים כבו אותו וקראו מ-cron חיצוני:
 
@@ -64,6 +85,9 @@ curl -X POST https://YOUR_HOST/api/cron/deliver -H "x-cron-secret: $CRON_SECRET"
 | `npm run db:migrate` | הרצת מיגרציות (pg או PGlite) |
 | `npm run db:seed` / `db:reset` / `db:studio` | seed (מדולג בפרודקשן) / איפוס / Drizzle Studio |
 | `npm run catalog:import [-- <dir>]` | ייבוא `catalog/data/*.json` (אידמפוטנטי) |
+| `npm run db:seed-demo -- <email>` | טעינת משק הבית לדוגמה למשתמש קיים (גם מול מסד בענן) |
+| `npm run db:reset-demo` | יצירה או איפוס של חשבון הדמו ונתוניו |
+| `npm run db:dedupe-tasks` | ניקוי משימות מערכת כפולות |
 | `npm run vapid:generate` | יצירת מפתחות VAPID |
 | `npm run icons` | יצירת אייקוני PWA |
 | `npm run typecheck` / `lint` / `test` / `check` | בדיקות סטטיות ויחידה |
@@ -110,6 +134,30 @@ node src/crawl.mjs --targeted-list targeted-urls.txt --override-robots-for-list 
 
 שינויים נרשמים ב-`catalog/sources/changes.json` ומוצגים ב-`/admin/sources`.
 
+## פריסה (Vercel + Neon), כך האתר החי רץ
+
+1. **קוד:** מאגר GitHub מחובר לפרויקט Vercel. כל דחיפה ל-`main` נפרסת אוטומטית.
+2. **משתני סביבה:** מוגדרים ב-Vercel (Project Settings → Environment Variables):
+   - `DATABASE_URL`
+   - `BETTER_AUTH_SECRET`
+   - `BETTER_AUTH_URL`
+   - `FILE_ENCRYPTION_KEY`
+   - `CRON_SECRET`
+   - `BLOB_READ_WRITE_TOKEN` (נוצר עם חיבור ה-Blob)
+   - `SMTP_*`
+   - `DEMO_MODE`
+
+   אחרי שינוי משתנה: Redeploy.
+3. **מיגרציות וקטלוג:** מריצים מהמחשב המקומי מול Neon:
+
+   ```bash
+   DATABASE_URL=... npm run db:migrate
+   DATABASE_URL=... npm run catalog:import
+   ```
+4. **Cron:** מוגדר ב-`vercel.json`. בתוכנית Hobby כל משימה רצה פעם ביום.
+
+פירוט מלא: `docs/operations.md` ("פריסה ב-Vercel + Neon") ו-`docs/SYSTEM-OVERVIEW.he.md`.
+
 ## פריסה (Docker)
 
 1. צרו `.env.production` (לא נכלל ב-git ולא נכנס לתמונה) לפי `.env.example`, ולפחות:
@@ -141,7 +189,7 @@ docker compose logs -f app
 - **Postgres בפרודקשן**: מגדירים `DATABASE_URL`. PGlite מתאים רק לפיתוח ולהדגמה.
 - התמונה רצה כמשתמש `node` (לא root). `/app/data` הוא volume (העלאות מוצפנות ב-`data/uploads`).
 - יש להציב reverse proxy עם TLS לפני האפליקציה (HSTS מוגדר באפליקציה).
-- **אזור ענן**: מדובר במידע רפואי ורגיש. מומלץ אזור ישראלי (או אחסון מקומי) ולא אזור באירופה/ארה"ב.
+- **אזור ענן**: מדובר במידע רפואי ורגיש. האתר החי רץ כרגע בפרנקפורט (האזור הקרוב ביותר שזמין ב-Vercel וב-Neon). לפני מידע אמיתי מומלץ לשקול אזור ישראלי או אחסון מקומי.
 - **גיבויים**: גבו את Postgres ואת ה-volume של ההעלאות יחד (ראו `docs/operations.md`) ובדקו שחזור מדי פעם.
 - **איבוד `FILE_ENCRYPTION_KEY` = כל הקבצים שהועלו לא ניתנים לקריאה, ללא דרך שחזור.** שמרו עותק במנהל סודות נפרד מהגיבויים. אין כרגע רוטציית מפתח: החלפת המפתח בלי פענוח והצפנה מחדש תשבור גישה לקבצים קיימים.
 
