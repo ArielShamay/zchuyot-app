@@ -32,6 +32,11 @@ describe("googleOnlyViolation", () => {
     "/forget-password",
     "/request-password-reset",
     "/reset-password",
+    "/email-otp/request-password-reset",
+    "/email-otp/request-email-change",
+    "/email-otp/change-email",
+    "/email-otp/some-future-endpoint",
+    "/forget-password/email-otp",
   ])("refuses %s", (path) => {
     expect(googleOnlyViolation({ ...on, path, body: { email: "someone@example.com" } })).toBe(true);
   });
@@ -47,7 +52,7 @@ describe("googleOnlyViolation", () => {
   });
 
   it("leaves Google, sessions and sign-out alone", () => {
-    for (const path of ["/sign-in/social", "/callback/google", "/get-session", "/sign-out", "/update-user"]) {
+    for (const path of ["/sign-in/social", "/callback/google", "/get-session", "/sign-out", "/update-user", "/list-sessions"]) {
       expect(googleOnlyViolation({ ...on, path, body: {} })).toBe(false);
     }
   });

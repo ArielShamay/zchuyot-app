@@ -16,29 +16,32 @@ export function isGoogleOnly(raw: Record<string, string | undefined> = process.e
 
 export const GOOGLE_ONLY_MESSAGE = "הכניסה וההרשמה כרגע רק עם חשבון Google.";
 
-/** Email-based Better Auth endpoints that are closed in Google-only mode. */
-const EMAIL_AUTH_PATHS = new Set([
+/**
+ * Email-based Better Auth endpoints closed in Google-only mode, matched by PREFIX so that every current and future
+ * endpoint of these families is covered (e.g. all of /email-otp/*, including request-password-reset / change-email).
+ */
+const EMAIL_AUTH_PREFIXES = [
   "/sign-up/email",
-  "/sign-in/email",
-  "/sign-in/email-otp",
-  "/email-otp/send-verification-otp",
-  "/email-otp/verify-email",
-  "/email-otp/reset-password",
-  "/email-otp/check-verification-otp",
+  "/sign-in/email", // also /sign-in/email-otp
+  "/email-otp/",
   "/forget-password",
-  "/forget-password/email-otp",
   "/request-password-reset",
   "/reset-password",
   "/send-verification-email",
   "/verify-email",
-]);
+];
+
+/** Plain prefix match: fails closed (anything that merely starts like an email endpoint is refused too). */
+function isEmailAuthPath(path: string): boolean {
+  return EMAIL_AUTH_PREFIXES.some((p) => path.startsWith(p));
+}
 
 /**
  * True when the request must be refused in Google-only mode. The demo address may still use /sign-in/email: its
  * password is derived from BETTER_AUTH_SECRET and known only to the server-side demo route.
  */
 export function googleOnlyViolation(i: { path: string; body: unknown; googleOnly: boolean }): boolean {
-  if (!i.googleOnly || !EMAIL_AUTH_PATHS.has(i.path)) return false;
+  if (!i.googleOnly || !isEmailAuthPath(i.path)) return false;
   if (i.path === "/sign-in/email" && typeof i.body === "object" && i.body !== null) {
     const email = (i.body as Record<string, unknown>).email;
     if (typeof email === "string" && isDemoUser({ email })) return false;
