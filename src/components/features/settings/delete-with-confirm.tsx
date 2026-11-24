@@ -7,6 +7,7 @@ import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescript
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { ActionResult } from "@/lib/action-result";
+import { authClient } from "@/lib/auth-client";
 import { getReauthMethodAction, sendReauthOtpAction } from "@/server/actions/data";
 import { DELETE_CONFIRM_WORD } from "./constants";
 
@@ -25,7 +26,9 @@ export function DeleteWithConfirm({ triggerLabel, title, description, onDelete }
   const [text, setText] = useState("");
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
-  const [method, setMethod] = useState<"password" | "otp" | null>(null);
+  const [method, setMethod] = useState<"password" | "otp" | "google" | null>(null);
+  /** Google-only mode: the current session is a fresh Google sign-in (counts as re-authentication). */
+  const [fresh, setFresh] = useState(false);
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
@@ -38,13 +41,27 @@ export function DeleteWithConfirm({ triggerLabel, title, description, onDelete }
     let alive = true;
     getReauthMethodAction().then((r) => {
       if (!alive) return;
-      if (r.ok) setMethod(r.data.method);
+      if (r.ok) {
+        setMethod(r.data.method);
+        setFresh(!!r.data.fresh);
+      }
       else setReauthError(r.error);
     });
     return () => {
       alive = false;
     };
   }, [open, method]);
+
+  async function reauthWithGoogle() {
+    setReauthError(undefined);
+    setBusy(true);
+    // Back to this same page after Google; the new session is fresh, so the delete is allowed for a few minutes.
+    const res = await authClient.signIn.social({ provider: "google", callbackURL: window.location.pathname }).catch(() => null);
+    if (!res || res.error) {
+      setBusy(false);
+      setReauthError("הכניסה עם Google לא הצליחה. אפשר לנסות שוב.");
+    }
+  }
 
   async function sendCode() {
     setReauthError(undefined);
@@ -101,12 +118,27 @@ export function DeleteWithConfirm({ triggerLabel, title, description, onDelete }
             ) : null}
           </div>
         ) : null}
+        {method === "google" ? (
+          fresh ? (
+            <p className="text-sm text-muted-foreground" data-testid="delete-google-fresh">
+              נכנסת עם Google ממש עכשיו, אז אפשר למחוק.
+            </p>
+          ) : (
+            <div className="flex flex-col gap-3">
+              <p className="text-sm text-muted-foreground">לאבטחה, לפני מחיקה צריך להיכנס שוב עם Google. אחרי הכניסה פותחים את החלון הזה מחדש.</p>
+              <Button type="button" variant="outline" onClick={reauthWithGoogle} disabled={busy} data-testid="delete-google-reauth">
+                כניסה מחדש עם Google
+              </Button>
+              {reauthError ? <p role="alert" className="text-sm font-medium text-attention">{reauthError}</p> : null}
+            </div>
+          )
+        ) : null}
         {method === null && reauthError ? <p role="alert" className="text-sm font-medium text-attention">{reauthError}</p> : null}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={busy}>ביטול</AlertDialogCancel>
           <Button
             variant="destructive"
-            disabled={!matches || busy}
+            disabled={!matches || busy || (method === "google" && !fresh)}
             data-testid="delete-confirm-button"
             onClick={async () => {
               setBusy(true);

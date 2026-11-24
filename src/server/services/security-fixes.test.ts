@@ -8,7 +8,7 @@ import { isAllowedPushEndpoint } from "@/server/notify/push-endpoint";
 import { sendPush } from "@/server/notify/push";
 import { createPaymentFromPayslipLine } from "./payslip-matching";
 import { createExpenseWithExpectation } from "./expenses";
-import { checkReauth, type ReauthDeps } from "./reauth";
+import { checkReauth, RECENT_LOGIN_MS, type ReauthDeps } from "./reauth";
 
 let t: TestDb;
 let ctx: TenantContext;
@@ -221,6 +221,17 @@ describe("L8: re-authentication decision", () => {
     expect(await checkReauth(deps(null), user, {})).toEqual({ ok: false, reason: "otp_required" });
     expect(await checkReauth(deps(null), user, { otp: "000000" })).toEqual({ ok: false, reason: "wrong_otp" });
     expect(await checkReauth(deps(null), user, { otp: " 123456 " })).toEqual({ ok: true });
+  });
+  it("Google-only: passwordless users need a sign-in from the last few minutes (no e-mail codes)", async () => {
+    const now = Date.parse("2026-11-24T10:00:00Z");
+    const ago = (ms: number) => ({ googleOnly: true, now, sessionCreatedAt: new Date(now - ms) });
+    expect(await checkReauth(deps(null), user, {}, ago(60_000))).toEqual({ ok: true });
+    expect(await checkReauth(deps(null), user, {}, ago(RECENT_LOGIN_MS + 1))).toEqual({ ok: false, reason: "recent_login_required" });
+    expect(await checkReauth(deps(null), user, {}, { googleOnly: true, now })).toEqual({ ok: false, reason: "recent_login_required" });
+    // a valid e-mail code does not replace the fresh sign-in in this mode
+    expect(await checkReauth(deps(null), user, { otp: "123456" }, ago(RECENT_LOGIN_MS * 3))).toEqual({ ok: false, reason: "recent_login_required" });
+    // users who still have a password keep using it
+    expect(await checkReauth(deps("hash:pw"), user, {}, ago(1000))).toEqual({ ok: false, reason: "password_required" });
   });
 });
 

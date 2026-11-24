@@ -3,14 +3,18 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { safeNext } from "@/lib/safe-next";
 import { isDemoModeEnabled, REGISTRATION_CLOSED } from "@/server/demo";
+import { isGoogleAuthEnabled } from "@/server/google-auth";
+import { isGoogleOnly } from "@/server/auth-mode";
 import { RegisterForm } from "./register-form";
 
 export const metadata = { title: "הרשמה" };
 export const dynamic = "force-dynamic";
 
-export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
-  // DEMO_MODE: public registration is closed (also refused server-side by Better Auth).
-  if (isDemoModeEnabled()) {
+export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
+  const { next, error } = await searchParams;
+  const googleOnly = isGoogleOnly();
+  // DEMO_MODE without Google-only: public registration is closed (also refused server-side by Better Auth).
+  if (isDemoModeEnabled() && !googleOnly) {
     return (
       <Card className="[--card-spacing:--spacing(6)]">
         <CardHeader>
@@ -25,6 +29,5 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
       </Card>
     );
   }
-  const { next } = await searchParams;
-  return <RegisterForm next={safeNext(next)} />;
+  return <RegisterForm next={safeNext(next)} showGoogle={isGoogleAuthEnabled()} googleOnly={googleOnly} oauthError={error} />;
 }

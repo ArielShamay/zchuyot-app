@@ -17,6 +17,8 @@ export type AppSession = {
   isDevAdmin: boolean;
   /** The shared public demo account (DEMO_MODE): household sandbox, read-only admin, account details locked. */
   isDemo: boolean;
+  /** When this session was created (= when the user last signed in). Used as re-authentication for Google-only users. */
+  sessionCreatedAt?: Date;
 };
 
 /** Authoritative auth check for server components / actions. Redirects to /login. */
@@ -32,6 +34,7 @@ export const requireSession = cache(async (): Promise<AppSession> => {
     tenant: { userId: session.user.id, householdId: membership.householdId, role: membership.role },
     isDevAdmin: process.env.NODE_ENV !== "production" && session.user.email === DEV_ADMIN_EMAIL,
     isDemo: isDemoUser(session.user),
+    sessionCreatedAt: new Date(session.session.createdAt),
   };
 });
 

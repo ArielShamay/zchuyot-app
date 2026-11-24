@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Field } from "@/components/shared/field";
 import { safeNext } from "@/lib/safe-next";
 import { authClient, heAuthError } from "@/lib/auth-client";
+import { GoogleSignIn, googleErrorMessage } from "@/components/features/auth/google-sign-in";
 
 const passwordSchema = z.object({
   email: z.string().trim().email("כתובת המייל לא נראית תקינה"),
@@ -26,16 +27,29 @@ const otpSchema = z.object({
 
 type Mode = "password" | "otp-email" | "otp-code";
 
-export function LoginForm({ showDevAdmin, demoMode = false }: { showDevAdmin: boolean; demoMode?: boolean }) {
+export function LoginForm({
+  showDevAdmin,
+  demoMode = false,
+  showGoogle = false,
+  googleOnly = false,
+}: {
+  showDevAdmin: boolean;
+  demoMode?: boolean;
+  showGoogle?: boolean;
+  /** AUTH_GOOGLE_ONLY: Google (and the demo button) only, no email forms. */
+  googleOnly?: boolean;
+}) {
   const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
   const [mode, setMode] = useState<Mode>("password");
-  const [error, setError] = useState<string | null>(null);
+  // Better Auth returns here with ?error=... when the Google flow fails.
+  const [error, setError] = useState<string | null>(() => googleErrorMessage(params.get("error")));
   const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   // Demo mode: the personal (email) login is revealed by a small link under the demo button.
-  const [showPersonal, setShowPersonal] = useState(!demoMode);
+  // Google-only mode has no personal email login at all.
+  const [showPersonal, setShowPersonal] = useState(!demoMode && !googleOnly);
 
   const pw = useForm({ resolver: zodResolver(passwordSchema), defaultValues: { email: "", password: "" } });
   const otpEmail = useForm({ resolver: zodResolver(emailSchema), defaultValues: { email: "" } });
@@ -125,7 +139,11 @@ export function LoginForm({ showDevAdmin, demoMode = false }: { showDevAdmin: bo
       <CardHeader>
         <CardTitle role="heading" aria-level={1} className="text-2xl font-bold text-brand-ink">כניסה</CardTitle>
         <CardDescription className="text-base">
-          {demoMode && !showPersonal
+          {googleOnly
+            ? demoMode
+              ? "נכנסים עם חשבון Google, או מנסים את הדמו עם נתונים לדוגמה."
+              : "נכנסים עם חשבון Google, בלי סיסמה."
+            : demoMode && !showPersonal
             ? "אפשר להיכנס לחשבון דמו עם נתונים לדוגמה, בלי מייל וסיסמה."
             : mode === "password"
               ? "ברוכים השבים. אפשר להיכנס עם מייל וסיסמה."
@@ -144,6 +162,10 @@ export function LoginForm({ showDevAdmin, demoMode = false }: { showDevAdmin: bo
           </p>
         ) : null}
 
+        {googleOnly ? (
+          <GoogleSignIn next={next} errorPage="/login" onError={setError} divider={demoMode} primary />
+        ) : null}
+
         {demoMode ? (
           <div className="flex flex-col gap-3">
             <Button type="button" size="lg" className="w-full" onClick={onDemo} disabled={busy} data-testid="demo-login">
@@ -151,7 +173,7 @@ export function LoginForm({ showDevAdmin, demoMode = false }: { showDevAdmin: bo
               כניסת דמו
             </Button>
             <p className="text-center text-sm text-muted-foreground">הנתונים בדמו בדיוניים ומתאפסים פעם ביום.</p>
-            {!showPersonal ? (
+            {googleOnly ? null : !showPersonal ? (
               <button
                 type="button"
                 className="mx-auto min-h-12 text-base text-primary underline-offset-4 hover:underline"
@@ -167,6 +189,10 @@ export function LoginForm({ showDevAdmin, demoMode = false }: { showDevAdmin: bo
               </div>
             )}
           </div>
+        ) : null}
+
+        {showGoogle && !googleOnly && showPersonal && mode !== "otp-code" ? (
+          <GoogleSignIn next={next} errorPage="/login" onError={setError} />
         ) : null}
 
         {showPersonal && mode === "password" ? (
@@ -259,7 +285,9 @@ export function LoginForm({ showDevAdmin, demoMode = false }: { showDevAdmin: bo
           </form>
         ) : null}
 
-        {demoMode ? null : (
+        {googleOnly ? (
+          <p className="text-center text-sm text-muted-foreground">אין לך חשבון? הכניסה הראשונה עם Google פותחת חשבון חדש.</p>
+        ) : demoMode ? null : (
         <p className="text-center text-base">
           עדיין אין לך חשבון?{" "}
           <Link href={next === "/" ? "/register" : `/register?next=${encodeURIComponent(next)}`} className="font-medium text-primary underline underline-offset-4">

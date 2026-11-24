@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Field } from "@/components/shared/field";
 import { PASSWORD_HINT, passwordSchema } from "@/lib/password-policy";
 import { authClient, heAuthError } from "@/lib/auth-client";
+import { GoogleSignIn, googleErrorMessage } from "@/components/features/auth/google-sign-in";
 
 const schema = z.object({
   name: z.string().trim().min(2, "איך לקרוא לך? לפחות 2 אותיות"),
@@ -19,9 +20,21 @@ const schema = z.object({
   password: passwordSchema,
 });
 
-export function RegisterForm({ next = "/" }: { next?: string }) {
+export function RegisterForm({
+  next = "/",
+  showGoogle = false,
+  googleOnly = false,
+  oauthError,
+}: {
+  next?: string;
+  showGoogle?: boolean;
+  /** AUTH_GOOGLE_ONLY: no email form, the Google button creates the account. */
+  googleOnly?: boolean;
+  /** `?error=` Better Auth appends when the Google flow fails. */
+  oauthError?: string;
+}) {
   const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(() => googleErrorMessage(oauthError));
   const [busy, setBusy] = useState(false);
   const form = useForm({ resolver: zodResolver(schema), defaultValues: { name: "", email: "", password: "" } });
   const errors = form.formState.errors;
@@ -48,7 +61,11 @@ export function RegisterForm({ next = "/" }: { next?: string }) {
     <Card className="[--card-spacing:--spacing(6)]">
       <CardHeader>
         <CardTitle role="heading" aria-level={1} className="text-2xl font-bold text-brand-ink">הרשמה</CardTitle>
-        <CardDescription className="text-base">כמה פרטים ואפשר להתחיל. נפתח לך משק בית אישי.</CardDescription>
+        <CardDescription className="text-base">
+          {googleOnly
+            ? "נרשמים עם חשבון Google, בלי סיסמה חדשה. נפתח לך משק בית אישי."
+            : "כמה פרטים ואפשר להתחיל. נפתח לך משק בית אישי."}
+        </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         {error ? (
@@ -56,6 +73,10 @@ export function RegisterForm({ next = "/" }: { next?: string }) {
             {error}
           </p>
         ) : null}
+        {showGoogle ? (
+          <GoogleSignIn next={next} errorPage="/register" onError={setError} divider={!googleOnly} label="הרשמה עם Google" />
+        ) : null}
+        {googleOnly ? null : (
         <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
           <Field id="name" label="שם" error={errors.name?.message}>
             <Input id="name" autoComplete="name" aria-invalid={!!errors.name} {...form.register("name")} />
@@ -88,6 +109,7 @@ export function RegisterForm({ next = "/" }: { next?: string }) {
             יצירת חשבון
           </Button>
         </form>
+        )}
         <p className="text-center text-base">
           כבר יש לך חשבון?{" "}
           <Link href={next === "/" ? "/login" : `/login?next=${encodeURIComponent(next)}`} className="font-medium text-primary underline underline-offset-4">

@@ -1,11 +1,12 @@
 "use client";
 
-import { Mail, UserMinus, X } from "lucide-react";
+import { Link2, Mail, MessageCircle, UserMinus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { ConfirmDialog, FormField, notify, PageSection } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { CopyButton } from "@/components/features/claims/copy-button";
 import { changeMemberRoleAction, inviteHelperAction, removeMemberAction, revokeInvitationAction } from "@/server/actions/helpers";
 
 export type MemberView = { membershipId: string; userId: string; name: string; email: string; role: "owner" | "helper_edit" | "helper_view"; isMe: boolean };
@@ -21,7 +22,7 @@ const ROLE_HINT = {
 const selectClass =
   "h-12 w-full rounded-lg border border-input bg-background px-3 text-base focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-function InviteForm() {
+function InviteForm({ linkOnly }: { linkOnly: boolean }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<"helper_edit" | "helper_view">("helper_view");
@@ -38,7 +39,10 @@ function InviteForm() {
       if (!res.ok) return setError(res.error);
       setEmail("");
       if (res.data.emailSent) notify.saved("שלחנו הזמנה במייל ✓");
-      else {
+      else if (linkOnly) {
+        notify.saved("קישור ההזמנה מוכן ✓");
+        setFallbackLink(res.data.link ?? null);
+      } else {
         notify.attention("ההזמנה נוצרה, אבל לא הצלחנו לשלוח מייל. אפשר להעביר את הקישור בעצמך.");
         setFallbackLink(res.data.link ?? null);
       }
@@ -59,15 +63,35 @@ function InviteForm() {
           </select>
         )}
       </FormField>
-      <p className="text-sm text-muted-foreground">המלווה יקבל מייל עם קישור. כדי להצטרף הוא צריך להיכנס (או להירשם) עם אותה כתובת מייל. הקישור תקף 7 ימים.</p>
+      <p className="text-sm text-muted-foreground">
+        {linkOnly
+          ? "ניצור קישור הזמנה, ואתם שולחים אותו למלווה (למשל בוואטסאפ). כדי להצטרף הוא נכנס עם חשבון Google של אותה כתובת מייל. הקישור תקף 7 ימים."
+          : "המלווה יקבל מייל עם קישור. כדי להצטרף הוא צריך להיכנס (או להירשם) עם אותה כתובת מייל. הקישור תקף 7 ימים."}
+      </p>
       <Button type="submit" size="lg" disabled={pending || email.trim() === ""} className="w-fit">
-        <Mail aria-hidden="true" />
-        שליחת הזמנה
+        {linkOnly ? <Link2 aria-hidden="true" /> : <Mail aria-hidden="true" />}
+        {linkOnly ? "יצירת קישור הזמנה" : "שליחת הזמנה"}
       </Button>
       {fallbackLink ? (
-        <p className="break-all rounded-lg bg-attention-soft p-3 text-sm" dir="ltr" data-testid="invite-fallback-link">
-          {fallbackLink}
-        </p>
+        <div className="flex flex-col gap-3 rounded-lg bg-secondary p-3" data-testid="invite-link-box">
+          <p className="break-all text-sm" dir="ltr" data-testid="invite-fallback-link">
+            {fallbackLink}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <CopyButton text={fallbackLink} label="העתקת הקישור" />
+            <Button asChild variant="outline">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`הזמנה להצטרף כמלווה במערכת "זכויות": ${fallbackLink}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle aria-hidden="true" />
+                שליחה בוואטסאפ
+              </a>
+            </Button>
+          </div>
+          <p className="text-sm text-muted-foreground">הקישור מוצג רק עכשיו. אם הוא אבד, אפשר לבטל את ההזמנה וליצור חדשה.</p>
+        </div>
       ) : null}
     </form>
   );
@@ -182,12 +206,15 @@ export function HelpersPanel({
   invitations,
   isOwner,
   inviteLockedMessage,
+  inviteLinkOnly = false,
 }: {
   members: MemberView[];
   invitations: InvitationView[];
   isOwner: boolean;
   /** Set for the shared demo account: no invitations (the server refuses them too). */
   inviteLockedMessage?: string;
+  /** No e-mail: the invite is a link the owner shares (Google-only mode / no SMTP). */
+  inviteLinkOnly?: boolean;
 }) {
   return (
     <div className="flex flex-col">
@@ -211,7 +238,7 @@ export function HelpersPanel({
 
       {isOwner ? (
         <PageSection title="הזמנת מלווה" description="בן/בת זוג, הורה או חבר שעוזר לכם עם הניירת.">
-          {inviteLockedMessage ? <p className="text-base text-muted-foreground">{inviteLockedMessage}</p> : <InviteForm />}
+          {inviteLockedMessage ? <p className="text-base text-muted-foreground">{inviteLockedMessage}</p> : <InviteForm linkOnly={inviteLinkOnly} />}
         </PageSection>
       ) : (
         <p className="text-base text-muted-foreground">רק בעלים של משק הבית יכולים להזמין מלווים.</p>

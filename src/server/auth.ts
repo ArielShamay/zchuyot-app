@@ -1,14 +1,16 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { createAuthMiddleware } from "better-auth/api";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { admin, emailOTP } from "better-auth/plugins";
-import { asc, eq, sql } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { platformRoles, ac } from "@/lib/auth-access";
 import { assertPasswordPolicy } from "@/server/password-hook";
 import { demoGuard } from "@/server/demo-auth-hook";
 import { isDemoModeEnabled } from "@/server/demo";
+import { accountLinking, blockUnverifiedCredentialLink, buildSocialProviders } from "@/server/google-auth";
+import { GOOGLE_ONLY_MESSAGE, googleOnlyViolation, isGoogleOnly } from "@/server/auth-mode";
 import { sendAuthMail } from "@/server/email/auth-mail";
 import { otpMail, resetPasswordMail } from "@/server/email/templates";
 
@@ -16,6 +18,8 @@ const isProd = process.env.NODE_ENV === "production";
 const baseURL = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
 /** DEMO_MODE=true: public registration closed (the demo account is created directly in the DB by src/server/demo-user.ts). */
 const demoMode = isDemoModeEnabled();
+/** AUTH_GOOGLE_ONLY=true (and Google configured): accounts are created and used only through Google. */
+const googleOnly = isGoogleOnly();
 
 export const auth = betterAuth({
   baseURL,
@@ -24,10 +28,19 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
+      // AUTH_GOOGLE_ONLY: email+password / email-code endpoints are closed (the demo route still signs in).
+      if (googleOnlyViolation({ path: ctx.path, body: ctx.body, googleOnly: googleOnly })) {
+        throw new APIError("FORBIDDEN", { message: GOOGLE_ONLY_MESSAGE, code: "GOOGLE_ONLY" });
+      }
       await demoGuard(ctx);
       assertPasswordPolicy(ctx.path, ctx.body);
     }),
   },
+  // OAuth errors that happen before the per-request errorCallbackURL is known land on /login?error=... too.
+  onAPIError: { errorURL: "/login" },
+  // "Sign in with Google": registered only when GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are both set.
+  socialProviders: buildSocialProviders(),
+  account: { accountLinking },
   emailAndPassword: {
     enabled: true,
     disableSignUp: demoMode,
@@ -63,9 +76,36 @@ export const auth = betterAuth({
     },
   },
   databaseHooks: {
+    account: {
+      create: {
+        // Never attach a Google account to an unverified email+password user (pre-registration takeover guard).
+        // Returning false makes Better Auth abort the link and redirect with ?error=unable_to_link_account.
+        before: async (acc) => {
+          const blocked = await blockUnverifiedCredentialLink(acc, {
+            findUser: async (id) => {
+              const rows = await db
+                .select({ emailVerified: schema.user.emailVerified })
+                .from(schema.user)
+                .where(eq(schema.user.id, id))
+                .limit(1);
+              return rows[0] ?? null;
+            },
+            hasCredentialAccount: async (id) => {
+              const rows = await db
+                .select({ id: schema.account.id })
+                .from(schema.account)
+                .where(and(eq(schema.account.userId, id), eq(schema.account.providerId, "credential")))
+                .limit(1);
+              return rows.length > 0;
+            },
+          });
+          return blocked ? false : undefined;
+        },
+      },
+    },
     user: {
       create: {
-        // First sign-up (any method) automatically creates a household owned by the user.
+        // First sign-up (any method: email, email OTP, Google) automatically creates a household owned by the user.
         after: async (u) => {
           const [h] = await db
             .insert(schema.households)

@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 
-const PUBLIC = ["/login", "/register", "/verify", "/forgot-password", "/reset-password", "/invite"];
+const PUBLIC = ["/login", "/register", "/verify", "/forgot-password", "/reset-password", "/invite", "/privacy", "/terms"];
 
 /**
  * Cheap optimistic gate: no session cookie -> /login. The authoritative check

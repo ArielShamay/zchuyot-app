@@ -18,6 +18,11 @@ const schema = z.object({
   DEV_ADMIN_LOGIN: bool,
   /** Public demo: registration closed, one-click "כניסת דמו" on /login (read-only admin), daily demo reset. Default false. */
   DEMO_MODE: bool,
+  /** "Sign in with Google" (optional). Enabled only when both are set. See docs/operations.md. */
+  GOOGLE_CLIENT_ID: z.string().optional().or(z.literal("").transform(() => undefined)),
+  GOOGLE_CLIENT_SECRET: z.string().optional().or(z.literal("").transform(() => undefined)),
+  /** true = sign-up and sign-in only through Google (needs both GOOGLE_* vars; the demo login keeps working). */
+  AUTH_GOOGLE_ONLY: bool,
   FILE_ENCRYPTION_KEY: z
     .string()
     .regex(/^[0-9a-fA-F]{64}$/, "FILE_ENCRYPTION_KEY must be 64 hex chars (32 bytes)")
@@ -28,6 +33,8 @@ const schema = z.object({
   /** Vercel Blob read-write token (set automatically when a Blob store is connected to the Vercel project). */
   BLOB_READ_WRITE_TOKEN: z.string().optional().or(z.literal("").transform(() => undefined)),
   ANTHROPIC_API_KEY: z.string().optional(),
+  /** Contact address shown on /privacy and /terms (optional). */
+  CONTACT_EMAIL: z.string().email().optional().or(z.literal("").transform(() => undefined)),
   ANTHROPIC_MODEL: z.string().default("claude-haiku-5-5"),
   SMTP_HOST: z.string().optional(),
   SMTP_PORT: z.coerce.number().int().default(587),

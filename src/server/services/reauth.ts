@@ -11,17 +11,40 @@ export type ReauthDeps = {
 };
 
 export type ReauthInput = { password?: string | null; otp?: string | null };
-export type ReauthResult = { ok: true } | { ok: false; reason: "password_required" | "otp_required" | "wrong_password" | "wrong_otp" };
+export type ReauthResult =
+  | { ok: true }
+  | { ok: false; reason: "password_required" | "otp_required" | "wrong_password" | "wrong_otp" | "recent_login_required" };
+
+/** Google-only mode: a sign-in this recent counts as re-authentication (there is no password and no e-mail code). */
+export const RECENT_LOGIN_MS = 10 * 60 * 1000;
+
+export function isRecentLogin(sessionCreatedAt: Date | null | undefined, now: number = Date.now()): boolean {
+  if (!sessionCreatedAt) return false;
+  const age = now - sessionCreatedAt.getTime();
+  return Number.isFinite(age) && age >= 0 && age <= RECENT_LOGIN_MS;
+}
+
+/** How a passwordless user re-authenticates: a fresh e-mail code, or (Google-only mode) a fresh Google sign-in. */
+export type ReauthContext = { googleOnly?: boolean; sessionCreatedAt?: Date | null; now?: number };
 
 /**
- * Users with a password must give the current password; passwordless users (e-mail code sign-in only) must give a
- * fresh e-mail one-time code. Protects destructive actions against a hijacked / left-open session.
+ * Users with a password must give the current password; passwordless users must give a fresh e-mail one-time code,
+ * or, in Google-only mode (no e-mail codes), must have signed in with Google within RECENT_LOGIN_MS.
+ * Protects destructive actions against a hijacked / left-open session.
  */
-export async function checkReauth(deps: ReauthDeps, user: { id: string; email: string }, input: ReauthInput): Promise<ReauthResult> {
+export async function checkReauth(
+  deps: ReauthDeps,
+  user: { id: string; email: string },
+  input: ReauthInput,
+  ctx: ReauthContext = {},
+): Promise<ReauthResult> {
   const hash = await deps.getPasswordHash(user.id);
   if (hash) {
     if (!input.password) return { ok: false, reason: "password_required" };
     return (await deps.verifyPassword(hash, input.password)) ? { ok: true } : { ok: false, reason: "wrong_password" };
+  }
+  if (ctx.googleOnly) {
+    return isRecentLogin(ctx.sessionCreatedAt, ctx.now) ? { ok: true } : { ok: false, reason: "recent_login_required" };
   }
   if (!input.otp) return { ok: false, reason: "otp_required" };
   return (await deps.checkOtp(user.email, input.otp.trim())) ? { ok: true } : { ok: false, reason: "wrong_otp" };
@@ -55,7 +78,8 @@ const defaultDeps: ReauthDeps = {
   },
 };
 
-export const verifyReauth = (user: { id: string; email: string }, input: ReauthInput) => checkReauth(defaultDeps, user, input);
+export const verifyReauth = (user: { id: string; email: string }, input: ReauthInput, ctx: ReauthContext = {}) =>
+  checkReauth(defaultDeps, user, input, ctx);
 
 /** Sends the fresh sign-in code used for re-authentication of passwordless users. */
 export async function sendReauthOtp(email: string): Promise<void> {

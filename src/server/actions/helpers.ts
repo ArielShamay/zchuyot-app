@@ -9,6 +9,7 @@ import { runAction } from "@/server/dal/errors";
 import { sendEmail } from "@/server/notify";
 import { getSession, requireSession } from "@/server/session";
 import { DEMO_FEATURE_LOCKED, isDemoUser } from "@/server/demo";
+import { isInviteLinkOnly } from "@/server/auth-mode";
 
 const BAD = "משהו בפרטים לא תקין. אפשר לבדוק ולנסות שוב.";
 
@@ -24,8 +25,10 @@ const inviteSchema = z.object({
 });
 
 /**
- * Owner invites a helper by e-mail. The raw token is only ever e-mailed (dev: written to the server log / data/dev-mail.log);
- * it is returned to the owner only when the e-mail could not be sent, so they can pass the link on themselves.
+ * Owner invites a helper. Normally the raw token is only ever e-mailed (dev: written to the server log /
+ * data/dev-mail.log) and returned to the owner only when the e-mail could not be sent. In link-only mode
+ * (isInviteLinkOnly) no e-mail is attempted and the owner gets the link to pass on themselves. Either way the link only
+ * works for a signed-in user with the invited address.
  */
 export async function inviteHelperAction(input: z.input<typeof inviteSchema>): Promise<ActionResult<{ emailSent: boolean; link?: string }>> {
   const parsed = inviteSchema.safeParse(input);
@@ -36,6 +39,10 @@ export async function inviteHelperAction(input: z.input<typeof inviteSchema>): P
     const { invitation, token } = await createInvitation(tenant, parsed.data);
     const baseUrl = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
     const path = `/invite?token=${token}`;
+    if (isInviteLinkOnly()) {
+      refresh();
+      return ok({ emailSent: false, link: `${baseUrl}${path}` });
+    }
     const sent = await sendEmail(
       invitation.email,
       {

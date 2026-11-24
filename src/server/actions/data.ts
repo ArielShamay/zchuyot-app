@@ -5,7 +5,8 @@ import { fail, ok, type ActionResult } from "@/lib/action-result";
 import { runAction } from "@/server/dal/errors";
 import { deleteAccount, deleteHousehold } from "@/server/dal/household-delete";
 import { getStorage } from "@/server/storage";
-import { hasPassword, sendReauthOtp, verifyReauth } from "@/server/services/reauth";
+import { hasPassword, isRecentLogin, sendReauthOtp, verifyReauth } from "@/server/services/reauth";
+import { isGoogleOnly } from "@/server/auth-mode";
 import { requireSession } from "@/server/session";
 import { DEMO_ACCOUNT_LOCKED } from "@/server/demo";
 import { DELETE_CONFIRM_WORD } from "@/components/features/settings/constants";
@@ -18,19 +19,29 @@ const REAUTH_MESSAGES = {
   otp_required: "כדי למחוק צריך להזין גם את הקוד שנשלח אליך במייל.",
   wrong_password: "הסיסמה לא נכונה. אפשר לנסות שוב.",
   wrong_otp: "הקוד לא נכון או שפג תוקפו. אפשר לבקש קוד חדש.",
+  recent_login_required: "כדי למחוק צריך קודם להיכנס שוב עם Google (לאבטחה).",
 } as const;
 
-async function reauthFailure(user: { id: string; email: string }, input: { password?: string; otp?: string }): Promise<string | null> {
-  const r = await verifyReauth(user, input);
+async function reauthFailure(
+  user: { id: string; email: string },
+  input: { password?: string; otp?: string },
+  sessionCreatedAt: Date | undefined,
+): Promise<string | null> {
+  const r = await verifyReauth(user, input, { googleOnly: isGoogleOnly(), sessionCreatedAt });
   return r.ok ? null : REAUTH_MESSAGES[r.reason];
 }
 
 const lastOtpSentAt = new Map<string, number>();
 
-/** Which credential the delete form must ask for: the current password, or a fresh e-mail code. */
-export async function getReauthMethodAction(): Promise<ActionResult<{ method: "password" | "otp" }>> {
-  const { user } = await requireSession();
-  return ok({ method: (await hasPassword(user.id)) ? "password" : "otp" });
+/**
+ * Which credential the delete form must ask for: the current password, a fresh e-mail code, or (Google-only mode) a
+ * fresh Google sign-in (`fresh` = the current session already is one).
+ */
+export async function getReauthMethodAction(): Promise<ActionResult<{ method: "password" | "otp" | "google"; fresh?: boolean }>> {
+  const { user, sessionCreatedAt } = await requireSession();
+  if (await hasPassword(user.id)) return ok({ method: "password" });
+  if (isGoogleOnly()) return ok({ method: "google", fresh: isRecentLogin(sessionCreatedAt) });
+  return ok({ method: "otp" });
 }
 
 /** Sends a fresh e-mail code to the signed-in user (only needed by passwordless users). One per minute. */
@@ -63,11 +74,11 @@ async function removeFiles(keys: string[]) {
 export async function deleteHouseholdAction(input: z.input<typeof confirmSchema>): Promise<ActionResult> {
   const parsed = confirmSchema.safeParse(input);
   if (!parsed.success || parsed.data.confirm.trim() !== DELETE_CONFIRM_WORD) return fail(`כדי למחוק צריך להקליד בדיוק: ${DELETE_CONFIRM_WORD}`);
-  const { tenant, user, isDevAdmin, isDemo } = await requireSession();
+  const { tenant, user, isDevAdmin, isDemo, sessionCreatedAt } = await requireSession();
   if (isDemo) return fail(DEMO_ACCOUNT_LOCKED);
   if (!isDevAdmin) {
     // the dev admin (non-production only) has no real credentials; every other user must re-authenticate
-    const bad = await reauthFailure(user, parsed.data);
+    const bad = await reauthFailure(user, parsed.data, sessionCreatedAt);
     if (bad) return fail(bad);
   }
   return runAction(async () => {
@@ -86,10 +97,10 @@ export async function deleteHouseholdAction(input: z.input<typeof confirmSchema>
 export async function deleteAccountAction(input: z.input<typeof confirmSchema>): Promise<ActionResult> {
   const parsed = confirmSchema.safeParse(input);
   if (!parsed.success || parsed.data.confirm.trim() !== DELETE_CONFIRM_WORD) return fail(`כדי למחוק צריך להקליד בדיוק: ${DELETE_CONFIRM_WORD}`);
-  const { tenant, user, isDevAdmin, isDemo } = await requireSession();
+  const { tenant, user, isDevAdmin, isDemo, sessionCreatedAt } = await requireSession();
   if (isDemo) return fail(DEMO_ACCOUNT_LOCKED);
   if (isDevAdmin) return fail("אי אפשר למחוק את חשבון המנהל הזמני של סביבת הפיתוח.");
-  const bad = await reauthFailure(user, parsed.data);
+  const bad = await reauthFailure(user, parsed.data, sessionCreatedAt);
   if (bad) return fail(bad);
   return runAction(async () => {
     const { storageKeys } = await deleteAccount(tenant);

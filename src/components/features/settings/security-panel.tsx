@@ -122,19 +122,38 @@ function Sessions() {
   );
 }
 
-export function SecurityPanel({ email, canDeleteAccount }: { email: string; canDeleteAccount: boolean }) {
+export function SecurityPanel({
+  email,
+  canDeleteAccount,
+  googleOnly = false,
+}: {
+  email: string;
+  canDeleteAccount: boolean;
+  /** AUTH_GOOGLE_ONLY: no passwords or e-mail codes; the account is protected by the Google account. */
+  googleOnly?: boolean;
+}) {
   const router = useRouter();
   return (
     <div className="flex flex-col">
-      <PageSection title="שינוי סיסמה" description="אחרי השינוי נתנתק את שאר המכשירים, כדי לשמור על החשבון.">
-        <PasswordForm />
-      </PageSection>
+      {googleOnly ? (
+        <PageSection title="כניסה עם Google">
+          <p className="rounded-[12px] bg-card p-4 text-base ring-1 ring-border">
+            נכנסים לחשבון עם חשבון Google <bdi dir="ltr" className="font-medium">{email}</bdi>, בלי סיסמה נפרדת. כדי לשמור על החשבון, כדאי להפעיל אימות דו-שלבי בחשבון Google.
+          </p>
+        </PageSection>
+      ) : (
+        <>
+          <PageSection title="שינוי סיסמה" description="אחרי השינוי נתנתק את שאר המכשירים, כדי לשמור על החשבון.">
+            <PasswordForm />
+          </PageSection>
 
-      <PageSection title="כניסה בקוד במייל">
-        <p className="rounded-[12px] bg-card p-4 text-base ring-1 ring-border">
-          אפשר להיכנס גם בלי סיסמה: במסך הכניסה בוחרים ב״קוד במייל״ ומקבלים קוד אל <bdi dir="ltr" className="font-medium">{email}</bdi>. מי שיש לו גישה למייל שלכם יכול להיכנס, אז כדאי לשמור גם עליו.
-        </p>
-      </PageSection>
+          <PageSection title="כניסה בקוד במייל">
+            <p className="rounded-[12px] bg-card p-4 text-base ring-1 ring-border">
+              אפשר להיכנס גם בלי סיסמה: במסך הכניסה בוחרים ב״קוד במייל״ ומקבלים קוד אל <bdi dir="ltr" className="font-medium">{email}</bdi>. מי שיש לו גישה למייל שלכם יכול להיכנס, אז כדאי לשמור גם עליו.
+            </p>
+          </PageSection>
+        </>
+      )}
 
       <PageSection title="מכשירים מחוברים" description="המכשירים שבהם החשבון פתוח עכשיו.">
         <Sessions />
