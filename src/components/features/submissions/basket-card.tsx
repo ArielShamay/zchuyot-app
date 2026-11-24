@@ -142,7 +142,7 @@ export function BasketCard({ basket, today }: { basket: BasketView; today: strin
           ))}
         </ul>
         {missingFiles > 0 ? (
-          <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+          <p className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
             {missingFiles === 1 ? "לקבלה אחת" : `ל-${missingFiles} קבלות`} אין קובץ מצורף. כדאי לצלם או להעלות אותן לפני ההגשה, אפשר מעמוד הקבלה.
           </p>
         ) : null}
@@ -338,12 +338,12 @@ function SubmittedDialog({
             {(p) => <Input {...p} value={reference} onChange={(e) => setReference(e.target.value)} maxLength={60} inputMode="text" dir="ltr" className="text-start" />}
           </FormField>
           {missingFiles > 0 ? (
-            <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+            <p className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
               שימו לב: {missingFiles === 1 ? "לקבלה אחת" : `ל-${missingFiles} קבלות`} אין קובץ מצורף. אפשר להמשיך, וגם להשלים אחר כך.
             </p>
           ) : null}
           {error ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+            <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
               {error}
             </p>
           ) : null}

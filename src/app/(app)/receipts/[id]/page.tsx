@@ -145,7 +145,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                 <img src={`/api/files/${doc.id}`} alt="הקבלה שהועלתה" className="max-h-[32rem] w-full rounded-lg bg-muted object-contain" />
               ) : (
                 <div className="flex items-center gap-3 text-base">
-                  <span className="flex size-14 items-center justify-center rounded-xl bg-accent text-primary">
+                  <span className="flex size-14 items-center justify-center rounded-xl surface-accent text-primary">
                     <FileText className="size-7" aria-hidden="true" />
                   </span>
                   <span>קובץ PDF{doc.originalName ? `: ${doc.originalName}` : ""}</span>

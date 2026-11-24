@@ -329,11 +329,8 @@ export default async function HomePage() {
                   <DeadlineChip
                     date={d.date}
                     now={now}
-                    className={
-                      d.date <= soonLimit
-                        ? "bg-accent text-accent-foreground ring-0"
-                        : "bg-muted text-muted-foreground ring-0"
-                    }
+                    tone={d.date <= soonLimit ? "accent" : "neutral"}
+                    className={d.date <= soonLimit ? "ring-0" : "text-muted-foreground ring-0"}
                   />
                 }
               />

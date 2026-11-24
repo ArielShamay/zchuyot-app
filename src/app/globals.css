@@ -166,3 +166,138 @@
 .legal-text ul { list-style: disc; padding-inline-start: 1.5rem; }
 .legal-text li + li { margin-top: 0.375rem; }
 .legal-text a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ================================================================================================================
+ * Shade layers ("surface-*"), docs/design/update-02-sidebar-and-gradients.md part B. Every colored surface is a
+ * gradient that starts with its original color (darkest, top/start) and lightens toward bottom/end. White and neutral
+ * gray surfaces stay flat. A surface-* utility REPLACES bg-* on the same element (never combine them).
+ * The app has no dark mode (removed by request), so only the light values are defined.
+ * ============================================================================================================== */
+
+/* ---------- L: large surfaces ---------- */
+
+/* Side menu: navy lightening to blue */
+@utility surface-sidebar {
+  background:
+    linear-gradient(200deg, rgba(255,255,255,0) 46%, rgba(255,255,255,.07) 46%, rgba(255,255,255,0) 78%),
+    radial-gradient(120% 50% at 100% 0%, rgba(0,170,224,.34) 0%, rgba(0,170,224,0) 62%),
+    radial-gradient(100% 48% at 0% 100%, rgba(110,155,219,.40) 0%, rgba(110,155,219,0) 72%),
+    linear-gradient(170deg, #102C68 0%, #17408A 34%, #2254A3 68%, #2961B6 100%);
+}
+
+/* Home hero, mobile header, page openers: light cyan lightening to bluish white */
+@utility surface-hero {
+  background:
+    linear-gradient(200deg, rgba(255,255,255,0) 46%, rgba(255,255,255,.45) 46%, rgba(255,255,255,0) 78%),
+    radial-gradient(70% 90% at 100% 0%, rgba(0,170,224,.16) 0%, rgba(0,170,224,0) 60%),
+    radial-gradient(60% 80% at 0% 100%, rgba(184,189,247,.30) 0%, rgba(184,189,247,0) 70%),
+    linear-gradient(170deg, #DDF0FA 0%, #E6F4FC 34%, #EFF8FD 68%, #F7FBFE 100%);
+}
+
+/* App background behind the panels: very subtle */
+@utility surface-canvas {
+  background:
+    radial-gradient(60% 50% at 100% 0%, rgba(0,170,224,.08) 0%, rgba(0,170,224,0) 70%),
+    linear-gradient(180deg, #E8EFF7 0%, #EEF3F9 45%, #F4F7FB 100%);
+}
+
+/* ---------- M: cards and cells ---------- */
+
+/* "Money on the way" card and any navy card. Secondary text on it: #E3E7FF */
+@utility surface-navy {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(0,170,224,.22) 0%, rgba(0,170,224,0) 60%),
+    radial-gradient(80% 70% at 0% 100%, rgba(110,155,219,.25) 0%, rgba(110,155,219,0) 70%),
+    linear-gradient(170deg, #283194 0%, #2D3CA2 40%, #3249B0 75%, #3653B8 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+/* Status cells in the claims table (variant="cell") */
+@utility surface-status-neutral { /* white text */
+  background: linear-gradient(170deg, #505050 0%, #585858 55%, #626262 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+@utility surface-status-info { /* white text */
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgba(0,170,224,.25) 0%, rgba(0,170,224,0) 65%),
+    linear-gradient(170deg, #265EB4 0%, #2A65BD 55%, #2E6CC6 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+}
+@utility surface-status-attention { /* white text; on the contrast limit, so the shades go DARKER */
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgba(255,166,61,.22) 0%, rgba(255,166,61,0) 60%),
+    linear-gradient(170deg, #A66811 0%, #9C600E 55%, #8F570B 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+@utility surface-status-rust { /* white text; needs_completion and rejected */
+  background: linear-gradient(170deg, #A64C11 0%, #AB5116 55%, #B0561A 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+@utility surface-status-success { /* text #0B1155 */
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgba(255,255,255,.25) 0%, rgba(255,255,255,0) 60%),
+    linear-gradient(170deg, #45C18B 0%, #55C897 55%, #69D0A5 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+}
+
+/* ---------- S: small components ---------- */
+
+/* Primary button, mobile central +, notification counter */
+@utility surface-primary {
+  background: linear-gradient(170deg, #265EB4 0%, #2E6CC6 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+/* Primary button hover: same direction, one step darker */
+@utility surface-primary-hover {
+  background: linear-gradient(170deg, #1E4E9C 0%, #265EB4 100%);
+}
+
+/* Navy avatar */
+@utility surface-avatar {
+  background: linear-gradient(170deg, #283194 0%, #3653B8 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+/* Logo, side-menu counters (text/icon #0B1155) */
+@utility surface-logo {
+  background: linear-gradient(170deg, #00AAE0 0%, #3CC4EF 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+@utility surface-badge-cyan {
+  background: linear-gradient(170deg, #00AAE0 0%, #3CC4EF 100%);
+}
+
+/* Active side-menu item: white with a touch of cyan */
+@utility surface-nav-active {
+  background: linear-gradient(170deg, #FFFFFF 0%, #EEF6FD 100%);
+  box-shadow: 0 2px 8px rgba(11,17,85,.18);
+}
+
+/* Icon tiles and informational chips (cyan). Icon #265EB4, text #1E4A7D */
+@utility surface-accent {
+  background: linear-gradient(170deg, #D6EEFA 0%, #E8F6FD 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(38,94,180,.06);
+}
+/* "Worth doing this week" tiles and chips (soft amber). Text/icon #7A4B0C */
+@utility surface-attention-soft {
+  background: linear-gradient(170deg, #FFEFD2 0%, #FFF7E8 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(166,104,17,.08);
+}
+/* Soft green. Text #1F6B49 */
+@utility surface-success-soft {
+  background: linear-gradient(170deg, #DDF4E8 0%, #EEFAF3 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+/* Selected item in SegmentedChoice, white chips on the hero */
+@utility surface-selected {
+  background: linear-gradient(170deg, #E2F2FB 0%, #F0F8FD 100%);
+  box-shadow: inset 0 0 0 1px rgba(38,94,180,.12);
+}
+
+/* Print: no gradients (plain white paper); the side menu is hidden. */
+@media print {
+  [class*="surface-"] {
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+}

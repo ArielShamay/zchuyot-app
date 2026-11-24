@@ -151,7 +151,7 @@ export function DocumentUploadButton({ label = "העלאת מסמך", defaultKin
           ) : null}
 
           {existing ? (
-            <div role="status" className="flex flex-col gap-2 rounded-xl bg-accent p-3 text-base text-accent-foreground">
+            <div role="status" className="flex flex-col gap-2 rounded-xl surface-accent p-3 text-base text-accent-foreground">
               <p>הקובץ הזה כבר שמור כקבלה. אפשר לפתוח אותה, או להעלות אותו שוב בכל זאת.</p>
               <div className="flex flex-wrap gap-2">
                 <Button asChild variant="outline">
@@ -165,7 +165,7 @@ export function DocumentUploadButton({ label = "העלאת מסמך", defaultKin
           ) : null}
 
           {error ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
+            <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
               {error}
             </p>
           ) : null}

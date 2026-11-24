@@ -119,7 +119,7 @@ export function ImportWizard({ entitlements, familyMembers, todayIso }: Props) {
     <div className="flex flex-col gap-6" data-testid="import-wizard">
       <ProgressSteps current={step - 1} total={4} labels={["קובץ", "עמודות", "בדיקה", "סיכום"]} />
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base text-attention-soft-foreground">
+        <p role="alert" className="rounded-lg surface-attention-soft p-3 text-base text-attention-soft-foreground">
           {error}
         </p>
       ) : null}
@@ -356,7 +356,7 @@ export function ImportWizard({ entitlements, familyMembers, todayIso }: Props) {
             ))}
           </ul>
           {summary.errors.length > 0 ? (
-            <div className="rounded-[12px] bg-attention-soft p-4 text-base">
+            <div className="rounded-[12px] surface-attention-soft p-4 text-base">
               <p className="font-medium">לא הצלחנו לייבא {summary.errors.length} שורות:</p>
               <ul className="mt-1 list-disc ps-5">
                 {summary.errors.slice(0, 10).map((e) => (

@@ -51,14 +51,14 @@ export function HomeActionCard({ id, kind, title, detail, link, attention, prima
       <span
         className={cn(
           "flex size-12 shrink-0 items-center justify-center rounded-xl",
-          attention ? "bg-attention-soft text-attention-soft-foreground" : "bg-accent text-primary",
+          attention ? "surface-attention-soft text-attention-soft-foreground" : "surface-accent text-primary",
         )}
       >
         <Icon className="size-6" strokeWidth={1.8} aria-hidden="true" />
       </span>
       <div className="min-w-0">
         {attention ? (
-          <span className="mb-1 inline-flex h-7 items-center rounded-full bg-attention-soft px-3 text-[13px] font-bold text-attention-soft-foreground">
+          <span className="mb-1 inline-flex h-7 items-center rounded-full surface-attention-soft px-3 text-[13px] font-bold text-attention-soft-foreground">
             כדאי השבוע
           </span>
         ) : null}

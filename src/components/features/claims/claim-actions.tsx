@@ -84,7 +84,7 @@ export function AddClaimPayment({ claimId, today }: { claimId: string; today: st
             )}
           </FormField>
           {error ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+            <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
               {error}
             </p>
           ) : null}

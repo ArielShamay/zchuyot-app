@@ -31,8 +31,8 @@ export function HomeHero({ greeting, children, chips }: Props) {
       className={cn(
         // Full-bleed trick: the band's own colour is extended sideways with a clipped spread shadow,
         // so the page shell (max width / padding) stays untouched.
-        "relative -mx-4 -mt-4 mb-8 bg-hero px-4 pt-8 pb-10 md:-mx-10 md:-mt-6 md:mb-10 md:px-10 md:pt-[52px] md:pb-14",
-        "shadow-[0_0_0_100vmax_var(--hero)] [clip-path:inset(0_-100vmax)]",
+        "relative -mx-4 -mt-4 mb-8 px-4 pt-8 pb-10 md:-mx-10 md:-mt-6 md:mb-10 md:px-10 md:pt-[52px] md:pb-14",
+        "surface-hero shadow-[0_0_0_100vmax_#E6F4FC] [clip-path:inset(0_-100vmax)]",
       )}
     >
       <div className="grid items-center gap-7 md:grid-cols-[minmax(0,1fr)_340px] md:gap-10">
@@ -55,7 +55,7 @@ export function HomeHero({ greeting, children, chips }: Props) {
                 "md:gap-3.5 md:rounded-full md:ps-3 md:pe-5",
               )}
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-primary group-hover:bg-card">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full surface-accent text-primary group-hover:[background:var(--color-card)]">
                 <Icon className="size-6" strokeWidth={1.8} aria-hidden="true" />
               </span>
               <span className="text-base font-bold md:flex-1 md:text-[17px]">{label}</span>
@@ -73,7 +73,7 @@ export function HomeHero({ greeting, children, chips }: Props) {
 
 export function HeroChip({ dot, children }: { dot: "cyan" | "green"; children: ReactNode }) {
   return (
-    <span className="inline-flex h-10 items-center gap-2.5 rounded-full bg-card px-4 text-base font-semibold text-brand-ink">
+    <span className="inline-flex h-10 items-center gap-2.5 rounded-full surface-selected px-4 text-base font-semibold text-brand-ink">
       <span
         aria-hidden="true"
         className={cn("size-2.5 rounded-full", dot === "cyan" ? "bg-brand-cyan" : "bg-[#45C18B]")}

@@ -34,7 +34,7 @@ export function DocumentRow({ doc, canWrite, trailing }: { doc: DocumentItem; ca
   return (
     <li data-slot="document-row" className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 items-center gap-3">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl surface-accent text-primary">
           <Icon className="size-5" aria-hidden="true" />
         </span>
         <div className="min-w-0 flex-1">

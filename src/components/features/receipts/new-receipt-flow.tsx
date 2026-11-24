@@ -278,7 +278,7 @@ export function NewReceiptFlow({ data, today, canWrite }: Props) {
 
   if (!canWrite) {
     return (
-      <p role="status" className="rounded-xl bg-accent px-4 py-4 text-base text-accent-foreground">
+      <p role="status" className="rounded-xl surface-accent px-4 py-4 text-base text-accent-foreground">
         יש לך הרשאת צפייה בלבד, ולכן אי אפשר להוסיף קבלות. אפשר לבקש מבעל משק הבית הרשאת עריכה.
       </p>
     );
@@ -322,7 +322,7 @@ export function NewReceiptFlow({ data, today, canWrite }: Props) {
           )}
 
           {uploadError ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
+            <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
               {uploadError}
             </p>
           ) : null}
@@ -373,7 +373,7 @@ export function NewReceiptFlow({ data, today, canWrite }: Props) {
           <OcrStatus ocr={ocr} />
 
           {suggestedProvider ? (
-            <div className="flex flex-col gap-2 rounded-xl bg-accent p-3 text-accent-foreground">
+            <div className="flex flex-col gap-2 rounded-xl surface-accent p-3 text-accent-foreground">
               <p className="text-base">
                 בקבלה מופיע הספק &quot;{suggestedProvider}&quot;, והוא עוד לא ברשימה שלך.
               </p>
@@ -442,7 +442,7 @@ export function NewReceiptFlow({ data, today, canWrite }: Props) {
           ) : null}
 
           {saveError ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
+            <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
               {saveError}
             </p>
           ) : null}
@@ -540,7 +540,7 @@ function DoneStep({ result, onAnother }: { result: Extract<CreateReceiptData, { 
   return (
     <section aria-labelledby="done-heading" className="flex flex-col gap-5">
       <div className="flex flex-col items-center gap-3 text-center">
-        <span className="flex size-16 items-center justify-center rounded-full bg-success-soft text-success">
+        <span className="flex size-16 items-center justify-center rounded-full surface-success-soft text-success">
           <CircleCheck className="size-9" aria-hidden="true" />
         </span>
         <h2 id="done-heading" ref={headingRef} tabIndex={-1} className="text-2xl font-bold outline-none">
@@ -557,7 +557,7 @@ function DoneStep({ result, onAnother }: { result: Extract<CreateReceiptData, { 
         ))}
       </ul>
 
-      <p className="rounded-xl bg-accent px-4 py-3 text-base text-accent-foreground">
+      <p className="rounded-xl surface-accent px-4 py-3 text-base text-accent-foreground">
         הקבלה נוספה לסל ההגשה של {formatMonth(result.month)} אצל {result.providerName}.{" "}
         <Link href="/submissions" className="font-medium underline underline-offset-4">
           לסל ההגשה

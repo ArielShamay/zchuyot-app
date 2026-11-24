@@ -74,10 +74,10 @@ export function SegmentedChoice<T extends string>({
                 : "min-h-14 gap-3 rounded-2xl border-2 bg-card px-4 py-3",
               pill
                 ? checked
-                  ? "bg-hero font-bold text-brand-navy ring-1 ring-brand-navy/20"
+                  ? "surface-selected font-bold text-brand-navy"
                   : "text-muted-foreground hover:text-foreground"
                 : checked
-                  ? "border-primary bg-hero text-brand-navy"
+                  ? "border-primary surface-selected text-brand-navy"
                   : "border-input hover:bg-muted/60",
               opt.disabled && "cursor-not-allowed opacity-50",
             )}

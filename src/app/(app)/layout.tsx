@@ -9,6 +9,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   return (
     <AppShell
       userName={session.user.name}
+      roleLabel={session.tenant.role === "owner" ? "בעלים" : "עוזר"}
       showAdmin={session.user.role === "admin" || session.user.role === "content_editor"}
       devAdmin={session.isDevAdmin}
     >

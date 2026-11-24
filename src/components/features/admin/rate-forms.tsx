@@ -117,7 +117,7 @@ export function AddRateForm({ code, sources, labels }: { code: string; sources: 
           <Textarea value={f.quote} onChange={(e) => set("quote", e.target.value)} required />
         </label>
         {error ? (
-          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
+          <p role="alert" className="rounded-lg surface-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
             {error}
           </p>
         ) : null}

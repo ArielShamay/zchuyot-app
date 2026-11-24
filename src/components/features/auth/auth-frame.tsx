@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export function BrandMark({ className }: { className?: string }) {
   return (
     <p className={cn("flex items-center justify-center gap-3", className)}>
-      <span className="flex size-11 items-center justify-center rounded-[12px] bg-brand-navy text-brand-navy-foreground">
+      <span className="flex size-11 items-center justify-center rounded-[12px] surface-avatar text-brand-navy-foreground">
         <ShieldCheck className="size-6" strokeWidth={1.8} aria-hidden="true" />
       </span>
       <span className="text-2xl font-bold tracking-wide text-brand-ink">זכויות</span>
@@ -20,7 +20,7 @@ export function AuthFrame({ children, tagline }: { children: ReactNode; tagline?
   return (
     <main
       id="main"
-      className="flex min-h-dvh w-full flex-col items-center justify-center bg-hero px-4 py-10"
+      className="flex min-h-dvh w-full flex-col items-center justify-center surface-hero px-4 py-10"
     >
       <div className="flex w-full max-w-md flex-col gap-6">
         <div className="text-center">

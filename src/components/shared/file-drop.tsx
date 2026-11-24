@@ -84,7 +84,7 @@ export function FileDrop({
         className={cn(
           "flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-input bg-card px-4 py-6 text-center transition-colors",
           "has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring",
-          dragging && "border-primary bg-accent",
+          dragging && "border-primary surface-accent",
           disabled && "cursor-not-allowed opacity-50",
         )}
       >

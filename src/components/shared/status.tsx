@@ -70,17 +70,17 @@ export const claimStatusLabel = (s: ClaimStatus) => claimStatusMeta[s].label;
 
 const toneClass: Record<Tone, string> = {
   neutral: "bg-muted text-foreground ring-1 ring-foreground/10",
-  info: "bg-secondary text-secondary-foreground ring-1 ring-primary/20",
-  attention: "bg-attention-soft text-attention-soft-foreground ring-1 ring-attention/30",
-  success: "bg-success-soft text-success ring-1 ring-success/30",
+  info: "surface-accent text-accent-foreground",
+  attention: "surface-attention-soft text-attention-soft-foreground",
+  success: "surface-success-soft text-success",
 };
 
 /** Filled "monday style" colours for variant="cell" (AA: white on #505050/#265EB4/#A66811/#A64C11, #0B1155 on #45C18B). */
 const cellToneClass: Record<Tone, string> = {
-  neutral: "bg-[#505050] text-white",
-  info: "bg-[#265EB4] text-white",
-  attention: "bg-[#A66811] text-white",
-  success: "bg-[#45C18B] text-[#0B1155]",
+  neutral: "surface-status-neutral text-white",
+  info: "surface-status-info text-white",
+  attention: "surface-status-attention text-white",
+  success: "surface-status-success text-[#0B1155]",
 };
 const RUST_STATUSES: ClaimStatus[] = ["needs_completion", "rejected"];
 
@@ -108,7 +108,7 @@ export function ClaimStatusBadge({
         data-variant="cell"
         className={cn(
           "flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-3 text-sm font-bold",
-          RUST_STATUSES.includes(status) ? "bg-[#A64C11] text-white" : cellToneClass[meta.tone],
+          RUST_STATUSES.includes(status) ? "surface-status-rust text-white" : cellToneClass[meta.tone],
           className,
         )}
       >
@@ -148,7 +148,7 @@ export function NextStepHint({ children, status, prefix = "הצעד הבא:", cl
   return (
     <p
       data-slot="next-step-hint"
-      className={cn("flex items-start gap-2 rounded-lg bg-accent px-3 py-2 text-base text-accent-foreground", className)}
+      className={cn("flex items-start gap-2 rounded-lg surface-accent px-3 py-2 text-base text-accent-foreground", className)}
     >
       <ArrowLeft className="mt-1 size-4 shrink-0 ltr:rotate-180" aria-hidden="true" />
       <span>

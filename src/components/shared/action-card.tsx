@@ -54,7 +54,7 @@ export function ActionCard({
         <span
           className={cn(
             "flex size-11 shrink-0 items-center justify-center rounded-full",
-            tone === "attention" ? "bg-attention-soft text-attention-soft-foreground" : "bg-accent text-accent-foreground",
+            tone === "attention" ? "surface-attention-soft text-attention-soft-foreground" : "surface-accent text-accent-foreground",
           )}
         >
           <span aria-hidden="true" className="[&>svg]:size-6">{icon}</span>

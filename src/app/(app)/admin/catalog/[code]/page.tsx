@@ -69,7 +69,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
         {e.verified ? (
           <Badge variant="outline">מאומת{verification?.verifiedBy ? ` על ידי ${who(verification.verifiedBy)}` : ""}{verification?.at ? ` ב-${formatDate(verification.at)}` : ""}</Badge>
         ) : (
-          <Badge className="bg-attention-soft text-attention-soft-foreground">לא מאומת</Badge>
+          <Badge className="surface-attention-soft text-attention-soft-foreground">לא מאומת</Badge>
         )}
         <bdi className="text-sm text-muted-foreground">{e.code}</bdi>
       </div>

@@ -207,12 +207,12 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
         </div>
         <NextStepHint status={status} />
         {status === "needs_completion" && lastCompletion?.note ? (
-          <p className="rounded-[12px] bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+          <p className="rounded-[12px] surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
             מה האגף ביקש: {lastCompletion.note}
           </p>
         ) : null}
         {status === "rejected" && lastReject?.note ? (
-          <p className="rounded-[12px] bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">סיבת הדחייה: {lastReject.note}</p>
+          <p className="rounded-[12px] surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">סיבת הדחייה: {lastReject.note}</p>
         ) : null}
       </div>
 

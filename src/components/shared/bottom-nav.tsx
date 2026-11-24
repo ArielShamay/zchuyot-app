@@ -24,7 +24,7 @@ export function BottomNav() {
                 <Link
                   href={item.href}
                   aria-label={item.label}
-                  className="-mt-[26px] flex size-[60px] items-center justify-center rounded-full bg-primary text-primary-foreground shadow-fab transition-transform active:scale-95"
+                  className="-mt-[26px] flex size-[60px] items-center justify-center rounded-full surface-primary text-primary-foreground [box-shadow:var(--shadow-fab),inset_0_1px_0_rgba(255,255,255,.18)] transition-transform active:scale-95"
                 >
                   <Icon className="size-7" strokeWidth={2.2} aria-hidden="true" />
                 </Link>

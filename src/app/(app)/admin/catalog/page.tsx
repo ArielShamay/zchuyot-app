@@ -120,7 +120,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
                   <td className="p-3">{e.amountsCount > 0 ? `${e.amountsCount} מתוך ${e.ratesCount}` : "אין סכומים"}</td>
                   <td className="p-3"><Badge variant={e.status === "published" ? "default" : "secondary"}>{he(STATUS_HE, e.status)}</Badge></td>
                   <td className="p-3">
-                    {e.verified ? <Badge variant="outline">מאומת</Badge> : <Badge className="bg-attention-soft text-attention-soft-foreground">לא מאומת</Badge>}
+                    {e.verified ? <Badge variant="outline">מאומת</Badge> : <Badge className="surface-attention-soft text-attention-soft-foreground">לא מאומת</Badge>}
                   </td>
                 </tr>
               ))}

@@ -58,7 +58,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           {summary.closedClaims > 0 ? <>, {summary.closedClaims === 1 ? "בקשה אחת נסגרה" : `${summary.closedClaims} בקשות נסגרו`}</> : null}.
         </p>
         {summary.missingGrants.map((g) => (
-          <p key={g.code} className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+          <p key={g.code} className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
             מענק {g.name}
             {g.expectedAgorot !== null ? (
               <>

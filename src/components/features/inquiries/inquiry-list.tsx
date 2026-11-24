@@ -34,7 +34,7 @@ export function InquiryList({ items, today, claimId, claimOptions }: Props) {
             className="flex flex-col gap-2 rounded-[12px] bg-card p-4 ring-1 ring-border"
           >
             <div className="flex items-start gap-3">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full surface-accent text-primary">
                 <MessageSquareText className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
@@ -55,7 +55,7 @@ export function InquiryList({ items, today, claimId, claimOptions }: Props) {
               <p
                 className={
                   due
-                    ? "inline-flex w-fit items-center gap-1.5 rounded-full bg-attention-soft px-3 py-1 text-sm font-medium text-attention-soft-foreground ring-1 ring-attention/30"
+                    ? "inline-flex w-fit items-center gap-1.5 rounded-full surface-attention-soft px-3 py-1 text-sm font-medium text-attention-soft-foreground"
                     : "inline-flex w-fit items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-sm font-medium"
                 }
               >

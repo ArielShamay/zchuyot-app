@@ -24,7 +24,7 @@ export async function NotificationBell({ className }: { className?: string } = {
       {unread > 0 ? (
         <span
           aria-hidden="true"
-          className="absolute end-1 top-1 flex min-w-5 items-center justify-center rounded-full bg-attention px-1.5 text-xs font-bold leading-5 text-background"
+          className="absolute end-1 top-1 flex min-w-5 items-center justify-center rounded-full surface-primary px-1.5 text-xs font-bold leading-5 text-white"
         >
           {badgeCount(unread)}
         </span>

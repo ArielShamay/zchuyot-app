@@ -62,7 +62,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
               return (
                 <li key={r.id} className="flex flex-col gap-2 rounded-[12px] bg-card p-4 ring-1 ring-border sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0 text-base">
-                    <Badge className="bg-attention-soft text-attention-soft-foreground">{he(REVIEW_KIND_HE, r.kind)}</Badge>{" "}
+                    <Badge className="surface-attention-soft text-attention-soft-foreground">{he(REVIEW_KIND_HE, r.kind)}</Badge>{" "}
                     {code ? (
                       <Link href={`/admin/catalog/${code}`} className="font-medium text-primary underline underline-offset-4">
                         {code}
@@ -109,7 +109,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                       <a href={x.url} target="_blank" rel="noopener noreferrer" dir="ltr" className="break-all text-start text-sm text-primary underline underline-offset-4">
                         {x.url}
                       </a>
-                      {x.snapshotChanged ? <div className="mt-1"><Badge className="bg-attention-soft text-attention-soft-foreground">הדף השתנה מאז הייבוא</Badge></div> : null}
+                      {x.snapshotChanged ? <div className="mt-1"><Badge className="surface-attention-soft text-attention-soft-foreground">הדף השתנה מאז הייבוא</Badge></div> : null}
                     </td>
                     <td className="p-3">{x.fetchedAt ? formatDate(x.fetchedAt) : "לא ידוע"}</td>
                     <td className="p-3"><bdi className="font-mono text-xs">{x.contentSha256 ? x.contentSha256.slice(0, 10) : "-"}</bdi></td>

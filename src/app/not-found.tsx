@@ -9,7 +9,7 @@ export default function NotFound() {
     <AuthFrame>
       <Card className="[--card-spacing:--spacing(6)]">
         <CardContent className="flex flex-col items-center gap-4 text-center">
-          <span className="flex size-14 items-center justify-center rounded-full bg-accent text-primary">
+          <span className="flex size-14 items-center justify-center rounded-full surface-accent text-primary">
             <SearchX className="size-7" strokeWidth={1.6} aria-hidden="true" />
           </span>
           <h1 className="text-2xl font-bold text-brand-ink">הדף לא נמצא</h1>

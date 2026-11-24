@@ -10,14 +10,14 @@ export const metadata = { title: "לוח מענקים" };
 function StatusChip({ g }: { g: GrantCell }) {
   if (g.status === "received")
     return (
-      <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-success-soft px-3 text-sm font-medium text-success">
+      <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full surface-success-soft px-3 text-sm font-medium text-success">
         <CircleCheck className="size-4" aria-hidden="true" />
         התקבל
       </span>
     );
   if (g.status === "missing")
     return (
-      <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-attention-soft px-3 text-sm font-medium text-attention-soft-foreground">
+      <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full surface-attention-soft px-3 text-sm font-medium text-attention-soft-foreground">
         <CircleHelp className="size-4" aria-hidden="true" />
         לא הופיע
       </span>
@@ -50,7 +50,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
               key={y}
               href={`/money/grants?year=${y}`}
               aria-current={y === year ? "page" : undefined}
-              className={`inline-flex min-h-12 min-w-20 items-center justify-center rounded-full px-5 text-base font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${y === year ? "bg-brand-navy text-brand-navy-foreground" : "bg-card text-primary ring-1 ring-border hover:bg-secondary"}`}
+              className={`inline-flex min-h-12 min-w-20 items-center justify-center rounded-full px-5 text-base font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${y === year ? "surface-avatar text-brand-navy-foreground" : "bg-card text-primary ring-1 ring-border hover:bg-secondary"}`}
             >
               {y}
             </Link>

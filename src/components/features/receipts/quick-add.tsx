@@ -102,7 +102,7 @@ function PersonForm({ initialName, onCreated, onClose }: { initialName: string; 
         )}
       </FormField>
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
+        <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base font-medium text-attention-soft-foreground">
           {error}
         </p>
       ) : null}

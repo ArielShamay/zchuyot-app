@@ -69,7 +69,7 @@ export function RegisterForm({
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         {error ? (
-          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
+          <p role="alert" className="rounded-lg surface-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
             {error}
           </p>
         ) : null}

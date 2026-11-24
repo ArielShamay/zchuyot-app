@@ -36,7 +36,7 @@ export function LearnedRateCard({ providerId, suggestion, currentAgorot, canWrit
   return (
     <div className="flex flex-col gap-3">
       {suggestion && !dismissed ? (
-        <div className="flex flex-col gap-3 rounded-xl bg-accent p-4 text-accent-foreground" role="region" aria-label="הצעה לעדכון הצפי">
+        <div className="flex flex-col gap-3 rounded-xl surface-accent p-4 text-accent-foreground" role="region" aria-label="הצעה לעדכון הצפי">
           <p className="flex items-start gap-2 text-base">
             <Lightbulb className="mt-1 size-5 shrink-0" aria-hidden="true" />
             <span>

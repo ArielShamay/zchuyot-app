@@ -189,7 +189,7 @@ function TaskRow({ task, today, canWrite }: { task: TaskItem; today: string; can
             </span>
           ) : null}
           {task.priority === "high" && !isDone ? (
-            <span className="inline-flex min-h-7 items-center rounded-full bg-attention-soft px-3 font-medium text-attention-soft-foreground">דחופה</span>
+            <span className="inline-flex min-h-7 items-center rounded-full surface-attention-soft px-3 font-medium text-attention-soft-foreground">דחופה</span>
           ) : null}
           {task.priority === "low" && !isDone ? <span className="text-muted-foreground">{PRIORITY_LABEL.low}</span> : null}
           {task.dueOn && !isDone ? (
@@ -342,7 +342,7 @@ function AddTaskDialog({ claimOptions, today }: { claimOptions: { id: string; la
             </FormField>
           ) : null}
           {error ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+            <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
               {error}
             </p>
           ) : null}

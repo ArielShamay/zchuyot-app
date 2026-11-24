@@ -67,7 +67,7 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
           return (
             <li key={n.id} className={cn("flex flex-col gap-2 p-4", !n.read && "bg-accent/40")} data-unread={!n.read}>
               <div className="flex items-start gap-3">
-                <span className={cn("mt-1 flex size-9 shrink-0 items-center justify-center rounded-full", n.read ? "bg-muted text-muted-foreground" : "bg-attention-soft text-attention-soft-foreground")}>
+                <span className={cn("mt-1 flex size-9 shrink-0 items-center justify-center rounded-full", n.read ? "bg-muted text-muted-foreground" : "surface-attention-soft text-attention-soft-foreground")}>
                   <Bell className="size-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">

@@ -23,7 +23,7 @@ export function StatCard({ label, value, hint, icon: Icon, href, tone = "default
   const navy = tone === "navy";
   const body = (
     <>
-      <div className={cn("flex items-center gap-2 text-sm text-muted-foreground", navy && "text-brand-navy-foreground/85")}>
+      <div className={cn("flex items-center gap-2 text-sm text-muted-foreground", navy && "text-[#E3E7FF]")}>
         {Icon ? <Icon className="size-4 shrink-0" aria-hidden="true" /> : null}
         <span>{label}</span>
       </div>
@@ -38,12 +38,12 @@ export function StatCard({ label, value, hint, icon: Icon, href, tone = "default
       >
         {value}
       </div>
-      {hint ? <div className={cn("text-sm text-muted-foreground", navy && "text-brand-navy-foreground/85")}>{hint}</div> : null}
+      {hint ? <div className={cn("text-sm text-muted-foreground", navy && "text-[#E3E7FF]")}>{hint}</div> : null}
     </>
   );
   const base = cn(
     "flex min-h-12 flex-col gap-1 rounded-xl p-4",
-    navy ? "bg-brand-navy text-brand-navy-foreground" : "bg-card ring-1 ring-border",
+    navy ? "surface-navy text-brand-navy-foreground" : "bg-card ring-1 ring-border",
   );
   if (href) {
     return (
@@ -78,7 +78,7 @@ export function EmptyState({ title, description, icon: Icon = CircleCheck, actio
       data-slot="empty-state"
       className={cn("flex flex-col items-center gap-3 px-4 py-10 text-center", className)}
     >
-      <span className="flex size-14 items-center justify-center rounded-xl bg-accent text-primary">
+      <span className="flex size-14 items-center justify-center rounded-xl surface-accent text-primary">
         <Icon className="size-7" aria-hidden="true" />
       </span>
       <p className="text-lg font-bold text-brand-ink">{title}</p>

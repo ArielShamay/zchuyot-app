@@ -58,7 +58,7 @@ function UserRow({ u, isSelf }: { u: UserRowView; isSelf: boolean }) {
       <td className="p-3">{new Date(u.createdAt).toLocaleDateString("he-IL")}</td>
       <td className="p-3">{u.householdCount}</td>
       <td className="p-3">
-        {u.banned ? <Badge className="bg-attention-soft text-attention-soft-foreground">חסום</Badge> : <Badge variant="outline">פעיל</Badge>}
+        {u.banned ? <Badge className="surface-attention-soft text-attention-soft-foreground">חסום</Badge> : <Badge variant="outline">פעיל</Badge>}
       </td>
       <td className="p-3">
         {u.banned ? (

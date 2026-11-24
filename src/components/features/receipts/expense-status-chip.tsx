@@ -6,7 +6,7 @@ const META: Record<ExpenseStatusValue, { icon: LucideIcon; className: string }> 
   pending_submission: { icon: Hourglass, className: "bg-muted text-foreground ring-1 ring-border" },
   in_claim: { icon: PackageCheck, className: "bg-secondary text-secondary-foreground ring-1 ring-primary/20" },
   not_for_submission: { icon: CircleDashed, className: "bg-muted text-foreground ring-1 ring-border" },
-  rejected: { icon: CircleOff, className: "bg-attention-soft text-attention-soft-foreground ring-1 ring-attention/30" },
+  rejected: { icon: CircleOff, className: "surface-attention-soft text-attention-soft-foreground" },
 };
 
 /** Receipt status pill: icon + Hebrew text + calm colour (never colour only, never red). */

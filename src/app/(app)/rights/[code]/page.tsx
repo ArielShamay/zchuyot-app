@@ -74,7 +74,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
         }
       />
 
-      <p className="mb-6 rounded-[12px] bg-attention-soft px-4 py-3 text-base text-attention-soft-foreground" data-testid="rights-disclaimer">
+      <p className="mb-6 rounded-[12px] surface-attention-soft px-4 py-3 text-base text-attention-soft-foreground" data-testid="rights-disclaimer">
         המידע נאסף מאתר אגף השיקום{latestFetch ? ` ב-${formatDate(latestFetch)}` : ""}; יש לאמת מול האגף.
       </p>
 
@@ -119,7 +119,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
                 <li key={r.id} className={`flex flex-col gap-1 rounded-[12px] bg-card p-4 ring-1 ${current ? "ring-2 ring-success" : "ring-border"}`}>
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-base font-medium">{r.labelHe}</p>
-                    {current ? <span className="shrink-0 rounded-full bg-success-soft px-2.5 py-0.5 text-sm font-medium text-success">בתוקף כעת</span> : null}
+                    {current ? <span className="shrink-0 rounded-full surface-success-soft px-2.5 py-0.5 text-sm font-medium text-success">בתוקף כעת</span> : null}
                   </div>
                   <p className="text-lg font-bold text-brand-navy">
                     {r.amountAgorot === null ? <UnknownAmount /> : r.unit === "percent" ? <bdi>{percentText(r.amountAgorot)}</bdi> : <Money agorot={r.amountAgorot} />}{" "}

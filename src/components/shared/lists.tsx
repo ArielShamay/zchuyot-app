@@ -73,7 +73,7 @@ export function ListRow({
   const inner = (
     <>
       {leading ?? (Icon ? (
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl surface-accent text-primary">
           <Icon className="size-6" aria-hidden="true" />
         </span>
       ) : null)}
@@ -144,9 +144,9 @@ export function Timeline({ events, className }: { events: TimelineEvent[]; class
               aria-hidden="true"
               className={cn(
                 "z-10 flex size-8 shrink-0 items-center justify-center rounded-full ring-4 ring-background",
-                state === "done" && "bg-success-soft text-success",
+                state === "done" && "surface-success-soft text-success",
                 state === "current" && "bg-primary text-primary-foreground",
-                state === "attention" && "bg-attention-soft text-attention-soft-foreground",
+                state === "attention" && "surface-attention-soft text-attention-soft-foreground",
                 state === "upcoming" && "border-2 border-dashed border-input bg-background text-muted-foreground",
               )}
             >

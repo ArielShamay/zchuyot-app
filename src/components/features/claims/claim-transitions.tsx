@@ -278,7 +278,7 @@ export function ClaimTransitions({ claimId, status, allowed, gapRequired, defaul
                 ) : null}
 
                 {error ? (
-                  <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+                  <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
                     {error}
                   </p>
                 ) : null}

@@ -67,7 +67,7 @@ export function ErrorState({
       data-slot="error-state"
       className={cn("flex flex-col items-center gap-3 px-4 py-10 text-center", className)}
     >
-      <span className="flex size-14 items-center justify-center rounded-xl bg-attention-soft text-attention-soft-foreground">
+      <span className="flex size-14 items-center justify-center rounded-xl surface-attention-soft text-attention-soft-foreground">
         <CloudOff className="size-7" aria-hidden="true" />
       </span>
       <p className="text-lg font-bold text-brand-ink">{title}</p>
@@ -118,7 +118,7 @@ export function OfflineBanner({
     <div
       role="status"
       data-slot="offline-banner"
-      className={cn("flex items-center gap-2 bg-attention-soft px-4 py-2 text-base text-attention-soft-foreground", className)}
+      className={cn("flex items-center gap-2 surface-attention-soft px-4 py-2 text-base text-attention-soft-foreground", className)}
     >
       <WifiOff className="size-5 shrink-0" aria-hidden="true" />
       <p>{message}</p>

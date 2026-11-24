@@ -113,13 +113,24 @@ type DeadlineChipProps = {
   now?: DateLike;
   /** Text before the relative label, e.g. "דדליין:". */
   prefix?: string;
+  /**
+   * Colour: "auto" (default) = soft amber within a week or when passed, otherwise neutral. "accent" / "neutral" force a
+   * colour (the home "upcoming dates" list uses accent for near dates). Surfaces can't be overridden via className.
+   */
+  tone?: "auto" | "accent" | "neutral";
   className?: string;
 };
 
 /** Relative Hebrew deadline: "בעוד 7 ימים". Amber within a week or when passed; the date is in the title and for screen readers. */
-export function DeadlineChip({ date, now, prefix, className }: DeadlineChipProps) {
+export function DeadlineChip({ date, now, prefix, tone = "auto", className }: DeadlineChipProps) {
   const days = relativeDays(date, now);
   const soon = days <= 7;
+  const look =
+    tone === "accent"
+      ? "surface-accent text-accent-foreground"
+      : tone === "neutral" || !soon
+        ? "bg-muted text-foreground ring-1 ring-border"
+        : "surface-attention-soft text-attention-soft-foreground";
   const relative = formatRelativeDays(date, now);
   const absolute = formatDate(date);
   return (
@@ -130,7 +141,7 @@ export function DeadlineChip({ date, now, prefix, className }: DeadlineChipProps
       suppressHydrationWarning
       className={cn(
         "inline-flex min-h-7 w-fit items-center gap-1.5 rounded-full px-3 py-0.5 text-sm font-medium whitespace-nowrap",
-        soon ? "bg-attention-soft text-attention-soft-foreground ring-1 ring-attention/30" : "bg-muted text-foreground ring-1 ring-border",
+        look,
         className,
       )}
     >

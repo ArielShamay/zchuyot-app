@@ -60,7 +60,7 @@ export function ClaimListRow({ claim, now = new Date(), color }: { claim: ClaimR
           {days !== null ? (
             <span
               className={
-                slow ? "inline-flex w-fit items-center gap-1.5 rounded-md bg-attention-soft px-2 py-0.5 text-attention-soft-foreground" : undefined
+                slow ? "inline-flex w-fit items-center gap-1.5 rounded-md surface-attention-soft px-2 py-0.5 text-attention-soft-foreground" : undefined
               }
             >
               {slow ? <Hourglass className="size-4" aria-hidden="true" /> : null}

@@ -5,7 +5,7 @@ import { BrandMark } from "@/components/features/auth/auth-frame";
 /** Public, readable text pages (privacy policy, terms). No session needed (listed as public in src/proxy.ts). */
 export default function LegalLayout({ children }: { children: ReactNode }) {
   return (
-    <main id="main" className="min-h-dvh w-full bg-hero px-4 py-10">
+    <main id="main" className="min-h-dvh w-full surface-hero px-4 py-10">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
         <Link href="/" className="self-center rounded-[12px]" aria-label="זכויות: לעמוד הראשי">
           <BrandMark />

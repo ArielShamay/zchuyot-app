@@ -33,7 +33,12 @@ export type NavItem = {
 
 export const primaryNav: NavItem[] = [
   { href: "/", label: "בית", icon: Home },
-  { href: "/claims", label: "בקשות", icon: ScrollText, match: ["/submissions"] },
+  {
+    href: "/claims",
+    label: "בקשות",
+    icon: ScrollText,
+    match: ["/submissions"],
+  },
   { href: "/receipts/new", label: "הוספת קבלה", icon: Plus, kind: "add" },
   { href: "/money", label: "כסף", icon: Wallet },
   { href: "/more", label: "עוד", icon: MoreHorizontal },
@@ -65,21 +70,26 @@ const navByHref = (href: string): NavItem => {
   return item;
 };
 
-/** Desktop rail (112px icon-above-label bar), in display order. Reuses the items above, so labels never drift. */
-export const railNav: NavItem[] = [
-  "/",
-  "/claims",
-  "/receipts",
-  "/money",
-  "/rights",
-  "/documents",
-  "/tasks",
-  "/family",
-  "/settings",
-].map(navByHref);
+export type NavGroup = { title: string; items: NavItem[] };
 
-/** Desktop top-bar shortcut links: the secondary destinations that are not in the rail. */
-export const topLinks: NavItem[] = ["/submissions", "/money/payslips", "/providers", "/inquiries"].map(navByHref);
+/**
+ * Desktop floating side menu (docs/design/update-02-sidebar-and-gradients.md), in display order. Reuses the items
+ * above, so labels never drift. Settings is reached from the user card at the bottom of the menu.
+ */
+export const sidebarGroups: NavGroup[] = [
+  {
+    title: "ראשי",
+    items: ["/", "/claims", "/receipts", "/submissions", "/money", "/money/payslips"].map(navByHref),
+  },
+  {
+    title: "המידע שלי",
+    items: ["/rights", "/documents", "/providers", "/family"].map(navByHref),
+  },
+  { title: "מעקב", items: ["/tasks", "/inquiries"].map(navByHref) },
+];
+
+/** Admin group of the side menu (only when the user may see the admin area). */
+export const adminGroup: NavGroup = { title: "ניהול", items: adminNav };
 
 /** Items shown on the mobile /more page (everything not in the bottom bar). */
 export const moreNav: NavItem[] = secondaryNav;

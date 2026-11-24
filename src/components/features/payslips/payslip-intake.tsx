@@ -57,7 +57,7 @@ export function PayslipIntake({ codes, existingMonths }: Props) {
       <h2 className="text-lg font-bold text-brand-ink">הוספת תלוש</h2>
       <FileDrop onFiles={onFiles} accept="application/pdf" downscale={false} maxSizeMB={4} disabled={busy} title={busy ? "קורא את התלוש…" : "העלאת תלוש PDF"} hint="קובץ PDF של תלוש התגמולים, עד 4MB. נקרא אצלנו, ואת השורות תאשרו לפני שמירה." />
       {notice ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+        <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
           {notice}
         </p>
       ) : null}
@@ -130,7 +130,7 @@ function ReviewForm({ draft, setDraft, codes, existingMonths, notice, onCancel }
         {confidenceText ? <p className="text-base text-muted-foreground">{confidenceText}{draft.source === "ai" ? " (נקרא בעזרת בינה מלאכותית)" : ""}</p> : <p className="text-base text-muted-foreground">מזינים את השורות כפי שהן מופיעות בתלוש.</p>}
         <p className="text-base text-muted-foreground">שום דבר לא נשמר עד שתאשרו.</p>
       </div>
-      {notice ? <p className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">{notice}</p> : null}
+      {notice ? <p className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">{notice}</p> : null}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="חודש התלוש" required>
@@ -201,7 +201,7 @@ function ReviewForm({ draft, setDraft, codes, existingMonths, notice, onCancel }
         סך השוטף בשורות: <Money agorot={sumCurrent} />
       </p>
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+        <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
           {error}
         </p>
       ) : null}

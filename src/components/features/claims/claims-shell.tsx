@@ -48,7 +48,7 @@ export function ClaimsShell({
                 className={cn(
                   PILL,
                   "cursor-pointer has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
-                  view === value ? "bg-hero font-bold text-brand-navy" : "text-muted-foreground hover:bg-background",
+                  view === value ? "surface-selected font-bold text-brand-navy" : "text-muted-foreground hover:bg-background",
                 )}
               >
                 <input

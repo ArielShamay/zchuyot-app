@@ -95,7 +95,7 @@ export function ClaimDetailsEditor({
             {(p) => <Input {...p} value={ref} onChange={(e) => setRef(e.target.value)} maxLength={60} dir="ltr" className="text-start" />}
           </FormField>
           {error ? (
-            <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+            <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
               {error}
             </p>
           ) : null}

@@ -135,7 +135,7 @@ export function ReceiptFields({
       </FormField>
 
       {approvalMissing && provider ? (
-        <p role="status" className="flex items-start gap-2 rounded-lg bg-accent px-3 py-2 text-base text-accent-foreground">
+        <p role="status" className="flex items-start gap-2 rounded-lg surface-accent px-3 py-2 text-base text-accent-foreground">
           <Info className="mt-1 size-4 shrink-0" aria-hidden="true" />
           <span>
             לא מצאנו אישור פעיל לטיפול הזה אצל {provider.name}. אפשר להמשיך לשמור, ואם יש לך התחייבות מהאגף,{" "}

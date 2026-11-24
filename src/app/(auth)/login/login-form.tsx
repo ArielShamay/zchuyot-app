@@ -152,7 +152,7 @@ export function LoginForm({
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         {error ? (
-          <p role="alert" className="rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
+          <p role="alert" className="rounded-lg surface-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
             {error}
           </p>
         ) : null}
@@ -297,7 +297,7 @@ export function LoginForm({
         )}
 
         {showDevAdmin ? (
-          <div className="rounded-lg border-2 border-dashed border-attention/60 bg-attention-soft p-3">
+          <div className="rounded-lg border-2 border-dashed border-attention/60 surface-attention-soft p-3">
             <p className="mb-2 flex items-center gap-2 text-sm font-medium text-attention-soft-foreground">
               <TriangleAlert className="size-4 shrink-0" aria-hidden="true" />
               זמני, לפיתוח בלבד. לא קיים בסביבת ייצור.

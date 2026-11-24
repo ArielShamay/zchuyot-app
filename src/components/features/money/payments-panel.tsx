@@ -75,12 +75,12 @@ function PaymentRow({ p, claims, grants, open, onToggle, canWrite }: { p: Paymen
           </p>
         </div>
         {full ? (
-          <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-success-soft px-3 text-sm font-medium text-success">
+          <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full surface-success-soft px-3 text-sm font-medium text-success">
             <CircleCheck className="size-4" aria-hidden="true" />
             שויך במלואו
           </span>
         ) : (
-          <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full bg-attention-soft px-3 text-sm font-medium text-attention-soft-foreground">
+          <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full surface-attention-soft px-3 text-sm font-medium text-attention-soft-foreground">
             <CircleDashed className="size-4" aria-hidden="true" />
             {none ? "טרם שויך" : "שויך חלקית"}
             <span className="sr-only">, נותר </span>
@@ -190,7 +190,7 @@ function AddPaymentForm({ year, onDone }: { year: number; onDone: () => void }) 
         {(p) => <Input {...p} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />}
       </FormField>
       {error ? (
-        <p role="alert" className="rounded-lg bg-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
+        <p role="alert" className="rounded-lg surface-attention-soft px-3 py-2 text-base text-attention-soft-foreground">
           {error}
         </p>
       ) : null}

@@ -16,7 +16,7 @@ export function NativeSelect({ className, ...props }: ComponentProps<"select">) 
 
 export function OfficialOnlyBanner() {
   return (
-    <div role="note" className="mb-6 rounded-lg border border-attention/40 bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
+    <div role="note" className="mb-6 rounded-lg border border-attention/40 surface-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
       מותר להזין רק מידע ממקור רשמי
     </div>
   );

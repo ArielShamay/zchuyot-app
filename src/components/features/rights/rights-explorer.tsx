@@ -137,7 +137,7 @@ function RightCard({ item: i }: { item: RightsItem }) {
   return (
     <article className="relative flex h-full flex-col gap-2 rounded-[12px] bg-card p-4 ring-1 ring-border transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-secondary/50" data-testid="right-card">
       <div className="flex items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent text-primary">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full surface-accent text-primary">
           <ShieldCheck className="size-5" aria-hidden="true" />
         </span>
         <p className="text-sm text-muted-foreground">{i.areaLabel}</p>

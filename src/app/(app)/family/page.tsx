@@ -70,7 +70,7 @@ export default async function Page() {
                           <Link href={`/rights/${e.entitlement.code}`} className="text-primary underline underline-offset-4">
                             {e.entitlement.nameHe}
                           </Link>
-                          <span className="rounded-full bg-accent px-3 py-0.5 text-sm font-semibold text-accent-foreground">{STATUS_TEXT[e.result.status]}</span>
+                          <span className="rounded-full surface-accent px-3 py-0.5 text-sm font-semibold text-accent-foreground">{STATUS_TEXT[e.result.status]}</span>
                         </li>
                       ))}
                     </ul>

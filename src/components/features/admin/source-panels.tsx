@@ -75,7 +75,7 @@ export function SourceCheckPanel({ initial }: { initial: CheckStatus }) {
         בדיקת שינויים במקורות
       </Button>
       {error ? (
-        <p role="alert" className="mt-3 rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
+        <p role="alert" className="mt-3 rounded-lg surface-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
           {error}
         </p>
       ) : null}
@@ -145,14 +145,14 @@ export function ImportPanel() {
         {pending ? "מייבא…" : "ייבוא קטלוג מחדש"}
       </Button>
       {error ? (
-        <p role="alert" className="mt-3 rounded-lg bg-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
+        <p role="alert" className="mt-3 rounded-lg surface-attention-soft p-3 text-base font-medium text-attention-soft-foreground">
           {error}
         </p>
       ) : null}
       {out ? (
         <div className="mt-3" data-testid="import-report">
           {out.report.errors.length > 0 ? (
-            <p role="alert" className="mb-2 rounded-lg bg-attention-soft p-3 text-base text-attention-soft-foreground">
+            <p role="alert" className="mb-2 rounded-lg surface-attention-soft p-3 text-base text-attention-soft-foreground">
               {out.report.errors.length} הערות בקבצים. פרטים בדוח.
             </p>
           ) : null}
@@ -238,7 +238,7 @@ export function SnapshotViewer({ text }: { text: string }) {
               k += 1;
               const mine = k;
               return (
-                <mark key={i} ref={(el) => { marks.current[mine] = el; }} className={mine === cur ? "bg-primary text-primary-foreground" : "bg-attention-soft text-foreground"}>
+                <mark key={i} ref={(el) => { marks.current[mine] = el; }} className={mine === cur ? "bg-primary text-primary-foreground" : "surface-attention-soft text-foreground"}>
                   {p.t}
                 </mark>
               );

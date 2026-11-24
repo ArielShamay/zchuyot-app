@@ -46,7 +46,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
             key={y}
             href={`/money?year=${y}`}
             aria-current={y === d.year ? "page" : undefined}
-            className={`inline-flex min-h-12 min-w-20 items-center justify-center rounded-full px-5 text-base font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${y === d.year ? "bg-brand-navy text-brand-navy-foreground" : "bg-card text-primary ring-1 ring-border hover:bg-secondary"}`}
+            className={`inline-flex min-h-12 min-w-20 items-center justify-center rounded-full px-5 text-base font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${y === d.year ? "surface-avatar text-brand-navy-foreground" : "bg-card text-primary ring-1 ring-border hover:bg-secondary"}`}
           >
             {y}
           </Link>
