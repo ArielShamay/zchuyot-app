@@ -101,6 +101,8 @@ export async function acceptInvitationAction(token: string): Promise<ActionResul
   const session = await getSession();
   if (!session) return fail("צריך להתחבר כדי לקבל את ההזמנה.");
   if (isDemoUser(session.user)) return fail(DEMO_FEATURE_LOCKED);
+  // The invitation is bound to an e-mail address: only an account that proved it owns that address may accept it.
+  if (!session.user.emailVerified) return fail("צריך לאמת את כתובת המייל לפני שמקבלים הזמנה.");
   return runAction(async () => {
     const membership = await acceptInvitation({ id: session.user.id, email: session.user.email }, token);
     await discardPristineHouseholds(session.user.id, membership.householdId);

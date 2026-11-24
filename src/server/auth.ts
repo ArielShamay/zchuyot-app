@@ -3,7 +3,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { admin, emailOTP } from "better-auth/plugins";
-import { and, asc, eq, sql } from "drizzle-orm";
+import { and, asc, eq, gt, isNull, or, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { platformRoles, ac } from "@/lib/auth-access";
 import { assertPasswordPolicy } from "@/server/password-hook";
@@ -12,6 +12,7 @@ import { isDemoModeEnabled } from "@/server/demo";
 import { accountLinking, blockUnverifiedCredentialLink, buildSocialProviders } from "@/server/google-auth";
 import { GOOGLE_ONLY_MESSAGE, googleOnlyViolation, isGoogleOnly } from "@/server/auth-mode";
 import { sendAuthMail } from "@/server/email/auth-mail";
+import { createPersonalHousehold } from "@/server/services/personal-household";
 import { otpMail, resetPasswordMail } from "@/server/email/templates";
 
 const isProd = process.env.NODE_ENV === "production";
@@ -106,14 +107,9 @@ export const auth = betterAuth({
     user: {
       create: {
         // First sign-up (any method: email, email OTP, Google) automatically creates a household owned by the user.
+        // Always a brand-new EMPTY household (never demo data, never someone else's household).
         after: async (u) => {
-          const [h] = await db
-            .insert(schema.households)
-            .values({ name: "משק הבית שלי" })
-            .returning({ id: schema.households.id });
-          await db
-            .insert(schema.memberships)
-            .values({ householdId: h.id, userId: u.id, role: "owner" });
+          await createPersonalHousehold(u.id);
         },
       },
     },
@@ -143,7 +139,13 @@ export async function getPrimaryMembership(userId: string) {
   const rows = await db
     .select()
     .from(schema.memberships)
-    .where(eq(schema.memberships.userId, userId))
+    // Expired memberships (memberships.expires_at in the past) never grant access.
+    .where(
+      and(
+        eq(schema.memberships.userId, userId),
+        or(isNull(schema.memberships.expiresAt), gt(schema.memberships.expiresAt, new Date())),
+      ),
+    )
     // Deterministic: owned households first, then oldest membership, then id. (The invite flow discards a pristine
     // personal household, so an accepted invite leaves a single membership.)
     .orderBy(
