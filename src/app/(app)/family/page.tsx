@@ -9,6 +9,9 @@ import { canWrite } from "@/lib/tenant";
 import { listFamilyMembers } from "@/server/dal/profile";
 import { getEligibilityMap, type EligibilityEntry } from "@/server/services/eligibility";
 import { requireSession } from "@/server/session";
+import { listTasks } from "@/server/dal/tasks";
+import { toTaskItems } from "@/server/services/task-items";
+import { RelatedTasks } from "@/components/features/tasks/tasks-view";
 
 export const metadata = { title: "משפחה" };
 export const dynamic = "force-dynamic";
@@ -26,6 +29,9 @@ export default async function Page() {
     eligibility = []; // the family list must work even when the catalog is not loaded
   }
   const write = canWrite(tenant);
+  const taskRows = await listTasks(tenant, { relatedType: "family_member", status: ["open", "snoozed"], limit: 200 });
+  const memberTasks = await toTaskItems(taskRows); // same order as taskRows
+  const tasksOf = (memberId: string) => memberTasks.filter((_, i) => taskRows[i].relatedId === memberId);
 
   return (
     <>
@@ -78,6 +84,10 @@ export default async function Page() {
                 ) : m.birthDate && m.relation === "child" ? (
                   <p className="text-base text-muted-foreground">אין כרגע זכויות שמתאימות לגיל. נעדכן כשמשהו ישתנה.</p>
                 ) : null}
+                <div>
+                  <h3 className="mb-2 text-base font-bold text-brand-ink">משימות</h3>
+                  <RelatedTasks tasks={tasksOf(m.id)} related={{ type: "family_member", id: m.id, label: m.name }} today={today} canWrite={write} />
+                </div>
                 {write ? <ActiveSwitch id={m.id} name={m.name} isActive={m.isActive} /> : null}
               </li>
             );

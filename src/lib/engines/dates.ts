@@ -33,6 +33,15 @@ export function todayIso(now: Date, tz: string = DEFAULT_TZ): IsoDate {
   return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
 
+/**
+ * The moment to store for an action the user dated `on`: the real current time when `on` is today,
+ * otherwise noon of that day (the hour is unknown, so it is never shown for those).
+ */
+export function momentForDay(on: IsoDate | null | undefined, now: Date = new Date(), tz: string = DEFAULT_TZ): Date {
+  if (!on || on === todayIso(now, tz)) return now;
+  return new Date(`${on}T12:00:00`);
+}
+
 export function daysBetween(from: IsoDate, to: IsoDate): number {
   return Math.round((ms(to) - ms(from)) / 86_400_000);
 }

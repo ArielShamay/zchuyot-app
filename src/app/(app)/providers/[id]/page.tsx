@@ -1,4 +1,4 @@
-import { ArrowRight, FileText, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ChevronDown, FileText, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClaimStatusBadge, formatDate, formatMonth, ListRow, Money, PageSection, SectionList, UnknownAmount } from "@/components/shared";
@@ -18,6 +18,8 @@ import { listExpenses } from "@/server/dal/expenses";
 import { getApprovalUsage, getProvider, listApprovals } from "@/server/dal/providers";
 import { getLearnedRateSuggestions } from "@/server/services/learned-rate";
 import { requireSession } from "@/server/session";
+import { loadRelatedTasks } from "@/server/services/task-items";
+import { RelatedTasks } from "@/components/features/tasks/tasks-view";
 
 export const metadata = { title: "פרטי ספק" };
 export const dynamic = "force-dynamic";
@@ -59,6 +61,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const suggestion = suggestions.find((s) => s.providerId === id)?.suggestion ?? null;
   const write = canWrite(tenant);
   const today = todayIso(new Date());
+  const tasks = await loadRelatedTasks(tenant, "provider", provider.id);
 
   return (
     <>
@@ -111,7 +114,17 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           </dl>
         </PageSection>
 
-        <PageSection title="התחייבויות" id="approvals" description="אישורים שקיבלת מהאגף לטיפולים אצל הספק.">
+        <PageSection title="משימות" description="למשל: לדבר עם הספק על קבלה, לבקש חשבונית.">
+          <RelatedTasks tasks={tasks} related={{ type: "provider", id: provider.id, label: provider.name }} today={today} canWrite={write} />
+        </PageSection>
+
+        <details className="group mb-8 rounded-xl bg-card ring-1 ring-border" data-testid="provider-advanced">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 text-lg font-bold text-brand-ink">
+            מתקדם: התחייבויות ותעריף שנלמד
+            <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="flex flex-col gap-2 px-4 pb-2">
+            <PageSection title="התחייבויות" id="approvals" description="אישורים שקיבלת מהאגף לטיפולים אצל הספק.">
           <ApprovalsSection
             providerId={provider.id}
             approvals={approvals}
@@ -123,9 +136,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           />
         </PageSection>
 
-        <PageSection title="תעריף שנלמד" description="מה האגף החזיר בפועל ליחידה, לפי תשלומים קודמים.">
+            <PageSection title="תעריף שנלמד" description="מה האגף החזיר בפועל ליחידה, לפי תשלומים קודמים.">
           <LearnedRateCard providerId={provider.id} suggestion={suggestion} currentAgorot={provider.learnedRateAgorot} canWrite={write} />
         </PageSection>
+
+          </div>
+        </details>
 
         <PageSection title="קבלות אחרונות">
           {expenses.length === 0 ? (

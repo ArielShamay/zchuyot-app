@@ -48,10 +48,7 @@ export function ClaimsGroup({ section, count, totalPaidAgorot, totalExpectedAgor
                 בקשה
               </th>
               <th scope="col" className={HEAD}>
-                ספק
-              </th>
-              <th scope="col" className={HEAD}>
-                תאריך
+                הוגשה
               </th>
               <th scope="col" className={HEAD}>
                 סכום ששולם
@@ -72,7 +69,7 @@ export function ClaimsGroup({ section, count, totalPaidAgorot, totalExpectedAgor
               role="row"
               className="grid grid-cols-2 rounded-xl bg-muted/40 ring-1 ring-border md:table-row md:rounded-none md:border-t md:border-border/60 md:ring-0"
             >
-              <td colSpan={3} className={`${CELL} col-span-2 py-2 md:py-4`}>
+              <td colSpan={2} className={`${CELL} col-span-2 py-2 md:py-4`}>
                 <Link
                   href={addHref}
                   className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"

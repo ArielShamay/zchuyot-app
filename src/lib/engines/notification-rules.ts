@@ -17,7 +17,8 @@ export type NotificationKind =
   | "grant_missing"
   | "event_deadline"
   | "entitlement_deadline"
-  | "rate_update";
+  | "rate_update"
+  | "task_due";
 
 export type NotificationCandidate = {
   kind: NotificationKind;
@@ -63,6 +64,8 @@ export type NotificationRulesState = {
   /** entitlements relevant to the household (caller removes not_eligible ones) */
   entitlements: CatalogEntitlement[];
   recentRateChanges: { entitlementCode: string; nameHe: string; validFrom: IsoDate }[];
+  /** open tasks with a due date (the reminder fires on the day, once per due date) */
+  tasks?: { id: string; title: string; dueOn: IsoDate | null }[];
 };
 
 export const EMPTY_STATE: NotificationRulesState = {
@@ -77,6 +80,7 @@ export const EMPTY_STATE: NotificationRulesState = {
   family: [],
   entitlements: [],
   recentRateChanges: [],
+  tasks: [],
 };
 
 export const MISSING_RECEIPT_FROM_DAY = 20;
@@ -367,6 +371,21 @@ export function notificationRules(now: Date, state: NotificationRulesState, tz?:
         priority: "normal",
       });
     }
+  }
+
+  // 13. a task's due date has arrived (one reminder per task and due date; moving the date gives a new reminder)
+  for (const t of state.tasks ?? []) {
+    if (!t.dueOn || t.dueOn > today) continue;
+    const late = t.dueOn < today;
+    push({
+      kind: "task_due",
+      dedupeKey: `task_due:${t.id}:${t.dueOn}`,
+      titleHe: late ? `משימה שעבר המועד שלה: ${t.title}` : `היום: ${t.title}`,
+      bodyHe: late ? `המועד היה ${formatIsoDateDots(t.dueOn)}. אפשר לבצע, לדחות או לסמן שבוצעה.` : "תזכורת למשימה שקבעת להיום.",
+      link: "/tasks",
+      dueOn: t.dueOn,
+      priority: late ? "high" : "normal",
+    });
   }
 
   return out;

@@ -29,7 +29,8 @@ export async function getWhatNeedsMeNow(ctx: TenantContext, now: Date = new Date
     listTasks(ctx, { status: ["open", "snoozed"], dueOnOrBefore: addDays(today, 3), limit: 100 }),
     listUnallocatedPayments(ctx),
   ]);
-  const actions: HomeAction[] = candidates.map((c) => ({ id: c.dedupeKey, kind: c.kind, titleHe: c.titleHe, bodyHe: c.bodyHe, link: c.link, priority: c.priority, dueOn: c.dueOn, key: c.taskKey ?? `notif:${c.dedupeKey}` }));
+  // Due tasks already appear as task cards below; their reminder notification would duplicate them.
+  const actions: HomeAction[] = candidates.filter((c) => c.kind !== "task_due").map((c) => ({ id: c.dedupeKey, kind: c.kind, titleHe: c.titleHe, bodyHe: c.bodyHe, link: c.link, priority: c.priority, dueOn: c.dueOn, key: c.taskKey ?? `notif:${c.dedupeKey}` }));
   if (ready.length > 0) {
     actions.push({
       id: "ready_claims",

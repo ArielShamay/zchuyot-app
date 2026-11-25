@@ -1,7 +1,6 @@
 import { ChevronRight, Phone, ScrollText } from "lucide-react";
 import Link from "next/link";
 import {
-  ClaimStatusBadge,
   DeadlineChip,
   EmptyState,
   MoneyTrio,
@@ -11,6 +10,7 @@ import {
   Timeline,
   claimStatusLabel,
   formatDate,
+  formatMoment,
   formatMoney,
   type TimelineEvent,
 } from "@/components/shared";
@@ -18,6 +18,7 @@ import { ClaimDetailsEditor, ClaimExpenses, DeleteClaimButton } from "@/componen
 import { AddClaimPayment, ResubmitClaimButton } from "@/components/features/claims/claim-actions";
 import { ClaimTransitions } from "@/components/features/claims/claim-transitions";
 import { CopyButton } from "@/components/features/claims/copy-button";
+import { AWAITING_MONEY, ClaimStatusPicker, MoneyReceivedButton } from "@/components/features/claims/status-pickers";
 import {
   CLAIM_CHANNEL_LABEL,
   GAP_REASON_LABEL,
@@ -41,8 +42,9 @@ import {
   listExpenses,
   listInquiries,
   listOfficialContacts,
-  listTasks,
 } from "@/server/dal";
+import { loadRelatedTasks } from "@/server/services/task-items";
+import { RelatedTasks } from "@/components/features/tasks/tasks-view";
 import { requireSession } from "@/server/session";
 
 export const metadata = { title: "פרטי בקשה" };
@@ -87,7 +89,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
   const [entitlement, inquiries, tasks, contacts, pending, links] = await Promise.all([
     claim.entitlementId ? getEntitlementById(claim.entitlementId) : Promise.resolve(null),
     listInquiries(tenant, { claimId: id, limit: 100 }),
-    listTasks(tenant, { relatedType: "claim", relatedId: id, status: ["open", "snoozed"], limit: 50 }),
+    loadRelatedTasks(tenant, "claim", id),
     listOfficialContacts(),
     editable && claim.providerId
       ? listExpenses(tenant, { status: "pending_submission", unclaimedOnly: true, providerId: claim.providerId, limit: 200 })
@@ -119,7 +121,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
       id: `e-${e.id}`,
       at: e.at.getTime(),
       title: claimStatusLabel(e.toStatus as ClaimStatus),
-      meta: formatDate(e.at),
+      meta: formatMoment(e.at),
       detail: e.note ?? undefined,
       state: "done" as const,
     })),
@@ -202,7 +204,16 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
 
       <div className="mb-8 flex flex-col gap-3 rounded-[12px] bg-card p-4 ring-1 ring-border">
         <div className="flex flex-wrap items-center gap-2">
-          <ClaimStatusBadge status={status} variant="cell" className="w-auto min-w-44 px-5 text-base" />
+          <ClaimStatusPicker
+            claimId={claim.id}
+            status={status}
+            canWrite={write}
+            receiptCount={expenses.length}
+            receivedAgorot={receivedAgorot}
+            variant="cell"
+            badgeClassName="w-auto min-w-44 px-5 text-base"
+          />
+          {write ? <span className="text-sm text-muted-foreground">לחיצה על הסטטוס משנה אותו</span> : null}
           {appealBy ? <DeadlineChip date={appealBy} now={today} prefix="אפשר לערער עד" /> : null}
         </div>
         <NextStepHint status={status} />
@@ -237,8 +248,9 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
         </div>
       ) : null}
 
-      {canAddPayment || canResubmit ? (
+      {canAddPayment || canResubmit || (write && AWAITING_MONEY.includes(status)) ? (
         <div className="mb-8 flex flex-wrap gap-2" data-testid="claim-actions">
+          {write && AWAITING_MONEY.includes(status) ? <MoneyReceivedButton claimId={claim.id} /> : null}
           {canAddPayment ? <AddClaimPayment claimId={claim.id} today={today} /> : null}
           {canResubmit ? <ResubmitClaimButton claimId={claim.id} /> : null}
         </div>
@@ -294,7 +306,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
           </div>
           <div>
             <dt className="text-sm text-muted-foreground">תאריך הגשה</dt>
-            <dd className="text-base font-semibold text-brand-ink">{claim.submittedAt ? formatDate(claim.submittedAt) : "עוד לא הוגשה"}</dd>
+            <dd className="text-base font-semibold text-brand-ink">{claim.submittedAt ? formatMoment(claim.submittedAt) : "עוד לא הוגשה"}</dd>
           </div>
         </dl>
         {write ? (
@@ -362,21 +374,9 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
         )}
       </PageSection>
 
-      {tasks.length > 0 ? (
-        <PageSection title="משימות של הבקשה">
-          <ul className="divide-y overflow-hidden rounded-[12px] bg-card ring-1 ring-border">
-            {tasks.map((t) => (
-              <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 min-h-14">
-                <span className="text-base font-medium">{t.title}</span>
-                {t.dueOn ? <DeadlineChip date={t.dueOn} now={today} /> : null}
-              </li>
-            ))}
-          </ul>
-          <Link href="/tasks" className="inline-flex min-h-11 items-center text-base font-medium text-primary underline underline-offset-4">
-            לכל המשימות
-          </Link>
-        </PageSection>
-      ) : null}
+      <PageSection title="משימות של הבקשה">
+        <RelatedTasks tasks={tasks} related={{ type: "claim", id: claim.id, label: title }} today={today} canWrite={write} />
+      </PageSection>
 
       {editable && write ? (
         <div className="mb-8">

@@ -1,6 +1,7 @@
 import { Hourglass } from "lucide-react";
 import Link from "next/link";
-import { ClaimStatusBadge, Money, formatDays, formatReceipts, UnknownAmount } from "@/components/shared";
+import { Money, formatDays, formatReceipts, UnknownAmount } from "@/components/shared";
+import { ClaimStatusPicker } from "./status-pickers";
 import type { ClaimStatus } from "@/lib/domain-types";
 import { UNPAID_DAYS } from "@/lib/engines";
 import type { CSSProperties } from "react";
@@ -28,7 +29,7 @@ const MOBILE_LABEL = "text-sm text-muted-foreground md:hidden";
  * One claim as a table row (desktop) / card (mobile). Must be rendered inside <tbody>.
  * Exactly one link (the request cell) covers the whole row via a stretched ::after.
  */
-export function ClaimListRow({ claim, now = new Date(), color }: { claim: ClaimRowData; now?: Date; color: string }) {
+export function ClaimListRow({ claim, now = new Date(), color, canWrite = false }: { claim: ClaimRowData; now?: Date; color: string; canWrite?: boolean }) {
   const days = claim.submittedAt && WAITING.includes(claim.status) ? daysSince(claim.submittedAt, now) : null;
   const slow = days !== null && days >= UNPAID_DAYS && claim.receivedAgorot === 0 && ["submitted", "in_review", "approved"].includes(claim.status);
   const period = periodText(claim.periodLabel);
@@ -72,7 +73,6 @@ export function ClaimListRow({ claim, now = new Date(), color }: { claim: ClaimR
           )}
         </span>
       </th>
-      <td className={`${CELL} hidden md:table-cell`}>{provider}</td>
       <td className={`${CELL} col-span-2 py-1 md:py-0`}>
         <span className={MOBILE_LABEL}>תאריך: </span>
         <span className="tabular-nums">{dateText(claim.submittedAt) || "—"}</span>
@@ -90,7 +90,14 @@ export function ClaimListRow({ claim, now = new Date(), color }: { claim: ClaimR
         )}
       </td>
       <td className="col-span-2 block p-3 md:w-[170px] md:table-cell md:align-middle">
-        <ClaimStatusBadge status={claim.status} variant="cell" />
+        <ClaimStatusPicker
+          claimId={claim.id}
+          status={claim.status}
+          canWrite={canWrite}
+          receiptCount={claim.expenseCount}
+          receivedAgorot={claim.receivedAgorot}
+          variant="cell"
+        />
       </td>
     </tr>
   );

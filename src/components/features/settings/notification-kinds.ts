@@ -13,4 +13,5 @@ export const NOTIFICATION_KIND_LABELS: { kind: string; label: string; hint: stri
   { kind: "event_deadline", label: "מועד אחרון לאירוע", hint: "למשל מענק אירוע שיש לו תאריך אחרון" },
   { kind: "entitlement_deadline", label: "מועד אחרון לזכות", hint: "זכות שכדאי לממש עד תאריך מסוים" },
   { kind: "rate_update", label: "עדכון תעריפים", hint: "תעריף רשמי השתנה" },
+  { kind: "task_due", label: "משימה שהגיע מועדה", hint: "תזכורת ביום שקבעת למשימה" },
 ];

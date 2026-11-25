@@ -108,3 +108,15 @@ describe("percentOf", () => {
     expect(percentOf(10, 0)).toBe(0);
   });
 });
+
+import { formatDateTime as fdt, formatMoment as fm, hasRealTime as hrt } from "./format";
+describe("date and time (Israel)", () => {
+  it("formats in Israel time regardless of the server zone", () => {
+    expect(fdt(new Date("2026-11-25T12:32:00Z"))).toBe("25.11.2026 · 14:32");
+  });
+  it("shows the date only for placeholder (round) times", () => {
+    expect(hrt(new Date("2026-11-20T10:00:00.000Z"))).toBe(false);
+    expect(fm(new Date("2026-11-20T10:00:00.000Z"))).toBe("20.11.2026");
+    expect(fm(new Date("2026-11-20T10:07:31.000Z"))).toBe("20.11.2026 · 12:07");
+  });
+});

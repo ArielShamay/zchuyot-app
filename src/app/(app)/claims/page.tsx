@@ -18,6 +18,7 @@ import { NativeSelect } from "@/components/features/claims/native-select";
 import { Button } from "@/components/ui/button";
 import { listClaims, listProviders } from "@/server/dal";
 import { requireSession } from "@/server/session";
+import { canWrite } from "@/lib/tenant";
 
 export const metadata = { title: "בקשות" };
 export const dynamic = "force-dynamic";
@@ -62,6 +63,7 @@ export default async function ClaimsPage({
   const deepActive = filterSummaryHe(deep, claimStatusLabel);
   const filtered = Boolean(providerId || year || deepActive.length > 0);
   const now = new Date();
+  const write = canWrite(tenant);
 
   const filterForm =
     all.length > 0 ? (
@@ -176,6 +178,7 @@ export default async function ClaimsPage({
                     key={c.id}
                     now={now}
                     color={CLAIM_SECTION_COLOR[section].bar}
+                    canWrite={write}
                     claim={{
                       id: c.id,
                       providerName: c.providerName,
