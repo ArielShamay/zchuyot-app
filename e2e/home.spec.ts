@@ -13,6 +13,15 @@ test.describe("home", () => {
     }
     await expect(page.getByTestId("home-status")).toContainText(/הכל בסדר|שכדאי לעשות/);
     await expect(page.getByTestId("home-add-receipt")).toHaveAttribute("href", "/receipts/new");
+    // Quick actions: what I did, waiting for submission, tasks.
+    const main = page.getByRole("main");
+    for (const [name, href] of [
+      ["מה עשיתי", "/receipts"],
+      ["מחכה להגשה", "/submissions"],
+      ["משימות", "/tasks"],
+    ] as const) {
+      await expect(main.getByRole("link", { name, exact: true }).first()).toHaveAttribute("href", href);
+    }
     await expect(page.getByRole("heading", { name: "מה דורש אותי עכשיו" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "כסף", exact: true })).toBeVisible();
   });

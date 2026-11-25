@@ -27,8 +27,12 @@ test.describe("onboarding", () => {
     await expect(page.getByRole("heading", { name: /ספקים/ })).toBeVisible();
     await page.getByRole("button", { name: "סיום" }).click();
     await expect(page.getByRole("heading", { name: "מוכנים" })).toBeVisible();
+    // Invite the spouse / a helper from the finish step.
+    const share = page.getByTestId("onboarding-share");
+    await expect(share.getByRole("heading", { name: /לשתף/ })).toBeVisible();
+    await expect(share.getByRole("link", { name: "להזמנה" })).toHaveAttribute("href", "/settings/helpers");
     await page.getByRole("link", { name: "לצפייה בזכויות" }).click();
-    await expect(page).toHaveURL(/\/rights$/);
+    await expect(page).toHaveURL(/\/rights$/, { timeout: 30_000 }); // first hit compiles the page (dev server)
   });
 
   test("every step can be skipped", async ({ page }) => {
@@ -42,6 +46,8 @@ test.describe("onboarding", () => {
   test("profile settings edit the same fields", async ({ page }) => {
     await page.goto("/settings/profile");
     await expect(page.getByTestId("profile-form")).toBeVisible();
+    // Fields that were dropped from the profile.
+    for (const gone of ["מחוז", "הורה יחידני", "תאריך הכרה"]) await expect(page.getByTestId("profile-form").getByText(gone)).toHaveCount(0);
     await page.getByLabel("אחוז נכות").fill("55");
     await page.getByRole("button", { name: "שמירה" }).click();
     await expect(page.getByText("נשמר ✓").first()).toBeVisible();
