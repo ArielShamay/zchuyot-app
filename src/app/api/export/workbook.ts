@@ -1,4 +1,5 @@
 import ExcelJS from "exceljs";
+import { APP_NAME } from "@/config/app";
 import type { ExportRow, ExportTableName, HouseholdExport } from "@/server/dal/export";
 
 /** Hebrew sheet names (Excel limits: 31 chars, no []:*?/\ ). */
@@ -48,10 +49,10 @@ function addSheet(wb: ExcelJS.Workbook, title: string, rows: ExportRow[]) {
 
 export async function buildWorkbook(data: HouseholdExport): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = "זכויות";
+  wb.creator = APP_NAME;
   wb.created = new Date(data.exportedAt);
   const info = wb.addWorksheet("מידע", { views: [{ rightToLeft: true }] });
-  info.addRow(["ייצוא נתונים מ״זכויות״"]);
+  info.addRow([`ייצוא נתונים מ״${APP_NAME}״`]);
   info.addRow(["תאריך הייצוא", data.exportedAt.slice(0, 10)]);
   info.addRow(["סכומים מוצגים בשקלים. מסמכים (תמונות וקבצי PDF) נמצאים בתיקיית documents בקובץ ה־ZIP."]);
   info.getRow(1).font = { bold: true, size: 14 };

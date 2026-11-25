@@ -45,6 +45,8 @@ export const TRANSITIONS: Record<ClaimStatus, readonly ClaimStatus[]> = {
 
 /** Statuses in which money is still expected ("בדרך"). */
 export const IN_TRANSIT_STATUSES: readonly ClaimStatus[] = ["submitted", "in_review", "needs_completion", "approved", "partially_paid", "appealed"];
+/** Statuses in which the money is still on its way, so "the money arrived" makes sense (incl. needs_completion). */
+export const AWAITING_MONEY: readonly ClaimStatus[] = ["submitted", "in_review", "needs_completion", "approved", "partially_paid", "appealed"];
 /** Statuses in which a payment allocation is accepted and may change the status. */
 export const PAYABLE_STATUSES: readonly ClaimStatus[] = ["submitted", "in_review", "needs_completion", "approved", "partially_paid", "paid", "appealed"];
 

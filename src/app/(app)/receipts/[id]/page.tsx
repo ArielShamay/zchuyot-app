@@ -2,22 +2,24 @@ import { ArrowRight, Download, ExternalLink, FileText } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { ClaimStatusBadge, formatDate, formatMonth, Money, PageSection, UnknownAmount, formatSessions, formatFileSize } from "@/components/shared";
+import { ClaimStatusBadge, formatDate, formatDateTime, formatMonth, Money, PageSection, UnknownAmount, formatSessions, formatFileSize } from "@/components/shared";
+import { MoneyReceivedButton, ReceiptStatusPicker } from "@/components/features/claims/status-pickers";
+import { AWAITING_MONEY } from "@/lib/engines/claim-state-machine";
 import { PageHeader } from "@/components/shared/page-header";
 import { loadReceiptFormData } from "@/components/features/receipts/data";
-import { ExpenseStatusChip } from "@/components/features/receipts/expense-status-chip";
 import { providerKindLabel, relationLabel } from "@/components/features/receipts/labels";
 import { ReceiptActions } from "@/components/features/receipts/receipt-actions";
 import type { ReceiptDraft } from "@/components/features/receipts/types";
 import { todayIso } from "@/lib/engines";
 import { canWrite } from "@/lib/tenant";
 import { getEntitlementById } from "@/server/dal/catalog";
-import { getClaim, listClaims } from "@/server/dal/claims";
 import { listDocuments } from "@/server/dal/documents";
-import { getExpense } from "@/server/dal/expenses";
+import { getExpense, getExpenseClaimInfo } from "@/server/dal/expenses";
 import { getFamilyMember } from "@/server/dal/profile";
 import { getProvider } from "@/server/dal/providers";
 import { requireSession } from "@/server/session";
+import { loadRelatedTasks } from "@/server/services/task-items";
+import { RelatedTasks } from "@/components/features/tasks/tasks-view";
 
 export const metadata = { title: "פרטי קבלה" };
 export const dynamic = "force-dynamic";
@@ -39,14 +41,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     loadReceiptFormData(tenant, { providerId: expense.providerId, memberId: expense.familyMemberId, entitlementId: expense.entitlementId }),
   ]);
 
-  // The claim this receipt belongs to (no direct DAL lookup exists, so scan the provider's claims).
-  let claim: { id: string; status: Parameters<typeof ClaimStatusBadge>[0]["status"]; periodLabel: string | null } | null = null;
-  if (expense.status === "in_claim") {
-    const candidates = await listClaims(tenant, { providerId: expense.providerId });
-    const details = await Promise.all(candidates.filter((c) => c.expenseCount > 0).map((c) => getClaim(tenant, c.id)));
-    const found = details.find((d) => d?.expenses.some((e) => e.id === id));
-    if (found) claim = { id: found.claim.id, status: found.claim.status, periodLabel: found.claim.periodLabel };
-  }
+  const [infoMap, tasks] = await Promise.all([getExpenseClaimInfo(tenant, [id]), loadRelatedTasks(tenant, "expense", id)]);
+  const info = infoMap.get(id) ?? null;
+  const claim = info ? { id: info.claimId, status: info.status } : null;
+  const write = canWrite(tenant);
+  const awaitingMoney = claim ? AWAITING_MONEY.includes(claim.status) : expense.status === "pending_submission";
 
   const doc = docs[0] ?? null;
   const initial: ReceiptDraft = {
@@ -70,12 +69,21 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         eyebrow={
           <Link href="/receipts" className="inline-flex items-center gap-1 font-medium text-primary underline-offset-4 hover:underline">
             <ArrowRight className="size-4 ltr:rotate-180" aria-hidden="true" />
-            כל הקבלות
+            כל מה שעשיתי
           </Link>
         }
-        title={provider?.name ?? "קבלה"}
-        description={`${member?.name ?? ""} · ${formatDate(expense.serviceDate)}`}
-        actions={<ExpenseStatusChip status={expense.status} />}
+        title={`#${expense.serial} · ${entitlement?.nameHe ?? provider?.name ?? "קבלה"}`}
+        description={`${member?.name ?? ""} · ${provider?.name ?? ""} · ${formatDate(expense.serviceDate)} · נרשם ${formatDateTime(expense.createdAt)}`}
+        actions={
+          <ReceiptStatusPicker
+            expenseId={expense.id}
+            expenseStatus={expense.status}
+            claimStatus={claim?.status ?? null}
+            claimReceiptCount={info?.receiptCount}
+            receivedAgorot={info?.receivedAgorot}
+            canWrite={write}
+          />
+        }
       />
 
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
@@ -98,7 +106,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <dl className="grid gap-x-6 gap-y-3 rounded-xl bg-card p-4 ring-1 ring-border sm:grid-cols-2">
             <Detail label="ספק" value={provider ? `${provider.name} · ${providerKindLabel(provider.kind)}` : "—"} href={provider ? `/providers/${provider.id}` : undefined} />
             <Detail label="עבור" value={member ? `${member.name}${relationLabel(member.relation) ? ` · ${relationLabel(member.relation)}` : ""}` : "—"} />
-            <Detail label="סוג הזכות" value={entitlement?.nameHe ?? "—"} />
+            <Detail label="על מה" value={entitlement?.nameHe ?? "—"} />
+            <Detail label="מספר" value={`#${expense.serial}`} />
+            <Detail label="נרשם" value={formatDateTime(expense.createdAt)} />
             <Detail label="תאריך" value={formatDate(expense.serviceDate)} />
             {expense.periodFrom ? <Detail label="תקופה" value={formatMonth(expense.periodFrom)} /> : null}
             {unit === "session" ? <Detail label="מפגשים" value={formatSessions(expense.units)} /> : unit !== "single" ? <Detail label="כמות" value={String(expense.units)} /> : null}
@@ -114,27 +124,37 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <>
                 <div className="flex flex-wrap items-center gap-2">
                   <ClaimStatusBadge status={claim.status} />
-                  {claim.periodLabel ? <span className="text-base text-muted-foreground">{formatMonth(claim.periodLabel)}</span> : null}
+                  {info && info.receiptCount > 1 ? <span className="text-base text-muted-foreground">בבקשה עם עוד {info.receiptCount - 1} קבלות</span> : null}
                 </div>
-                <Button asChild variant="outline" className="w-fit">
-                  <Link href={`/claims/${claim.id}`}>לפתיחת הבקשה</Link>
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                  {write && awaitingMoney ? <MoneyReceivedButton claimId={claim.id} size="default" /> : null}
+                  <Button asChild variant="outline" className="w-fit">
+                    <Link href={`/claims/${claim.id}`}>לפתיחת הבקשה</Link>
+                  </Button>
+                </div>
               </>
             ) : (
               <p className="text-base">
                 {expense.status === "pending_submission"
-                  ? `הקבלה מחכה בסל ההגשה של ${formatMonth(expense.serviceDate.slice(0, 7))}.`
-                  : expense.status === "in_claim"
-                    ? "הקבלה שייכת לבקשה, ואנחנו לא מצליחים להציג אותה כרגע."
-                    : "הקבלה לא מיועדת להגשה."}{" "}
+                  ? `עוד לא הוגשה. היא מחכה להגשה (${formatMonth(expense.serviceDate.slice(0, 7))}). אם כבר הגשת, אפשר לשנות את הסטטוס ל"הוגשה".`
+                  : "הקבלה לא מיועדת להגשה."}{" "}
                 {expense.status === "pending_submission" ? (
                   <Link href="/submissions" className="font-medium text-primary underline underline-offset-4">
-                    לסל ההגשה
+                    למחכה להגשה
                   </Link>
                 ) : null}
               </p>
             )}
           </div>
+        </PageSection>
+
+        <PageSection title="משימות" description="משהו שצריך לעשות בעקבות הקבלה הזו? למשל לדבר עם הספק." className="mb-0">
+          <RelatedTasks
+            tasks={tasks}
+            related={{ type: "expense", id: expense.id, label: `#${expense.serial} · ${entitlement?.nameHe ?? provider?.name ?? "קבלה"}` }}
+            today={todayIso(new Date())}
+            canWrite={write}
+          />
         </PageSection>
 
         <PageSection title="הקובץ" className="mb-0">

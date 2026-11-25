@@ -113,9 +113,12 @@ export const expenses = pgTable(
     notes: text("notes"),
     ocrRaw: jsonb("ocr_raw").$type<Record<string, unknown> | null>(),
     dedupeHash: text("dedupe_hash"),
+    /** Running number per household (#1, #2, ...). Assigned by a BEFORE INSERT trigger (migration 0004). */
+    serial: integer("serial").notNull().default(0),
     ...timestamps(),
   },
   (t) => [
+    uniqueIndex("expenses_household_serial_uq").on(t.householdId, t.serial),
     index("expenses_household_status_idx").on(t.householdId, t.status),
     index("expenses_household_service_date_idx").on(t.householdId, t.serviceDate),
     index("expenses_provider_idx").on(t.providerId),
@@ -258,6 +261,8 @@ export const payments = pgTable(
     source: paymentSourceEnum("source").notNull().default("payslip"),
     payslipLineId: uuid("payslip_line_id").references(() => payslipLines.id, { onDelete: "set null" }),
     description: text("description"),
+    /** Created automatically when the user marked a claim "paid" by hand; removed again if the status is changed back. */
+    fromStatusChange: boolean("from_status_change").notNull().default(false),
     ...timestamps(),
   },
   (t) => [
@@ -315,6 +320,8 @@ export const tasks = pgTable(
     title: text("title").notNull(),
     description: text("description"),
     dueOn: date("due_on", { mode: "string" }),
+    /** "How long will it take", in minutes (optional). */
+    estimatedMinutes: integer("estimated_minutes"),
     status: taskStatusEnum("status").notNull().default("open"),
     priority: taskPriorityEnum("priority").notNull().default("normal"),
     relatedType: text("related_type"),

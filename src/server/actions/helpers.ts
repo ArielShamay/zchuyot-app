@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { APP_NAME } from "@/config/app";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
 import { acceptInvitation, createInvitation, removeMember, revokeInvitation, updateMemberRole } from "@/server/dal";
 import { discardPristineHouseholds } from "@/server/dal/household-delete";
@@ -47,7 +48,7 @@ export async function inviteHelperAction(input: z.input<typeof inviteSchema>): P
       invitation.email,
       {
         kind: "invitation",
-        title: "הוזמנת לעזור במעקב ההחזרים ב״זכויות״",
+        title: `הוזמנת לעזור במעקב ההחזרים ב״${APP_NAME}״`,
         body: `${user.name} הזמין/ה אותך להצטרף כמלווה (${ROLE_HE[parsed.data.role]}). הקישור תקף 7 ימים. אם לא ציפית להזמנה, אפשר להתעלם מהמייל.`,
         url: path,
       },

@@ -2,9 +2,9 @@ import {
   Banknote,
   FileText,
   FolderLock,
+  ListOrdered,
   Home,
   ListChecks,
-  MessageSquareText,
   MoreHorizontal,
   PackageCheck,
   Plus,
@@ -33,27 +33,21 @@ export type NavItem = {
 
 export const primaryNav: NavItem[] = [
   { href: "/", label: "בית", icon: Home },
-  {
-    href: "/claims",
-    label: "בקשות",
-    icon: ScrollText,
-    match: ["/submissions"],
-  },
+  { href: "/receipts", label: "מה עשיתי", icon: ListOrdered },
   { href: "/receipts/new", label: "הוספת קבלה", icon: Plus, kind: "add" },
-  { href: "/money", label: "כסף", icon: Wallet },
+  { href: "/tasks", label: "משימות", icon: ListChecks, match: ["/inquiries"] },
   { href: "/more", label: "עוד", icon: MoreHorizontal },
 ];
 
 export const secondaryNav: NavItem[] = [
-  { href: "/receipts", label: "קבלות", icon: FileText },
-  { href: "/submissions", label: "סל הגשה חודשי", icon: PackageCheck },
+  { href: "/claims", label: "בקשות", icon: ScrollText },
+  { href: "/submissions", label: "מחכה להגשה", icon: PackageCheck },
+  { href: "/money", label: "כסף", icon: Wallet },
   { href: "/money/payslips", label: "תלושים", icon: Banknote },
   { href: "/rights", label: "זכויות", icon: ShieldCheck },
   { href: "/providers", label: "ספקים", icon: Stethoscope },
   { href: "/family", label: "משפחה", icon: Users },
   { href: "/documents", label: "מסמכים", icon: FolderLock },
-  { href: "/tasks", label: "משימות", icon: ListChecks },
-  { href: "/inquiries", label: "בירורים", icon: MessageSquareText },
   { href: "/settings", label: "הגדרות", icon: Settings },
 ];
 
@@ -79,13 +73,13 @@ export type NavGroup = { title: string; items: NavItem[] };
 export const sidebarGroups: NavGroup[] = [
   {
     title: "ראשי",
-    items: ["/", "/claims", "/receipts", "/submissions", "/money", "/money/payslips"].map(navByHref),
+    items: ["/", "/receipts", "/tasks", "/submissions", "/claims"].map(navByHref),
   },
+  { title: "כסף", items: ["/money", "/money/payslips"].map(navByHref) },
   {
     title: "המידע שלי",
     items: ["/rights", "/documents", "/providers", "/family"].map(navByHref),
   },
-  { title: "מעקב", items: ["/tasks", "/inquiries"].map(navByHref) },
 ];
 
 /** Admin group of the side menu (only when the user may see the admin area). */

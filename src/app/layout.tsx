@@ -5,6 +5,7 @@ import "./globals.css";
 import { SwRegister } from "@/components/shared/sw-register";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { APP_DESCRIPTION, APP_NAME } from "@/config/app";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -14,10 +15,10 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: { default: "זכויות", template: "%s | זכויות" },
-  description: "מעקב אחר בקשות החזר, תשלומים וזכויות לנכי צה״ל ולמלווים שלהם.",
-  applicationName: "זכויות",
-  appleWebApp: { capable: true, title: "זכויות", statusBarStyle: "default" },
+  title: { default: APP_NAME, template: `%s | ${APP_NAME}` },
+  description: APP_DESCRIPTION,
+  applicationName: APP_NAME,
+  appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
   formatDetection: { telephone: false },
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };

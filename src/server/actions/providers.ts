@@ -142,6 +142,19 @@ export async function deleteApprovalAction(input: { id: string }): Promise<Actio
   });
 }
 
+/** Click the approval status and pick another one. */
+export async function setApprovalStatusAction(input: { id: string; status: "active" | "expired" | "renewed" | "cancelled" }): Promise<ActionResult> {
+  const parsed = z.object({ id: uuid, status: z.enum(["active", "expired", "renewed", "cancelled"]) }).safeParse(input);
+  if (!parsed.success) return fail("ההתחייבות לא נמצאה.");
+  const { tenant } = await requireSession();
+  return runAction(async () => {
+    const a = await updateApproval(tenant, parsed.data.id, { status: parsed.data.status });
+    await recomputeExpectedRefunds(tenant);
+    refresh(a.providerId ?? undefined);
+    return ok();
+  });
+}
+
 // ---------------- learned rate ----------------
 
 export async function confirmLearnedRateAction(input: { providerId: string; rateAgorot: number | null }): Promise<ActionResult> {

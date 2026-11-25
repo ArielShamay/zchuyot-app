@@ -29,7 +29,8 @@ export async function getWhatNeedsMeNow(ctx: TenantContext, now: Date = new Date
     listTasks(ctx, { status: ["open", "snoozed"], dueOnOrBefore: addDays(today, 3), limit: 100 }),
     listUnallocatedPayments(ctx),
   ]);
-  const actions: HomeAction[] = candidates.map((c) => ({ id: c.dedupeKey, kind: c.kind, titleHe: c.titleHe, bodyHe: c.bodyHe, link: c.link, priority: c.priority, dueOn: c.dueOn, key: c.taskKey ?? `notif:${c.dedupeKey}` }));
+  // Due tasks already appear as task cards below; their reminder notification would duplicate them.
+  const actions: HomeAction[] = candidates.filter((c) => c.kind !== "task_due").map((c) => ({ id: c.dedupeKey, kind: c.kind, titleHe: c.titleHe, bodyHe: c.bodyHe, link: c.link, priority: c.priority, dueOn: c.dueOn, key: c.taskKey ?? `notif:${c.dedupeKey}` }));
   if (ready.length > 0) {
     actions.push({
       id: "ready_claims",
@@ -47,7 +48,7 @@ export async function getWhatNeedsMeNow(ctx: TenantContext, now: Date = new Date
     const id = claimTaskIdentity(t.systemKey);
     if (t.systemKey && (covered.has(t.systemKey) || (id && covered.has(claimTaskKey(id.claimId, id.reason))))) continue;
     const claimId = t.relatedType === "claim" && t.relatedId ? t.relatedId : id?.claimId;
-    actions.push({ id: `task:${t.id}`, kind: "task", titleHe: t.title, bodyHe: t.description ?? "", link: claimId ? `/claims/${claimId}` : t.relatedType === "provider" && t.relatedId ? `/providers/${t.relatedId}` : "/tasks", key: t.systemKey ?? undefined, priority: t.priority === "high" || (t.dueOn !== null && t.dueOn < today) ? "high" : "normal", dueOn: t.dueOn });
+    actions.push({ id: `task:${t.id}`, kind: "task", titleHe: t.title, bodyHe: t.description ?? "", link: claimId ? `/claims/${claimId}` : t.relatedType === "provider" && t.relatedId ? `/providers/${t.relatedId}` : t.relatedType === "expense" && t.relatedId ? `/receipts/${t.relatedId}` : "/tasks", key: t.systemKey ?? undefined, priority: t.priority === "high" || (t.dueOn !== null && t.dueOn < today) ? "high" : "normal", dueOn: t.dueOn });
   }
   const unidentified = unallocated.reduce((s, p) => s + p.unallocatedAgorot, 0);
   if (unidentified > 0) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { Pencil, Plus, Trash2, Undo2 } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { ConfirmDialog, FormField, Money, UnknownAmount, formatDate, notify } from "@/components/shared";
@@ -119,7 +120,7 @@ export function DeleteClaimButton({ claimId }: { claimId: string }) {
   return (
     <ConfirmDialog
       title="למחוק את הבקשה?"
-      description="הבקשה תימחק, והקבלות שלה יחזרו לסל ההגשה החודשי. אי אפשר לשחזר את הבקשה עצמה."
+      description="הבקשה תימחק, והקבלות שלה יחזרו ל״מחכה להגשה״. אי אפשר לשחזר את הבקשה עצמה."
       confirmLabel="מחיקת הבקשה"
       destructive
       onConfirm={async () => {
@@ -142,6 +143,8 @@ export function DeleteClaimButton({ claimId }: { claimId: string }) {
 
 export type ClaimExpenseRow = {
   id: string;
+  serial: number;
+  memberName: string | null;
   serviceDate: string;
   receiptNumber: string | null;
   amountAgorot: number;
@@ -182,7 +185,10 @@ export function ClaimExpenses({
             <li key={e.id} className="flex min-h-14 items-center gap-3 px-4 py-2.5">
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-base font-medium">
-                  {formatDate(e.serviceDate)}
+                  <Link href={`/receipts/${e.id}`} className="text-primary underline-offset-4 hover:underline">
+                    <span className="tabular-nums">#{e.serial}</span> {formatDate(e.serviceDate)}
+                  </Link>
+                  {e.memberName ? <span className="font-normal"> · {e.memberName}</span> : null}
                   {e.receiptNumber ? <span className="font-normal text-muted-foreground"> · קבלה {e.receiptNumber}</span> : null}
                 </span>
                 <span className="text-sm text-muted-foreground">
@@ -193,12 +199,12 @@ export function ClaimExpenses({
               {editable ? (
                 <ConfirmDialog
                   title="להוציא את הקבלה מהבקשה?"
-                  description="הקבלה לא נמחקת. היא תחזור לסל ההגשה החודשי."
+                  description="הקבלה לא נמחקת. היא תחזור ל״מחכה להגשה״."
                   confirmLabel="הוצאה מהבקשה"
                   onConfirm={async () => {
                     const res = await removeExpenseFromClaimAction({ claimId, expenseId: e.id });
                     if (res.ok) {
-                      notify.success("הקבלה חזרה לסל ההגשה");
+                      notify.success("הקבלה חזרה ל״מחכה להגשה״");
                       router.refresh();
                     } else notify.error(res.error);
                   }}

@@ -1,4 +1,4 @@
-import { ArrowLeft, FileText, PackageCheck, Plus, Scale, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ListChecks, ListOrdered, PackageCheck, Plus, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
@@ -10,9 +10,9 @@ const QUICK_ACTIONS: {
   testId?: string;
 }[] = [
   { href: "/receipts/new", label: "הוספת קבלה", icon: Plus, testId: "home-add-receipt" },
-  { href: "/submissions", label: "סל ההגשה של החודש", icon: PackageCheck },
-  { href: "/money/payslips", label: "העלאת תלוש גמלאות", icon: FileText },
-  { href: "/rights", label: "מה מגיע לי?", icon: Scale },
+  { href: "/receipts", label: "מה עשיתי", icon: ListOrdered },
+  { href: "/submissions", label: "מחכה להגשה", icon: PackageCheck },
+  { href: "/tasks", label: "משימות", icon: ListChecks },
 ];
 
 type Props = {

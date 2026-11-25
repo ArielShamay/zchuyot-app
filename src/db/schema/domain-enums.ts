@@ -181,5 +181,6 @@ export const NOTIFICATION_KINDS = [
   "event_deadline",
   "entitlement_deadline",
   "rate_update",
+  "task_due",
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];

@@ -116,7 +116,6 @@ export function ClaimTransitions({ claimId, status, allowed, gapRequired, defaul
   if (!canWrite) return null;
 
   const primaryTarget = PRIMARY[status] && allowed.includes(PRIMARY[status]!) ? PRIMARY[status]! : null;
-  const others = allowed.filter((t) => t !== primaryTarget);
 
   const openDialog = (to: ClaimStatus) => {
     setNote("");
@@ -164,27 +163,6 @@ export function ClaimTransitions({ claimId, status, allowed, gapRequired, defaul
 
   return (
     <>
-      {others.length > 0 ? (
-        <section aria-labelledby="transitions-heading" className="mb-8 flex flex-col gap-3">
-          <h2 id="transitions-heading" className="text-xl font-bold text-brand-ink">
-            עדכון סטטוס
-          </h2>
-          <p className="text-base text-muted-foreground">מה קרה עם הבקשה? אפשר לבחור רק מה שרלוונטי כרגע.</p>
-          <div className="flex flex-wrap gap-2">
-            {others.map((to) => {
-              const u = uiFor(status, to);
-              const Icon = u.icon;
-              return (
-                <Button key={to} variant="outline" onClick={() => openDialog(to)} data-transition={to}>
-                  <Icon aria-hidden="true" />
-                  {u.label}
-                </Button>
-              );
-            })}
-          </div>
-        </section>
-      ) : null}
-
       {primaryTarget && primaryUi && PrimaryIcon ? (
         <StickyActionBar>
           <Button size="lg" onClick={() => openDialog(primaryTarget)} data-transition={primaryTarget} data-primary="true">

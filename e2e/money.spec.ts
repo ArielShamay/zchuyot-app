@@ -11,9 +11,19 @@ test.describe("money", () => {
   test("dashboard shows the six numbers, a breakdown table and the payments list", async ({ page }) => {
     await page.goto("/money");
     await expect(page.getByRole("heading", { level: 1, name: "כסף" })).toBeVisible();
+    // Three main numbers up front; the other three in "עוד נתונים" (open by default only when something needs attention).
     const stats = page.getByTestId("money-stats");
-    for (const label of ["התקבל", "בדרך", "טרם הוגש", "השתתפות עצמית", "פער לא מוסבר", "כסף שנכנס ולא זוהה"]) {
+    for (const label of ["התקבל", "בדרך", "טרם הוגש"]) {
       await expect(stats.getByText(label, { exact: true })).toBeVisible();
+    }
+    for (const label of ["השתתפות עצמית", "פער לא מוסבר", "כסף שנכנס ולא זוהה"]) {
+      await expect(stats.getByText(label, { exact: true })).toHaveCount(0);
+    }
+    const more = page.getByTestId("money-more-stats");
+    if ((await more.getAttribute("open")) === null) await more.locator("summary").click();
+    await expect(more).toHaveAttribute("open");
+    for (const label of ["השתתפות עצמית", "פער לא מוסבר", "כסף שנכנס ולא זוהה"]) {
+      await expect(more.getByText(label, { exact: true })).toBeVisible();
     }
     await expect(page.getByRole("navigation", { name: "בחירת שנה" })).toBeVisible();
     await page.getByRole("radio", { name: "לפי מי שקיבל את השירות" }).check({ force: true });
@@ -61,5 +71,7 @@ test.describe("money", () => {
     await expect(page.getByRole("heading", { level: 1, name: "לוח מענקים" })).toBeVisible();
     const months = page.getByTestId("grant-month");
     if ((await months.count()) > 0) await expect(months).toHaveCount(12);
+    // Without a profile the calendar explains what it is waiting for.
+    else await expect(page.getByText("הלוח מחכה לפרופיל")).toBeVisible();
   });
 });

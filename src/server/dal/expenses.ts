@@ -36,6 +36,8 @@ export type ExpenseFilter = Page & {
   to?: string;
   /** only expenses that are not part of any claim yet */
   unclaimedOnly?: boolean;
+  /** "service" (default): newest receipt date first. "created": most recently entered first. */
+  sort?: "service" | "created";
 };
 
 export async function listExpenses(ctx: TenantContext, f: ExpenseFilter = {}) {
@@ -57,7 +59,41 @@ export async function listExpenses(ctx: TenantContext, f: ExpenseFilter = {}) {
     );
   }
   const { limit, offset } = pageOf(f);
-  return db.select().from(E).where(and(...conds)).orderBy(desc(E.serviceDate), desc(E.createdAt)).limit(limit).offset(offset);
+  const order = f.sort === "created" ? [desc(E.createdAt), desc(E.serial)] : [desc(E.serviceDate), desc(E.createdAt)];
+  return db.select().from(E).where(and(...conds)).orderBy(...order).limit(limit).offset(offset);
+}
+
+export type ExpenseClaimInfo = { claimId: string; status: (typeof schema.claims.$inferSelect)["status"]; receiptCount: number; receivedAgorot: number };
+
+/** For each receipt that is in a claim: the claim, its status, how many receipts it has and how much it received. */
+export async function getExpenseClaimInfo(ctx: TenantContext, expenseIds: string[]): Promise<Map<string, ExpenseClaimInfo>> {
+  const out = new Map<string, ExpenseClaimInfo>();
+  if (expenseIds.length === 0) return out;
+  const CE = schema.claimExpenses;
+  const C = schema.claims;
+  const links = await db
+    .select({ expenseId: CE.expenseId, claimId: C.id, status: C.status })
+    .from(CE)
+    .innerJoin(C, eq(C.id, CE.claimId))
+    .where(and(eq(CE.householdId, ctx.householdId), inArray(CE.expenseId, expenseIds)));
+  const claimIds = [...new Set(links.map((l) => l.claimId))];
+  if (claimIds.length === 0) return out;
+  const [counts, received] = await Promise.all([
+    db
+      .select({ claimId: CE.claimId, n: sql<number>`count(*)`.mapWith(Number) })
+      .from(CE)
+      .where(and(eq(CE.householdId, ctx.householdId), inArray(CE.claimId, claimIds)))
+      .groupBy(CE.claimId),
+    db
+      .select({ claimId: schema.paymentAllocations.claimId, total: sql<number>`coalesce(sum(${schema.paymentAllocations.amountAgorot}),0)`.mapWith(Number) })
+      .from(schema.paymentAllocations)
+      .where(and(eq(schema.paymentAllocations.householdId, ctx.householdId), inArray(schema.paymentAllocations.claimId, claimIds)))
+      .groupBy(schema.paymentAllocations.claimId),
+  ]);
+  const countBy = new Map(counts.map((c) => [c.claimId, c.n]));
+  const recBy = new Map(received.map((r) => [r.claimId, r.total]));
+  for (const l of links) out.set(l.expenseId, { claimId: l.claimId, status: l.status, receiptCount: countBy.get(l.claimId) ?? 1, receivedAgorot: recBy.get(l.claimId) ?? 0 });
+  return out;
 }
 
 export async function getExpense(ctx: TenantContext, id: string) {

@@ -2,6 +2,8 @@
 import { defaultCache } from "@serwist/next/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
 import { Serwist } from "serwist";
+// Relative import (not "@/"): this file is bundled on its own by scripts/build-sw.mjs (esbuild).
+import { APP_NAME } from "./config/app";
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -36,10 +38,10 @@ self.addEventListener("push", (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: "זכויות", body: event.data?.text() ?? "" };
+    data = { title: APP_NAME, body: event.data?.text() ?? "" };
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || "זכויות", {
+    self.registration.showNotification(data.title || APP_NAME, {
       body: data.body || "",
       tag: data.tag,
       icon: "/icons/icon-192.png",

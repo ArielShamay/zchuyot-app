@@ -6,13 +6,13 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { CapMeter, ConfirmDialog, DateInput, DeadlineChip, EntityPicker, FormField, formatDate, notify } from "@/components/shared";
+import { CapMeter, ConfirmDialog, DateInput, DeadlineChip, EntityPicker, FormField, StatusPicker, formatDate, notify } from "@/components/shared";
 import { DocumentUploadButton } from "@/components/features/documents/document-upload";
 import { FormDialog } from "@/components/features/receipts/form-dialog";
 import { NativeSelect } from "@/components/features/receipts/inputs";
 import { areaLabel } from "@/components/features/receipts/labels";
 import type { EntitlementOpt, MemberOpt } from "@/components/features/receipts/types";
-import { createApprovalAction, deleteApprovalAction, updateApprovalAction, type ApprovalFormInput } from "@/server/actions/providers";
+import { createApprovalAction, deleteApprovalAction, setApprovalStatusAction, updateApprovalAction, type ApprovalFormInput } from "@/server/actions/providers";
 
 export type ApprovalView = {
   id: string;
@@ -63,8 +63,18 @@ export function ApprovalsSection({ providerId, approvals, entitlements, members,
                   <p className="text-base font-semibold">{a.entitlementName}</p>
                   <p className="text-sm text-muted-foreground">
                     {a.approvalNumber ? `מספר ${a.approvalNumber}` : "ללא מספר"}
-                    {a.memberName ? ` · ${a.memberName}` : " · כל המשפחה"} · {STATUS_LABEL[a.status]}
+                    {a.memberName ? ` · ${a.memberName}` : " · כל המשפחה"}
                   </p>
+                  <div className="mt-1">
+                    <StatusPicker
+                      value={a.status}
+                      canWrite={canWrite}
+                      options={(Object.keys(STATUS_LABEL) as (keyof typeof STATUS_LABEL)[]).map((v) => ({ value: v, label: STATUS_LABEL[v] }))}
+                      onSelectAction={(status) => setApprovalStatusAction({ id: a.id, status })}
+                    >
+                      <span className="inline-flex min-h-7 items-center rounded-full bg-muted px-3 text-sm font-semibold ring-1 ring-border">{STATUS_LABEL[a.status]}</span>
+                    </StatusPicker>
+                  </div>
                 </div>
                 {a.validUntil && a.status === "active" ? <DeadlineChip date={a.validUntil} now={today} prefix="בתוקף" /> : null}
               </div>

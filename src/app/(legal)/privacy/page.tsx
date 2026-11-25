@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LEGAL_UPDATED, legalContactEmail } from "@/lib/legal";
+import { APP_NAME } from "@/config/app";
 
 export const metadata = { title: "מדיניות פרטיות" };
 export const dynamic = "force-dynamic";
@@ -12,7 +13,7 @@ export default function PrivacyPage() {
       <p className="text-sm text-muted-foreground">עודכן: {LEGAL_UPDATED}</p>
 
       <p>
-        &quot;זכויות&quot; היא מערכת שעוזרת לנכי צה&quot;ל ולמי שמלווה אותם לעקוב אחרי החזרים, תשלומים וזכויות מול אגף השיקום
+        &quot;{APP_NAME}&quot; היא מערכת שעוזרת לנכי צה&quot;ל ולמי שמלווה אותם לעקוב אחרי החזרים, תשלומים וזכויות מול אגף השיקום
         במשרד הביטחון. המערכת אינה של משרד הביטחון ואינה קשורה אליו. המסמך הזה מסביר איזה מידע נשמר, למה, ואיך אפשר לשלוט בו.
       </p>
 

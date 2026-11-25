@@ -1,6 +1,7 @@
 import { asc, eq } from "drizzle-orm";
 import { todayIso, yearOf } from "@/lib/engines";
 import { db, schema, type TenantContext } from "@/server/dal/_shared";
+import { reopenDueSnoozedTasks } from "@/server/dal/tasks";
 import { recomputeExpectedRefunds } from "./expectations";
 import { runNotificationRulesForHousehold } from "./notifications";
 import { cleanupSystemTasks, materializeSystemTasks } from "./system-tasks";
@@ -41,6 +42,8 @@ export async function runDailyJobs(now: Date = new Date(), opts: { householdIds?
       report.notificationsCreated += created;
       report.duplicateTasksRemoved += (await cleanupSystemTasks(ctx)).removed;
       report.tasksCreated += await materializeSystemTasks(ctx, candidates);
+      // snoozed tasks whose date arrived are open again (their reminder fired above)
+      await reopenDueSnoozedTasks(ctx, report.startedFor);
     } catch (e) {
       report.errors.push({ householdId, message: e instanceof Error ? e.message : String(e) });
     }

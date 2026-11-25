@@ -1,4 +1,4 @@
-import { and, eq, gte, inArray, sql } from "drizzle-orm";
+import { and, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import {
   addDays,
   addMonths,
@@ -32,7 +32,7 @@ export async function buildNotificationState(ctx: TenantContext, now: Date, subm
   const year = yearOf(today);
   const sinceMonths = `${monthKey(addMonths(`${month}-01`, -5))}-01`;
 
-  const [providers, expenseMonths, pending, claims, approvals, caps, hhEnts, catalog, usage, inputs] = await Promise.all([
+  const [providers, expenseMonths, pending, claims, approvals, caps, hhEnts, catalog, usage, inputs, openTasks] = await Promise.all([
     listProviders(ctx),
     listProviderExpenseMonths(ctx, sinceMonths),
     listExpenses(ctx, { status: "pending_submission", limit: 1000 }),
@@ -43,6 +43,10 @@ export async function buildNotificationState(ctx: TenantContext, now: Date, subm
     loadCatalogForEngines(),
     loadUsageCodes(ctx),
     loadEngineInputs(ctx),
+    db
+      .select({ id: schema.tasks.id, title: schema.tasks.title, dueOn: schema.tasks.dueOn, status: schema.tasks.status })
+      .from(schema.tasks)
+      .where(and(eq(schema.tasks.householdId, ctx.householdId), eq(schema.tasks.source, "manual"), lte(schema.tasks.dueOn, today))),
   ]);
   const providerName = new Map(providers.map((p) => [p.id, p.name]));
 
@@ -143,6 +147,8 @@ export async function buildNotificationState(ctx: TenantContext, now: Date, subm
     family: inputs.family,
     entitlements: relevant,
     recentRateChanges,
+    // tasks the user created (automatic tasks already come from a notification); a snoozed task whose date arrived counts as open
+    tasks: openTasks.filter((t) => t.status !== "done").map((t) => ({ id: t.id, title: t.title, dueOn: t.dueOn })),
   };
 }
 

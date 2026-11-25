@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { APP_DESCRIPTION, APP_NAME } from "@/config/app";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "זכויות",
-    short_name: "זכויות",
-    description: "מעקב אחר בקשות החזר, תשלומים וזכויות לנכי צה״ל ולמלווים שלהם.",
+    name: APP_NAME,
+    short_name: APP_NAME,
+    description: APP_DESCRIPTION,
     lang: "he",
     dir: "rtl",
     start_url: "/",

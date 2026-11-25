@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { APP_NAME } from "@/config/app";
 
 /** Brand lockup: small navy square + the app name. Decorative icon only. */
 export function BrandMark({ className }: { className?: string }) {
@@ -10,7 +11,7 @@ export function BrandMark({ className }: { className?: string }) {
       <span className="flex size-11 items-center justify-center rounded-[12px] surface-avatar text-brand-navy-foreground">
         <ShieldCheck className="size-6" strokeWidth={1.8} aria-hidden="true" />
       </span>
-      <span className="text-2xl font-bold tracking-wide text-brand-ink">זכויות</span>
+      <span className="text-2xl font-bold tracking-wide text-brand-ink">{APP_NAME}</span>
     </p>
   );
 }

@@ -73,6 +73,16 @@ export async function snoozeTask(ctx: TenantContext, id: string, until: string) 
   return first(row ? [row] : [], "המשימה");
 }
 
+/** Snoozed tasks whose new date has arrived become open again (daily job and when the list is opened). */
+export async function reopenDueSnoozedTasks(ctx: TenantContext, today: string, ex: Executor = db): Promise<number> {
+  const rows = await ex
+    .update(T)
+    .set({ status: "open", updatedAt: new Date() })
+    .where(and(eq(T.householdId, ctx.householdId), eq(T.status, "snoozed"), lte(T.dueOn, today)))
+    .returning({ id: T.id });
+  return rows.length;
+}
+
 export async function deleteTask(ctx: TenantContext, id: string): Promise<void> {
   assertWrite(ctx);
   const del = await db.delete(T).where(and(eq(T.id, id), eq(T.householdId, ctx.householdId))).returning({ id: T.id });

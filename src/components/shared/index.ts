@@ -23,3 +23,4 @@ export * from "./dialogs";
 export * from "./toast";
 export * from "./states";
 export { PageHeader } from "./page-header";
+export * from "./status-picker";

@@ -23,6 +23,8 @@ const IGNORED: Record<string, string> = {
   allocatedByClaim: "internal, explicit householdId",
   applyClaimTransition: "internal, runs inside a checked transaction",
   applyDerivedClaimStatus: "internal, runs inside a checked transaction",
+  setClaimStatusManualTx: "internal, runs inside a checked transaction",
+  inquiryFollowUpKey: "pure",
   acceptInvitation: "global by design: authorised by the secret token + matching e-mail",
   // GLOBAL catalog (no tenant data)
   listEntitlements: "global catalog",
@@ -226,6 +228,11 @@ const cases = (): Record<string, Case> => ({
   getClaimForExpense: async () => (await dal.getClaimForExpense(B, a.expense)) ?? {},
   findDocumentBySha256: async () => (await dal.findDocumentBySha256(B, "a".repeat(64))) ?? {},
   listDocumentsForEntities: () => dal.listDocumentsForEntities(B, "expense", [a.expense]),
+  getExpenseClaimInfo: async () => Object.fromEntries(await dal.getExpenseClaimInfo(B, [a.expense])),
+  setClaimStatusManual: () => dal.setClaimStatusManual(B, a.claim, "paid"),
+  setReceiptStatus: () => dal.setReceiptStatus(B, a.expense, "paid"),
+  submitReceiptsNow: () => dal.submitReceiptsNow(B, [a.expense]),
+  reopenDueSnoozedTasks: () => dal.reopenDueSnoozedTasks(B, "2999-01-01"),
 });
 
 describe("tenant isolation", () => {

@@ -99,6 +99,32 @@ export function formatDate(value: DateLike, style: DateStyle = "numeric"): strin
   return style === "long" ? dfFormat(d, "d בMMMM yyyy", { locale: he }) : dfFormat(d, "dd.MM.yyyy");
 }
 
+const IL_TZ = "Asia/Jerusalem";
+const ilDay = new Intl.DateTimeFormat("en-GB", { timeZone: IL_TZ, day: "2-digit", month: "2-digit", year: "numeric" });
+const ilTime = new Intl.DateTimeFormat("en-GB", { timeZone: IL_TZ, hour: "2-digit", minute: "2-digit", hour12: false });
+
+/** "25.11.2026 · 14:32" in Israel time (independent of the server's time zone). */
+export function formatDateTime(value: Date | string | number): string {
+  const d = value instanceof Date ? value : new Date(value);
+  if (!isValidDate(d)) return "";
+  return `${ilDay.format(d).replace(/\//g, ".")} · ${ilTime.format(d)}`;
+}
+
+/**
+ * True when a stored moment carries a real time of day. Older records (and actions dated in the past) were saved at a
+ * round placeholder hour, whose minutes / seconds / milliseconds are all zero; those show the date only.
+ */
+export function hasRealTime(d: Date): boolean {
+  return !(d.getUTCMinutes() === 0 && d.getUTCSeconds() === 0 && d.getUTCMilliseconds() === 0);
+}
+
+/** Date and time when the time is real, otherwise the date only. */
+export function formatMoment(value: Date | string | number): string {
+  const d = value instanceof Date ? value : new Date(value);
+  if (!isValidDate(d)) return "";
+  return hasRealTime(d) ? formatDateTime(d) : ilDay.format(d).replace(/\//g, ".");
+}
+
 /** "ספטמבר 2026". Accepts a Date or "2026-09". */
 export function formatMonth(value: DateLike): string {
   const d = toDate(value);

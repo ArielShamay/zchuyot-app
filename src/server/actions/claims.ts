@@ -10,10 +10,13 @@ import {
   deleteClaim,
   removeExpenseFromClaim,
   resubmitClaim,
+  setClaimStatusManual,
+  setReceiptStatus,
   transitionClaim,
   updateClaim,
 } from "@/server/dal";
 import { runAction } from "@/server/dal/errors";
+import { momentForDay } from "@/lib/engines";
 import { recomputeExpectedRefunds } from "@/server/services/expectations";
 import { requireSession } from "@/server/session";
 
@@ -71,7 +74,7 @@ export async function transitionClaimAction(input: z.input<typeof transitionSche
       gapNote: d.gapNote || undefined,
       channel: d.channel,
       modReferenceNumber: d.modReferenceNumber || undefined,
-      at: d.on ? new Date(`${d.on}T12:00:00`) : undefined,
+      at: d.on ? momentForDay(d.on) : undefined,
     });
     // Rejected claims release their expenses from annual caps / quotas (and an appeal takes them back).
     if (d.to === "rejected" || d.to === "appealed" || d.to === "submitted") await recomputeExpectedRefunds(tenant);
@@ -159,6 +162,60 @@ export async function addClaimPaymentAction(input: unknown): Promise<ActionResul
     refresh(d.claimId);
     revalidatePath("/money");
     return ok({ status: "ok" });
+  });
+}
+
+const manualSchema = z.object({
+  to: z.enum(CLAIM_STATUS),
+  note: z.string().trim().max(1000).optional(),
+  /** partially_paid: total received so far, in agorot. */
+  receivedAgorot: z.number().int().min(0).max(100_000_000_00).optional(),
+});
+
+function refreshAfterStatus(claimId: string | null) {
+  if (claimId) refresh(claimId);
+  else {
+    revalidatePath("/claims");
+    revalidatePath("/submissions");
+  }
+  revalidatePath("/receipts");
+  revalidatePath("/money");
+  revalidatePath("/");
+}
+
+/** Click the status, pick any other one: no transition table, side effects still apply. */
+export async function setClaimStatusAction(input: { claimId: string } & z.input<typeof manualSchema>): Promise<ActionResult<{ status: string }>> {
+  const parsed = manualSchema.extend({ claimId: z.uuid() }).safeParse(input);
+  if (!parsed.success) return fail(BAD_INPUT);
+  const d = parsed.data;
+  const { tenant } = await requireSession();
+  return runAction(async () => {
+    const row = await setClaimStatusManual(tenant, d.claimId, d.to, { note: d.note || null, receivedAgorot: d.receivedAgorot ?? null });
+    if (d.to === "rejected" || d.to === "appealed" || d.to === "submitted") await recomputeExpectedRefunds(tenant);
+    refreshAfterStatus(d.claimId);
+    return ok({ status: row.status });
+  });
+}
+
+const RECEIPT_TARGETS = [...CLAIM_STATUS, "pending_submission", "not_for_submission"] as const;
+
+/** Status of one receipt (see setReceiptStatus in the DAL for what each choice does). */
+export async function setReceiptStatusAction(input: {
+  expenseId: string;
+  to: (typeof RECEIPT_TARGETS)[number];
+  note?: string;
+  receivedAgorot?: number;
+}): Promise<ActionResult<{ claimId: string | null }>> {
+  const parsed = manualSchema.omit({ to: true }).extend({ expenseId: z.uuid(), to: z.enum(RECEIPT_TARGETS) }).safeParse(input);
+  if (!parsed.success) return fail(BAD_INPUT);
+  const d = parsed.data;
+  const { tenant } = await requireSession();
+  return runAction(async () => {
+    const res = await setReceiptStatus(tenant, d.expenseId, d.to, { note: d.note || null, receivedAgorot: d.receivedAgorot ?? null });
+    await recomputeExpectedRefunds(tenant);
+    refreshAfterStatus(res.claimId);
+    revalidatePath(`/receipts/${d.expenseId}`);
+    return ok(res);
   });
 }
 

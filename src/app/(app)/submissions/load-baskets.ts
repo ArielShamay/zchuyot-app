@@ -1,7 +1,7 @@
 import { formatDate, formatMoney, formatReceipts, formatSessions } from "@/components/shared/format";
 import { periodText, type ClaimChannel } from "@/components/features/claims/labels";
 import type { BasketView } from "@/components/features/submissions/types";
-import { getEntitlementWithCitationsById, listDocumentsForEntities, listExpensesByIds, previewMonthlyBaskets } from "@/server/dal";
+import { getEntitlementWithCitationsById, listDocumentsForEntities, listExpensesByIds, listFamilyMembers, previewMonthlyBaskets } from "@/server/dal";
 import type { TenantContext } from "@/lib/tenant";
 
 const CHANNEL_HE: Record<string, string> = {
@@ -33,7 +33,12 @@ export async function loadBaskets(ctx: TenantContext): Promise<BasketView[]> {
   if (baskets.length === 0) return [];
 
   const expenseIds = [...new Set(baskets.flatMap((b) => b.expenseIds))];
-  const [expenses, docs] = await Promise.all([listExpensesByIds(ctx, expenseIds), listDocumentsForEntities(ctx, "expense", expenseIds)]);
+  const [expenses, docs, members] = await Promise.all([
+    listExpensesByIds(ctx, expenseIds),
+    listDocumentsForEntities(ctx, "expense", expenseIds),
+    listFamilyMembers(ctx, { includeInactive: true }),
+  ]);
+  const memberName = new Map(members.map((m) => [m.id, m.name]));
   const expenseById = new Map(expenses.map((e) => [e.id, e]));
   const docsByExpense = new Map<string, typeof docs>();
   for (const d of docs) {
@@ -59,6 +64,9 @@ export async function loadBaskets(ctx: TenantContext): Promise<BasketView[]> {
         const mergeable = files.filter((f) => MERGEABLE.has(f.mime)).length;
         return {
           id: e.id,
+          serial: e.serial,
+          memberName: memberName.get(e.familyMemberId) ?? null,
+          createdAt: e.createdAt.toISOString(),
           serviceDate: e.serviceDate,
           receiptNumber: e.receiptNumber,
           amountAgorot: e.amountPaidAgorot,

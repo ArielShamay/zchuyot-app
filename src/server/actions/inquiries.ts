@@ -5,6 +5,7 @@ import { z } from "zod";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
 import { createInquiry, deleteInquiry, updateInquiry } from "@/server/dal";
 import { runAction } from "@/server/dal/errors";
+import { momentForDay } from "@/lib/engines";
 import { requireSession } from "@/server/session";
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
@@ -20,7 +21,8 @@ const schema = z.object({
 });
 
 function refresh(claimId: string | null) {
-  revalidatePath("/inquiries");
+  revalidatePath("/tasks");
+  revalidatePath("/");
   if (claimId) revalidatePath(`/claims/${claimId}`);
 }
 
@@ -35,7 +37,7 @@ export async function saveInquiryAction(input: z.input<typeof schema>): Promise<
       claimId: d.claimId,
       topic: d.topic,
       channel: d.channel,
-      occurredAt: new Date(`${d.on}T12:00:00`),
+      occurredAt: momentForDay(d.on),
       contactName: d.contactName || null,
       summary: d.summary || null,
       followUpOn: d.followUpOn,

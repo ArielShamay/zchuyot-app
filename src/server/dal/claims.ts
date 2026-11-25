@@ -374,3 +374,163 @@ export async function applyDerivedClaimStatus(tx: Tx, ctx: TenantContext, claimI
   if (!derived) return null;
   return applyClaimTransition(tx, ctx, claimId, derived.status, { note: derived.reasonHe, at }, true);
 }
+
+/* ------------------------------------------------------------------------------------------------
+ * Manual status changes ("click the status and pick another one"), requested by the product owner.
+ * Unlike transitionClaim these ignore the TRANSITIONS table: any status can be picked from any status.
+ * Side effects (events, system tasks, receipt statuses) still run through applyClaimTransition.
+ * --------------------------------------------------------------------------------------------- */
+
+const P = schema.payments;
+const PAID_LIKE: readonly ClaimStatus[] = ["paid", "partially_paid"];
+/** Leaving a paid status for one of these keeps the money (closing a paid claim is not "the money never came"). */
+const KEEPS_MONEY: readonly ClaimStatus[] = ["paid", "partially_paid", "closed"];
+
+export type ManualStatusOptions = {
+  note?: string | null;
+  /** partially_paid: how much has been received in total (agorot). */
+  receivedAgorot?: number | null;
+  modReferenceNumber?: string | null;
+  channel?: ClaimRow["channel"];
+  at?: Date;
+};
+
+/** Deletes the payments that were created automatically by a manual "paid" mark on this claim. */
+async function deleteAutoPayments(tx: Tx, ctx: TenantContext, claimId: string): Promise<void> {
+  const rows = await tx
+    .select({ paymentId: PA.paymentId })
+    .from(PA)
+    .innerJoin(P, eq(P.id, PA.paymentId))
+    .where(and(eq(PA.claimId, claimId), eq(PA.householdId, ctx.householdId), eq(P.fromStatusChange, true)));
+  const ids = [...new Set(rows.map((r) => r.paymentId))];
+  if (ids.length === 0) return;
+  await tx.delete(P).where(and(eq(P.householdId, ctx.householdId), inArray(P.id, ids)));
+  await audit(tx, ctx, "delete", "payment", claimId, { autoPaymentIds: ids }, null);
+}
+
+async function addAutoPayment(tx: Tx, ctx: TenantContext, claimId: string, amountAgorot: number, at: Date): Promise<void> {
+  if (!(amountAgorot > 0)) return;
+  const [payment] = await tx
+    .insert(P)
+    .values({
+      householdId: ctx.householdId,
+      receivedOn: todayIso(at),
+      amountAgorot,
+      source: "payslip",
+      description: "סומן ידנית: הכסף התקבל",
+      fromStatusChange: true,
+    })
+    .returning();
+  await tx.insert(PA).values({ householdId: ctx.householdId, paymentId: payment.id, claimId, amountAgorot });
+  await audit(tx, ctx, "create", "payment", payment.id, null, { ...payment, claimId });
+}
+
+export async function setClaimStatusManualTx(tx: Tx, ctx: TenantContext, claimId: string, to: ClaimStatus, opts: ManualStatusOptions = {}): Promise<ClaimRow> {
+  const at = opts.at ?? new Date();
+  const before = first(await tx.select().from(C).where(and(eq(C.id, claimId), eq(C.householdId, ctx.householdId))).limit(1), "הבקשה");
+  const count = (await expenseCounts(tx, ctx.householdId, [claimId])).get(claimId) ?? 0;
+  if ((to === "ready" || to === "submitted") && count < 1) throw invalid("כדי להגיש צריך לצרף לבקשה לפחות קבלה אחת.");
+
+  if (to === "partially_paid" || (PAID_LIKE.includes(before.status) && !KEEPS_MONEY.includes(to))) {
+    await deleteAutoPayments(tx, ctx, claimId);
+  }
+  if (to === "paid") {
+    const received = (await allocatedByClaim(tx, ctx.householdId, [claimId])).get(claimId) ?? 0;
+    const target = before.expectedAgorot ?? before.requestedAgorot;
+    await addAutoPayment(tx, ctx, claimId, target - received, at);
+  } else if (to === "partially_paid" && opts.receivedAgorot != null) {
+    const real = (await allocatedByClaim(tx, ctx.householdId, [claimId])).get(claimId) ?? 0;
+    await addAutoPayment(tx, ctx, claimId, opts.receivedAgorot - real, at);
+  }
+
+  const details = { channel: opts.channel ?? undefined, modReferenceNumber: opts.modReferenceNumber || undefined };
+  if (before.status === to) {
+    // Same status (e.g. a new partial amount): no new event, only the money / details change.
+    const [row] = await tx
+      .update(C)
+      .set({ ...defined(details), updatedAt: new Date() })
+      .where(and(eq(C.id, claimId), eq(C.householdId, ctx.householdId)))
+      .returning();
+    return row;
+  }
+  // A claim that was never submitted gets a "submitted" step first, so it has a submission date.
+  if ((before.status === "draft" || before.status === "ready") && !["draft", "ready", "submitted", "closed"].includes(to)) {
+    await applyClaimTransition(tx, ctx, claimId, "submitted", { at, ...details }, true);
+  }
+  return applyClaimTransition(tx, ctx, claimId, to, { note: opts.note?.trim() || "עודכן ידנית", at, ...details }, true);
+}
+
+/** "Pick any status": see setClaimStatusManualTx. */
+export async function setClaimStatusManual(ctx: TenantContext, claimId: string, to: ClaimStatus, opts: ManualStatusOptions = {}) {
+  assertWrite(ctx);
+  return db.transaction((tx) => setClaimStatusManualTx(tx, ctx, claimId, to, opts));
+}
+
+export type ReceiptStatusTarget = ClaimStatus | "pending_submission" | "not_for_submission";
+
+/**
+ * Manual status of ONE receipt (the combined status the user sees):
+ * - receipt in a claim + claim status: changes that claim (all of its receipts);
+ * - receipt in a claim + "pending" / "not for submission": takes the receipt out of the claim (an emptied claim is deleted);
+ * - free receipt + claim status: a claim is created for this receipt and moved to that status;
+ * - free receipt + "pending" / "not for submission": only the receipt status changes.
+ * Returns the claim id when the receipt ends up in a claim.
+ */
+export async function setReceiptStatus(ctx: TenantContext, expenseId: string, to: ReceiptStatusTarget, opts: ManualStatusOptions = {}): Promise<{ claimId: string | null }> {
+  assertWrite(ctx);
+  const at = opts.at ?? new Date();
+  return db.transaction(async (tx) => {
+    const exp = first(await tx.select().from(E).where(and(eq(E.id, expenseId), eq(E.householdId, ctx.householdId))).limit(1), "הקבלה");
+    const link = (await tx.select({ claimId: CE.claimId }).from(CE).where(and(eq(CE.expenseId, expenseId), eq(CE.householdId, ctx.householdId))).limit(1))[0];
+    if (to === "pending_submission" || to === "not_for_submission") {
+      if (link) {
+        await tx.delete(CE).where(and(eq(CE.expenseId, expenseId), eq(CE.householdId, ctx.householdId)));
+        const left = (await expenseCounts(tx, ctx.householdId, [link.claimId])).get(link.claimId) ?? 0;
+        if (left === 0) {
+          await deleteAutoPayments(tx, ctx, link.claimId);
+          await tx.delete(C).where(and(eq(C.id, link.claimId), eq(C.householdId, ctx.householdId)));
+          await audit(tx, ctx, "delete", "claim", link.claimId, { reason: "last receipt removed manually" }, null);
+        } else {
+          await recomputeClaimTotals(tx, ctx.householdId, link.claimId);
+        }
+      }
+      await tx.update(E).set({ status: to, updatedAt: new Date() }).where(and(eq(E.id, expenseId), eq(E.householdId, ctx.householdId)));
+      await audit(tx, ctx, "status", "expense", expenseId, { status: exp.status }, { status: to });
+      return { claimId: null };
+    }
+    let claimId = link?.claimId;
+    if (!claimId) {
+      if (exp.status !== "pending_submission") {
+        await tx.update(E).set({ status: "pending_submission" }).where(and(eq(E.id, expenseId), eq(E.householdId, ctx.householdId)));
+      }
+      const claim = await createClaimFromExpensesTx(tx, ctx, [expenseId], { now: at });
+      claimId = claim.id;
+    }
+    await setClaimStatusManualTx(tx, ctx, claimId, to, { ...opts, at });
+    return { claimId };
+  });
+}
+
+/**
+ * "Already submitted on the Ministry site": one claim for the given new receipts, moved straight to "submitted"
+ * with the real time. Used by the add-receipt form.
+ */
+export async function submitReceiptsNow(
+  ctx: TenantContext,
+  expenseIds: string[],
+  opts: { modReferenceNumber?: string | null; channel?: ClaimRow["channel"]; at?: Date } = {},
+): Promise<ClaimRow> {
+  assertWrite(ctx);
+  const at = opts.at ?? new Date();
+  return db.transaction(async (tx) => {
+    const claim = await createClaimFromExpensesTx(tx, ctx, expenseIds, { now: at });
+    return applyClaimTransition(
+      tx,
+      ctx,
+      claim.id,
+      "submitted",
+      { at, channel: opts.channel ?? "personal_area", modReferenceNumber: opts.modReferenceNumber || undefined, note: "נרשמה כבקשה שכבר הוגשה" },
+      true,
+    );
+  });
+}
