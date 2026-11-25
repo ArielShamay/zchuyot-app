@@ -18,7 +18,8 @@ import { ClaimDetailsEditor, ClaimExpenses, DeleteClaimButton } from "@/componen
 import { AddClaimPayment, ResubmitClaimButton } from "@/components/features/claims/claim-actions";
 import { ClaimTransitions } from "@/components/features/claims/claim-transitions";
 import { CopyButton } from "@/components/features/claims/copy-button";
-import { AWAITING_MONEY, ClaimStatusPicker, MoneyReceivedButton } from "@/components/features/claims/status-pickers";
+import { ClaimStatusPicker, MoneyReceivedButton } from "@/components/features/claims/status-pickers";
+import { AWAITING_MONEY } from "@/lib/engines/claim-state-machine";
 import {
   CLAIM_CHANNEL_LABEL,
   GAP_REASON_LABEL,

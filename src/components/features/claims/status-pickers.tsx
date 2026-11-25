@@ -102,9 +102,6 @@ export function ReceiptStatusPicker({ expenseId, expenseStatus, claimStatus, cla
   );
 }
 
-/** Statuses in which the money is still on its way, so "the money arrived" makes sense. */
-export const AWAITING_MONEY: ClaimStatus[] = ["submitted", "in_review", "needs_completion", "approved", "partially_paid", "appealed"];
-
 /** One click: "the money arrived" (marks the claim paid; the amount is recorded automatically). */
 export function MoneyReceivedButton({ claimId, expenseId, size = "lg" }: { claimId?: string; expenseId?: string; size?: "default" | "lg" }) {
   const router = useRouter();
