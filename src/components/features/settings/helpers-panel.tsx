@@ -6,6 +6,7 @@ import { useState, useTransition } from "react";
 import { ConfirmDialog, FormField, notify, PageSection } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { APP_NAME } from "@/config/app";
 import { CopyButton } from "@/components/features/claims/copy-button";
 import { changeMemberRoleAction, inviteHelperAction, removeMemberAction, revokeInvitationAction } from "@/server/actions/helpers";
 
@@ -81,7 +82,7 @@ function InviteForm({ linkOnly }: { linkOnly: boolean }) {
             <CopyButton text={fallbackLink} label="העתקת הקישור" />
             <Button asChild variant="outline">
               <a
-                href={`https://wa.me/?text=${encodeURIComponent(`הזמנה להצטרף כמלווה במערכת "זכויות": ${fallbackLink}`)}`}
+                href={`https://wa.me/?text=${encodeURIComponent(`הזמנה להצטרף כמלווה במערכת "${APP_NAME}": ${fallbackLink}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
               >

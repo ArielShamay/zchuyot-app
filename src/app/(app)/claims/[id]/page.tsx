@@ -40,6 +40,7 @@ import {
   getEntitlementById,
   getResubmissionLinks,
   listExpenses,
+  listFamilyMembers,
   listInquiries,
   listOfficialContacts,
 } from "@/server/dal";
@@ -86,7 +87,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
   const write = canWrite(tenant);
   const editable = EDITABLE.includes(status);
 
-  const [entitlement, inquiries, tasks, contacts, pending, links] = await Promise.all([
+  const [entitlement, inquiries, tasks, contacts, pending, links, members] = await Promise.all([
     claim.entitlementId ? getEntitlementById(claim.entitlementId) : Promise.resolve(null),
     listInquiries(tenant, { claimId: id, limit: 100 }),
     loadRelatedTasks(tenant, "claim", id),
@@ -95,7 +96,9 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
       ? listExpenses(tenant, { status: "pending_submission", unclaimedOnly: true, providerId: claim.providerId, limit: 200 })
       : Promise.resolve([]),
     getResubmissionLinks(tenant, id),
+    listFamilyMembers(tenant, { includeInactive: true }),
   ]);
+  const memberName = new Map(members.map((m) => [m.id, m.name]));
 
   const title = [data.providerName ?? "בקשה להחזר", periodText(claim.periodLabel)].filter(Boolean).join(" · ");
 
@@ -183,6 +186,8 @@ export default async function ClaimPage({ params }: { params: Promise<{ id: stri
   const channel = (claim.channel ?? null) as ClaimChannel | null;
   const toRow = (e: (typeof expenses)[number]) => ({
     id: e.id,
+    serial: e.serial,
+    memberName: memberName.get(e.familyMemberId) ?? null,
     serviceDate: e.serviceDate,
     receiptNumber: e.receiptNumber,
     amountAgorot: e.amountPaidAgorot,

@@ -13,7 +13,7 @@ export default async function Page() {
   const data = await loadReceiptFormData(tenant);
   return (
     <>
-      <PageHeader title="הוספת קבלה" description="צילום או העלאת קבלה, בדיקה מהירה של הפרטים ושמירה במסך אחד." />
+      <PageHeader title="הוספת קבלה" description="רישום בקשה להחזר: מה, עבור מי, ספק, תאריך וסכום. צירוף הקבלה לא חובה." />
       <NewReceiptFlow data={data} today={todayIso(new Date())} canWrite={canWrite(tenant)} />
     </>
   );

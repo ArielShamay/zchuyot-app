@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { APP_NAME } from "@/config/app";
 
 export type MailMessage = { to: string; subject: string; text: string; html?: string };
 
@@ -53,7 +54,7 @@ async function sendSmtp(msg: MailMessage): Promise<MailResult> {
       : undefined,
   });
   const info = await transport.sendMail({
-    from: process.env.SMTP_FROM ?? "זכויות <no-reply@zchuyot.local>",
+    from: process.env.SMTP_FROM ?? `${APP_NAME} <no-reply@zchuyot.local>`,
     to: msg.to,
     subject: msg.subject,
     text: msg.text,

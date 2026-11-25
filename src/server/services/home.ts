@@ -48,7 +48,7 @@ export async function getWhatNeedsMeNow(ctx: TenantContext, now: Date = new Date
     const id = claimTaskIdentity(t.systemKey);
     if (t.systemKey && (covered.has(t.systemKey) || (id && covered.has(claimTaskKey(id.claimId, id.reason))))) continue;
     const claimId = t.relatedType === "claim" && t.relatedId ? t.relatedId : id?.claimId;
-    actions.push({ id: `task:${t.id}`, kind: "task", titleHe: t.title, bodyHe: t.description ?? "", link: claimId ? `/claims/${claimId}` : t.relatedType === "provider" && t.relatedId ? `/providers/${t.relatedId}` : "/tasks", key: t.systemKey ?? undefined, priority: t.priority === "high" || (t.dueOn !== null && t.dueOn < today) ? "high" : "normal", dueOn: t.dueOn });
+    actions.push({ id: `task:${t.id}`, kind: "task", titleHe: t.title, bodyHe: t.description ?? "", link: claimId ? `/claims/${claimId}` : t.relatedType === "provider" && t.relatedId ? `/providers/${t.relatedId}` : t.relatedType === "expense" && t.relatedId ? `/receipts/${t.relatedId}` : "/tasks", key: t.systemKey ?? undefined, priority: t.priority === "high" || (t.dueOn !== null && t.dueOn < today) ? "high" : "normal", dueOn: t.dueOn });
   }
   const unidentified = unallocated.reduce((s, p) => s + p.unallocatedAgorot, 0);
   if (unidentified > 0) {

@@ -5,29 +5,27 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { DateInput, FormField, notify } from "@/components/shared";
+import { FormField, notify } from "@/components/shared";
 import { saveProfileAction, type ProfileFormValues } from "@/server/actions/profile";
 
 export type ProfileInitial = {
   disabilityPercent: number | null;
   special100plus: boolean;
   injuryTypes: string[];
-  recognizedAt: string | null;
   recognizedBefore1996: boolean;
   benefitTypes: string[];
-  isSingleParent: boolean;
-  district: string | null;
+  /** Stored but no longer edited here (not used for eligibility). Never sent on save, so stored values stay. */
+  recognizedAt?: string | null;
+  isSingleParent?: boolean;
+  district?: string | null;
 };
 
 export const EMPTY_PROFILE: ProfileInitial = {
   disabilityPercent: null,
   special100plus: false,
   injuryTypes: [],
-  recognizedAt: null,
   recognizedBefore1996: false,
   benefitTypes: [],
-  isSingleParent: false,
-  district: null,
 };
 
 const INJURIES: { value: string; label: string }[] = [
@@ -92,11 +90,8 @@ export function ProfileForm({ initial, submitLabel = "שמירה", onSaved }: Pr
       disabilityPercent: percentNum,
       special100plus: v.special100plus,
       injuryTypes: v.injuryTypes as ProfileFormValues["injuryTypes"],
-      recognizedAt: v.recognizedAt || null,
       recognizedBefore1996: v.recognizedBefore1996,
       benefitTypes: v.benefitTypes as ProfileFormValues["benefitTypes"],
-      isSingleParent: v.isSingleParent,
-      district: v.district?.trim() ? v.district.trim() : null,
     };
     startTransition(async () => {
       const res = await saveProfileAction(payload);
@@ -134,12 +129,7 @@ export function ProfileForm({ initial, submitLabel = "שמירה", onSaved }: Pr
         </div>
       </FormField>
 
-      <div className="flex flex-col gap-2">
-        <FormField label="תאריך ההכרה" showOptional>
-          {(p) => <DateInput {...p} value={v.recognizedAt ?? ""} onValueChange={(iso) => setV({ ...v, recognizedAt: iso || null })} max="2100-01-01" />}
-        </FormField>
-        <CheckRow checked={v.recognizedBefore1996} onChange={(c) => setV({ ...v, recognizedBefore1996: c })} label="הוכרתי לפני 1996" hint="חלק מהזכויות תלויות בזה." />
-      </div>
+      <CheckRow checked={v.recognizedBefore1996} onChange={(c) => setV({ ...v, recognizedBefore1996: c })} label="הוכרתי לפני 1996" hint="חלק מהזכויות תלויות בזה." />
 
       <FormField label="איזה תשלום חודשי אני מקבל" description="אפשר לבחור כמה. אם לא בטוחים, אפשר לדלג." group showOptional>
         <div className="flex flex-col">
@@ -147,12 +137,6 @@ export function ProfileForm({ initial, submitLabel = "שמירה", onSaved }: Pr
             <CheckRow key={b.value} checked={v.benefitTypes.includes(b.value)} onChange={(c) => setV({ ...v, benefitTypes: toggle(v.benefitTypes, b.value, c) })} label={b.label} hint={b.plain} />
           ))}
         </div>
-      </FormField>
-
-      <CheckRow checked={v.isSingleParent} onChange={(c) => setV({ ...v, isSingleParent: c })} label="הורה יחידני" />
-
-      <FormField label="מחוז" showOptional>
-        {(p) => <Input {...p} className="max-w-72" autoComplete="off" value={v.district ?? ""} onChange={(e) => setV({ ...v, district: e.target.value })} />}
       </FormField>
 
       {error ? (

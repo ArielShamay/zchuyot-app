@@ -1,4 +1,5 @@
 import { sendMail, type MailMessage } from "@/server/email";
+import { APP_NAME } from "@/config/app";
 import type { ChannelResult, NotificationChannel, NotificationPayload, Recipient } from "./types";
 
 const escapeHtml = (s: string) =>
@@ -20,7 +21,7 @@ export function renderNotificationEmail(n: NotificationPayload, opts: { baseUrl?
   const soft = n.severity === "attention" ? "#fffaf0" : "#f4f8fc";
   const subject = n.title;
 
-  const text = [n.title, "", n.body, ...(link ? ["", `לפתיחה באפליקציה: ${link}`] : []), "", "קיבלת את המייל הזה מ״זכויות״. אפשר לשנות את ההתראות בהגדרות."].join("\n");
+  const text = [n.title, "", n.body, ...(link ? ["", `לפתיחה באפליקציה: ${link}`] : []), "", `קיבלת את המייל הזה מ״${APP_NAME}״. אפשר לשנות את ההתראות בהגדרות.`].join("\n");
 
   const button = link
     ? `<p style="margin:24px 0 0"><a href="${escapeHtml(link)}" style="display:inline-block;min-height:48px;line-height:48px;padding:0 28px;background:${accent};color:#ffffff;text-decoration:none;border-radius:10px;font-size:17px">לפתיחה באפליקציה</a></p>`
@@ -36,7 +37,7 @@ export function renderNotificationEmail(n: NotificationPayload, opts: { baseUrl?
       <p style="margin:0;font-size:17px;line-height:1.7;color:#323f4b">${escapeHtml(n.body).replace(/\n/g, "<br>")}</p>
       ${button}
     </div>
-    <p style="margin:16px 8px 0;font-size:14px;line-height:1.6;color:#52606d">קיבלת את המייל הזה מ״זכויות״. אפשר לשנות את ההתראות בהגדרות.</p>
+    <p style="margin:16px 8px 0;font-size:14px;line-height:1.6;color:#52606d">קיבלת את המייל הזה מ״${escapeHtml(APP_NAME)}״. אפשר לשנות את ההתראות בהגדרות.</p>
   </div>
 </body>
 </html>`;

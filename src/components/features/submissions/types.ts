@@ -3,6 +3,11 @@ import type { ClaimChannel } from "@/components/features/claims/labels";
 /** Serializable view of one monthly basket (provider + entitlement + month). Built on the server. */
 export type BasketReceipt = {
   id: string;
+  /** running number per household (#12) */
+  serial: number;
+  memberName: string | null;
+  /** ISO timestamp of when the receipt was entered */
+  createdAt: string;
   serviceDate: string;
   receiptNumber: string | null;
   amountAgorot: number;

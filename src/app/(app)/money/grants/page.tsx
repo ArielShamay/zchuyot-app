@@ -3,6 +3,8 @@ import Link from "next/link";
 import { loadGrantCalendar, type GrantCell } from "@/components/features/money/grants-data";
 import { MONTH_NAMES_HE } from "@/components/features/rights/labels";
 import { EmptyState, Money, PageHeader, PageSection, SourceCitation, UnknownAmount } from "@/components/shared";
+import { Button } from "@/components/ui/button";
+import { getEligibilityProfile } from "@/server/dal";
 import { requireSession } from "@/server/session";
 
 export const metadata = { title: "לוח מענקים" };
@@ -35,6 +37,24 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ y
   const sp = await searchParams;
   const thisYear = new Date().getFullYear();
   const year = sp.year && /^\d{4}$/.test(sp.year) ? Math.min(Math.max(Number(sp.year), 2000), thisYear + 1) : thisYear;
+  const profile = await getEligibilityProfile(tenant);
+  if (!profile) {
+    return (
+      <>
+        <PageHeader title="לוח מענקים" description="מענקים שמגיעים אוטומטית בתלוש, לפי הפרופיל שלך." />
+        <EmptyState
+          icon={CalendarDays}
+          title="הלוח מחכה לפרופיל"
+          description="כדי לדעת אילו מענקים צפויים לך ומתי, צריך קודם למלא כמה פרטים בפרופיל. זה לוקח כמה דקות, והכול אופציונלי."
+          action={
+            <Button asChild size="lg">
+              <Link href="/onboarding">למילוי הפרופיל</Link>
+            </Button>
+          }
+        />
+      </>
+    );
+  }
   const { months, sources } = await loadGrantCalendar(tenant, year);
   const any = months.some((m) => m.grants.length > 0);
 

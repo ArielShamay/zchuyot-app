@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, Plus, Trash2, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
@@ -99,24 +99,41 @@ export function OnboardingWizard({ profile, members: initialMembers, providers: 
       ) : null}
 
       {step === 4 ? (
-        <section aria-labelledby="ob-h" className="flex flex-col items-center gap-4 rounded-[12px] bg-card p-8 text-center ring-1 ring-border">
-          <h2 id="ob-h" className="text-xl font-bold text-brand-ink md:text-2xl">
-            מוכנים
-          </h2>
-          {count !== null && count > 0 ? (
-            <p className="text-lg" data-testid="onboarding-found">
-              מצאנו {count === 1 ? "זכות אחת" : `${count} זכויות`} שאולי רלוונטיות עבורך.
-            </p>
-          ) : (
-            <p className="text-lg text-muted-foreground">אפשר לראות את כל הזכויות במפה, ולסמן מה כבר מנוצל.</p>
-          )}
-          <Button asChild size="lg" className="w-full sm:w-auto">
-            <Link href="/rights">לצפייה בזכויות</Link>
-          </Button>
-          <Button asChild variant="ghost">
-            <Link href="/">לדף הבית</Link>
-          </Button>
-        </section>
+        <div className="flex flex-col gap-4">
+          <section aria-labelledby="ob-h" className="flex flex-col items-center gap-4 rounded-[12px] bg-card p-8 text-center ring-1 ring-border">
+            <h2 id="ob-h" className="text-xl font-bold text-brand-ink md:text-2xl">
+              מוכנים
+            </h2>
+            {count !== null && count > 0 ? (
+              <p className="text-lg" data-testid="onboarding-found">
+                מצאנו {count === 1 ? "זכות אחת" : `${count} זכויות`} שאולי רלוונטיות עבורך.
+              </p>
+            ) : (
+              <p className="text-lg text-muted-foreground">אפשר לראות את כל הזכויות במפה, ולסמן מה כבר מנוצל.</p>
+            )}
+            <Button asChild size="lg" className="w-full sm:w-auto">
+              <Link href="/rights">לצפייה בזכויות</Link>
+            </Button>
+            <Button asChild variant="ghost">
+              <Link href="/">לדף הבית</Link>
+            </Button>
+          </section>
+
+          <section aria-labelledby="ob-share-h" className="flex flex-col gap-3 rounded-[12px] bg-card p-5 ring-1 ring-border sm:flex-row sm:items-center" data-testid="onboarding-share">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl surface-accent text-primary">
+              <UsersRound className="size-6" aria-hidden="true" />
+            </span>
+            <div className="flex flex-1 flex-col gap-1">
+              <h3 id="ob-share-h" className="text-lg font-bold text-brand-ink">
+                לשתף עם בן/בת הזוג?
+              </h3>
+              <p className="text-base text-muted-foreground">אפשר להזמין בן משפחה או מלווה לראות ולעדכן יחד איתך.</p>
+            </div>
+            <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+              <Link href="/settings/helpers">להזמנה</Link>
+            </Button>
+          </section>
+        </div>
       ) : null}
     </div>
   );

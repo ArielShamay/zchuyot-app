@@ -5,6 +5,7 @@ import { BottomNav } from "./bottom-nav";
 import { Sidebar } from "./sidebar";
 import { DevAdminBanner } from "./dev-admin-banner";
 import { NotificationBell } from "@/components/features/notifications/notification-bell";
+import { APP_NAME } from "@/config/app";
 
 type Props = {
   children: ReactNode;
@@ -35,7 +36,7 @@ export function AppShell({ children, userName, roleLabel, showAdmin, devAdmin }:
               <span className="flex size-[34px] items-center justify-center rounded-[10px] surface-avatar text-brand-navy-foreground">
                 <ShieldCheck className="size-5" strokeWidth={2} aria-hidden="true" />
               </span>
-              זכויות
+              {APP_NAME}
             </Link>
             <form
               action="/rights"

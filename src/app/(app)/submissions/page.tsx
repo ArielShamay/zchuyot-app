@@ -7,7 +7,7 @@ import { todayIso } from "@/lib/engines";
 import { requireSession } from "@/server/session";
 import { loadBaskets } from "./load-baskets";
 
-export const metadata = { title: "סל הגשה חודשי" };
+export const metadata = { title: "מחכה להגשה" };
 export const dynamic = "force-dynamic";
 
 export default async function SubmissionsPage() {
@@ -18,8 +18,8 @@ export default async function SubmissionsPage() {
   return (
     <>
       <PageHeader
-        title="סל הגשה חודשי"
-        description="הקבלות שמחכות להגשה, מסודרות לפי ספק וחודש. הכול במקום אחד, ואתם מגישים בקצב שלכם."
+        title="מחכה להגשה"
+        description="מה שרשמת ועוד לא הוגש, מסודר לפי ספק וחודש. כבר הגשת באתר? אפשר ללחוץ ״הגשתי״, או לשנות את הסטטוס ב״מה עשיתי״."
         actions={
           <Button asChild variant="outline">
             <Link href="/claims">

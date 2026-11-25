@@ -46,7 +46,7 @@ export async function buildNotificationState(ctx: TenantContext, now: Date, subm
     db
       .select({ id: schema.tasks.id, title: schema.tasks.title, dueOn: schema.tasks.dueOn, status: schema.tasks.status })
       .from(schema.tasks)
-      .where(and(eq(schema.tasks.householdId, ctx.householdId), lte(schema.tasks.dueOn, today))),
+      .where(and(eq(schema.tasks.householdId, ctx.householdId), eq(schema.tasks.source, "manual"), lte(schema.tasks.dueOn, today))),
   ]);
   const providerName = new Map(providers.map((p) => [p.id, p.name]));
 
@@ -147,7 +147,7 @@ export async function buildNotificationState(ctx: TenantContext, now: Date, subm
     family: inputs.family,
     entitlements: relevant,
     recentRateChanges,
-    // a snoozed task whose date arrived counts as open again (the daily job reopens it)
+    // tasks the user created (automatic tasks already come from a notification); a snoozed task whose date arrived counts as open
     tasks: openTasks.filter((t) => t.status !== "done").map((t) => ({ id: t.id, title: t.title, dueOn: t.dueOn })),
   };
 }

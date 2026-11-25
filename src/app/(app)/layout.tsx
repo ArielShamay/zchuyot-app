@@ -10,7 +10,9 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <AppShell
       userName={session.user.name}
       roleLabel={session.tenant.role === "owner" ? "בעלים" : "עוזר"}
-      showAdmin={session.user.role === "admin" || session.user.role === "content_editor"}
+      // The demo account is a platform admin (read-only) but should look like a regular user: no "ניהול" group.
+      // /admin itself stays reachable by URL (guards unchanged).
+      showAdmin={!session.isDemo && (session.user.role === "admin" || session.user.role === "content_editor")}
       devAdmin={session.isDevAdmin}
     >
       {children}

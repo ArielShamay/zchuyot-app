@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Settings, ShieldCheck } from "lucide-react";
 import { adminGroup, moreNav, primaryNav, sidebarGroups, type NavGroup, type NavItem } from "@/config/nav";
 import { activeHref } from "./nav-utils";
+import { APP_NAME } from "@/config/app";
 import { cn } from "@/lib/utils";
 import { SignOutButton } from "./sign-out-button";
 
@@ -68,7 +69,7 @@ export function Sidebar({
         <span className="surface-logo flex size-[38px] items-center justify-center rounded-[12px] text-[#0B1155]">
           <ShieldCheck className="size-[22px]" strokeWidth={2} aria-hidden="true" />
         </span>
-        <span className="text-xl font-bold">זכויות</span>
+        <span className="text-xl font-bold">{APP_NAME}</span>
       </Link>
       <nav aria-label="ניווט ראשי" className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pb-3 [scrollbar-color:rgba(255,255,255,.28)_transparent] [scrollbar-width:thin]">
         {groups.map((g) => (

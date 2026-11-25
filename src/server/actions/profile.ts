@@ -18,9 +18,11 @@ const profileSchema = z.object({
   disabilityPercent: z.number().int().min(0).max(100).nullable().optional(),
   special100plus: z.boolean().optional(),
   injuryTypes: z.array(z.enum(INJURY_TYPES)).optional(),
-  recognizedAt: dateOrNull,
   recognizedBefore1996: z.boolean().optional(),
   benefitTypes: z.array(z.enum(BENEFIT_TYPES)).optional(),
+  // No longer in the form (not used for eligibility). Still accepted for older callers;
+  // when omitted they are left out of the update, so stored values stay as they are.
+  recognizedAt: dateOrNull,
   isSingleParent: z.boolean().optional(),
   district: z.string().trim().max(80).nullable().optional(),
 });

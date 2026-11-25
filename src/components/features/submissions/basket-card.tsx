@@ -9,6 +9,7 @@ import {
   Money,
   UnknownAmount,
   formatDate,
+  formatDateTime,
   formatReceipts,
   notify,
   SourceCitation,
@@ -122,9 +123,11 @@ export function BasketCard({ basket, today }: { basket: BasketView; today: strin
             <li key={r.id} data-slot="basket-receipt" className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2.5">
               <span className="flex flex-col">
                 <span className="text-base font-medium">
-                  {formatDate(r.serviceDate)}
+                  <span className="text-sm font-semibold text-muted-foreground tabular-nums">#{r.serial}</span> {formatDate(r.serviceDate)}
+                  {r.memberName ? <span className="font-normal"> · {r.memberName}</span> : null}
                   {r.receiptNumber ? <span className="font-normal text-muted-foreground"> · קבלה {r.receiptNumber}</span> : null}
                 </span>
+                <span className="text-sm text-muted-foreground">נרשם {formatDateTime(r.createdAt)}</span>
                 {!r.hasFile ? (
                   <span className="inline-flex items-center gap-1 text-sm text-attention">
                     <FileWarning className="size-4" aria-hidden="true" />
@@ -220,15 +223,18 @@ export function BasketCard({ basket, today }: { basket: BasketView; today: strin
       </Collapsible>
 
       {/* Copy text */}
-      <section aria-labelledby={`${headingId}-copy`} className="flex flex-col gap-2">
-        <h3 id={`${headingId}-copy`} className="text-base font-bold text-brand-ink">
+      <Collapsible>
+        <CollapsibleTrigger className="group flex min-h-12 w-full items-center justify-between gap-2 rounded-lg px-1 text-base font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
           טקסט מוכן לשדה התיאור
-        </h3>
-        <pre dir="rtl" className="rounded-lg bg-muted/50 p-3 font-sans text-base whitespace-pre-wrap">
-          {basket.copyText}
-        </pre>
-        <CopyButton text={basket.copyText} label="העתקת הטקסט" className="w-full sm:w-fit" />
-      </section>
+          <ChevronDown className="size-5 transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
+        </CollapsibleTrigger>
+        <CollapsibleContent className="flex flex-col gap-2 pt-1">
+          <pre dir="rtl" className="rounded-lg bg-muted/50 p-3 font-sans text-base whitespace-pre-wrap">
+            {basket.copyText}
+          </pre>
+          <CopyButton text={basket.copyText} label="העתקת הטקסט" className="w-full sm:w-fit" />
+        </CollapsibleContent>
+      </Collapsible>
 
       {/* PDF */}
       <section aria-labelledby={`${headingId}-pdf`} className="flex flex-col gap-2">

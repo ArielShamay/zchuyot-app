@@ -7,6 +7,7 @@ import { monthBounds } from "@/components/features/receipts/labels";
 import { createDocumentRecord, deleteDocumentRecord, getDocument, linkDocument, listDocuments } from "@/server/dal/documents";
 import { DomainError, invalid, notFound, runAction } from "@/server/dal/errors";
 import { findDuplicateExpense, getExpense, type ExpenseInput } from "@/server/dal/expenses";
+import { submitReceiptsNow } from "@/server/dal/claims";
 import { listFamilyMembers } from "@/server/dal/profile";
 import { getProvider } from "@/server/dal/providers";
 import { createExpenseWithExpectation, deleteExpenseWithRecompute, updateExpenseWithExpectation } from "@/server/services/expenses";
@@ -66,11 +67,15 @@ const createSchema = z.object({
   rows: z.array(rowSchema).min(1, "צריך לבחור לפחות בן משפחה אחד.").max(12),
   allowDuplicate: z.boolean().default(false),
   ocr: z.record(z.string(), z.unknown()).nullable().optional(),
+  /** "Already submitted on the Ministry site": a claim is created right away in status "submitted". */
+  alreadySubmitted: z.boolean().default(false),
+  modReferenceNumber: optText(60),
 });
 export type CreateReceiptInput = z.input<typeof createSchema>;
 
 export type CreatedReceiptItem = {
   id: string;
+  serial: number;
   memberName: string;
   amountPaidAgorot: number;
   expectedRefundAgorot: number | null;
@@ -78,7 +83,7 @@ export type CreatedReceiptItem = {
   explanationHe: string | null;
 };
 export type CreateReceiptData =
-  | { status: "created"; providerName: string; month: string; items: CreatedReceiptItem[] }
+  | { status: "created"; providerName: string; month: string; items: CreatedReceiptItem[]; claimId: string | null }
   | { status: "duplicate"; existingId: string };
 
 /**
@@ -156,6 +161,7 @@ export async function createReceiptAction(input: CreateReceiptInput): Promise<Ac
       first = false;
       items.push({
         id: created.id,
+        serial: created.serial,
         memberName: nameOf.get(created.familyMemberId) ?? "",
         amountPaidAgorot: created.amountPaidAgorot,
         expectedRefundAgorot: created.expectedRefundAgorot,
@@ -163,8 +169,18 @@ export async function createReceiptAction(input: CreateReceiptInput): Promise<Ac
         explanationHe: created.expectedExplanationHe,
       });
     }
+    let claimId: string | null = null;
+    if (d.alreadySubmitted) {
+      const claim = await submitReceiptsNow(
+        tenant,
+        items.map((i) => i.id),
+        { modReferenceNumber: d.modReferenceNumber },
+      );
+      claimId = claim.id;
+      revalidatePath("/claims");
+    }
     refresh();
-    return ok<CreateReceiptData>({ status: "created", providerName: provider.name, month: d.serviceDate.slice(0, 7), items });
+    return ok<CreateReceiptData>({ status: "created", providerName: provider.name, month: d.serviceDate.slice(0, 7), items, claimId });
   });
 }
 

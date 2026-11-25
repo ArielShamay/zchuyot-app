@@ -30,7 +30,7 @@ export async function markBasketSubmittedAction(input: z.input<typeof schema>): 
   return runAction(async () => {
     const baskets = await previewMonthlyBaskets(tenant, { month: d.month });
     const basket = baskets.find((b) => b.providerId === d.providerId && b.entitlementId === d.entitlementId);
-    if (!basket) throw notFound("סל ההגשה");
+    if (!basket) throw notFound("הקבוצה שמחכה להגשה");
     const at = momentForDay(d.on);
     const claim = await createClaimFromExpenses(tenant, basket.expenseIds, { periodLabel: d.month, now: at });
     await updateClaim(tenant, claim.id, { channel: d.channel, modReferenceNumber: d.modReferenceNumber || null });
