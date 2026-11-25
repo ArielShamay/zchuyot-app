@@ -91,7 +91,7 @@ export function ReceiptStatusPicker({ expenseId, expenseStatus, claimStatus, cla
   return (
     <StatusPicker
       value={value}
-      options={RECEIPT_OPTIONS}
+      options={claimStatus === "draft" || claimStatus === "ready" ? [claimOption(claimStatus), ...RECEIPT_OPTIONS] : RECEIPT_OPTIONS}
       canWrite={canWrite}
       hint={claimStatus && claimReceiptCount && claimReceiptCount > 1 ? `הקבלה בבקשה עם עוד קבלות. שינוי לסטטוס של בקשה חל על כולן (${claimReceiptCount}).` : undefined}
       defaultAmountAgorot={receivedAgorot && receivedAgorot > 0 ? receivedAgorot : undefined}
