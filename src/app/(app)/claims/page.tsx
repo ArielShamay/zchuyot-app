@@ -146,7 +146,7 @@ export default async function ClaimsPage({
               </Button>
             ) : (
               <Button asChild size="lg">
-                <Link href="/receipts/new">הוספת קבלה</Link>
+                <Link href="/receipts/new">החזר חדש</Link>
               </Button>
             )
           }

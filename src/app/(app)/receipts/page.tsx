@@ -2,7 +2,7 @@ import { FileText, Plus, SearchX } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { EmptyState, Money, claimStatusMeta, formatDate, formatDateTime, formatMonth, plurals, pluralize } from "@/components/shared";
+import { EmptyState, Money, claimStatusMeta, formatDate, formatDateTime, formatMonth } from "@/components/shared";
 import { PageHeader } from "@/components/shared/page-header";
 import { ReceiptStatusPicker } from "@/components/features/claims/status-pickers";
 import { NativeSelect } from "@/components/features/receipts/inputs";
@@ -98,7 +98,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
             <Button asChild size="lg">
               <Link href="/receipts/new">
                 <Plus aria-hidden="true" />
-                הוספה
+                החזר חדש
               </Link>
             </Button>
           ) : null
@@ -190,7 +190,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
       ) : (
         <div className="flex flex-col gap-3">
           <p className="text-base text-muted-foreground" role="status">
-            {pluralize(rows.length, plurals.receipts)} · סך הכל <Money agorot={total} className="font-semibold text-foreground" />
+            {rows.length === 1 ? "החזר אחד" : `${rows.length} החזרים`} · סך הכל <Money agorot={total} className="font-semibold text-foreground" />
           </p>
           <div className="md:overflow-x-auto md:rounded-[10px] md:border md:border-border">
             <table className="block w-full md:table md:min-w-[900px] md:border-collapse" data-testid="activity-table">

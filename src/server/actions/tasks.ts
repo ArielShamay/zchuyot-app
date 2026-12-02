@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
 import { addDays, todayIso } from "@/lib/engines";
-import { completeTask, createTask, deleteTask, getTask, reopenTask, snoozeTask, updateTask } from "@/server/dal";
+import { addTaskNote, completeTask, createTask, deleteTask, getTask, listTaskEvents, reopenTask, snoozeTask, updateTask } from "@/server/dal";
 import { conflict, notFound, runAction } from "@/server/dal/errors";
 import { requireSession } from "@/server/session";
 
@@ -124,6 +124,40 @@ export async function setTaskStatusAction(input: { id: string; to: "open" | "don
           : await snoozeTask(tenant, p.data.id, addDays(todayIso(new Date()), 1));
     refresh({ type: t.relatedType, id: t.relatedId });
     return ok();
+  });
+}
+
+/** A free-text update on a task; it goes into the task history with the date and time. */
+export async function addTaskNoteAction(input: { id: string; note: string }): Promise<ActionResult> {
+  const p = idSchema.extend({ note: z.string().trim().min(1).max(2000) }).safeParse(input);
+  if (!p.success) return fail("כדאי לכתוב מה התעדכן.");
+  const { tenant } = await requireSession();
+  return runAction(async () => {
+    await addTaskNote(tenant, p.data.id, p.data.note);
+    const t = await getTask(tenant, p.data.id);
+    refresh(t ? { type: t.relatedType, id: t.relatedId } : undefined);
+    return ok();
+  });
+}
+
+export type TaskHistoryItem = {
+  id: string;
+  kind: string;
+  note: string | null;
+  changes: Record<string, [unknown, unknown]> | null;
+  /** ISO timestamp */
+  at: string;
+  actorName: string | null;
+};
+
+/** The history of one task (newest first), loaded when the task is opened. */
+export async function getTaskHistoryAction(input: { id: string }): Promise<ActionResult<TaskHistoryItem[]>> {
+  const p = idSchema.safeParse(input);
+  if (!p.success) return fail(BAD);
+  const { tenant } = await requireSession();
+  return runAction(async () => {
+    const rows = await listTaskEvents(tenant, p.data.id);
+    return ok(rows.map((r) => ({ id: r.id, kind: r.kind, note: r.note, changes: r.changes, at: r.at.toISOString(), actorName: r.actorName })));
   });
 }
 

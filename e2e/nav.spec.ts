@@ -17,7 +17,7 @@ test.describe("navigation", () => {
     const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")));
     expect(hrefs).toEqual(["/", "/receipts", "/receipts/new", "/tasks", "/more"]);
     await expect(nav.getByRole("link", { name: "מה עשיתי" })).toHaveAttribute("href", "/receipts");
-    await expect(nav.getByRole("link", { name: "הוספת קבלה" })).toHaveAttribute("href", "/receipts/new");
+    await expect(nav.getByRole("link", { name: "החזר חדש" })).toHaveAttribute("href", "/receipts/new");
     await expect(nav.getByRole("link", { name: "משימות" })).toHaveAttribute("href", "/tasks");
     await expect(nav.getByText("בירורים")).toHaveCount(0);
 

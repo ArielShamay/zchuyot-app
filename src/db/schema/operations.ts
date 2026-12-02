@@ -338,6 +338,26 @@ export const tasks = pgTable(
   ],
 );
 
+/** History of a task ("updated on 1.2.3"): created, edited, status changes and free-text updates. */
+export const taskEvents = pgTable(
+  "task_events",
+  {
+    id: idCol(),
+    householdId: householdCol(),
+    taskId: uuid("task_id")
+      .notNull()
+      .references(() => tasks.id, { onDelete: "cascade" }),
+    /** created | edited | status | note */
+    kind: text("kind").notNull(),
+    note: text("note"),
+    /** edited / status: { field: [before, after] } */
+    changes: jsonb("changes").$type<Record<string, [unknown, unknown]> | null>(),
+    actorUserId: text("actor_user_id").references(() => user.id, { onDelete: "set null" }),
+    at: timestamp("at").notNull().defaultNow(),
+  },
+  (t) => [index("task_events_task_idx").on(t.taskId, t.at)],
+);
+
 /** Per-household state of a catalog entitlement (passive discount active?, wallet balance, dismissed...). */
 export const householdEntitlements = pgTable(
   "household_entitlements",

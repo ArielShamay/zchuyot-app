@@ -523,14 +523,14 @@ function DoneStep({ result, onAnother }: { result: Extract<CreateReceiptData, { 
       <div className="flex flex-col gap-2 sm:flex-row-reverse">
         <Button type="button" size="lg" onClick={onAnother}>
           <Plus aria-hidden="true" />
-          הוספה נוספת
+          החזר נוסף
         </Button>
         <Button asChild variant="outline" size="lg">
           <Link href="/">לבית</Link>
         </Button>
         {result.items.length === 1 ? (
           <Button asChild variant="ghost" size="lg">
-            <Link href={`/receipts/${result.items[0].id}`}>לפרטי הקבלה</Link>
+            <Link href={`/receipts/${result.items[0].id}`}>לפרטי ההחזר</Link>
           </Button>
         ) : (
           <Button asChild variant="ghost" size="lg">

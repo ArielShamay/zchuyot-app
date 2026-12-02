@@ -34,8 +34,10 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
       .map((e) => [e.id, e.nameHe]),
   );
   const linkGroups: LinkGroups = [
+    { title: "ספקים", options: providers.map((p) => ({ type: "provider", id: p.id, label: p.name })) },
+    { title: "בני משפחה", options: members.map((m) => ({ type: "family_member", id: m.id, label: m.name })) },
     {
-      title: "קבלות",
+      title: "החזרים",
       options: receipts.map((r) => ({
         type: "expense",
         id: r.id,
@@ -46,8 +48,6 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
       title: "בקשות",
       options: claims.map((c) => ({ type: "claim", id: c.id, label: [c.providerName ?? "בקשה", periodText(c.periodLabel)].filter(Boolean).join(" · ") })),
     },
-    { title: "ספקים", options: providers.map((p) => ({ type: "provider", id: p.id, label: p.name })) },
-    { title: "בני משפחה", options: members.map((m) => ({ type: "family_member", id: m.id, label: m.name })) },
   ];
   const openCount = tasks.filter((t) => t.status === "open").length;
 

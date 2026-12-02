@@ -91,7 +91,7 @@ export function OnboardingWizard({ profile, members: initialMembers, providers: 
             <h2 id="ob-h" className="text-xl font-bold text-brand-ink md:text-2xl">
               ספקים שאתם משלמים להם בקביעות
             </h2>
-            <p className="text-base text-muted-foreground">מטפלים, צהרון, קייטנה ועוד. מספיק שם וסוג. את השאר אפשר להשלים בעת הוספת קבלה.</p>
+            <p className="text-base text-muted-foreground">מטפלים, צהרון, קייטנה ועוד. מספיק שם וסוג. את השאר אפשר להשלים כשרושמים החזר.</p>
           </div>
           <ProvidersStep providers={providers} setProviders={setProviders} />
           <NavRow onBack={back} onNext={finish} nextLabel={pending ? "בודק…" : "סיום"} disabled={pending} />

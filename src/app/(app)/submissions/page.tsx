@@ -36,7 +36,7 @@ export default async function SubmissionsPage() {
           description="כשתוסיפו קבלה חדשה, היא תחכה כאן לסל של החודש."
           action={
             <Button asChild size="lg">
-              <Link href="/receipts/new">הוספת קבלה</Link>
+              <Link href="/receipts/new">החזר חדש</Link>
             </Button>
           }
         />

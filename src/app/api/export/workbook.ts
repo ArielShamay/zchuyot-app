@@ -19,6 +19,7 @@ export const SHEET_TITLES: Record<ExportTableName, string> = {
   paymentAllocations: "שיוך תשלומים",
   inquiries: "בירורים",
   tasks: "משימות",
+  taskEvents: "היסטוריית משימות",
   householdEntitlements: "זכויות שלי",
   auditLog: "יומן שינויים",
   notifications: "התראות",

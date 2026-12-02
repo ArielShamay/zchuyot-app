@@ -233,6 +233,8 @@ const cases = (): Record<string, Case> => ({
   setReceiptStatus: () => dal.setReceiptStatus(B, a.expense, "paid"),
   submitReceiptsNow: () => dal.submitReceiptsNow(B, [a.expense]),
   reopenDueSnoozedTasks: () => dal.reopenDueSnoozedTasks(B, "2999-01-01"),
+  addTaskNote: () => dal.addTaskNote(B, a.task, "hacked"),
+  listTaskEvents: () => dal.listTaskEvents(B, a.task),
 });
 
 describe("tenant isolation", () => {

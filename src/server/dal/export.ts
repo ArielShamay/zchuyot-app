@@ -22,6 +22,7 @@ const HOUSEHOLD_TABLES = {
   paymentAllocations: schema.paymentAllocations,
   inquiries: schema.inquiries,
   tasks: schema.tasks,
+  taskEvents: schema.taskEvents,
   householdEntitlements: schema.householdEntitlements,
   auditLog: schema.auditLog,
 } as const;

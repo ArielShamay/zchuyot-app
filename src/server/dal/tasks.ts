@@ -1,8 +1,9 @@
-import { and, asc, eq, inArray, like, lte, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, like, lte, or, sql } from "drizzle-orm";
 import { claimTaskIdentity, claimTaskKey } from "@/lib/engines";
 import { assertEntityRef, assertWrite, db, defined, first, pageOf, schema, type Executor, type Page, type TenantContext } from "./_shared";
 
 const T = schema.tasks;
+const TE = schema.taskEvents;
 export type TaskRow = typeof T.$inferSelect;
 export type TaskInput = Omit<typeof T.$inferInsert, "id" | "householdId" | "createdAt" | "updatedAt" | "completedAt" | "source" | "systemKey">;
 
@@ -24,53 +25,96 @@ export async function getTask(ctx: TenantContext, id: string) {
   return rows[0] ?? null;
 }
 
+export type TaskEventRow = typeof TE.$inferSelect;
+export type TaskEventKind = "created" | "edited" | "status" | "note";
+
+async function addTaskEvent(
+  ex: Executor,
+  ctx: TenantContext,
+  taskId: string,
+  kind: TaskEventKind,
+  data: { note?: string | null; changes?: Record<string, [unknown, unknown]> | null; at?: Date } = {},
+) {
+  await ex.insert(TE).values({ householdId: ctx.householdId, taskId, kind, note: data.note ?? null, changes: data.changes ?? null, actorUserId: ctx.userId, at: data.at ?? new Date() });
+}
+
+/** Fields whose changes are recorded in the task history. */
+const TRACKED = ["title", "description", "dueOn", "estimatedMinutes", "priority", "status"] as const;
+
+function diff(before: TaskRow, after: TaskRow): Record<string, [unknown, unknown]> {
+  const out: Record<string, [unknown, unknown]> = {};
+  for (const k of TRACKED) if ((before[k] ?? null) !== (after[k] ?? null)) out[k] = [before[k] ?? null, after[k] ?? null];
+  return out;
+}
+
+/** Applies a patch to a task and writes one history entry for what actually changed (nothing changed = no entry). */
+async function patchTask(ctx: TenantContext, id: string, patch: Partial<typeof T.$inferInsert>, kind: "edited" | "status", now: Date = new Date()) {
+  return db.transaction(async (tx) => {
+    const before = first(await tx.select().from(T).where(and(eq(T.id, id), eq(T.householdId, ctx.householdId))).limit(1), "המשימה");
+    const [row] = await tx
+      .update(T)
+      .set({ ...patch, updatedAt: now })
+      .where(and(eq(T.id, id), eq(T.householdId, ctx.householdId)))
+      .returning();
+    const changes = diff(before, row);
+    if (Object.keys(changes).length > 0) await addTaskEvent(tx, ctx, id, changes.status && kind === "edited" ? "status" : kind, { changes, at: now });
+    return row;
+  });
+}
+
 export async function createTask(ctx: TenantContext, input: TaskInput) {
   assertWrite(ctx);
   await assertEntityRef(db, ctx, input.relatedType, input.relatedId);
-  const [row] = await db.insert(T).values({ ...input, householdId: ctx.householdId, source: "manual" }).returning();
-  return row;
+  return db.transaction(async (tx) => {
+    const [row] = await tx.insert(T).values({ ...input, householdId: ctx.householdId, source: "manual" }).returning();
+    await addTaskEvent(tx, ctx, row.id, "created");
+    return row;
+  });
 }
 
 export async function updateTask(ctx: TenantContext, id: string, input: Partial<TaskInput>) {
   assertWrite(ctx);
   if (input.relatedType && input.relatedId) await assertEntityRef(db, ctx, input.relatedType, input.relatedId);
-  const [row] = await db
-    .update(T)
-    .set({ ...defined(input), updatedAt: new Date() })
-    .where(and(eq(T.id, id), eq(T.householdId, ctx.householdId)))
-    .returning();
-  return first(row ? [row] : [], "המשימה");
+  return patchTask(ctx, id, defined(input), "edited");
 }
 
 export async function completeTask(ctx: TenantContext, id: string, now: Date = new Date()) {
   assertWrite(ctx);
-  const [row] = await db
-    .update(T)
-    .set({ status: "done", completedAt: now, updatedAt: now })
-    .where(and(eq(T.id, id), eq(T.householdId, ctx.householdId)))
-    .returning();
-  return first(row ? [row] : [], "המשימה");
+  return patchTask(ctx, id, { status: "done", completedAt: now }, "status", now);
 }
 
 export async function reopenTask(ctx: TenantContext, id: string) {
   assertWrite(ctx);
-  const [row] = await db
-    .update(T)
-    .set({ status: "open", completedAt: null, updatedAt: new Date() })
-    .where(and(eq(T.id, id), eq(T.householdId, ctx.householdId)))
-    .returning();
-  return first(row ? [row] : [], "המשימה");
+  return patchTask(ctx, id, { status: "open", completedAt: null }, "status");
 }
 
 /** Snoozed tasks come back as "snoozed" with a new due date. */
 export async function snoozeTask(ctx: TenantContext, id: string, until: string) {
   assertWrite(ctx);
-  const [row] = await db
-    .update(T)
-    .set({ status: "snoozed", dueOn: until, updatedAt: new Date() })
-    .where(and(eq(T.id, id), eq(T.householdId, ctx.householdId)))
-    .returning();
-  return first(row ? [row] : [], "המשימה");
+  return patchTask(ctx, id, { status: "snoozed", dueOn: until }, "status");
+}
+
+/** A free-text update on a task ("Udi said he'll handle it when he is back in 19 days"). */
+export async function addTaskNote(ctx: TenantContext, id: string, note: string, now: Date = new Date()) {
+  assertWrite(ctx);
+  const text = note.trim();
+  if (!text) return null;
+  return db.transaction(async (tx) => {
+    first(await tx.select({ id: T.id }).from(T).where(and(eq(T.id, id), eq(T.householdId, ctx.householdId))).limit(1), "המשימה");
+    await tx.update(T).set({ updatedAt: now }).where(and(eq(T.id, id), eq(T.householdId, ctx.householdId)));
+    await addTaskEvent(tx, ctx, id, "note", { note: text.slice(0, 2000), at: now });
+    return true;
+  });
+}
+
+/** The history of one task, newest first, with the name of who made each change. */
+export async function listTaskEvents(ctx: TenantContext, taskId: string) {
+  return db
+    .select({ id: TE.id, kind: TE.kind, note: TE.note, changes: TE.changes, at: TE.at, actorName: schema.user.name })
+    .from(TE)
+    .leftJoin(schema.user, eq(schema.user.id, TE.actorUserId))
+    .where(and(eq(TE.taskId, taskId), eq(TE.householdId, ctx.householdId)))
+    .orderBy(desc(TE.at));
 }
 
 /** Snoozed tasks whose new date has arrived become open again (daily job and when the list is opened). */

@@ -69,6 +69,6 @@ describe("workbook", () => {
     const ws = wb.getWorksheet("הוצאות וקבלות");
     expect(ws).toBeTruthy();
     expect(ws!.getRow(2).getCell(2).value).toBe(500);
-    expect(wb.worksheets.length).toBe(19);
+    expect(wb.worksheets.length).toBe(20);
   });
 });

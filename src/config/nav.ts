@@ -34,7 +34,7 @@ export type NavItem = {
 export const primaryNav: NavItem[] = [
   { href: "/", label: "בית", icon: Home },
   { href: "/receipts", label: "מה עשיתי", icon: ListOrdered },
-  { href: "/receipts/new", label: "הוספת קבלה", icon: Plus, kind: "add" },
+  { href: "/receipts/new", label: "החזר חדש", icon: Plus, kind: "add" },
   { href: "/tasks", label: "משימות", icon: ListChecks, match: ["/inquiries"] },
   { href: "/more", label: "עוד", icon: MoreHorizontal },
 ];

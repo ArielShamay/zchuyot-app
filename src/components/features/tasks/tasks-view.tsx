@@ -1,9 +1,9 @@
 "use client";
 
-import { BellRing, CheckCircle2, Circle, Clock, Link2, Plus, RotateCcw, Sparkles, Trash2 } from "lucide-react";
+import { BellRing, CheckCircle2, Circle, Clock, History, Link2, Pencil, Plus, RotateCcw, Sparkles, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type ReactNode } from "react";
+import { useEffect, useState, useTransition, type ReactNode } from "react";
 import {
   ConfirmDialog,
   DateInput,
@@ -14,6 +14,7 @@ import {
   Snooze,
   StatusPicker,
   formatDate,
+  formatDateTime,
   notify,
   toISODate,
 } from "@/components/shared";
@@ -25,8 +26,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { NativeSelect } from "@/components/features/claims/native-select";
 import { cn } from "@/lib/utils";
 import {
+  addTaskNoteAction,
   completeTaskAction,
   createTaskAction,
+  getTaskHistoryAction,
+  updateTaskAction,
+  type TaskHistoryItem,
   deleteTaskAction,
   reopenTaskAction,
   setTaskStatusAction,
@@ -142,6 +147,7 @@ function TaskRow({ task, today, canWrite, hideLink }: { task: TaskItem; today: s
   const [pending, startTransition] = useTransition();
   const isDone = task.status === "done";
   const minutes = durationText(task.estimatedMinutes);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const run = (fn: () => Promise<{ ok: true } | { ok: false; error: string }>, okMsg?: string) =>
     startTransition(async () => {
@@ -167,7 +173,17 @@ function TaskRow({ task, today, canWrite, hideLink }: { task: TaskItem; today: s
       ) : null}
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 py-1">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <p className={isDone ? "text-base text-muted-foreground line-through" : "text-base font-semibold text-foreground"}>{task.title}</p>
+          <button
+            type="button"
+            onClick={() => setDetailsOpen(true)}
+            className={cn(
+              "min-h-11 rounded text-start underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50",
+              isDone ? "text-base text-muted-foreground line-through" : "text-base font-semibold text-foreground",
+            )}
+            aria-label={`פתיחת המשימה: ${task.title}`}
+          >
+            {task.title}
+          </button>
           <StatusPicker
             value={task.status}
             canWrite={canWrite}
@@ -234,6 +250,10 @@ function TaskRow({ task, today, canWrite, hideLink }: { task: TaskItem; today: s
                 החזרה לפתוחות
               </Button>
             ) : null}
+            <Button variant="ghost" size="sm" onClick={() => setDetailsOpen(true)}>
+              <History aria-hidden="true" />
+              עדכון והיסטוריה
+            </Button>
             {task.source === "manual" ? (
               <ConfirmDialog
                 title="למחוק את המשימה?"
@@ -258,6 +278,7 @@ function TaskRow({ task, today, canWrite, hideLink }: { task: TaskItem; today: s
           </div>
         ) : null}
       </div>
+      <TaskDetailsDialog task={task} today={today} canWrite={canWrite} open={detailsOpen} onOpenChange={setDetailsOpen} />
     </li>
   );
 }
@@ -269,71 +290,98 @@ type AddProps = {
   /** Opened from a record: the task is linked to it and the choice is hidden. */
   fixed?: LinkOption;
   trigger?: ReactNode;
+  /** Edit an existing task instead of creating one. */
+  editing?: TaskItem;
+  /** Controlled open state (used when editing from the task details). */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 };
 
-export function AddTaskDialog({ today, linkGroups = [], fixed, trigger }: AddProps) {
+function addDaysIso(iso: string, days: number): string {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() + days);
+  return toISODate(d);
+}
+
+export function AddTaskDialog({ today, linkGroups = [], fixed, trigger, editing, open: openProp, onOpenChange }: AddProps) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [openState, setOpenState] = useState(false);
+  const open = openProp ?? openState;
+  const setOpen = (v: boolean) => (onOpenChange ? onOpenChange(v) : setOpenState(v));
   const [pending, startTransition] = useTransition();
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [dueOn, setDueOn] = useState("");
-  const [minutes, setMinutes] = useState("");
-  const [priority, setPriority] = useState<Priority>("normal");
+  const [title, setTitle] = useState(editing?.title ?? "");
+  const [description, setDescription] = useState(editing?.description ?? "");
+  const [dueOn, setDueOn] = useState(editing?.dueOn ?? "");
+  const [minutes, setMinutes] = useState(editing?.estimatedMinutes ? String(editing.estimatedMinutes) : "");
+  const [priority, setPriority] = useState<Priority>(editing?.priority ?? "normal");
   const [link, setLink] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const hasLinks = !fixed && linkGroups.some((g) => g.options.length > 0);
+  const hasLinks = !fixed && !editing && linkGroups.some((g) => g.options.length > 0);
+
+  // A closed dialog keeps what was typed (closing by mistake loses nothing); the form clears only after saving.
+  const clear = () => {
+    setTitle("");
+    setDescription("");
+    setDueOn("");
+    setMinutes("");
+    setPriority("normal");
+    setLink("");
+    setError(null);
+  };
 
   const submit = () => {
     if (!title.trim()) return setError("כדאי לתת למשימה שם קצר.");
     setError(null);
     const [type, id] = fixed ? [fixed.type, fixed.id] : link ? (link.split(":") as [RelatedType, string]) : [null, null];
+    const common = { title, description: description || null, dueOn: dueOn || null, estimatedMinutes: minutes ? Number(minutes) : null, priority };
     startTransition(async () => {
-      const res = await createTaskAction({
-        title,
-        description: description || null,
-        dueOn: dueOn || null,
-        estimatedMinutes: minutes ? Number(minutes) : null,
-        priority,
-        relatedType: type,
-        relatedId: id,
-      });
+      const res = editing ? await updateTaskAction({ id: editing.id, ...common }) : await createTaskAction({ ...common, relatedType: type, relatedId: id });
       if (res.ok) {
-        notify.saved("המשימה נוספה ✓");
+        notify.saved(editing ? "המשימה עודכנה ✓" : "המשימה נוספה ✓");
         setOpen(false);
+        if (!editing) clear();
         router.refresh();
       } else setError(res.error);
     });
   };
+
+  const quick = [
+    { label: "היום", value: today },
+    { label: "מחר", value: addDaysIso(today, 1) },
+    { label: "בעוד שבוע", value: addDaysIso(today, 7) },
+  ];
 
   return (
     <Dialog
       open={open}
       onOpenChange={(v) => {
         setOpen(v);
-        if (v) {
-          setTitle("");
-          setDescription("");
-          setDueOn("");
-          setMinutes("");
-          setPriority("normal");
-          setLink("");
+        if (v && editing) {
+          setTitle(editing.title);
+          setDescription(editing.description ?? "");
+          setDueOn(editing.dueOn ?? "");
+          setMinutes(editing.estimatedMinutes ? String(editing.estimatedMinutes) : "");
+          setPriority(editing.priority);
           setError(null);
         }
       }}
     >
-      <DialogTrigger asChild>
-        {trigger ?? (
-          <Button size="lg">
-            <Plus aria-hidden="true" />
-            משימה חדשה
-          </Button>
-        )}
-      </DialogTrigger>
+      {trigger !== undefined || !editing ? (
+        <DialogTrigger asChild>
+          {trigger ?? (
+            <Button size="lg">
+              <Plus aria-hidden="true" />
+              משימה חדשה
+            </Button>
+          )}
+        </DialogTrigger>
+      ) : null}
       <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-lg">משימה חדשה</DialogTitle>
-          <DialogDescription className="text-base">{fixed ? `קשורה ל: ${fixed.label}` : "מה צריך לעשות, עד מתי וכמה זמן זה ייקח."}</DialogDescription>
+          <DialogTitle className="text-lg">{editing ? "עריכת משימה" : "משימה חדשה"}</DialogTitle>
+          <DialogDescription className="text-base">
+            {editing ? "השינויים יירשמו בהיסטוריה של המשימה." : fixed ? `קשורה ל: ${fixed.label}` : "מה צריך לעשות, עד מתי וכמה זמן זה ייקח."}
+          </DialogDescription>
         </DialogHeader>
         <form
           className="flex flex-col gap-4"
@@ -348,23 +396,39 @@ export function AddTaskDialog({ today, linkGroups = [], fixed, trigger }: AddPro
           <FormField label="פירוט" showOptional>
             {(p) => <Textarea {...p} rows={2} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={1000} />}
           </FormField>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <FormField label="עד מתי" showOptional>
-              {(p) => <DateInput {...p} value={dueOn} onValueChange={setDueOn} min={today} />}
-            </FormField>
-            <FormField label="כמה זמן ייקח" showOptional>
-              {(p) => (
-                <NativeSelect {...p} value={minutes} onChange={(e) => setMinutes(e.target.value)}>
-                  <option value="">לא ידוע</option>
-                  {DURATIONS.map((d) => (
-                    <option key={d.value} value={d.value}>
-                      {d.label}
-                    </option>
+          <FormField label="עד מתי" showOptional>
+            {(p) => (
+              <div className="flex flex-col gap-2">
+                <DateInput {...p} value={dueOn} onValueChange={setDueOn} />
+                <div className="flex flex-wrap gap-2" role="group" aria-label="בחירה מהירה של מועד">
+                  {quick.map((q) => (
+                    <Button
+                      key={q.label}
+                      type="button"
+                      size="sm"
+                      variant={dueOn === q.value ? "default" : "outline"}
+                      aria-pressed={dueOn === q.value}
+                      onClick={() => setDueOn(q.value)}
+                    >
+                      {q.label}
+                    </Button>
                   ))}
-                </NativeSelect>
-              )}
-            </FormField>
-          </div>
+                </div>
+              </div>
+            )}
+          </FormField>
+          <FormField label="כמה זמן ייקח" showOptional>
+            {(p) => (
+              <NativeSelect {...p} value={minutes} onChange={(e) => setMinutes(e.target.value)}>
+                <option value="">לא ידוע</option>
+                {DURATIONS.map((d) => (
+                  <option key={d.value} value={d.value}>
+                    {d.label}
+                  </option>
+                ))}
+              </NativeSelect>
+            )}
+          </FormField>
           <FormField label="כמה זה דחוף" group>
             <SegmentedChoice
               aria-label="כמה זה דחוף"
@@ -375,7 +439,7 @@ export function AddTaskDialog({ today, linkGroups = [], fixed, trigger }: AddPro
             />
           </FormField>
           {hasLinks ? (
-            <FormField label="קשור ל…" showOptional description="המשימה תופיע גם בכרטיס של מה שבחרת.">
+            <FormField label="קשור לספק, לבן משפחה או להחזר" showOptional description="המשימה תופיע גם בכרטיס של מה שבחרת.">
               {(p) => (
                 <NativeSelect {...p} value={link} onChange={(e) => setLink(e.target.value)}>
                   <option value="">לא קשור לשום דבר</option>
@@ -401,15 +465,162 @@ export function AddTaskDialog({ today, linkGroups = [], fixed, trigger }: AddPro
           ) : null}
           <DialogFooter className="gap-2 sm:flex-row-reverse sm:justify-start">
             <Button type="submit" size="lg" disabled={pending}>
-              {pending ? "שומר…" : "הוספה"}
+              {pending ? "שומר…" : editing ? "שמירת השינויים" : "הוספה"}
             </Button>
             <Button type="button" variant="ghost" size="lg" onClick={() => setOpen(false)}>
-              ביטול
+              סגירה
             </Button>
           </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>
+  );
+}
+
+const FIELD_LABEL: Record<string, string> = {
+  title: "שם",
+  description: "פירוט",
+  dueOn: "עד מתי",
+  estimatedMinutes: "כמה זמן",
+  priority: "דחיפות",
+  status: "סטטוס",
+};
+
+function valueText(field: string, v: unknown): string {
+  if (v === null || v === undefined || v === "") return "ריק";
+  if (field === "dueOn") return formatDate(String(v));
+  if (field === "status") return STATUS_LABEL[v as TaskStatus] ?? String(v);
+  if (field === "priority") return PRIORITY_LABEL[v as Priority] ?? String(v);
+  if (field === "estimatedMinutes") return durationText(Number(v)) ?? String(v);
+  return String(v);
+}
+
+function historyLine(e: TaskHistoryItem): { title: string; detail?: string } {
+  if (e.kind === "created") return { title: "המשימה נוצרה" };
+  if (e.kind === "note") return { title: "עדכון", detail: e.note ?? "" };
+  const changes = Object.entries(e.changes ?? {});
+  if (e.kind === "status" && changes.length === 1 && changes[0][0] === "status") return { title: `סטטוס: ${valueText("status", changes[0][1][1])}` };
+  return {
+    title: e.kind === "status" ? "שינוי סטטוס" : "המשימה נערכה",
+    detail: changes.map(([f, [a, b]]) => `${FIELD_LABEL[f] ?? f}: ${valueText(f, a)} ← ${valueText(f, b)}`).join("\n"),
+  };
+}
+
+/** Task details: everything about the task, its full history, a free-text update and editing. */
+function TaskDetailsDialog({
+  task,
+  today,
+  canWrite,
+  open,
+  onOpenChange,
+}: {
+  task: TaskItem;
+  today: string;
+  canWrite: boolean;
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
+}) {
+  const router = useRouter();
+  const [history, setHistory] = useState<TaskHistoryItem[] | null>(null);
+  const [note, setNote] = useState("");
+  const [pending, startTransition] = useTransition();
+  const [editOpen, setEditOpen] = useState(false);
+
+  const load = () =>
+    startTransition(async () => {
+      const res = await getTaskHistoryAction({ id: task.id });
+      setHistory(res.ok ? res.data : []);
+    });
+
+  useEffect(() => {
+    if (open) load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reload when the dialog opens or the task changes
+  }, [open, task]);
+
+  const saveNote = () => {
+    if (!note.trim()) return;
+    startTransition(async () => {
+      const res = await addTaskNoteAction({ id: task.id, note });
+      if (res.ok) {
+        notify.saved("העדכון נרשם ✓");
+        setNote("");
+        const h = await getTaskHistoryAction({ id: task.id });
+        setHistory(h.ok ? h.data : []);
+        router.refresh();
+      } else notify.error(res.error);
+    });
+  };
+
+  return (
+    <>
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg" data-testid="task-details">
+          <DialogHeader>
+            <DialogTitle className="text-lg">{task.title}</DialogTitle>
+            <DialogDescription className="text-base">
+              {STATUS_LABEL[task.status]}
+              {task.dueOn ? ` · עד ${formatDate(task.dueOn)}` : ""}
+              {task.estimatedMinutes ? ` · ${durationText(task.estimatedMinutes)}` : ""}
+              {task.priority === "high" ? " · דחופה" : ""}
+            </DialogDescription>
+          </DialogHeader>
+          {task.description ? <p className="text-base whitespace-pre-line">{task.description}</p> : null}
+          {task.link ? (
+            <Link href={task.link.href} className="inline-flex min-h-11 w-fit items-center gap-1 font-medium text-primary underline underline-offset-4">
+              <Link2 className="size-3.5" aria-hidden="true" />
+              {task.link.label}
+            </Link>
+          ) : null}
+
+          {canWrite ? (
+            <div className="flex flex-col gap-2">
+              <FormField label="הוספת עדכון" description="למשל: דיברתי עם אודי, הוא יטפל בזה כשיחזור.">
+                {(p) => <Textarea {...p} rows={2} value={note} onChange={(e) => setNote(e.target.value)} maxLength={2000} data-testid="task-note" />}
+              </FormField>
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" disabled={pending || !note.trim()} onClick={saveNote}>
+                  {pending ? "שומר…" : "רישום העדכון"}
+                </Button>
+                <Button type="button" variant="outline" onClick={() => setEditOpen(true)} data-testid="task-edit">
+                  <Pencil aria-hidden="true" />
+                  עריכה
+                </Button>
+              </div>
+            </div>
+          ) : null}
+
+          <section aria-labelledby={`h-${task.id}`} className="flex flex-col gap-2">
+            <h3 id={`h-${task.id}`} className="text-base font-bold text-brand-ink">
+              היסטוריה
+            </h3>
+            {history === null ? (
+              <p className="text-base text-muted-foreground">טוען…</p>
+            ) : history.length === 0 ? (
+              <p className="text-base text-muted-foreground">עוד אין עדכונים.</p>
+            ) : (
+              <ol className="flex flex-col gap-2" data-testid="task-history">
+                {history.map((e) => {
+                  const line = historyLine(e);
+                  return (
+                    <li key={e.id} className="rounded-lg bg-muted/50 px-3 py-2">
+                      <p className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="font-semibold">{line.title}</span>
+                        <span className="text-sm text-muted-foreground tabular-nums">
+                          {formatDateTime(e.at)}
+                          {e.actorName ? ` · ${e.actorName}` : ""}
+                        </span>
+                      </p>
+                      {line.detail ? <p className="text-base whitespace-pre-line">{line.detail}</p> : null}
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+          </section>
+        </DialogContent>
+      </Dialog>
+      {canWrite ? <AddTaskDialog today={today} editing={task} open={editOpen} onOpenChange={setEditOpen} /> : null}
+    </>
   );
 }
 

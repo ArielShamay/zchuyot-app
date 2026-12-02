@@ -25,7 +25,7 @@ test.describe("tasks", () => {
     await dialog.getByLabel(/מה צריך לעשות/).fill(title);
     await dialog.getByLabel("פירוט").fill("להתקשר בבוקר");
     await dialog.getByLabel("כמה זמן ייקח").selectOption({ label: "חצי שעה" });
-    const link = dialog.getByLabel("קשור ל…");
+    const link = dialog.getByLabel(/קשור לספק, לבן משפחה או להחזר/);
     await link.selectOption({ index: 1 });
     await dialog.getByRole("button", { name: "הוספה", exact: true }).click();
 
@@ -70,5 +70,34 @@ test.describe("tasks", () => {
     if ((await system.count()) === 0) test.skip(true, "no system tasks in this database");
     await expect(system.getByText("משימה אוטומטית")).toBeVisible();
     await expect(system.getByRole("button", { name: "מחיקה" })).toHaveCount(0);
+  });
+
+  test("edit a task and see its history (created, edited, update note)", async ({ page }) => {
+    await loginAsDevAdmin(page);
+    await page.goto("/tasks");
+    await page.waitForLoadState("networkidle");
+
+    const title = `לשבת עם אודי ${Date.now()}`;
+    await page.getByRole("button", { name: "משימה חדשה" }).click();
+    let dialog = page.getByRole("dialog");
+    await dialog.getByLabel(/מה צריך לעשות/).fill(title);
+    await dialog.getByRole("button", { name: "היום", exact: true }).click();
+    await dialog.getByRole("button", { name: "הוספה", exact: true }).click();
+    await expect(page.locator('[data-slot="task"]').filter({ hasText: title })).toBeVisible();
+
+    await page.getByRole("button", { name: `פתיחת המשימה: ${title}` }).click();
+    const details = page.getByTestId("task-details");
+    await expect(details.getByTestId("task-history")).toContainText("המשימה נוצרה");
+    await details.getByTestId("task-note").fill("אודי יטפל בזה כשיחזור בעוד 19 יום");
+    await details.getByRole("button", { name: "רישום העדכון" }).click();
+    await expect(details.getByTestId("task-history")).toContainText("בעוד 19 יום");
+
+    await details.getByTestId("task-edit").click();
+    dialog = page.getByRole("dialog", { name: "עריכת משימה" });
+    await dialog.getByRole("button", { name: "בעוד שבוע", exact: true }).click();
+    await dialog.getByRole("button", { name: "שמירת השינויים" }).click();
+    await expect(page.getByRole("dialog", { name: "עריכת משימה" })).toBeHidden();
+    await expect(details.getByTestId("task-history")).toContainText("המשימה נערכה");
+    await expect(details.getByTestId("task-history")).toContainText("עד מתי");
   });
 });

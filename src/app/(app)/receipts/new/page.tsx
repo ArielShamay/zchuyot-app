@@ -5,7 +5,7 @@ import { todayIso } from "@/lib/engines";
 import { canWrite } from "@/lib/tenant";
 import { requireSession } from "@/server/session";
 
-export const metadata = { title: "הוספת קבלה" };
+export const metadata = { title: "החזר חדש" };
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
@@ -13,7 +13,7 @@ export default async function Page() {
   const data = await loadReceiptFormData(tenant);
   return (
     <>
-      <PageHeader title="הוספת קבלה" description="רישום בקשה להחזר: מה, עבור מי, ספק, תאריך וסכום. צירוף הקבלה לא חובה." />
+      <PageHeader title="החזר חדש" description="רישום בקשה להחזר: על מה, עבור מי, ספק, תאריך וסכום. צירוף קבלה לא חובה." />
       <NewReceiptFlow data={data} today={todayIso(new Date())} canWrite={canWrite(tenant)} />
     </>
   );

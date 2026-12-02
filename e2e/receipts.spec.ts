@@ -67,7 +67,7 @@ test.describe("receipts", () => {
     await expect(page.getByText("צפוי לחזור").first()).toBeVisible();
     await expect(page.getByRole("link", { name: "למחכה להגשה" })).toHaveAttribute("href", "/submissions");
     await expect(page.getByRole("link", { name: "לבית" })).toBeVisible();
-    await page.getByRole("button", { name: "הוספה נוספת" }).click();
+    await page.getByRole("button", { name: "החזר נוסף" }).click();
     await expect(page.getByRole("heading", { name: "מה עשית?" })).toBeVisible();
   });
 
@@ -178,7 +178,7 @@ test.describe("receipts", () => {
 
   test("a task added from a receipt page is listed there and on /tasks", async ({ page }) => {
     const { serial } = await addReceipt(page);
-    await page.getByRole("link", { name: "לפרטי הקבלה" }).click();
+    await page.getByRole("link", { name: "לפרטי ההחזר" }).click();
     await expect(page).toHaveURL(/\/receipts\/[0-9a-f-]{36}$/);
     const related = page.getByTestId("related-tasks");
     await expect(related).toContainText("אין משימות פתוחות כאן.");

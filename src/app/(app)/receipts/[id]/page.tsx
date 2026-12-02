@@ -21,7 +21,7 @@ import { requireSession } from "@/server/session";
 import { loadRelatedTasks } from "@/server/services/task-items";
 import { RelatedTasks } from "@/components/features/tasks/tasks-view";
 
-export const metadata = { title: "פרטי קבלה" };
+export const metadata = { title: "פרטי החזר" };
 export const dynamic = "force-dynamic";
 
 const UUID = /^[0-9a-f-]{36}$/i;

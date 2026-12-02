@@ -9,7 +9,7 @@ const QUICK_ACTIONS: {
   icon: LucideIcon;
   testId?: string;
 }[] = [
-  { href: "/receipts/new", label: "הוספת קבלה", icon: Plus, testId: "home-add-receipt" },
+  { href: "/receipts/new", label: "החזר חדש", icon: Plus, testId: "home-add-receipt" },
   { href: "/receipts", label: "מה עשיתי", icon: ListOrdered },
   { href: "/submissions", label: "מחכה להגשה", icon: PackageCheck },
   { href: "/tasks", label: "משימות", icon: ListChecks },
