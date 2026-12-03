@@ -40,7 +40,7 @@ const schema = z.object({
   SMTP_PORT: z.coerce.number().int().default(587),
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
-  SMTP_FROM: z.string().default("זכויות <no-reply@zchuyot.local>"),
+  SMTP_FROM: z.string().default("פסטרמה <no-reply@zchuyot.local>"),
   CRON_SECRET: z.string().min(24, "CRON_SECRET must be at least 24 characters").optional().or(z.literal("").transform(() => undefined)),
   DISABLE_SCHEDULER: bool,
   VAPID_PUBLIC_KEY: z.string().optional(),

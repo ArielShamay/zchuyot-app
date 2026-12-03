@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Search, ShieldCheck } from "lucide-react";
+import { Search } from "lucide-react";
+import { BrandLogo } from "./brand-logo";
 import type { ReactNode } from "react";
 import { BottomNav } from "./bottom-nav";
 import { Sidebar } from "./sidebar";
@@ -33,9 +34,7 @@ export function AppShell({ children, userName, roleLabel, showAdmin, devAdmin }:
           {/* One header for both layouts (the bell is a server component with a test id: render it once). */}
           <header className="flex w-full flex-wrap items-center gap-x-7 gap-y-2 surface-hero px-5 py-4 md:border-b md:[background:var(--color-background)] md:px-10 md:py-3.5">
             <Link href="/" className="flex min-h-11 items-center gap-2 text-lg font-bold text-brand-navy md:hidden">
-              <span className="flex size-[34px] items-center justify-center rounded-[10px] surface-avatar text-brand-navy-foreground">
-                <ShieldCheck className="size-5" strokeWidth={2} aria-hidden="true" />
-              </span>
+              <BrandLogo size={36} className="rounded-[10px]" />
               {APP_NAME}
             </Link>
             <form

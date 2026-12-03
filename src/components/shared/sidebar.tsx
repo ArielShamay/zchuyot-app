@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Settings, ShieldCheck } from "lucide-react";
+import { Settings } from "lucide-react";
+import { BrandLogo } from "./brand-logo";
 import { adminGroup, moreNav, primaryNav, sidebarGroups, type NavGroup, type NavItem } from "@/config/nav";
 import { activeHref } from "./nav-utils";
 import { APP_NAME } from "@/config/app";
@@ -66,9 +67,7 @@ export function Sidebar({
   return (
     <aside className="surface-sidebar sticky top-4 m-4 me-0 hidden h-[calc(100dvh-32px)] w-64 shrink-0 flex-col rounded-[22px] px-3.5 py-5 text-white shadow-[0_12px_32px_rgba(16,44,104,.22),inset_0_1px_0_rgba(255,255,255,.10)] md:flex print:hidden">
       <Link href="/" className={cn("flex items-center gap-2.5 rounded-[14px] px-2 pb-1", focusRing)}>
-        <span className="surface-logo flex size-[38px] items-center justify-center rounded-[12px] text-[#0B1155]">
-          <ShieldCheck className="size-[22px]" strokeWidth={2} aria-hidden="true" />
-        </span>
+        <BrandLogo size={40} />
         <span className="text-xl font-bold">{APP_NAME}</span>
       </Link>
       <nav aria-label="ניווט ראשי" className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pb-3 [scrollbar-color:rgba(255,255,255,.28)_transparent] [scrollbar-width:thin]">

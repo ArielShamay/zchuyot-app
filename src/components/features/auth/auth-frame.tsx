@@ -1,16 +1,14 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { BrandLogo } from "@/components/shared/brand-logo";
 import { cn } from "@/lib/utils";
 import { APP_NAME } from "@/config/app";
 
-/** Brand lockup: small navy square + the app name. Decorative icon only. */
+/** Brand lockup: the logo + the app name. Decorative image only. */
 export function BrandMark({ className }: { className?: string }) {
   return (
     <p className={cn("flex items-center justify-center gap-3", className)}>
-      <span className="flex size-11 items-center justify-center rounded-[12px] surface-avatar text-brand-navy-foreground">
-        <ShieldCheck className="size-6" strokeWidth={1.8} aria-hidden="true" />
-      </span>
+      <BrandLogo size={56} className="rounded-[14px]" />
       <span className="text-2xl font-bold tracking-wide text-brand-ink">{APP_NAME}</span>
     </p>
   );

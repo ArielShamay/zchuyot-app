@@ -5,6 +5,9 @@
  * which is the feature name, not the app name.
  * No imports here: this file is also bundled into the service worker (src/sw.ts, scripts/build-sw.mjs).
  */
-export const APP_NAME = "זכויות";
+export const APP_NAME = "פסטרמה";
 
-export const APP_DESCRIPTION = "מעקב אחר בקשות החזר, תשלומים וזכויות לנכי צה״ל ולמלווים שלהם.";
+/** The slogan under the name (login screens). */
+export const APP_TAGLINE = "מסדרים את הבלאגן";
+
+export const APP_DESCRIPTION = "מסדרים את הבלאגן: מעקב אחר החזרים, משימות, תשלומים וזכויות לנכי צה״ל ולמלווים שלהם.";
