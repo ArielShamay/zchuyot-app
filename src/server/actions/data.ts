@@ -1,6 +1,6 @@
 "use server";
 
-import { bump, isLimited, resetLimit, REAUTH_LIMIT } from "@/server/rate-limit";
+import { bump, resetLimit, REAUTH_LIMIT } from "@/server/rate-limit";
 import { accountDeletionBlocker } from "@/server/dal/household-delete";
 
 import { z } from "zod";
@@ -32,13 +32,14 @@ async function reauthFailure(
 ): Promise<string | null> {
   const key = `reauth:${user.id}`;
   // Brute-force guard: a hijacked session must not be able to guess the current password / code without limit.
-  if (await isLimited(key, REAUTH_LIMIT.max, REAUTH_LIMIT.windowMs)) return "היו יותר מדי ניסיונות. אפשר לנסות שוב בעוד רבע שעה.";
+  // The attempt is counted atomically BEFORE checking, so parallel requests cannot all slip past the limit.
+  const { count } = await bump(key, REAUTH_LIMIT.windowMs);
+  if (count > REAUTH_LIMIT.max) return "היו יותר מדי ניסיונות. אפשר לנסות שוב בעוד רבע שעה.";
   const r = await verifyReauth(user, input, { googleOnly: isGoogleOnly(), sessionCreatedAt });
   if (r.ok) {
     await resetLimit(key);
     return null;
   }
-  if (r.reason === "wrong_password" || r.reason === "wrong_otp") await bump(key, REAUTH_LIMIT.windowMs);
   return REAUTH_MESSAGES[r.reason];
 }
 
