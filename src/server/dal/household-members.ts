@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { and, asc, desc, eq, gt, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, isNull } from "drizzle-orm";
 import type { MembershipRole } from "@/db/schema/enums";
 import { assertOwner, audit, db, first, schema, type TenantContext } from "./_shared";
 import { conflict, forbidden, invalid, notFound } from "./errors";
@@ -18,9 +18,11 @@ export async function listMembers(ctx: TenantContext) {
     .orderBy(asc(M.createdAt));
 }
 
+/** Owners of the household. Locks the household's membership rows first, so two owners demoting each other at the
+ * same moment cannot leave the household with no owner. */
 async function ownerCount(tx: typeof db, householdId: string): Promise<number> {
-  const [r] = await tx.select({ n: sql<number>`count(*)`.mapWith(Number) }).from(M).where(and(eq(M.householdId, householdId), eq(M.role, "owner")));
-  return r.n;
+  const rows = await tx.select({ role: M.role }).from(M).where(eq(M.householdId, householdId)).for("update");
+  return rows.filter((r) => r.role === "owner").length;
 }
 
 /** Owner only. The last owner cannot be demoted. */

@@ -1,3 +1,4 @@
+import { isDemoUser } from "@/server/demo";
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { fail, ok } from "@/lib/action-result";
@@ -34,6 +35,8 @@ export async function POST(req: NextRequest) {
   const tenant: TenantContext = { userId: session.user.id, householdId: membership.householdId, role: membership.role };
 
   if (!canWrite(tenant)) return NextResponse.json(fail("יש לך הרשאת צפייה בלבד, ולכן אי אפשר להעלות קבצים."), { status: 403, headers: noStore });
+  // The demo account is shared by every visitor: no uploads (files would be visible to all, and storage is ours).
+  if (isDemoUser(session.user)) return NextResponse.json(fail("בדמו אי אפשר להעלות קבצים. הדמו משותף לכל המבקרים."), { status: 403, headers: noStore });
   // Reject oversized bodies before buffering / parsing the multipart payload (the header can lie, file.size is checked too).
   const declared = Number(req.headers.get("content-length"));
   if (!Number.isFinite(declared) || declared <= 0) return NextResponse.json(fail("לא הצלחנו לקבל את הקובץ. אפשר לנסות שוב."), { status: 411, headers: noStore });

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
-import { createTask, getEntitlementByCode, listTasks, setHouseholdEntitlement } from "@/server/dal";
+import { createTask, getPublishedEntitlementByCode, listTasks, setHouseholdEntitlement } from "@/server/dal";
 import { runAction } from "@/server/dal/errors";
 import { requireSession } from "@/server/session";
 
@@ -20,7 +20,7 @@ export async function setHouseholdEntitlementAction(input: unknown): Promise<Act
   if (!parsed.success) return fail("לא הצלחנו להבין את הבחירה. אפשר לנסות שוב.");
   const session = await requireSession();
   return runAction(async () => {
-    const ent = await getEntitlementByCode(parsed.data.code);
+    const ent = await getPublishedEntitlementByCode(parsed.data.code);
     if (!ent) return fail("לא מצאנו את הזכות הזו בקטלוג.");
     const row = await setHouseholdEntitlement(session.tenant, ent.entitlement.id, {
       state: parsed.data.state,
@@ -39,7 +39,7 @@ export async function startTrackingAction(code: string): Promise<ActionResult<{ 
   if (typeof code !== "string" || code.length === 0 || code.length > 200) return fail("לא מצאנו את הזכות הזו.");
   const session = await requireSession();
   return runAction(async () => {
-    const ent = await getEntitlementByCode(code);
+    const ent = await getPublishedEntitlementByCode(code);
     if (!ent) return fail("לא מצאנו את הזכות הזו בקטלוג.");
     const e = ent.entitlement;
     await setHouseholdEntitlement(session.tenant, e.id, { state: "active" });

@@ -39,13 +39,29 @@ export type HouseholdExport = {
 
 const SENSITIVE_KEYS = new Set(["storageKey", "ocrRaw"]);
 
-function clean(rows: ExportRow[]): ExportRow[] {
-  return rows.map((r) => Object.fromEntries(Object.entries(r).filter(([k]) => !SENSITIVE_KEYS.has(k))));
+/** Drops sensitive keys at any depth (the audit log keeps whole rows in before / after). */
+function scrub(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(scrub);
+  if (v && typeof v === "object" && !(v instanceof Date)) {
+    return Object.fromEntries(Object.entries(v as Record<string, unknown>).filter(([k]) => !SENSITIVE_KEYS.has(k)).map(([k, x]) => [k, scrub(x)]));
+  }
+  return v;
 }
+
+function clean(rows: ExportRow[]): ExportRow[] {
+  return rows.map((r) => scrub(r) as ExportRow);
+}
+
+/** Tables only the household owner exports (the audit log records invitations, roles and other owner-only details). */
+const OWNER_ONLY = new Set<string>(["auditLog"]);
 
 export async function exportHouseholdData(ctx: TenantContext, now: Date = new Date()): Promise<HouseholdExport> {
   const tables = {} as Record<ExportTableName, ExportRow[]>;
   for (const [name, table] of Object.entries(HOUSEHOLD_TABLES)) {
+    if (OWNER_ONLY.has(name) && ctx.role !== "owner") {
+      tables[name as ExportTableName] = [];
+      continue;
+    }
     const t = table as unknown as { householdId: never };
     const rows = (await db.select().from(table as never).where(eq(t.householdId, ctx.householdId))) as ExportRow[];
     tables[name as ExportTableName] = clean(rows);

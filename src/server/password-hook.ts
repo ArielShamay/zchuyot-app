@@ -5,6 +5,7 @@ import { PASSWORD_ERRORS, passwordViolation } from "@/lib/password-policy";
 const PASSWORD_FIELDS: Record<string, string> = {
   "/sign-up/email": "password",
   "/reset-password": "newPassword",
+  "/email-otp/reset-password": "password",
   "/change-password": "newPassword",
   "/admin/create-user": "password",
   "/admin/set-user-password": "newPassword",

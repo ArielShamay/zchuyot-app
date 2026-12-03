@@ -6,12 +6,15 @@ import { isDemoModeEnabled, REGISTRATION_CLOSED } from "@/server/demo";
 import { isGoogleAuthEnabled } from "@/server/google-auth";
 import { isGoogleOnly } from "@/server/auth-mode";
 import { RegisterForm } from "./register-form";
+import { redirect } from "next/navigation";
+import { getSession } from "@/server/session";
 
 export const metadata = { title: "הרשמה" };
 export const dynamic = "force-dynamic";
 
 export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const { next, error } = await searchParams;
+  if (await getSession()) redirect(safeNext(next));
   const googleOnly = isGoogleOnly();
   // DEMO_MODE without Google-only: public registration is closed (also refused server-side by Better Auth).
   if (isDemoModeEnabled() && !googleOnly) {

@@ -30,6 +30,7 @@ const IGNORED: Record<string, string> = {
   listEntitlements: "global catalog",
   getEntitlementById: "global catalog",
   getEntitlementByCode: "global catalog",
+  getPublishedEntitlementByCode: "global catalog",
   listRates: "global catalog",
   toRateInput: "pure",
   toCatalogEntitlement: "pure",

@@ -30,6 +30,7 @@ export async function parsePayslipAction(formData: FormData): Promise<ActionResu
   const file = formData.get("file");
   if (!(file instanceof File) || file.size === 0) return fail("לא התקבל קובץ. אפשר לבחור את תלוש ה-PDF שוב.");
   const session = await requireSession();
+  if (session.isDemo) return fail("בדמו אי אפשר להעלות קבצים. הדמו משותף לכל המבקרים.");
   if (!canWrite(session.tenant)) return fail("יש לך הרשאת צפייה בלבד, ולכן אי אפשר להעלות תלוש.");
   if (file.size > MAX_FILE_BYTES) return fail(`הקובץ גדול מדי. אפשר להעלות קבצים עד ${Math.round(MAX_FILE_BYTES / 1024 / 1024)}MB.`);
   return runAction(async () => {

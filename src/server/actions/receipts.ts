@@ -32,7 +32,8 @@ export type OcrActionData =
 export async function runReceiptOcrAction(input: { documentId: string }): Promise<ActionResult<OcrActionData>> {
   const parsed = z.object({ documentId: uuid }).safeParse(input);
   if (!parsed.success) return fail("הקובץ לא נמצא.");
-  const { tenant } = await requireSession();
+  const { tenant, isDemo } = await requireSession();
+  if (isDemo) return ok<OcrActionData>({ available: false, message: "בדמו אין זיהוי אוטומטי של קבלות. אפשר למלא את הפרטים בעצמך." });
   return runAction(async () => {
     const file = await readDocumentBytes(tenant, parsed.data.documentId);
     if (!file) throw notFound("הקובץ");
@@ -66,7 +67,7 @@ const createSchema = z.object({
   notes: optText(1000),
   rows: z.array(rowSchema).min(1, "צריך לבחור לפחות בן משפחה אחד.").max(12),
   allowDuplicate: z.boolean().default(false),
-  ocr: z.record(z.string(), z.unknown()).nullable().optional(),
+  ocr: z.null().optional(),
   /** "Already submitted on the Ministry site": a claim is created right away in status "submitted". */
   alreadySubmitted: z.boolean().default(false),
   modReferenceNumber: optText(60),

@@ -27,6 +27,12 @@ export async function getEntitlementById(id: string) {
 }
 
 /** Entitlement with all rate versions and its official citations (source URL + verbatim quote). */
+/** Like getEntitlementByCode, but only published entries (everything outside the admin area uses this). */
+export async function getPublishedEntitlementByCode(code: string) {
+  const res = await getEntitlementByCode(code);
+  return res && res.entitlement.status === "published" ? res : null;
+}
+
 export async function getEntitlementByCode(code: string) {
   const rows = await db.select().from(EN).where(eq(EN.code, code)).limit(1);
   if (rows.length === 0) return null;

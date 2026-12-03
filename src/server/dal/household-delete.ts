@@ -48,6 +48,25 @@ export async function deleteAccount(ctx: TenantContext): Promise<{ storageKeys: 
   return { storageKeys, householdsDeleted: toDelete.length };
 }
 
+const SOLE_OWNER = "אתם הבעלים היחידים של משק בית משותף. כדי למחוק את החשבון, העבירו קודם בעלות לאדם אחר או הסירו את המלווים.";
+
+/** Why the account cannot be deleted right now (sole owner of a shared household), or null. Checked before re-auth. */
+export async function accountDeletionBlocker(ctx: TenantContext): Promise<string | null> {
+  const mine = await db.select().from(M).where(eq(M.userId, ctx.userId));
+  for (const m of mine) {
+    if (m.role !== "owner") continue;
+    const [counts] = await db
+      .select({
+        members: sql<number>`count(*)`.mapWith(Number),
+        owners: sql<number>`count(*) filter (where ${M.role} = 'owner')`.mapWith(Number),
+      })
+      .from(M)
+      .where(eq(M.householdId, m.householdId));
+    if (counts.members > 1 && counts.owners <= 1) return SOLE_OWNER;
+  }
+  return null;
+}
+
 /**
  * After a user accepts an invitation, their auto-created personal household (empty, only member) is redundant and would
  * make "primary household" ambiguous. Removes it only if it holds no data at all. Returns how many were removed.

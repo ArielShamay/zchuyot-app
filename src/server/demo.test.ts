@@ -101,6 +101,9 @@ describe("Better Auth endpoint policy", () => {
     expect(demoAuthViolation({ path: "/admin/ban-user", body: {}, demoMode: true, actorIsDemo: true })).toEqual({ code: "DEMO_ADMIN_READ_ONLY", message: DEMO_ADMIN_READ_ONLY });
     expect(demoAuthViolation({ path: "/change-email", body: {}, demoMode: true, actorIsDemo: true })?.code).toBe("DEMO_ACCOUNT_LOCKED");
     expect(demoAuthViolation({ path: "/admin/ban-user", body: {}, demoMode: true, actorIsDemo: false })).toBeNull();
-    expect(demoAuthViolation({ path: "/update-user", body: { name: "x" }, demoMode: true, actorIsDemo: true })).toBeNull();
+    // the shared demo account cannot be renamed (the name is shown to every visitor)
+    expect(isDemoSessionBlockedPath("/update-user")).toBe(true);
+    expect(demoAuthViolation({ path: "/update-user", body: { name: "x" }, demoMode: true, actorIsDemo: true })?.code).toBe("DEMO_ACCOUNT_LOCKED");
+    expect(demoAuthViolation({ path: "/update-user", body: { name: "x" }, demoMode: true, actorIsDemo: false })).toBeNull();
   });
 });

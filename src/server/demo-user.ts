@@ -3,6 +3,7 @@ import { hashPassword } from "better-auth/crypto";
 import { db, schema } from "@/db";
 import type { TenantContext } from "@/lib/tenant";
 import { getStorage } from "@/server/storage";
+import { bump } from "@/server/rate-limit";
 import {
   DEMO_ACCOUNT_ID,
   DEMO_EMAIL,
@@ -157,26 +158,6 @@ async function deleteFiles(keys: string[]): Promise<number> {
 }
 
 // ------------------------------------------------------------------ rate limit (DB-backed, Better Auth's table)
-
-/**
- * Fixed-window counter per key in the rate_limit table (row id = key, so it never collides with Better Auth's own
- * rows, which are not prefixed "demo-login:"). One atomic upsert; returns the new count and the window start.
- */
-async function bump(key: string, windowMs: number, now: number) {
-  const R = schema.rateLimit;
-  const [row] = await db
-    .insert(R)
-    .values({ id: key, key, count: 1, lastRequest: now })
-    .onConflictDoUpdate({
-      target: R.id,
-      set: {
-        count: sql`case when ${R.lastRequest} <= ${now - windowMs} then 1 else ${R.count} + 1 end`,
-        lastRequest: sql`case when ${R.lastRequest} <= ${now - windowMs} then ${now} else ${R.lastRequest} end`,
-      },
-    })
-    .returning({ count: R.count, lastRequest: R.lastRequest });
-  return { count: row?.count ?? 1, retryAfter: Math.max(1, Math.ceil((Number(row?.lastRequest ?? now) + windowMs - now) / 1000)) };
-}
 
 /** Drops expired demo-login rows so the table stays bounded (one row per active IP per window at most). */
 async function pruneDemoLoginRows(windowMs: number, now: number) {

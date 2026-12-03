@@ -59,6 +59,11 @@ export const auth = betterAuth({
     updateAge: 60 * 60 * 24,
     cookieCache: { enabled: true, maxAge: 60 },
   },
+  // Client IP for rate limits: never the client-controlled X-Forwarded-For. On Vercel the platform header; self-hosted,
+  // the reverse proxy's X-Real-IP (docker-compose binds the app to localhost behind it).
+  advanced: {
+    ipAddress: { ipAddressHeaders: process.env.VERCEL ? ["x-vercel-forwarded-for"] : ["x-real-ip"] },
+  },
   rateLimit: {
     enabled: true,
     window: 60,

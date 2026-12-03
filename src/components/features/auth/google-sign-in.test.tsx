@@ -14,6 +14,8 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT:${to}`);
   },
 }));
+let signedIn = false;
+vi.mock("@/server/session", () => ({ getSession: async () => (signedIn ? { user: { id: "u" }, session: {} } : null) }));
 vi.mock("@/lib/auth-client", () => ({
   authClient: { signIn: { social: vi.fn(), email: vi.fn(), emailOtp: vi.fn() }, emailOtp: {} },
   heAuthError: () => "",
@@ -42,7 +44,7 @@ afterEach(() => {
 describe("Google button visibility", () => {
   it("is hidden on /login, /register and /verify when the env vars are not set", async () => {
     setGoogleEnv(false);
-    render(LoginPage());
+    render(await LoginPage({ searchParams: Promise.resolve({}) }));
     expect(screen.queryByRole("button", { name: GOOGLE })).toBeNull();
     expect(screen.getByRole("button", { name: "כניסה" })).toBeInTheDocument();
     cleanup();
@@ -53,16 +55,16 @@ describe("Google button visibility", () => {
     expect(screen.queryByRole("button", { name: "או להיכנס עם Google" })).toBeNull();
   });
 
-  it("is hidden when only one of the env vars is set", () => {
+  it("is hidden when only one of the env vars is set", async () => {
     vi.stubEnv("GOOGLE_CLIENT_ID", "id");
     vi.stubEnv("GOOGLE_CLIENT_SECRET", "");
-    render(LoginPage());
+    render(await LoginPage({ searchParams: Promise.resolve({}) }));
     expect(screen.queryByRole("button", { name: GOOGLE })).toBeNull();
   });
 
   it("is shown (with a hidden icon) when Google is configured", async () => {
     setGoogleEnv(true);
-    render(LoginPage());
+    render(await LoginPage({ searchParams: Promise.resolve({}) }));
     const btn = screen.getByRole("button", { name: GOOGLE });
     expect(btn.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     cleanup();
@@ -76,7 +78,7 @@ describe("Google button visibility", () => {
   it("shows the Hebrew error after a failed Google round trip", async () => {
     setGoogleEnv(true);
     search = new URLSearchParams({ error: "access_denied" });
-    render(LoginPage());
+    render(await LoginPage({ searchParams: Promise.resolve({}) }));
     expect(screen.getByRole("alert")).toHaveTextContent(GOOGLE_ERROR_MESSAGE);
     cleanup();
     render(await RegisterPage({ searchParams: Promise.resolve({ error: "state_mismatch" }) }));
@@ -85,7 +87,7 @@ describe("Google button visibility", () => {
 });
 
 describe("Google flow helpers", () => {
-  it("maps OAuth errors to Hebrew", () => {
+  it("maps OAuth errors to Hebrew", async () => {
     expect(googleErrorMessage(null)).toBeNull();
     expect(googleErrorMessage("")).toBeNull();
     expect(googleErrorMessage("access_denied")).toBe(GOOGLE_ERROR_MESSAGE);
@@ -93,7 +95,7 @@ describe("Google flow helpers", () => {
     expect(googleErrorMessage("unable_to_link_account")).toBe(GOOGLE_NOT_LINKED_MESSAGE);
   });
 
-  it("sends new users to onboarding like an email sign-up, and keeps `next`", () => {
+  it("sends new users to onboarding like an email sign-up, and keeps `next`", async () => {
     expect(googleRedirects("/", "/login")).toEqual({ callbackURL: "/", newUserCallbackURL: "/onboarding", errorCallbackURL: "/login" });
     expect(googleRedirects("/invite?token=x", "/register")).toEqual({
       callbackURL: "/invite?token=x",
@@ -109,8 +111,8 @@ describe("Google-only mode (AUTH_GOOGLE_ONLY)", () => {
     vi.stubEnv("AUTH_GOOGLE_ONLY", "true");
   });
 
-  it("/login shows only Google (no email or password fields)", () => {
-    render(LoginPage());
+  it("/login shows only Google (no email or password fields)", async () => {
+    render(await LoginPage({ searchParams: Promise.resolve({}) }));
     expect(screen.getByRole("button", { name: GOOGLE })).toBeInTheDocument();
     expect(screen.queryByLabelText("מייל")).toBeNull();
     expect(screen.queryByLabelText("סיסמה")).toBeNull();
@@ -118,9 +120,9 @@ describe("Google-only mode (AUTH_GOOGLE_ONLY)", () => {
     expect(screen.queryByTestId("demo-login")).toBeNull();
   });
 
-  it("/login keeps the demo button in demo mode", () => {
+  it("/login keeps the demo button in demo mode", async () => {
     vi.stubEnv("DEMO_MODE", "true");
-    render(LoginPage());
+    render(await LoginPage({ searchParams: Promise.resolve({}) }));
     expect(screen.getByRole("button", { name: GOOGLE })).toBeInTheDocument();
     expect(screen.getByTestId("demo-login")).toBeInTheDocument();
     expect(screen.queryByLabelText("סיסמה")).toBeNull();
@@ -138,9 +140,20 @@ describe("Google-only mode (AUTH_GOOGLE_ONLY)", () => {
     await expect(VerifyPage({ searchParams: Promise.resolve({}) })).rejects.toThrow("REDIRECT:/login");
   });
 
-  it("falls back to the normal forms when the Google keys are missing (never locks everyone out)", () => {
+  it("falls back to the normal forms when the Google keys are missing (never locks everyone out)", async () => {
     setGoogleEnv(false);
-    render(LoginPage());
+    render(await LoginPage({ searchParams: Promise.resolve({}) }));
     expect(screen.getByLabelText("סיסמה")).toBeInTheDocument();
+  });
+
+  it("a signed-in user is sent on from /login and /register instead of seeing the form", async () => {
+    signedIn = true;
+    try {
+      await expect(LoginPage({ searchParams: Promise.resolve({ next: "/tasks" }) })).rejects.toThrow("REDIRECT:/tasks");
+      await expect(LoginPage({ searchParams: Promise.resolve({ next: "//evil.com" }) })).rejects.toThrow("REDIRECT:/");
+      await expect(RegisterPage({ searchParams: Promise.resolve({}) })).rejects.toThrow("REDIRECT:/");
+    } finally {
+      signedIn = false;
+    }
   });
 });

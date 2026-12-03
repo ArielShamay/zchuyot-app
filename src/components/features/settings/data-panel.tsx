@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { PageSection } from "@/components/shared";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
+import { clearDeviceData } from "@/lib/device-cleanup";
 import { deleteHouseholdAction } from "@/server/actions/data";
 import { DeleteWithConfirm } from "./delete-with-confirm";
 
@@ -51,6 +52,7 @@ export function DangerSection({ isOwner }: { isOwner: boolean }) {
         onDelete={async (input) => {
           const res = await deleteHouseholdAction(input);
           if (res.ok) {
+            await clearDeviceData();
             await authClient.signOut().catch(() => undefined);
             router.replace("/login");
             router.refresh();

@@ -1,5 +1,8 @@
 "use server";
 
+import { bump, isLimited, resetLimit, REAUTH_LIMIT } from "@/server/rate-limit";
+import { accountDeletionBlocker } from "@/server/dal/household-delete";
+
 import { z } from "zod";
 import { fail, ok, type ActionResult } from "@/lib/action-result";
 import { runAction } from "@/server/dal/errors";
@@ -27,8 +30,16 @@ async function reauthFailure(
   input: { password?: string; otp?: string },
   sessionCreatedAt: Date | undefined,
 ): Promise<string | null> {
+  const key = `reauth:${user.id}`;
+  // Brute-force guard: a hijacked session must not be able to guess the current password / code without limit.
+  if (await isLimited(key, REAUTH_LIMIT.max, REAUTH_LIMIT.windowMs)) return "היו יותר מדי ניסיונות. אפשר לנסות שוב בעוד רבע שעה.";
   const r = await verifyReauth(user, input, { googleOnly: isGoogleOnly(), sessionCreatedAt });
-  return r.ok ? null : REAUTH_MESSAGES[r.reason];
+  if (r.ok) {
+    await resetLimit(key);
+    return null;
+  }
+  if (r.reason === "wrong_password" || r.reason === "wrong_otp") await bump(key, REAUTH_LIMIT.windowMs);
+  return REAUTH_MESSAGES[r.reason];
 }
 
 const lastOtpSentAt = new Map<string, number>();
@@ -100,6 +111,8 @@ export async function deleteAccountAction(input: z.input<typeof confirmSchema>):
   const { tenant, user, isDevAdmin, isDemo, sessionCreatedAt } = await requireSession();
   if (isDemo) return fail(DEMO_ACCOUNT_LOCKED);
   if (isDevAdmin) return fail("אי אפשר למחוק את חשבון המנהל הזמני של סביבת הפיתוח.");
+  const blocked = await accountDeletionBlocker(tenant);
+  if (blocked) return fail(blocked);
   const bad = await reauthFailure(user, parsed.data, sessionCreatedAt);
   if (bad) return fail(bad);
   return runAction(async () => {

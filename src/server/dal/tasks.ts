@@ -119,6 +119,7 @@ export async function listTaskEvents(ctx: TenantContext, taskId: string) {
 
 /** Snoozed tasks whose new date has arrived become open again (daily job and when the list is opened). */
 export async function reopenDueSnoozedTasks(ctx: TenantContext, today: string, ex: Executor = db): Promise<number> {
+  assertWrite(ctx);
   const rows = await ex
     .update(T)
     .set({ status: "open", updatedAt: new Date() })

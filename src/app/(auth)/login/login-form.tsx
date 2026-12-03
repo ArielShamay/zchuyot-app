@@ -172,7 +172,7 @@ export function LoginForm({
               <PlayCircle aria-hidden="true" />
               כניסת דמו
             </Button>
-            <p className="text-center text-sm text-muted-foreground">הנתונים בדמו בדיוניים ומתאפסים פעם ביום.</p>
+            <p className="text-center text-sm text-muted-foreground">הדמו משותף לכל המבקרים: לא להזין פרטים אמיתיים. הנתונים מתאפסים פעם ביום.</p>
             {googleOnly ? null : !showPersonal ? (
               <button
                 type="button"

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PASSWORD_HINT, validatePassword } from "@/lib/password-policy";
 import { authClient, heAuthError } from "@/lib/auth-client";
+import { clearDeviceData } from "@/lib/device-cleanup";
 import { DeleteWithConfirm } from "./delete-with-confirm";
 import { deleteAccountAction } from "@/server/actions/data";
 
@@ -168,6 +169,7 @@ export function SecurityPanel({
             onDelete={async (input) => {
               const res = await deleteAccountAction(input);
               if (res.ok) {
+                await clearDeviceData();
                 await authClient.signOut().catch(() => undefined);
                 router.replace("/login");
                 router.refresh();

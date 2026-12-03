@@ -65,12 +65,10 @@ describe("demo user in the admin modules", () => {
     await expect(markVerified(actor, "nope", true)).rejects.toMatchObject({ messageHe: DEMO_ADMIN_READ_ONLY });
   });
 
-  it("sees other users masked, itself in full", async () => {
+  it("sees no other users (not even masked), only itself", async () => {
     const other = await makeHousehold(t.db, "owner", "רונית לוי");
     const demoView = await listUsers({ userId: DEMO_USER_ID, platformRole: "admin", readOnly: true });
-    const row = demoView.find((r) => r.id === other.userId)!;
-    expect(row.email).toBe(`${other.email[0]}***@test.local`);
-    expect(row.name).toBe("ר. ל.");
+    expect(demoView.find((r) => r.id === other.userId)).toBeUndefined();
     expect(demoView.find((r) => r.id === DEMO_USER_ID)?.email).toBe(DEMO_EMAIL);
     // search runs on the masked values only
     expect(await listUsers({ userId: DEMO_USER_ID, platformRole: "admin" }, { q: "רונית" })).toHaveLength(0);

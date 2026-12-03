@@ -61,6 +61,7 @@ export function maskName(name: string): string {
 
 /** Endpoints the demo session may never call: account details, other sessions, and the whole admin plugin API. */
 const DEMO_SESSION_BLOCKED = new Set([
+  "/update-user",
   "/change-email",
   "/change-password",
   "/set-password",

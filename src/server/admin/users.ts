@@ -4,7 +4,7 @@ import { db, schema } from "@/db";
 import { auth } from "@/server/auth";
 import { invalid, notFound } from "@/server/dal/errors";
 import { appendAdminAudit } from "./audit";
-import { maskEmail, maskName } from "@/server/demo";
+import { maskName } from "@/server/demo";
 import { assertAdminOnly, assertAdminOnlyWrite, isReadOnlyActor, type PlatformActor } from "./guards";
 import { checkBanChange, checkRoleChange, PLATFORM_ROLES, type PlatformRoleValue } from "./users-logic";
 
@@ -35,7 +35,8 @@ export async function listUsers(actor: PlatformActor, f: { q?: string } = {}): P
     .from(U)
     .orderBy(desc(U.createdAt));
   // The demo account sees other people only masked ("a***@gmail.com", initials); search runs on the masked values.
-  const visible = isReadOnlyActor(actor) ? rows.map((r) => (r.id === actor.userId ? r : { ...r, name: maskName(r.name), email: maskEmail(r.email) })) : rows;
+  // The read-only (public demo) actor sees only its own row: even masked rows reveal real users' domains and sign-up dates.
+  const visible = isReadOnlyActor(actor) ? rows.filter((r) => r.id === actor.userId) : rows;
   const q = f.q?.trim().toLowerCase();
   return q ? visible.filter((r) => `${r.email} ${r.name}`.toLowerCase().includes(q)) : visible;
 }

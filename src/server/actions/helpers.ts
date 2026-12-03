@@ -1,5 +1,7 @@
 "use server";
 
+import { bump, INVITE_LIMIT } from "@/server/rate-limit";
+
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { APP_NAME } from "@/config/app";
@@ -36,6 +38,9 @@ export async function inviteHelperAction(input: z.input<typeof inviteSchema>): P
   if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? BAD);
   const { tenant, user, isDemo } = await requireSession();
   if (isDemo) return fail(DEMO_FEATURE_LOCKED);
+  // Invitations can send e-mail on our behalf: a daily cap per inviter stops anyone using them as a spam relay.
+  const { count } = await bump(`invite:${user.id}`, INVITE_LIMIT.windowMs);
+  if (count > INVITE_LIMIT.max) return fail("שלחת היום הרבה הזמנות. אפשר להמשיך מחר.");
   return runAction(async () => {
     const { invitation, token } = await createInvitation(tenant, parsed.data);
     const baseUrl = process.env.BETTER_AUTH_URL ?? "http://localhost:3000";
@@ -49,7 +54,7 @@ export async function inviteHelperAction(input: z.input<typeof inviteSchema>): P
       {
         kind: "invitation",
         title: `הוזמנת לעזור במעקב ההחזרים ב״${APP_NAME}״`,
-        body: `${user.name} הזמין/ה אותך להצטרף כמלווה (${ROLE_HE[parsed.data.role]}). הקישור תקף 7 ימים. אם לא ציפית להזמנה, אפשר להתעלם מהמייל.`,
+        body: `${user.name.slice(0, 60)} הזמין/ה אותך להצטרף כמלווה (${ROLE_HE[parsed.data.role]}). הקישור תקף 7 ימים. אם לא ציפית להזמנה, אפשר להתעלם מהמייל.`,
         url: path,
       },
       { baseUrl },

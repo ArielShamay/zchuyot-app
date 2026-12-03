@@ -42,6 +42,10 @@ export const requireSession = cache(async (): Promise<AppSession> => {
 export async function requireAdmin(): Promise<AppSession> {
   const s = await requireSession();
   if (s.user.role !== "admin" && s.user.role !== "content_editor") redirect("/");
+  // Re-read without the cookie cache: a ban or a role change takes effect immediately for admin access.
+  const fresh = await auth.api.getSession({ headers: await headers(), query: { disableCookieCache: true } });
+  const role = (fresh?.user as { role?: string } | undefined)?.role;
+  if (!fresh || (role !== "admin" && role !== "content_editor")) redirect("/");
   return s;
 }
 

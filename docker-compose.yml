@@ -33,7 +33,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     volumes:
       - appdata:/app/data   # encrypted uploads (data/uploads); back this up together with the DB
 

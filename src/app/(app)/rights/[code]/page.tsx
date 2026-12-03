@@ -6,7 +6,7 @@ import { areaLabel, channelLabel, paymentModelLabel, paymentModelPlain, percentT
 import { Button } from "@/components/ui/button";
 import { DeadlineChip, EmptyState, formatDate, Money, PageHeader, PageSection, SourceCitation, UnknownAmount } from "@/components/shared";
 import { resolveDeadline, todayIso } from "@/lib/engines";
-import { getEntitlementByCode, getHouseholdEntitlement, toRateInput } from "@/server/dal";
+import { getPublishedEntitlementByCode, getHouseholdEntitlement, toRateInput } from "@/server/dal";
 import { getEligibilityMap } from "@/server/services/eligibility";
 import { requireSession } from "@/server/session";
 
@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ code: string 
   const { code: rawCode } = await params;
   const code = decodeURIComponent(rawCode);
   const { tenant } = await requireSession();
-  const data = await getEntitlementByCode(code);
+  const data = await getPublishedEntitlementByCode(code);
   if (!data) {
     return (
       <>
